@@ -1,0 +1,101 @@
+name: DA-Agent public demo
+
+on:
+  push:
+    branches: [E]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/pages.yml'
+
+permissions: {}
+
+concurrency:
+  group: da-agent-pages-E
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and test the public demo
+    if: github.ref == 'refs/heads/E'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: read
+    defaults:
+      run:
+        working-directory: frontend
+    outputs:
+      ready: ${{ steps.site.outputs.ready }}
+      digest: ${{ steps.bundle.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:pages
+      - run: npm run test:pages
+      - name: Verify the one-file release
+        id: bundle
+        run: |
+          test "$(find pages -mindepth 1 -print)" = "pages/index.html"
+          test -f pages/index.html && test ! -L pages/index.html
+          echo "digest=$(sha256sum pages/index.html | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: frontend/pages
+      - name: Check Pages publishing source
+        id: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          enabled=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.has_pages')
+          source=disabled
+          if [[ "$enabled" == "true" ]]; then
+            source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')
+          fi
+          if [[ "$source" == "workflow" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Demo built but not published. Choose GitHub Actions in Settings > Pages, then re-run all jobs."
+            echo "### 已构建，尚未发布" >> "$GITHUB_STEP_SUMMARY"
+            echo "请仓库负责人在 [Settings → Pages]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/settings/pages) 将 Source 设为 GitHub Actions。设置后，在最新一次运行中点击 Re-run all jobs。" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  deploy:
+    name: Publish the tested demo
+    needs: build
+    if: github.ref == 'refs/heads/E' && needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: release
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Verify published HTML against the tested artifact
+        env:
+          PAGE_URL: ${{ steps.release.outputs.page_url }}
+          EXPECTED: ${{ needs.build.outputs.digest }}
+        run: |
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --location --max-time 12 --output "$RUNNER_TEMP/site.html" "$PAGE_URL?rev=$GITHUB_SHA" &&
+               echo "$EXPECTED  $RUNNER_TEMP/site.html" | sha256sum --check --status; then
+              echo "已核验 [DA-Agent 公开演示]($PAGE_URL) 与本次构建一致。" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The live page does not match the tested artifact. Check Pages settings and deployment history."
+          exit 1

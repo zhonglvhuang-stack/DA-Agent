@@ -4,6 +4,18 @@
 
 [联调使用与验收记录](../docs/integration.md) · [联调工作台](../docs/backend-workbench.png) · [模型配置](../docs/backend-add-api.png) · [移动端联调](../docs/backend-mobile.png)
 
+## GitHub Pages 公开演示
+
+启用后可从 [DA-Agent 演示站](https://zhonglvhuang-stack.github.io/DA-Agent/) 访问六页工作台。页面右上角显示「公开演示」，使用三组合成样例，在浏览器内生成数据画像、图表和示例报告。无需连接团队内网。模型选择、配置管理和真实任务请用下方的本地开发方式。
+
+**首次开通**　请仓库负责人进入 [Settings → Pages](https://github.com/zhonglvhuang-stack/DA-Agent/settings/pages)，在 Build and deployment 中把 Source 设为 **GitHub Actions**。仓库已有[发布工作流](../.github/workflows/pages.yml)，无需另建模板、配置密钥或更改默认分支。若 [Environments](https://github.com/zhonglvhuang-stack/DA-Agent/settings/environments) 中的 `github-pages` 限制了可部署分支，允许大写 `E`，保留团队其他保护规则。
+
+**首次发布**　如果开通前已出现“已构建，尚未发布”，打开 [Actions](https://github.com/zhonglvhuang-stack/DA-Agent/actions?query=branch%3AE)，进入最新的 **DA-Agent public demo**，点击 **Re-run all jobs**。若仓库禁用了 Actions，请负责人先允许本工作流使用 GitHub 官方 Actions。发布成功以 **Publish the tested demo** 完成并核验网站内容为准。
+
+**日常更新**　向 `E` 推送 `frontend/**` 或 `.github/workflows/pages.yml` 的修改会触发构建和浏览器测试。其他分支及仅修改 `docs/` 的提交不发布。测试通过且发布源已配置时，工作流仅上传 `frontend/pages/index.html`，随后比对线上内容和构建文件。不要往合成样例里放团队原始材料。发布目录、单文件离线版和本机开发配置都由 Git 忽略。
+
+在 `frontend/` 目录可用 `npm.cmd run build:pages` 和 `npm.cmd run test:pages` 本机复测。测试会临时在回环地址模拟 `/DA-Agent/` 子路径，覆盖六页跳转和刷新、移动导航、图表、下载和外部请求。公开页面采用带 `#` 的路由，浏览器策略禁止连接后端。
+
 [桌面截图](../docs/workbench.png) · [手机截图](../docs/workbench-mobile.png) · [首页线框图](../docs/workbench-wireframe.svg) · [协作与接口确认清单](../docs/day2-api.md) · [后续计划](../docs/next-steps.md) · [样例说明](../docs/local-demo.md)
 
 ## 直接预览
