@@ -1,0 +1,5 @@
+[
+  { "id": "orders", "name": "电商订单数据集", "source": "合成订单", "modes": ["diagnose", "impute", "outlier"] },
+  { "id": "air", "name": "城市空气质量数据集", "source": "合成观测", "modes": ["diagnose", "impute", "outlier"] },
+  { "id": "retail", "name": "零售门店销售数据集", "source": "合成销售记录", "modes": ["diagnose", "impute", "outlier"] }
+]
