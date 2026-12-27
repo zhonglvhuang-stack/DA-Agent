@@ -2,13 +2,16 @@
 import { onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import {
-  CircleHelp, History, Menu, PanelLeftClose, PanelLeftOpen, X,
+  CircleHelp, History, Menu, PanelLeftClose, PanelLeftOpen, Settings2, X,
 } from '@lucide/vue'
 import { navigation } from '../router'
 import { useWorkbench, modes, type PreviewRecord } from '../stores/workbench'
+import { standalone, useConnection } from '../stores/connection'
 
 const router = useRouter()
 const workbench = useWorkbench()
+const connection = useConnection()
+const statusText = { idle: '尚未连接', loading: '连接中', ready: '服务可用', partial: '部分服务异常', error: '连接失败' }
 const collapsed = ref(false)
 const mobileMenu = ref(false)
 const mobile = window.matchMedia('(max-width: 880px)')
@@ -49,7 +52,11 @@ function restore(record: PreviewRecord) {
         </RouterLink>
       </nav>
       <div class="sidebar-tools">
-        <button aria-label="预演记录" title="预演记录" @click="showPanel('history')">
+        <button v-if="connection.online" aria-label="模型配置" title="模型配置"
+          @click="closeMenu(); connection.settingsOpen = 'list'">
+          <Settings2 :size="19" /><span>模型配置</span>
+        </button>
+        <button v-else aria-label="预演记录" title="预演记录" @click="showPanel('history')">
           <History :size="19" /><span>预演记录</span>
         </button>
         <button class="collapse" :aria-label="collapsed ? '展开侧栏' : '收起侧栏'"
@@ -64,7 +71,16 @@ function restore(record: PreviewRecord) {
         <button class="icon-button mobile-only" aria-controls="sidebar" aria-label="打开导航"
           :aria-expanded="mobileMenu" @click="mobileMenu = true"><Menu /></button>
         <strong>智能数据治理平台</strong>
-        <span class="status" title="仅前端运行中，尚未接入后端"><i></i>本地运行中</span>
+        <span v-if="standalone" class="status"><i></i>离线演示</span>
+        <div v-else class="mode-switch" role="group" aria-label="数据来源">
+          <button :aria-pressed="connection.online" :disabled="connection.sending"
+            :title="connection.online ? statusText[connection.state] : '切换到后端联调'"
+            @click="!connection.online && connection.switchMode()">
+            <i v-if="connection.online" :class="connection.state"></i>后端联调
+          </button>
+          <button :aria-pressed="!connection.online" :disabled="connection.sending"
+            @click="connection.online && connection.switchMode()">离线演示</button>
+        </div>
         <button class="guide" aria-label="使用指南" @click="showPanel('guide')">
           <CircleHelp :size="18" /><span>使用指南</span>
         </button>
@@ -78,7 +94,16 @@ function restore(record: PreviewRecord) {
           <h2 id="panel-title">{{ panel === 'guide' ? '使用指南' : '预演记录' }}</h2>
           <button class="icon-button" aria-label="关闭" @click="modal?.close()"><X :size="20" /></button>
         </div>
-        <template v-if="panel === 'guide'">
+        <template v-if="panel === 'guide' && connection.online">
+          <ol class="guide-list">
+            <li>在工作台选择后端案例、可用模式和模型。跟随默认时由后端决定运行模型。</li>
+            <li>填写治理目标并核对任务。确认提交可能调用模型并产生用量。</li>
+            <li>保留返回的任务编号。暂停查询或切换至离线演示不会取消后端任务。刷新后可按编号继续查询。</li>
+            <li>从侧栏查看后端返回的数据和报告。请留意待复核状态以及数据和规划来源。</li>
+            <li>管理员可在「模型配置」中管理模型 API。普通任务无需输入任何密钥。</li>
+          </ol>
+        </template>
+        <template v-else-if="panel === 'guide'">
           <ol class="guide-list">
             <li>在工作台选择示例数据集和运行模式。</li>
             <li>填写治理目标或点击「填入示例」。自动预演会在报告中记录目标，示例计算始终使用固定规则。</li>
@@ -86,7 +111,7 @@ function restore(record: PreviewRecord) {
             <li>从侧栏查看数据、诊断证据、实验和评测结果。治理报告页可下载本地文本报告。</li>
             <li>从侧栏的「预演记录」可再次使用最近 10 次配置。刷新页面会清空记录。</li>
           </ol>
-          <p class="hint">全部数据均为合成样例。浏览器在本地计算示例指标，未接入团队后端。</p>
+          <p class="hint">全部数据均为合成样例。浏览器在本地计算示例指标，离线演示不会调用团队后端。</p>
         </template>
         <template v-else>
           <p class="hint">{{ workbench.history.length ? '选择一条记录恢复配置。刷新页面后记录会清空。' : '暂无预演记录。在工作台开始治理后，配置将暂存在这里。' }}</p>
@@ -128,6 +153,13 @@ header {
 header strong { font-size: 17px; font-weight: 600; color: #202d46; letter-spacing: .4px; }
 .status, .guide { display: inline-flex; align-items: center; gap: 8px; color: #4b5970; font-size: 14px; }
 .status { margin-left: auto; }
+.mode-switch { display: flex; margin-left: auto; padding: 3px; background: #f0f4fa; border-radius: 10px; }
+.mode-switch button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; color: #596983; font-size: 13px; line-height: 18px; border-radius: 8px; white-space: nowrap; }
+.mode-switch button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px #27498b1c; font-weight: 600; color: #235fe5; }
+.mode-switch i { width: 7px; height: 7px; background: #9baac1; border-radius: 50%; }
+.mode-switch .ready { background: #10af83; }
+.mode-switch .partial { background: #ec991d; }
+.mode-switch .error { background: #d54545; }
 .status i { width: 7px; height: 7px; border-radius: 50%; background: #13b87f; box-shadow: 0 0 0 4px #e9faf4; margin-right: 2px; }
 .guide { position: relative; padding-left: 23px; }
 .guide::before { content: ''; width: 1px; height: 18px; background: #e1e6ef; position: absolute; left: 0; }
@@ -177,6 +209,9 @@ dialog::backdrop, .scrim { background: #12264c55; }
 @media (max-width: 600px) {
   header { gap: 10px; padding: 0 14px 0 9px; }
   header strong { font-size: 15px; }
+  .mode-switch button { padding-inline: 9px; font-size: 12px; }
+  header:has(.mode-switch) strong { display: none; }
+  .mode-switch { margin-inline: auto; }
   .guide span, .guide::before, .avatar { display: none; }
   .guide { padding-left: 2px; }
   .status { font-size: 12px; gap: 6px; }
