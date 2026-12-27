@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 148" fill="none">
+  <defs>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".4" stop-color="white"/>
+      <stop offset=".86" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="edges"><rect width="560" height="148" fill="url(#fade)"/></mask>
+    <pattern id="mesh" width="76" height="38" patternUnits="userSpaceOnUse">
+      <path d="M0 0l76 38M76 0 0 38" stroke="#86aefc" stroke-opacity=".24" stroke-width=".7"/>
+      <circle cx="38" cy="19" r="1.1" fill="#7da9fa" fill-opacity=".42"/>
+    </pattern>
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2=".6">
+      <stop stop-color="#b4e6ff"/><stop offset=".48" stop-color="#67a5ff"/><stop offset="1" stop-color="#3266ff"/>
+    </linearGradient>
+    <linearGradient id="side">
+      <stop stop-color="#69bbff"/><stop offset=".42" stop-color="#407dff"/><stop offset=".5" stop-color="#5a9bff"/>
+      <stop offset=".53" stop-color="#295af9"/><stop offset=".96" stop-color="#194df4"/><stop offset="1" stop-color="#3c81ff"/>
+    </linearGradient>
+    <linearGradient id="glow" x2=".78" y2="1">
+      <stop stop-color="white"/><stop offset=".6" stop-color="#d6eeff"/><stop offset="1" stop-color="#89b8ff"/>
+    </linearGradient>
+    <filter id="blur" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+    <g id="slab" stroke-width="1">
+      <path d="M-64 0v9q0 3 5 6l50 25q9 4 18 0l50-25q5-3 5-6V0" fill="url(#side)" stroke="#a3d5ff"/>
+      <path d="M-59-5-9-30q9-4 18 0L59-5q11 5 0 10L9 30q-9 4-18 0L-59 5q-11-5 0-10Z" stroke="white" stroke-width="1.6" fill="url(#face)"/>
+      <path d="M-49-4-7-25q7-3 14 0L49-4q8 4 0 8L7 25q-7 3-14 0L-49 4q-8-4 0-8Z" stroke="white" opacity=".46"/>
+      <path stroke="#ccfaff" stroke-linecap="round" stroke-width="2" d="m-47 16 9 4.5m4 2 2 1"/>
+    </g>
+    <g id="cube" stroke="white" stroke-width=".8" stroke-linejoin="round">
+      <path d="M0-14 15-6 0 2-15-6Z" fill="url(#glow)"/>
+      <path d="M-15-6 0 2v16l-15-8Z" fill="url(#face)"/>
+      <path d="M15-6 0 2v16l15-8Z" fill="url(#side)"/>
+    </g>
+    <g id="port">
+      <ellipse rx="7" ry="4" fill="white" stroke="#85b4ff"/>
+      <ellipse rx="3.5" ry="2" fill="#568eff"/>
+    </g>
+  </defs>
+  <g mask="url(#edges)">
+    <path fill="url(#mesh)" d="M0 0H560V148H0z"/>
+    <g stroke="#91baff" stroke-width="1.3" stroke-linejoin="round">
+      <path d="m32 76 110-55 121 61M127 148l120-60 32 16 30-15M383 61l53-26 53 26 70-35M364 94l132-66 32 16 33-16M80 62l107 54 76-38M377 90l117 58"/>
+      <path d="m118 124 34-17-58-29-90 45M361 80l80 40 87-44 40 20M212 12l32 16 37-19 46 23M203 149l62-31 61 30" stroke="white" stroke-width="2.1"/>
+      <path d="m50 115 99-50 87 43 72-36M264 70l-78-39-31 15M400 73l79 40 45-23" stroke="#639bff" stroke-dasharray="3 4"/>
+    </g>
+    <use href="#port" x="142" y="21"/><use href="#port" x="187" y="116"/>
+    <use href="#port" x="436" y="35"/><use href="#port" x="479" y="113"/>
+    <use href="#port" x="265" y="118"/><use href="#port" x="489" y="61"/>
+    <g fill="#689fff"><circle cx="154" cy="46" r="3"/><circle cx="244" cy="28" r="3.5"/><circle cx="409" cy="106" r="3"/><circle cx="496" cy="28" r="2.6"/></g>
+    <ellipse cx="315" cy="109" rx="85" ry="23" fill="#548bff" opacity=".36" filter="url(#blur)"/>
+    <use href="#slab" transform="translate(315 89)" opacity=".8"/>
+    <use href="#slab" transform="translate(315 69)"/>
+    <use href="#slab" transform="translate(315 49)"/>
+    <path d="M315 28q1 17 29 20-28 3-29 20-2-17-30-20 28-3 30-20Z" fill="white"/>
+    <path d="M337 29q0 6 10 7-10 1-10 7 0-6-10-7 10-1 10-7Z" fill="white"/>
+    <use href="#cube" transform="translate(198 69) scale(.95)" opacity=".83"/>
+    <use href="#cube" transform="translate(441 83) scale(1.22)" opacity=".91"/>
+    <use href="#cube" transform="translate(390 22) scale(.58)" opacity=".7"/>
+    <use href="#cube" transform="translate(117 95) scale(.57)" opacity=".6"/>
+  </g>
+</svg>

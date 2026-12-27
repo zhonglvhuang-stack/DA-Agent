@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="944" viewBox="0 0 1400 944" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">DA-Agent 数据治理工作台 · 页面线框图</title>
+  <desc id="desc">左侧为六个功能页面的入口。主区可选择数据案例和运行模式，填写治理目标，下方显示从数据读取到结果验证的四步预演。</desc>
+  <style>
+    text { font: 16px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #25354a; }
+    .brand { font: 700 24px Arial, sans-serif; }
+    .title { font-size: 30px; font-weight: 700; }
+    .heading { font-size: 20px; font-weight: 600; }
+    .label { font-weight: 600; }
+    .muted { fill: #5b6c82; }
+    .small { font-size: 14px; }
+    .blue { fill: #305ea5; }
+    .panel { fill: white; stroke: #d3dde8; }
+    .control { fill: white; stroke: #bdcad9; }
+    .selected { fill: #eff5fe; stroke: #5881bd; stroke-width: 1.5; }
+    .icon { fill: none; stroke: #556b85; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .active { stroke: #305ea5; }
+  </style>
+
+  <rect width="1400" height="944" fill="#f3f6fa"/>
+  <g id="sidebar">
+    <rect width="216" height="944" fill="white"/>
+    <path d="M216 0V944" stroke="#d3dde8"/>
+    <g transform="translate(28 21)">
+      <path d="M0 9 16 1 32 9 16 17Z" fill="#426da9"/>
+      <path d="m1 16 15 8 15-8M1 23l15 8 15-8" class="icon active" stroke-width="3"/>
+      <text x="43" y="24" class="brand">DA-Agent</text>
+    </g>
+    <rect x="16" y="96" width="184" height="48" rx="8" fill="#eaf1fb"/>
+    <g class="icon active" transform="translate(35 111)">
+      <rect width="7" height="7" rx="1"/><rect x="11" width="7" height="7" rx="1"/>
+      <rect y="11" width="7" height="7" rx="1"/><rect x="11" y="11" width="7" height="7" rx="1"/>
+    </g>
+    <text x="69" y="126" class="blue label">工作台</text>
+    <g class="icon" transform="translate(35 167)">
+      <ellipse cx="9" cy="3" rx="9" ry="3"/>
+      <path d="M0 3V15C0 19 18 19 18 15V3M0 9C0 13 18 13 18 9"/>
+    </g>
+    <text x="69" y="182">数据画像</text>
+    <g class="icon" transform="translate(35 223)">
+      <circle cx="8" cy="8" r="7.5"/><path d="m14 14 5 5M4 8h2l2-3 2 6 2-3"/>
+    </g>
+    <text x="69" y="238">智能诊断</text>
+    <path class="icon" transform="translate(35 279)" d="M5 0h8M7 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V0M5 11h8"/>
+    <text x="69" y="294">算法实验</text>
+    <path class="icon" transform="translate(35 335)" d="M0 1v17h19M5 13V8m6 5V2m6 11V5"/>
+    <text x="69" y="350">实验评测</text>
+    <path class="icon" transform="translate(35 391)" d="M2 0h9l5 5v13H2ZM11 0v5h5M6 9h6M6 13h6"/>
+    <text x="69" y="406">治理报告</text>
+    <g class="icon" transform="translate(35 817)">
+      <path d="M0 8a9 9 0 1 1 1 6M0 2v6h6M9 4v6l4 2"/>
+    </g>
+    <text x="69" y="832">预演记录</text>
+    <path d="M24 854H192" stroke="#d3dde8"/>
+    <g class="icon" transform="translate(35 877)">
+      <rect width="18" height="16" y="1" rx="2"/><path d="M6 1v16m7-11-3 3 3 3"/>
+    </g>
+    <text x="69" y="892" class="muted">收起侧栏</text>
+  </g>
+
+  <g id="topbar">
+    <rect x="217" width="1183" height="72" fill="white"/>
+    <path d="M216 72H1400" stroke="#d3dde8"/>
+    <text x="264" y="43" class="heading">智能数据治理平台</text>
+    <circle cx="1057" cy="36" r="4.5" fill="#44836a"/>
+    <text x="1071" y="42" class="muted">本地运行中</text>
+    <path d="M1174 26v20" stroke="#d3dde8"/>
+    <circle cx="1204" cy="36" r="9" class="icon"/>
+    <text x="1204" y="41" text-anchor="middle" class="small label muted">?</text>
+    <text x="1222" y="42">使用指南</text>
+    <circle cx="1333" cy="36" r="19" fill="#e4edf9"/>
+    <text x="1333" y="42" text-anchor="middle" class="blue label">DA</text>
+  </g>
+
+  <g id="introduction">
+    <text x="264" y="123" class="title">数据治理工作台</text>
+    <text x="264" y="157" class="muted">选择数据案例和运行模式，预演智能体的数据治理流程。</text>
+    <g id="data-layers" transform="translate(1196 130)" stroke="#95aecf" stroke-width="1.5">
+      <path d="M-149 8h46l43-23H64l44 23h38M-114 25h33l32-17H48l33 17h30" fill="none" stroke-dasharray="4 4"/>
+      <path d="M-57 17 0-8 57 17 0 42Z" fill="#c8daef"/>
+      <path d="M-57 0 0-25 57 0 0 25Z" fill="#dce9f8"/>
+      <path d="M-57-17 0-42 57-17 0 8Z" fill="#f8fbff"/>
+      <g fill="white">
+        <circle cx="-149" cy="8" r="4"/><circle cx="-114" cy="25" r="4"/>
+        <circle cx="146" cy="8" r="4"/><circle cx="111" cy="25" r="4"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="configuration">
+    <rect class="panel" x="264" y="188" width="1088" height="516" rx="14"/>
+    <text x="296" y="230" class="heading">任务配置</text>
+    <path d="M1277 223a8 8 0 1 1-2-6m0-5v6h-6" class="icon"/>
+    <text x="1320" y="229" text-anchor="end" class="muted">重置</text>
+    <path d="M296 251H1320" stroke="#e0e6ee"/>
+    <g id="dataset">
+      <text x="296" y="285" class="label">数据案例</text>
+      <rect x="296" y="298" width="1024" height="46" rx="7" class="control"/>
+      <text x="313" y="327">电商订单数据集</text>
+      <rect x="437" y="309" width="44" height="24" rx="5" fill="#edf1f6"/>
+      <text x="459" y="326" text-anchor="middle" class="small muted">示例</text>
+      <path d="m1289 318 6 6 6-6" class="icon"/>
+    </g>
+    <g id="mode">
+      <text x="296" y="382" class="label">运行模式</text>
+      <g transform="translate(296 396)">
+        <rect width="332" height="84" rx="9" class="selected"/>
+        <g class="icon active" transform="translate(23 30)">
+          <circle cx="10" cy="10" r="9"/><path d="m17 17 6 6M4 10h3l3-4 2 8 2-4h2"/>
+        </g>
+        <text x="63" y="35" class="blue label">真实诊断</text>
+        <text x="63" y="60" class="small muted">检查数据质量并定位问题</text>
+        <circle cx="304" cy="42" r="9" fill="white" stroke="#305ea5" stroke-width="1.5"/>
+        <circle cx="304" cy="42" r="5" fill="#305ea5"/>
+      </g>
+      <g transform="translate(642 396)">
+        <rect width="332" height="84" rx="9" class="control"/>
+        <g class="icon" transform="translate(23 31)">
+          <rect width="8" height="8" rx="1"/><rect y="14" width="8" height="8" rx="1"/>
+          <rect x="14" y="14" width="8" height="8" rx="1"/><path d="M14 4h8m-4-4v8"/>
+        </g>
+        <text x="63" y="35" class="label">缺失补全</text>
+        <text x="63" y="60" class="small muted">识别并填补缺失值</text>
+        <circle cx="304" cy="42" r="9" class="control"/>
+      </g>
+      <g transform="translate(988 396)">
+        <rect width="332" height="84" rx="9" class="control"/>
+        <path class="icon" d="M22 44h5l5-13 6 22 4-9h5"/>
+        <text x="63" y="35" class="label">异常检测</text>
+        <text x="63" y="60" class="small muted">找出偏离正常范围的数据</text>
+        <circle cx="304" cy="42" r="9" class="control"/>
+      </g>
+    </g>
+    <g id="goal">
+      <text x="296" y="518" class="label">治理目标<tspan class="small muted">（选填）</tspan></text>
+      <text x="1320" y="518" text-anchor="end" class="blue small">填入示例</text>
+      <rect x="296" y="534" width="1024" height="90" rx="7" class="control"/>
+      <text x="313" y="562" class="muted">请输入需要检查的数据质量问题……</text>
+      <text x="1304" y="609" text-anchor="end" class="small muted">0 / 500</text>
+    </g>
+    <g id="start">
+      <circle cx="305" cy="663" r="8" class="icon"/>
+      <text x="305" y="668" text-anchor="middle" class="small label muted">i</text>
+      <text x="326" y="668" class="small muted">当前为本地预演，仅展示执行步骤，不会修改数据。</text>
+      <rect x="1176" y="642" width="144" height="42" rx="8" fill="#345e97"/>
+      <path d="M1204 656v14l11-7Z" fill="white"/>
+      <text x="1225" y="669" class="label" style="fill:white">开始治理</text>
+    </g>
+  </g>
+
+  <g id="progress">
+    <rect class="panel" x="264" y="728" width="1088" height="170" rx="14"/>
+    <text x="296" y="770" class="heading">智能体执行进度</text>
+    <rect x="1226" y="746" width="94" height="30" rx="15" fill="#edf1f6"/>
+    <circle cx="1242" cy="761" r="3.5" fill="#78889c"/>
+    <text x="1253" y="766" class="small muted">等待启动</text>
+    <path d="M448 818H656M704 818H912M960 818H1168" stroke="#b9c8da" stroke-width="2" stroke-dasharray="5 5"/>
+    <g text-anchor="middle">
+      <circle cx="424" cy="818" r="19" class="control"/>
+      <text x="424" y="824" class="label muted">1</text>
+      <text x="424" y="866">数据读取</text>
+      <circle cx="680" cy="818" r="19" class="control"/>
+      <text x="680" y="824" class="label muted">2</text>
+      <text x="680" y="866">智能诊断</text>
+      <circle cx="936" cy="818" r="19" class="control"/>
+      <text x="936" y="824" class="label muted">3</text>
+      <text x="936" y="866">算法执行</text>
+      <circle cx="1192" cy="818" r="19" class="control"/>
+      <text x="1192" y="824" class="label muted">4</text>
+      <text x="1192" y="866">结果验证</text>
+    </g>
+  </g>
+</svg>
