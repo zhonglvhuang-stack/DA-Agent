@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
+    "build:offline": "vue-tsc --noEmit && node scripts/build-offline.mjs",
+    "test:offline": "node scripts/check-offline.mjs",
     "preview": "vite preview",
     "test:e2e": "playwright test"
   },

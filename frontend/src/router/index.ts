@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 import {
   ChartColumn, Database, FileText, FlaskConical, LayoutDashboard, ScanSearch,
 } from '@lucide/vue'
@@ -21,7 +21,7 @@ const home = { path: '/', title: '工作台', icon: LayoutDashboard }
 export const navigation = [home, ...sections]
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: import.meta.env.MODE === 'offline' ? createWebHashHistory() : createWebHistory(),
   routes: [
     { path: home.path, name: home.title, component: Workbench },
     ...sections.map(section => ({

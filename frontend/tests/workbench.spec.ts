@@ -13,7 +13,7 @@ test('六页导航、分栏、深链接与表单保留', async ({ page }) => {
   const goal = page.getByRole('textbox')
   await goal.fill('核实单价')
   for (const name of ['数据画像', '智能诊断', '算法实验', '实验评测', '治理报告']) {
-    await page.getByRole('link', { name }).click()
+    await page.getByRole('navigation').getByRole('link', { name, exact: true }).click()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
     const tab = page.getByRole('group', { name }).getByRole('button').last()
     await tab.click()

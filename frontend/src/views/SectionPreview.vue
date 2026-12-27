@@ -1,36 +1,107 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { ArrowLeft } from '@lucide/vue'
+import { computed, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { ArrowLeft, Database, Rows3, Copy, CircleDashed, ScanSearch } from '@lucide/vue'
 import type { sections } from '../router'
 import PageHeading from '../components/PageHeading.vue'
 import { useWorkbench } from '../stores/workbench'
+import { percent } from '../utils/numbers'
+import ProfileView from './ProfileView.vue'
+import DiagnosisView from './DiagnosisView.vue'
+import ExperimentsView from './ExperimentsView.vue'
+import EvaluationView from './EvaluationView.vue'
+import ReportView from './ReportView.vue'
 
 const props = defineProps<{ section: typeof sections[number] }>()
-const selected = ref(props.section.tabs[0])
-const workbench = useWorkbench()
+const store = useWorkbench()
+const route = useRoute()
+const tab = ref(0)
+const result = computed(() => store.result)
+const issuesRequested = route.query.row && route.query.sample === store.caseId
+if (props.section.path === '/diagnosis' && issuesRequested) tab.value = 1
+if (props.section.path === '/experiments' && route.query.tab === '1') tab.value = 1
+
+watch(() => store.caseId, () => { void store.loadResult() }, { immediate: true })
+
+const metrics = computed(() => {
+  const data = result.value
+  if (!data) return []
+  return [
+    { icon: Rows3, label: '数据行数', value: data.table.rows.length, unit: '行' },
+    { icon: CircleDashed, label: data.table.valueLabel + '缺失率', value: percent(data.missing.length / data.table.rows.length) },
+    { icon: Copy, label: '重复标识', value: data.duplicates, unit: '项' },
+    { icon: ScanSearch, label: '疑似异常', value: data.detectors[1].indices.length, unit: '项' },
+  ]
+})
 </script>
 
 <template>
   <PageHeading :title="section.title" :description="section.description" />
+  <section class="card overview" aria-label="当前案例">
+    <div class="card-heading">
+      <div class="context">
+        <Database :size="18" />
+        <strong>{{ store.dataset }}</strong><span>{{ result?.input ? '自动预演' : '合成样例' }}</span>
+      </div>
+      <RouterLink to="/" class="text-action"><ArrowLeft :size="16" />返回工作台</RouterLink>
+    </div>
+    <dl v-if="result">
+      <div v-for="metric in metrics" :key="metric.label">
+        <dt><component :is="metric.icon" :size="16" />{{ metric.label }}</dt>
+        <dd>{{ metric.value }} <small>{{ metric.unit }}</small></dd>
+      </div>
+    </dl>
+  </section>
   <section class="card">
     <div class="switcher" role="group" :aria-label="section.title">
-      <button v-for="tab in section.tabs" :key="tab"
-        :aria-pressed="selected === tab" @click="selected = tab">{{ tab }}</button>
+      <button v-for="(name, i) in section.tabs" :key="name" :aria-pressed="tab === i" @click="tab = i">{{ name }}</button>
     </div>
-    <div class="empty">
-      <div class="symbol"><component :is="section.icon" :size="36" /></div>
-      <h2>{{ selected }}暂未开放</h2>
-      <p>当前案例为「{{ workbench.dataset }}」。接入后端后，可在这里查看治理结果。</p>
-      <RouterLink to="/" class="secondary"><ArrowLeft :size="16" />返回工作台</RouterLink>
+    <h2 class="sr-only">{{ section.tabs[tab] }}</h2>
+    <div v-if="store.busy" class="feedback" role="status">正在自动预演，请稍候…</div>
+    <div v-else-if="store.error" class="feedback" role="alert">
+      <p>{{ store.error }}</p>
+      <button class="secondary" @click="store.loadResult(store.progress === 'failed')">重试</button>
     </div>
+    <div v-else-if="result" :key="store.resultId" class="result-body">
+      <ProfileView v-if="section.path === '/profile'" :tab="tab" :result="result" />
+      <DiagnosisView v-else-if="section.path === '/diagnosis'" :tab="tab" :result="result" @select="tab = $event" />
+      <ExperimentsView v-else-if="section.path === '/experiments'" :tab="tab" :result="result" />
+      <EvaluationView v-else-if="section.path === '/evaluation'" :tab="tab" :result="result" />
+      <ReportView v-else :tab="tab" :result="result" :result-id="store.resultId" />
+    </div>
+    <div v-else class="feedback" role="status">正在读取本地示例…</div>
   </section>
 </template>
 
 <style scoped>
-.switcher { display: flex; gap: clamp(14px, 3vw, 40px); border-bottom: 1px solid var(--line); }
-.switcher button { padding: 0 0 15px; border-bottom: 3px solid transparent; color: var(--muted); font-size: clamp(13px, 2vw, 15px); }
+.overview { padding-block: 21px; }
+.context { display: flex; align-items: center; gap: 9px; font-size: 16px; flex-wrap: wrap; }
+.context svg { color: var(--blue); }
+.context span { color: #3466d2; background: #eef4ff; font-size: 12px; padding: 3px 8px; border-radius: 6px; }
+.text-action { flex-shrink: 0; }
+dl { display: grid; grid-template-columns: repeat(4, 1fr); margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+dl div { padding-inline: clamp(12px, 2.8vw, 44px) 8px; border-left: 1px solid var(--line); }
+dl div:first-child { border: 0; padding-left: 0; }
+dt { display: flex; align-items: center; gap: 7px; color: #657590; font-size: 13px; }
+dt svg { color: #4876de; }
+dl div:nth-child(2) svg { color: #ea913e; }
+dl div:nth-child(3) svg { color: #8455eb; }
+dl div:last-child svg { color: #e0655b; }
+dd { margin: 7px 0 0; font-size: 26px; line-height: 1.2; font-weight: 650; font-variant-numeric: tabular-nums; }
+small { font-size: 13px; font-weight: 400; color: #657590; }
+.switcher { display: flex; gap: clamp(14px, 3vw, 40px); border-bottom: 1px solid var(--line); margin-bottom: 21px; }
+.switcher button { padding: 0 0 15px; border-bottom: 3px solid transparent; color: #546580; font-size: clamp(13px, 2vw, 15px); }
 .switcher button[aria-pressed=true] { border-color: var(--blue); color: var(--blue); font-weight: 600; }
-.empty { display: flex; flex-direction: column; align-items: center; padding: 10vh 0; text-align: center; }
-.symbol { width: 80px; height: 80px; border-radius: 25px; color: var(--blue); background: #eef4ff; display: grid; place-items: center; margin-bottom: 22px; }
-p { line-height: 1.75; color: var(--muted); margin: 12px 0 26px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 1050px) { dl div { padding-left: 13px; } }
+@media (max-width: 760px) {
+  dl { grid-template-columns: repeat(2, 1fr); gap: 16px 0; }
+  dl div:nth-child(odd) { border-left: 0; padding-left: 0; }
+  dt { font-size: 12px; gap: 5px; }
+  dd { font-size: 22px; }
+  .context { font-size: 14px; gap: 6px; }
+  .text-action { font-size: 12px; }
+  .switcher { margin-bottom: 16px; }
+  .overview { padding-block: 16px; }
+}
 </style>

@@ -1,6 +1,7 @@
 .tools/
 node_modules/
 dist/
+/frontend/offline/
 coverage/
 test-results/
 .env

@@ -81,18 +81,19 @@ function restore(record: PreviewRecord) {
         <template v-if="panel === 'guide'">
           <ol class="guide-list">
             <li>在工作台选择示例数据集和运行模式。</li>
-            <li>填写治理目标，或点击「填入示例」使用当前模式的建议。留空时沿用模式默认目标。</li>
-            <li>点击「开始治理」，按「下一步」查看从数据读取到结果验证的四个阶段。退出预演即可修改配置。</li>
+            <li>填写治理目标或点击「填入示例」。自动预演会在报告中记录目标，示例计算始终使用固定规则。</li>
+            <li>点击「开始治理」，按「下一步」查看四个阶段。选择「自动预演」可连续演示进度并生成示例结果。</li>
+            <li>从侧栏查看数据、诊断证据、实验和评测结果。治理报告页可下载本地文本报告。</li>
             <li>从侧栏的「预演记录」可再次使用最近 10 次配置。刷新页面会清空记录。</li>
           </ol>
-          <p class="hint">当前版本仅用于预演流程，未接入数据、算法或报告服务。</p>
+          <p class="hint">全部数据均为合成样例。浏览器在本地计算示例指标，未接入团队后端。</p>
         </template>
         <template v-else>
           <p class="hint">{{ workbench.history.length ? '选择一条记录恢复配置。刷新页面后记录会清空。' : '暂无预演记录。在工作台开始治理后，配置将暂存在这里。' }}</p>
           <button v-for="entry in workbench.history" :key="entry.time" class="record" @click="restore(entry)">
             <b>{{ entry.dataset }} · {{ modes.find(item => item.id === entry.mode)?.name }}</b>
             <time>{{ new Date(entry.time).toLocaleTimeString('zh-CN') }}</time>
-            <span>{{ entry.goal || '使用默认目标' }}</span>
+            <span>{{ entry.goal || '未填写目标' }}</span>
           </button>
         </template>
       </div>

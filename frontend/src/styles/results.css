@@ -1,0 +1,71 @@
+.feedback {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  padding: 54px 18px; color: var(--muted); text-align: center; line-height: 1.8;
+}
+.feedback[role=alert] { color: #a74125; }
+.result-body { --rule: #e8edf5; color: #35445f; }
+.result-body h3 { font-size: 16px; color: #1e3050; }
+.result-body .note { font-size: 13px; line-height: 1.8; color: #5e6f89; }
+.result-body .toolbar, .result-body .pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.result-body .toolbar { margin-bottom: 16px; }
+.result-body .pager { margin-top: 16px; }
+.result-body .pager > div { display: flex; align-items: center; gap: 9px; }
+.result-body .pager button { border: 1px solid #dce5f2; }
+.result-body .pager button:disabled { opacity: .4; }
+.result-body .filter { border-radius: 7px; border: 1px solid #dae3f2; background: white; color: #384c70; font: inherit; padding: 7px 26px 7px 10px; }
+.result-body .table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; }
+.result-body table { width: 100%; border-spacing: 0; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.result-body th, .result-body td { text-align: left; padding: 13px 16px; line-height: 20px; border-bottom: 1px solid var(--rule); }
+.result-body th { font-size: 13px; color: #526480; background: #f6f8fc; font-weight: 600; }
+.result-body tr:last-child td { border-bottom: 0; }
+.result-body tbody tr:hover { background: #f9fbff; }
+.result-body .label-chip {
+  display: inline-flex; align-items: center; color: #365fc9; background: #edf3ff; padding: 2px 9px;
+  font-size: 12px; line-height: 20px; border-radius: 5px; margin-right: 5px;
+}
+.result-body .label-chip[data-kind='缺失值'] { color: #9d5613; background: #fff4df; }
+.result-body .label-chip[data-kind='疑似异常'] { color: #ba4036; background: #ffedec; }
+.result-body .label-chip[data-kind='重复标识'] { color: #7446bc; background: #f3edff; }
+.result-body .inline-link { color: #275ee4; font-size: 13px; font-weight: 500; }
+.result-body .inline-link:hover { text-decoration: underline; }
+.result-body .callout {
+  background: #f4f8ff; color: #3b557c; margin-top: 18px; padding: 14px 17px;
+  font-size: 14px; border-radius: 10px; line-height: 1.9; overflow-wrap: anywhere;
+}
+.result-body .neutral { color: #66758e; }
+.result-body .positive { color: #087f69; }
+.result-body .numeric { font-variant-numeric: tabular-nums; }
+@media (max-width: 655px) {
+  .result-body .stack-table, .result-body .stack-table tbody { display: block; }
+  .result-body .stack-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .result-body .stack-table tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px 12px;
+    align-items: center; padding: 13px; border-bottom: 1px solid var(--rule);
+  }
+  .result-body .stack-table tr:last-child { border-bottom: 0; }
+  .result-body .stack-table tr td {
+    border: 0; white-space: normal; min-width: 0; padding: 0; line-height: 1.6; overflow-wrap: anywhere;
+  }
+  .result-body .stack-table td:first-child { font-weight: 600; color: #263b5c; }
+  .result-body .stack-table td:nth-child(even) { text-align: right; }
+  .result-body .stack-table td[data-label]::before {
+    content: attr(data-label); color: #63748e; font-size: 12px; margin-right: 7px; font-weight: 400;
+  }
+  .result-body .stack-table .wide, .result-body .stack-table [colspan],
+  .result-body .stack-table.issues td:nth-child(4),
+  .result-body .comparison td:is(:first-child, :last-child) { grid-column: 1 / -1; text-align: left; }
+  .result-body .stack-table.issues td:nth-child(3) { grid-row: 3; color: #63748e; }
+  .result-body .stack-table.issues td:nth-child(5) { text-align: right; }
+  .result-body .comparison td:nth-child(2) { text-align: left; }
+  .result-body .comparison td:nth-child(3) { text-align: right; }
+  .result-body .comparison td:last-child { color: #63748e; }
+  .result-body .stack-table .inline-link { display: inline-block; padding: 4px 0; }
+  .result-body .stack-table .label-chip { margin: 0; }
+}
+@media (max-width: 600px) {
+  .result-body th, .result-body td { padding: 11px 12px; font-size: 13px; }
+  .result-body .table-wrap { border-radius: 8px; }
+  .result-body .callout { padding: 12px; font-size: 13px; }
+  .result-body .filter { font-size: 13px; }
+  .result-body .toolbar { gap: 9px; }
+}
