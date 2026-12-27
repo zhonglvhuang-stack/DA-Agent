@@ -12,6 +12,8 @@ const logo = 'data:image/svg+xml;base64,' + (await readFile('public/brand.svg'))
 const { output } = await build({
   configFile: false,
   envDir: false,
+  envPrefix: [],
+  define: { 'import.meta.env.VITE_API_BASE_URL': JSON.stringify('') },
   mode: 'offline',
   plugins: [vue()],
   build: {

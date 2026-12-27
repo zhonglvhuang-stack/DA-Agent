@@ -11,6 +11,7 @@ import { standalone, useConnection } from '../stores/connection'
 const router = useRouter()
 const workbench = useWorkbench()
 const connection = useConnection()
+const standaloneLabel = window.location.protocol === 'file:' ? '离线演示' : '公开演示'
 const statusText = { idle: '尚未连接', loading: '连接中', ready: '服务可用', partial: '部分服务异常', error: '连接失败' }
 const collapsed = ref(false)
 const mobileMenu = ref(false)
@@ -71,7 +72,7 @@ function restore(record: PreviewRecord) {
         <button class="icon-button mobile-only" aria-controls="sidebar" aria-label="打开导航"
           :aria-expanded="mobileMenu" @click="mobileMenu = true"><Menu /></button>
         <strong>智能数据治理平台</strong>
-        <span v-if="standalone" class="status"><i></i>离线演示</span>
+        <span v-if="standalone" class="status"><i></i>{{ standaloneLabel }}</span>
         <div v-else class="mode-switch" role="group" aria-label="数据来源">
           <button :aria-pressed="connection.online" :disabled="connection.sending"
             :title="connection.online ? statusText[connection.state] : '切换到后端联调'"
