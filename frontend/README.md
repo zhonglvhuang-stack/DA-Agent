@@ -1,30 +1,44 @@
 # DA-Agent 智能数据治理工作台
 
-成员 E 的 Day 1 前端原型。工作台可配置案例、运行模式和治理目标，并逐步预演数据读取、智能诊断、算法执行和结果验证。三个案例仅有示例名称，其他五页可查看功能分区。当前版本没有请求后端、执行算法或生成报告。
+成员 E 的 Vue 前端支持「后端联调」和「离线演示」。后端联调通过 FastAPI 读取服务、案例与模型目录，支持任务提交、进度查询、按编号恢复、结果展示和 JSON / Markdown 报告。管理员可在模型配置中添加和管理供应商 API。离线演示使用三个合成数据集，在浏览器内按固定规则计算。
 
-[桌面截图](../docs/workbench.png) · [手机截图](../docs/workbench-mobile.png) · [首页线框图](../docs/workbench-wireframe.svg) · [协作与接口确认清单](../docs/day2-api.md)
+[联调使用与验收记录](../docs/integration.md) · [联调工作台](../docs/backend-workbench.png) · [模型配置](../docs/backend-add-api.png) · [移动端联调](../docs/backend-mobile.png)
+
+[桌面截图](../docs/workbench.png) · [手机截图](../docs/workbench-mobile.png) · [首页线框图](../docs/workbench-wireframe.svg) · [协作与接口确认清单](../docs/day2-api.md) · [后续计划](../docs/next-steps.md) · [样例说明](../docs/local-demo.md)
+
+## 直接预览
+
+拿到离线文件后，用 Chrome 或 Edge 双击打开 `DA-Agent.html`。页面、图表和三组样例已嵌入文件。离线版使用带 `#` 的地址，支持浏览器前进、后退和刷新。请勿直接打开源码目录的 `index.html`。
 
 ## 启动
 
-使用 [Node.js 24 LTS](https://nodejs.org/zh-cn/download) 和 npm。开发环境使用 Node.js 24.24.0，精确依赖版本见 `package-lock.json`。首次检出成员 E 的分支时，在 PowerShell 中执行以下命令。
+前端在团队仓库的 `E` 分支开发。使用 [Node.js 24 LTS](https://nodejs.org/zh-cn/download) 和 npm，开发环境使用 Node.js 24.24.0，精确依赖版本见 `package-lock.json`。检出 `E` 分支或解压源码包后，从项目根目录进入前端目录。
 
 ```powershell
-git clone --branch E https://github.com/zhonglvhuang-stack/DA-Agent.git
-Set-Location DA-Agent\frontend
+Set-Location frontend
 npm.cmd ci
 npm.cmd run dev
 ```
 
-已有仓库的成员可在 `E` 分支的 `frontend/` 目录直接执行最后两条命令。在运行服务的电脑上打开 [http://localhost:5173/](http://localhost:5173/)。端口被占用时，使用 `npm.cmd run dev -- --port 5174` 并访问终端中显示的地址。按 Ctrl+C 停止。
+在运行服务的电脑上打开 [http://localhost:5173/](http://localhost:5173/)。端口被占用时，使用 `npm.cmd run dev -- --port 5174` 并访问终端中显示的地址。按 Ctrl+C 停止。
 
 Windows 也可在仓库根目录运行 `.\frontend\dev.cmd`。脚本优先使用仓库下 `.tools/node-v24.24.0-win-x64/` 的官方便携版，其余情况使用系统 Node.js 24。脚本缺少 Vite 时会执行 `npm.cmd ci`。本机工具和依赖目录不纳入版本管理。
 
-## 试用流程
+## 接入团队服务
 
-1. 选择案例和模式，填写治理目标，或点击「填入示例」。目标最长 500 个字符。
-2. 点击「开始治理」。用「下一步」「上一步」了解各阶段，点击「结束预演」或「退出预演」返回编辑。
-3. 切换页面后可继续预演。侧栏「预演记录」保留最近 10 次配置，选择记录可恢复。刷新或关闭标签页后清空。
-4. 在其他页面切换分栏，查看后续功能位置。所有待接入区域均显示空状态。
+1. 在 `frontend/` 将 `.env.example` 复制为 `.env.development.local`，填写 `VITE_API_BASE_URL`。地址填 FastAPI 根地址，不带 `/docs`、`/api` 或任何凭证。该文件由 Git 忽略。项目已配置时无需覆盖。
+2. 重新启动开发服务。在新标签页打开工作台，已配置地址时默认进入「后端联调」。浏览器仅在当前标签页记住手动切换的模式。未配置时默认进入「离线演示」，手动切换联调会请求同源服务。生产部署使用构建时的 `VITE_API_BASE_URL`，同源反向代理可设为 `/`。
+3. 在开发目录可运行 `npm.cmd run check:backend`。该命令仅 GET 健康、案例、模型及 OpenAPI 文档，核对接口和本机开发页的跨域许可。服务暂时不可用时可以直接切换离线演示。
+4. 案例和运行模式由后端目录决定。填写目标，选择跟随默认或指定配置。点击「提交任务」可先核对内容，点击「确认提交」才会创建任务，可能产生模型用量。请保留任务编号，暂停浏览器查询不会取消任务。
+5. 管理员使用侧栏「模型配置」或工作台「添加 API」。管理员令牌与供应商密钥分别输入。正式凭证请使用可信 HTTPS 服务，不要放入源码、`VITE_*`、聊天、截图或示例文件。测试连接会触发一次模型调用，保存不自动测试。详见[联调说明](../docs/integration.md)。
+
+## 离线试用流程
+
+1. 选择案例和模式，可填写目标或「填入示例」。目标最长 500 个字符，仅作记录，不改变计算规则。
+2. 点击「开始治理」，用「下一步」「上一步」逐步了解流程。也可以在第一步点击「自动预演」，自动预演完成后点击「查看示例结果」。
+3. 在数据画像选择「存在问题」，点击「定位证据」核对来源。到实验和评测页面查看补全误差和异常标记，在报告页下载 UTF-8 文本。
+4. 不启动任务也可从侧栏浏览当前案例的示例结果。自动预演完成的报告会记录模式和目标。切页不会中断自动预演，切换案例或修改配置会清除当前结果。
+5. 「预演记录」仅保留最近 10 次配置，选择记录可恢复。刷新或关闭标签页后清空。
 
 ## 页面结构
 
@@ -41,13 +55,15 @@ Windows 也可在仓库根目录运行 `.\frontend\dev.cmd`。脚本优先使用
 
 ## 代码与验证
 
-Vue 3、TypeScript 和 Vite 构成基础工程。路由与侧栏共用 `src/router/index.ts`，本地状态在 `src/stores/workbench.ts`，页面、布局和组件分别在 `src/views`、`src/layouts`、`src/components`。Element Plus 用于案例下拉框，ECharts 已安装，待图表页开发时引入。Fetch 请求和正式类型待接口字段确认后添加。
+Vue 3、TypeScript 和 Vite 构成基础工程。路由与侧栏共用 `src/router/index.ts`。Pinia 的 `workbench.ts` 负责本地预演，`connection.ts`、`catalog.ts`、`tasks.ts` 分别负责模式、远端目录和任务。Element Plus 用于示例案例下拉框，ECharts 仅在打开图表时加载。普通构建的演示模式读取同源 `public/samples/`，独立文件只读取内嵌样例。联调适配器在 `src/api/`，本地计算在 `src/mocks/`。
 
-在 `frontend/` 中执行构建和端到端测试。测试使用本机 Chrome，自动启动 4173 端口的生产预览服务。也可设置 `$env:BROWSER_CHANNEL = 'msedge'` 使用 Edge。
+在 `frontend/` 中执行构建和端到端测试。测试使用本机 Chrome，自动启动 4173 端口的生产预览服务。也可设置 `$env:BROWSER_CHANNEL = 'msedge'` 使用 Edge。测试构建请保持生产环境的后端地址为空，测试里的管理写入和模型调用均由本机拦截。
 
 ```powershell
 npm.cmd run build
-npm.cmd run test:e2e
+npm.cmd run test:e2e -- --workers=1
+npm.cmd run build:offline
+npm.cmd run test:offline
 ```
 
-构建包含 Vue 类型检查。测试覆盖六页导航、深链接、表单状态、案例选择、模式切换、预演前进和回退、配置恢复、窄屏导航及浏览器控制台。部署 `dist/` 时需要让服务器将前端页面路由回退到 `index.html`。
+两种构建都包含 Vue 类型检查。测试覆盖六页导航、深链接、表单状态、轮询、取消、重试、问题证据、指标、下载、窄屏及控制台。离线构建会生成 `offline/DA-Agent.html`，离线测试在浏览器断网模式打开这个文件。常规构建输出 `dist/`，部署时需将前端页面路由回退到 `index.html`。

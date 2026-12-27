@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>DA-Agent · 接口清单与模型接入草图</title>
+<style>
+:root{font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:#162a4b;background:#f4f7fd;--blue:#255ee9;--muted:#60738e;--line:#dee6f3}
+*{box-sizing:border-box}
+body,h1,h2,p,pre{margin:0}
+[hidden]{display:none!important}
+header{background:#fff;border-bottom:1px solid var(--line)}
+main,header>div{width:min(1100px,calc(100% - 64px));margin:auto}
+header>div,.logo,nav,.row,.title{display:flex;align-items:center;gap:12px}
+header>div,.title,.row{justify-content:space-between}
+header>div{height:72px}
+.logo{font-size:21px;font-weight:700;letter-spacing:-.4px}
+.logo small{border-left:1px solid var(--line);padding-left:14px;margin-left:4px;font-size:15px;font-weight:500;color:#495e7e}
+.badge{display:inline-block;color:#295bcb;background:#edf3ff;padding:4px 10px;border-radius:20px;font-size:12px;white-space:nowrap}
+.title{padding:32px 0 22px;flex-wrap:wrap;gap:16px}
+h1{font-size:26px;letter-spacing:.2px;margin-bottom:4px}
+p,.muted{color:var(--muted)}
+nav,.segments{background:#e6edf9;border-radius:10px;padding:4px;gap:4px;display:inline-flex}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:0;padding:8px 15px;color:#50647f;font-weight:550;border-radius:7px}
+button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #1a366a13}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a2bcff;outline-offset:1px}
+.grid{display:grid;grid-template-columns:1.22fr 1fr;gap:20px;align-items:start}
+.card{min-width:0;background:white;box-shadow:0 4px 14px #29498704;border:1px solid #e1e8f3;border-radius:16px;padding:26px}
+h2{font-size:18px;font-weight:650}
+.row{flex-wrap:wrap}
+.field{display:grid;gap:8px;margin-top:20px}
+label,legend{font-weight:600;color:#233755}
+select,textarea,input{width:100%;min-width:0;border:1px solid #d7e1ef;border-radius:8px;background:white;padding:10px 12px}
+textarea{resize:vertical}
+input[readonly],input:disabled{background:#f5f7fb;color:#4d607e;opacity:1}
+.hint{color:var(--muted);font-size:13px}
+.link{color:var(--blue);padding:2px;font-size:13px}
+fieldset{padding:0;margin:20px 0 0;border:0;min-width:0}
+legend{padding:0;margin-bottom:8px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.modes button{background:white;color:#425875;border:1px solid #d7e1ef;box-shadow:none;font-size:14px;padding:11px 2px}
+.modes button[aria-pressed=true]{color:var(--blue);border-color:#4379ff;background:#f3f7ff}
+.modes button:disabled{cursor:not-allowed;background:#f5f7fb;color:#8290a5}
+#reason{margin-top:8px;color:#865510}
+#params{padding:12px 14px;border-radius:9px;background:#f6f9fd;margin-top:12px}
+#params input{width:auto;margin-right:5px;accent-color:var(--blue)}
+#params label{font-weight:500}
+.block{background:#f1f6ff;color:#385984;line-height:1.8;border-radius:10px;margin-top:18px;padding:13px 15px}
+.route{margin:19px 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+code,pre{font-family:Consolas,"Microsoft YaHei",monospace;overflow-wrap:anywhere}
+.route b{background:#e2f7f0;color:#087963;border-radius:5px;padding:3px 7px;font-size:12px}
+.route code{font-size:14px;line-height:1.7}
+pre{background:#172944;color:#ecf3ff;padding:18px 20px;border-radius:11px;white-space:pre-wrap;font-size:13px;line-height:1.85}
+pre.invalid{background:#fff4df;color:#82520c}
+ol{margin:18px 0 0;padding-inline-start:22px;color:#425674}
+li{padding-left:3px;margin-top:9px}
+li::marker{font-weight:600;color:var(--blue)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.segments button{padding:5px 12px;font-size:13px}
+footer{padding:20px 0 32px;font-size:13px;color:#637695}
+#directory .summary{margin:12px 0 16px}
+#directory .segments{flex-wrap:wrap}
+#operations{display:grid;gap:0}
+.op{display:grid;grid-template-columns:65px minmax(275px,1.35fr) minmax(240px,1.4fr) 102px;align-items:center;gap:12px;border-top:1px solid #e8eef7;padding:14px 0}
+.verb{font:600 12px/1.4 Consolas,monospace;justify-self:start;background:#eaf1ff;color:#2a5fcd;padding:4px 8px;border-radius:5px}
+.verb[data-method=POST]{background:#def6ef;color:#087764}
+.verb[data-method=PATCH]{background:#fff2d9;color:#8c521d}
+.verb[data-method=DELETE]{background:#ffebeb;color:#b0373b}
+.op code{font-size:13px}
+.detail{color:#52637c;font-size:13px;line-height:1.6}
+.detail strong{display:block;color:#223554;font-size:14px}
+.op small{text-align:right;color:#5b6d8a}
+.op small span{display:block;font-weight:600}
+.op small [data-tested=yes]{color:#087764}
+@media(max-width:940px){
+  .op{grid-template-columns:58px 1fr;gap:7px 10px}
+  .op .detail,.op small{grid-column:1/-1;text-align:left}
+  .op small{display:flex;gap:12px}
+}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}.title{align-items:start;flex-direction:column}}
+@media(max-width:580px){main,header>div{width:calc(100% - 28px)}header>div{height:60px}.logo small{display:none}.title{padding:18px 2px}h1{font-size:22px}.card{padding:17px}.grid{gap:14px}nav{width:100%}nav button{flex:1;padding:8px 3px}.field{margin-top:15px}pre{padding:14px;line-height:1.65}.pair{grid-template-columns:1fr;gap:0}.modes{gap:6px}.hint{font-size:12px}.logo{gap:8px;font-size:19px}}
+@media(max-width:580px){
+  nav button{font-size:12px;letter-spacing:-.2px}
+  #directory .segments button{padding:6px 8px}
+  .op code{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="logo"><img width="34" height="34" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSI0IiB5MT0iNyIgeDI9IjM0IiB5Mj0iMzYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzUwYjhmZiIvPjxzdG9wIG9mZnNldD0iLjUxIiBzdG9wLWNvbG9yPSIjMzI2YWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjg0OGRjIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJNMTggMi40YTQuNSA0LjUgMCAwIDEgNCAwbDE1IDcuOWExLjkgMS45IDAgMCAxIDAgMy40bC0xNSA3LjlhNC41IDQuNSAwIDAgMS00IDBMMyAxMy43YTEuOSAxLjkgMCAwIDEgMC0zLjR6TTMgMTguM2wyLTEuMSAxMyA2LjlhNC41IDQuNSAwIDAgMCA0IDBsMTMtNi45IDIgMS4xYTEuOSAxLjkgMCAwIDEgMCAzLjRsLTE1IDcuOWE0LjUgNC41IDAgMCAxLTQgMEwzIDIxLjdhMS45IDEuOSAwIDAgMSAwLTMuNHptMCA4IDItMS4xIDEzIDYuOWE0LjUgNC41IDAgMCAwIDQgMGwxMy02LjkgMiAxLjFhMS45IDEuOSAwIDAgMSAwIDMuNGwtMTUgNy45YTQuNSA0LjUgMCAwIDEtNCAwTDMgMjkuN2ExLjkgMS45IDAgMCAxIDAtMy40eiIvPgogIDxwYXRoIGQ9Ik0yMCAydjIwbDE3LTguM2ExLjkgMS45IDAgMCAwIDAtMy40TDIyIDIuNCAyMCAyeiIgZmlsbD0iIzAwMzRCQSIgb3BhY2l0eT0iLjE1Ii8+Cjwvc3ZnPgo=">DA-Agent<small>智能数据治理平台</small></div>
+  <span class="badge">离线草图 · 无网络请求</span>
+</div></header>
+<main>
+  <div class="title">
+    <div><h1>模型接入与任务配置</h1><p>查看接口权限，预览工作台和管理员各自需要的字段。</p></div>
+    <nav aria-label="查看入口">
+      <button id="work-tab" aria-controls="work" aria-pressed="true">工作台选模型</button>
+      <button id="admin-tab" aria-controls="admin" aria-pressed="false">管理员添加 API</button>
+      <button id="directory-tab" aria-controls="directory" aria-pressed="false">接口清单</button>
+    </nav>
+  </div>
+  <section id="work" class="grid" aria-labelledby="work-tab">
+    <div class="card">
+      <div class="row"><h2>任务配置</h2><span class="badge">普通用户</span></div>
+      <div class="field">
+        <label for="case">数据案例</label>
+        <select id="case"><option value="demo_01">数值实验 · demo_01</option><option value="demo_02">学生成绩缺失和重复 · demo_02</option></select>
+      </div>
+      <div class="field">
+        <label for="model">运行模型</label>
+        <select id="model"><option value="">跟随后端默认 · deepseek-flash</option><option value="deepseek-flash">指定 deepseek/deepseek-flash</option></select>
+        <p class="hint">当前目录只有一个已配置的模型。两种选择分别演示省略和指定模型编号。</p>
+      </div>
+      <fieldset>
+        <legend>运行模式</legend>
+        <div class="modes" id="modes">
+          <button data-mode="diagnose" aria-pressed="true">真实诊断</button>
+          <button data-mode="completion" aria-pressed="false">缺失补全</button>
+          <button data-mode="anomaly" aria-pressed="false">异常检测</button>
+        </div>
+        <p id="reason" role="status" hidden></p>
+        <div id="params" hidden>
+          <label><input id="withParams" type="checkbox" checked>带入文档示例参数</label>
+          <p class="hint">缺失率 0.2，随机种子 42。取值范围待确认。</p>
+        </div>
+      </fieldset>
+      <div class="field">
+        <div class="row"><label for="goal">治理目标（必填）</label><button class="link" id="example">填入示例</button></div>
+        <textarea id="goal" rows="2" maxlength="500" placeholder="请输入 1 至 500 个字符"></textarea>
+        <p class="hint" id="count"></p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row"><h2>请求预览</h2><span class="badge">仅本地拼装</span></div>
+      <div class="route"><b>POST</b><code>/api/tasks</code></div>
+      <pre id="task" aria-label="任务请求预览"></pre>
+      <p class="block" id="modeNote"></p>
+      <ol>
+        <li>任务受理后保存编号，按该编号查询进度。</li>
+        <li>根据结果状态展示诊断证据和实验指标。</li>
+        <li>区分已验证报告与待复核说明，提供 JSON 或 Markdown。</li>
+      </ol>
+    </div>
+  </section>
+  <section id="admin" class="grid" aria-labelledby="admin-tab" hidden>
+    <div class="card">
+      <div class="row"><h2>设置 · 模型配置</h2>
+        <div class="segments" role="group" aria-label="配置动作">
+          <button id="create" aria-pressed="true">添加</button><button id="edit" aria-pressed="false">编辑</button>
+        </div>
+      </div>
+      <p class="block">以下为虚构的表单示意。禁止录入真实密钥，未读取后台管理数据。</p>
+      <div class="field">
+        <label for="alias">配置别名</label><input id="alias" readonly value="demo-provider">
+        <p class="hint" id="alias-note">新建时可留空，由后端生成。</p>
+      </div>
+      <div class="field">
+        <label for="address">模型 API 根地址（必填）</label>
+        <input id="address" readonly value="https://example.invalid/v1">
+        <p class="hint">填写模型供应商地址。A 同学提供的服务地址由部署环境管理。</p>
+      </div>
+      <div class="field"><label for="provider">模型名称（必填）</label><input id="provider" readonly value="example-chat"></div>
+      <div class="field">
+        <label for="secret-policy">供应商 API Key</label>
+        <select id="secret-policy"></select>
+        <input aria-label="密钥输入已禁用" type="password" disabled autocomplete="off" placeholder="草图中已禁用密钥输入">
+      </div>
+      <div class="pair">
+        <div class="field"><label for="timeout">连接超时</label><input id="timeout" readonly value="20"></div>
+        <div class="field"><label for="enabled">配置状态</label><select id="enabled"><option value="true">启用</option><option value="false">停用</option></select></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row"><h2>配置请求预览</h2><span class="badge">管理员专用</span></div>
+      <div class="route"><b id="method">POST</b><code id="config-path">/api/model-configs</code></div>
+      <pre id="config" aria-label="配置请求预览"></pre>
+      <p class="block" id="key-note"></p>
+      <ol>
+        <li>登录并由服务端核验管理权限，令牌与供应商密钥分开管理。</li>
+        <li>可手动测试连接。测试会请求模型服务，不能仅凭 HTTP 200 判定可用。</li>
+        <li>保存后刷新工作台模型列表，只展示公开字段。停用或删除需明确确认影响。</li>
+      </ol>
+    </div>
+  </section>
+  <section id="directory" class="card" aria-labelledby="directory-tab" hidden>
+    <div class="row">
+      <h2>12 条路径 · 15 个操作</h2>
+      <div class="segments" role="group" aria-label="按角色筛选">
+        <button data-role="all" aria-pressed="true">全部 15</button>
+        <button data-role="work" aria-pressed="false">工作台 7</button>
+        <button data-role="admin" aria-pressed="false">管理员 8</button>
+      </div>
+    </div>
+    <p id="summary" class="hint summary" role="status"></p>
+    <div id="operations"></div>
+    <p class="block">已实测的三个 GET 请求来自本地开发页。创建任务只检查了 OPTIONS 跨域预检。受限操作只核对文档，连接测试可能产生供应商费用。</p>
+  </section>
+  <footer>基于 2026-12-27 的 v0.1.0-dev 文档和普通接口返回示例。此文件不连接后端，不发送请求，不保存输入。</footer>
+</main>
+<script>
+const byId = id => document.getElementById(id)
+const setPressed = (element, value) => element.setAttribute('aria-pressed',String(value))
+const panels = ['work','admin','directory']
+for (const name of panels) {
+  byId(name+'-tab').onclick = () => {
+    for (const part of panels) {
+      byId(part).hidden = name !== part
+      setPressed(byId(part+'-tab'),name === part)
+    }
+  }
+}
+const endpoints = [
+  ['work','GET','/health','查询服务状态','分别展示 source 与 planner_source。','已实测 200'],
+  ['work','GET','/api/models','获取可选模型','读取默认编号和可选标记。模型连通性需另测。','已实测 200'],
+  ['work','GET','/api/cases','获取案例','按 modes 禁用不支持的模式，展示 reason。','已实测 200'],
+  ['work','POST','/api/tasks','提交治理任务','202 受理后保存任务编号，编号字段待确认。','仅预检'],
+  ['work','GET','/api/tasks/{task_id}','查询进度','按原编号查询。停止轮询不会取消服务端任务。'],
+  ['work','GET','/api/tasks/{task_id}/result','获取结果','任务进入终态后读取。失败时不能假设有算法输出。'],
+  ['work','GET','/api/tasks/{task_id}/report','下载报告','默认 JSON，可选 Markdown。区分已验证和待复核。'],
+  ['admin','GET','/api/model-configs','列出全部配置','包含停用项，只返回脱敏字段。'],
+  ['admin','POST','/api/model-configs','保存新配置','必填模型 API 根地址和模型名，成功返回 201。'],
+  ['admin','POST','/api/model-configs/test','保存前测试连接','调用一次非流式模型服务，不写数据库。'],
+  ['admin','GET','/api/model-configs/{config_id}','查询配置详情','仅展示是否已有密钥，不能回填密钥。'],
+  ['admin','PATCH','/api/model-configs/{config_id}','修改或启停配置','省略 api_key 保留旧值，传 null 清除。'],
+  ['admin','DELETE','/api/model-configs/{config_id}','删除配置','先确认对象。成功返回 204，历史任务保留。'],
+  ['admin','POST','/api/model-configs/{config_id}/test','测试已保存配置','停用配置也能测试。需检查响应的 ok 字段。'],
+  ['admin','GET','/api/tasks/{task_id}/trace','下载执行实录','包含原始数据。默认 HTML，可选 JSON，旧任务可能无实录。'],
+]
+const roleButtons = [...document.querySelectorAll('[data-role]')]
+function showOperations(role) {
+  for(const button of roleButtons) setPressed(button,button.dataset.role === role)
+  const list = endpoints.filter(item => role === 'all' || item[0] === role)
+  byId('summary').textContent = '显示 ' + list.length + ' 个操作。工作台操作未标注管理员令牌，管理操作要求 X-Admin-Token。'
+  byId('operations').replaceChildren()
+  for (const [group,verb,path,title,note,check='仅文档'] of list) {
+    const line = document.createElement('article')
+    line.className = 'op'
+    line.dataset.group = group
+    const method = document.createElement('span')
+    method.className = 'verb'
+    method.dataset.method = verb
+    method.textContent = verb
+    const url = document.createElement('code')
+    url.textContent = path
+    const detail = document.createElement('div')
+    detail.className='detail'
+    const label = document.createElement('strong')
+    label.textContent = title
+    detail.append(label,note)
+    const status = document.createElement('small')
+    const badge = document.createElement('span')
+    badge.dataset.tested = check.startsWith('已实测') ? 'yes' : 'no'
+    badge.textContent = check
+    status.append(group === 'work' ? '工作台' : '管理员',badge)
+    line.append(method,url,detail,status)
+    byId('operations').append(line)
+  }
+}
+for(const button of roleButtons)button.onclick = () => showOperations(button.dataset.role)
+showOperations('all')
+
+const cases = {
+  demo_01: { modes:['diagnose','completion','anomaly'], reason:'' },
+  demo_02: { modes:['diagnose'], reason:'含文本或原始空值，仅供诊断' },
+}
+const goals = {
+  diagnose: '检查数值表的缺失和重复',
+  completion: '验证缺失值补全',
+  anomaly: '定位可疑温度记录',
+}
+const modeButtons = [...document.querySelectorAll('[data-mode]')]
+let mode = 'diagnose'
+let customGoal = false
+function fillExample(){
+  customGoal = false
+  byId('goal').value = byId('case').value === 'demo_02' ? '检查成绩表的缺失和重复' : goals[mode]
+}
+function renderTask(){
+  const case_id = byId('case').value
+  const active = cases[case_id]
+  if(!active.modes.includes(mode)) mode = active.modes[0]
+  for(const button of modeButtons){
+    button.disabled = !active.modes.includes(button.dataset.mode)
+    setPressed(button,mode === button.dataset.mode)
+  }
+  byId('reason').textContent = active.reason
+  byId('reason').hidden = !active.reason
+  byId('params').hidden = mode !== 'completion'
+  if(!customGoal) fillExample()
+  const goal = byId('goal').value.trim()
+  byId('count').textContent = Array.from(goal).length + ' / 500 · 无需填写任何凭证'
+  const params = mode === 'completion' && byId('withParams').checked ? { missing_rate:0.2, seed:42 } : {}
+  const task = {case_id, mode, goal, params}
+  if(byId('model').value) task.model_id = byId('model').value
+  byId('task').classList.toggle('invalid',!goal)
+  byId('task').textContent = goal ? JSON.stringify(task,null,2) : '请先填写治理目标。仅空格不能作为目标。'
+  byId('modeNote').textContent = task.model_id ? '已指定模型。请求只带配置编号 model_id，密钥由后端管理。' : '跟随后端默认模型时省略 model_id。切换运行模型可查看两种请求的差别。'
+}
+for(const button of modeButtons) button.onclick = () => { mode = button.dataset.mode; renderTask() }
+for(const id of ['model','case','withParams']) byId(id).onchange = renderTask
+byId('goal').oninput = () => {customGoal=true;renderTask()}
+byId('example').onclick = () => {fillExample();renderTask()}
+renderTask()
+
+let editing = false
+function changeAction(edit){
+  editing = edit
+  setPressed(byId('create'),!edit)
+  setPressed(byId('edit'),edit)
+  byId('alias-note').textContent = edit ? '当前修改接口未提供修改别名的字段。' : '新建时可留空，由后端生成。'
+  byId('method').textContent = edit ? 'PATCH' : 'POST'
+  byId('config-path').textContent = '/api/model-configs' + (edit ? '/{config_id}' : '')
+  const choices = edit ? [['keep','保留已有密钥'],['replace','替换密钥（仅占位）'],['clear','清除密钥（仅示意）']] : [['omit','省略密钥'],['replace','设置密钥（仅占位）']]
+  byId('secret-policy').replaceChildren(...choices.map(([value,name])=>new Option(name,value)))
+  renderConfig()
+}
+function renderConfig(){
+  const payload = {}
+  if(!editing) payload.name = byId('alias').value
+  payload.base_url = byId('address').value
+  payload.model = byId('provider').value
+  payload.timeout = Number(byId('timeout').value)
+  payload.enabled = byId('enabled').value === 'true'
+  const operation = byId('secret-policy').value
+  if(operation === 'clear') payload.api_key=null
+  if(operation === 'replace') payload.api_key='[密钥占位符]'
+  byId('config').textContent=JSON.stringify(payload,null,2)
+  byId('key-note').textContent={
+    omit:'API Key 可选。新配置需要密钥时，通过受保护的管理入口另行设置。',
+    keep:'省略 api_key 字段，保留已存密钥。界面只显示是否已配置。',
+    replace:'这里仅显示占位符。正式版应通过 HTTPS 发送密钥，保存后清空输入。',
+    clear:'显式发送 null 会清除密钥。正式版需单独确认，不能把留空解释为清除。'
+  }[operation]
+}
+byId('create').onclick = () => changeAction(false)
+byId('edit').onclick = () => changeAction(true)
+byId('enabled').onchange = renderConfig
+byId('secret-policy').onchange = renderConfig
+changeAction(false)
+</script>
+</body>
+</html>
