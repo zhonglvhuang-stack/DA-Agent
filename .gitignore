@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+!.env.example
+
+# 本地数据、实验产物与测试
+/data/
+/outputs/
+/tests/
+/pytest.ini
+/requirements-d-test.txt
+
+# D 岗离线实验与演示入口
+/docs/anomaly.md
+/tools/anomaly/__main__.py
+/tools/anomaly/runner.py
+/tools/anomaly/dca_bench.py
+/tools/anomaly/demo.py
+/tools/anomaly/auto.py
+/tools/anomaly/experiment.py
+/tools/anomaly/controlled.py
+/tools/anomaly/compare.py
+/tools/anomaly/audit_comparison.py
+/tools/anomaly/generalization.py
+/tools/anomaly/*_evaluation.py
+/tools/anomaly/example_schemas.json
+/tools/anomaly/mock_a.json
