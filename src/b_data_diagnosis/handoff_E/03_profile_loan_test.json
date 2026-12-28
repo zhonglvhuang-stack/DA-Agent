@@ -1,0 +1,434 @@
+{
+  "profile_version": "1.0",
+  "case_id": "45d16eed-b776-464b-9a11-9cc5437f4936",
+  "file": "loan_test.csv",
+  "generated_at": "2026-12-28T21:52:38+08:00",
+  "row_count": 367,
+  "column_count": 11,
+  "missing_cells": 79,
+  "columns": [
+    {
+      "name": "Gender",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 356,
+      "null_count": 11,
+      "null_rate": 0.029973,
+      "unique_count": 2,
+      "example_values": [
+        "Male",
+        "Male",
+        "Male"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Male",
+          "count": 286
+        },
+        {
+          "value": "Female",
+          "count": 70
+        }
+      ]
+    },
+    {
+      "name": "Married",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 367,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "Yes",
+        "Yes"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "Yes",
+          "count": 233
+        },
+        {
+          "value": "No",
+          "count": 134
+        }
+      ]
+    },
+    {
+      "name": "Dependents",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 357,
+      "null_count": 10,
+      "null_rate": 0.027248,
+      "unique_count": 4,
+      "example_values": [
+        "0",
+        "1",
+        "2"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 2,
+      "top_values": [
+        {
+          "value": "0",
+          "count": 200
+        },
+        {
+          "value": "2",
+          "count": 59
+        },
+        {
+          "value": "1",
+          "count": 58
+        }
+      ]
+    },
+    {
+      "name": "Education",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 367,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "Graduate",
+        "Graduate",
+        "Graduate"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "Graduate",
+          "count": 283
+        },
+        {
+          "value": "Not Graduate",
+          "count": 84
+        }
+      ]
+    },
+    {
+      "name": "Self_Employed",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 344,
+      "null_count": 23,
+      "null_rate": 0.06267,
+      "unique_count": 2,
+      "example_values": [
+        "No",
+        "No",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 307
+        },
+        {
+          "value": "Yes",
+          "count": 37
+        }
+      ]
+    },
+    {
+      "name": "Applicant_Income",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 367,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 314,
+      "example_values": [
+        572000,
+        307600,
+        500000
+      ],
+      "min": 0,
+      "max": 7252900,
+      "mean": 480559.945504,
+      "std": 491068.539898
+    },
+    {
+      "name": "Coapplicant_Income",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 367,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 194,
+      "example_values": [
+        0,
+        150000,
+        180000
+      ],
+      "min": 0,
+      "max": 2400000,
+      "mean": 156957.765668,
+      "std": 233423.209869
+    },
+    {
+      "name": "Loan_Amount",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 367,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 145,
+      "example_values": [
+        11000000,
+        12600000,
+        20800000
+      ],
+      "min": 0,
+      "max": 55000000,
+      "mean": 13427792.915531,
+      "std": 6296142.567929
+    },
+    {
+      "name": "Term",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 361,
+      "null_count": 6,
+      "null_rate": 0.016349,
+      "unique_count": 12,
+      "example_values": [
+        360.0,
+        360.0,
+        360.0
+      ],
+      "min": 6.0,
+      "max": 480.0,
+      "mean": 342.537396,
+      "std": 65.156643
+    },
+    {
+      "name": "Credit_History",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 338,
+      "null_count": 29,
+      "null_rate": 0.079019,
+      "unique_count": 2,
+      "example_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.825444,
+      "std": 0.38015
+    },
+    {
+      "name": "Area",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 367,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        "Urban",
+        "Urban",
+        "Urban"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "Urban",
+          "count": 140
+        },
+        {
+          "value": "Semiurban",
+          "count": 116
+        },
+        {
+          "value": "Rural",
+          "count": 111
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "Gender": {
+      "null_count": 11,
+      "null_rate": 0.029973,
+      "row_ids_sample": [
+        23,
+        52,
+        107,
+        139,
+        210,
+        232,
+        246,
+        280,
+        297,
+        304,
+        319
+      ]
+    },
+    "Dependents": {
+      "null_count": 10,
+      "null_rate": 0.027248,
+      "row_ids_sample": [
+        47,
+        71,
+        112,
+        139,
+        203,
+        248,
+        252,
+        266,
+        303,
+        313
+      ]
+    },
+    "Self_Employed": {
+      "null_count": 23,
+      "null_rate": 0.06267,
+      "row_ids_sample": [
+        9,
+        12,
+        14,
+        37,
+        73,
+        90,
+        143,
+        162,
+        169,
+        176,
+        193,
+        244,
+        256,
+        260,
+        277,
+        279,
+        286,
+        288,
+        295,
+        298
+      ]
+    },
+    "Term": {
+      "null_count": 6,
+      "null_rate": 0.016349,
+      "row_ids_sample": [
+        46,
+        49,
+        118,
+        130,
+        185,
+        215
+      ]
+    },
+    "Credit_History": {
+      "null_count": 29,
+      "null_rate": 0.079019,
+      "row_ids_sample": [
+        4,
+        13,
+        27,
+        29,
+        46,
+        91,
+        100,
+        105,
+        116,
+        140,
+        144,
+        165,
+        178,
+        180,
+        186,
+        203,
+        221,
+        260,
+        263,
+        266
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 2,
+    "duplicate_groups": 1,
+    "row_ids": [
+      39,
+      196
+    ],
+    "groups": [
+      [
+        39,
+        196
+      ]
+    ]
+  },
+  "numeric_summary": {
+    "Applicant_Income": {
+      "count": 367,
+      "min": 0,
+      "q1": 286400.0,
+      "median": 378600.0,
+      "q3": 506000.0,
+      "max": 7252900,
+      "mean": 480559.945504,
+      "std": 491068.539898
+    },
+    "Coapplicant_Income": {
+      "count": 367,
+      "min": 0,
+      "q1": 0.0,
+      "median": 102500.0,
+      "q3": 243050.0,
+      "max": 2400000,
+      "mean": 156957.765668,
+      "std": 233423.209869
+    },
+    "Loan_Amount": {
+      "count": 367,
+      "min": 0,
+      "q1": 10000000.0,
+      "median": 12500000.0,
+      "q3": 15750000.0,
+      "max": 55000000,
+      "mean": 13427792.915531,
+      "std": 6296142.567929
+    },
+    "Term": {
+      "count": 361,
+      "min": 6.0,
+      "q1": 360.0,
+      "median": 360.0,
+      "q3": 360.0,
+      "max": 480.0,
+      "mean": 342.537396,
+      "std": 65.156643
+    },
+    "Credit_History": {
+      "count": 338,
+      "min": 0.0,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1.0,
+      "mean": 0.825444,
+      "std": 0.38015
+    }
+  },
+  "size_bytes": 21595,
+  "sha256": "94251c39f0930ed662d73f7e65de038628a0c62b7806925274b261f1b23de209",
+  "format": "csv",
+  "encoding": "utf-8-sig"
+}

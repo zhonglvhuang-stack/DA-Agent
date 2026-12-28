@@ -1,0 +1,12 @@
+﻿字段名,数据类型,单位,含义,依据,缺失数,缺失率,示例值
+Gender,str,—,性别（Male / Female）,按列名推断（该案例 readme 未给字段说明）,11,0.029973,Male | Male
+Married,str,—,是否已婚（Yes / No）,按列名推断（该案例 readme 未给字段说明）,0,0.0,Yes | Yes
+Dependents,str,人,受抚养人数，取值 0 / 1 / 2 / 3+（“3+”会让该列被读成文本 → ISS-0007）,按列名推断（该案例 readme 未给字段说明）,10,0.027248,0 | 1
+Education,str,—,学历（Graduate / Not Graduate）,按列名推断（该案例 readme 未给字段说明）,0,0.0,Graduate | Graduate
+Self_Employed,str,—,是否自雇（Yes / No）,按列名推断（该案例 readme 未给字段说明）,23,0.06267,No | No
+Applicant_Income,int64,金额（单位未说明）,申请人收入,按列名推断（该案例 readme 未给字段说明）,0,0.0,572000 | 307600
+Coapplicant_Income,int64,金额（单位未说明）,共同申请人收入,按列名推断（该案例 readme 未给字段说明）,0,0.0,0 | 150000
+Loan_Amount,int64,金额（单位未说明）,贷款金额,按列名推断（该案例 readme 未给字段说明）,0,0.0,11000000 | 12600000
+Term,float64,月（按常见口径，未在数据中说明）,贷款期限,按列名推断（该案例 readme 未给字段说明）,6,0.016349,360.0 | 360.0
+Credit_History,float64,0 / 1,信用记录（1=有，0=无）,按列名推断（该案例 readme 未给字段说明）,29,0.079019,1.0 | 1.0
+Area,str,—,房产区域（Urban / Semiurban / Rural）,按列名推断（该案例 readme 未给字段说明）,0,0.0,Urban | Urban

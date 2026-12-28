@@ -1,0 +1,28 @@
+﻿字段名,数据类型,单位,含义,依据,缺失数,缺失率,示例值
+Date,str,—,比赛日期（格式 DD-MM-YYYY）,datacard.md,0,0.0,14-06-2018 | 14-06-2018
+Team,str,—,参赛队,datacard.md,0,0.0,Russia | Saudi Arabia
+Opponent,str,—,对手,datacard.md,0,0.0,Saudi Arabia | Russia
+Goal Scored,int64,球,本队进球数,datacard.md,0,0.0,5 | 0
+Ball Possession %,int64,%,控球率,datacard.md,0,0.0,40 | 60
+Attempts,int64,次,射门次数,datacard.md,0,0.0,13 | 6
+On-Target,int64,次,射正次数,datacard.md,0,0.0,7 | 0
+Off-Target,int64,次,射偏次数,datacard.md,0,0.0,3 | 3
+Blocked,int64,次,被封堵的对手射门次数,datacard.md,0,0.0,3 | 3
+Corners,int64,次,角球数,datacard.md,0,0.0,6 | 2
+Offsides,int64,次,越位次数,datacard.md,0,0.0,3 | 1
+Free Kicks,int64,次,任意球次数,datacard.md,0,0.0,11 | 25
+Saves,int64,次,门将扑救次数,datacard.md,0,0.0,0 | 2
+Pass Accuracy %,int64,%,传球成功率,datacard.md,0,0.0,78 | 86
+Passes,int64,次,传球总数,datacard.md,0,0.0,306 | 511
+Distance Covered (Kms),int64,km,全队跑动距离,datacard.md,0,0.0,118 | 105
+Fouls Committed,int64,次,犯规次数,datacard.md,0,0.0,22 | 10
+Yellow Card,int64,张,黄牌数,datacard.md,0,0.0,0 | 0
+Yellow & Red,int64,张,黄红牌数,datacard.md,0,0.0,0 | 0
+Red,int64,张,红牌数,datacard.md,0,0.0,0 | 0
+Man of the Match,str,—,本队是否有球员获全场最佳（Yes/No）,datacard.md,0,0.0,Yes | No
+1st Goal,float64,分钟,本队首粒进球时间（补时进球按 45/90 记）,datacard.md,34,0.265625,12.0 | 89.0
+Round,str,—,比赛阶段（如 Group Stage）,datacard.md,0,0.0,Group Stage | Group Stage
+PSO,str,—,是否经过点球大战（取值 Yes/No，按列名推断）,推断（datacard 未说明）,0,0.0,No | No
+Goals in PSO,int64,球,点球大战进球数（按列名推断）,推断（datacard 未说明）,0,0.0,0 | 0
+Own goals,float64,球,乌龙球数（按列名推断）,推断（datacard 未说明）,116,0.90625,1.0 | 1.0
+Own goal Time,float64,分钟,乌龙球时间（按列名推断）,推断（datacard 未说明）,116,0.90625,90.0 | 81.0

@@ -1,0 +1,203 @@
+{
+  "note": "B 岗规则检查真实输出摘录：前 4 条来自 loan_test.csv（同一文件同时命中四类），needs_human_review_example 来自 FIFA_2018_Stats.csv 的数值离群（confidence 0.75，规则只标“可疑”，需人工复核）。",
+  "case_id": "45d16eed-b776-464b-9a11-9cc5437f4936",
+  "file": "loan_test.csv",
+  "type_labels_zh": {
+    "missing_values": "缺失值",
+    "duplicate_rows": "重复行",
+    "type_or_format_error": "类型或格式错误",
+    "numeric_outlier": "数值离群"
+  },
+  "issues": [
+    {
+      "issue_id": "ISS-0001",
+      "issue_type": "missing_values",
+      "severity": "low",
+      "description": "字段「Gender」有 11 个缺失值（缺失率 3.00%）",
+      "evidence": {
+        "file": "loan_test.csv",
+        "column": "Gender",
+        "row_ids": [
+          23,
+          52,
+          107,
+          139,
+          210,
+          232,
+          246,
+          280,
+          297,
+          304,
+          319
+        ],
+        "observed_value": null
+      },
+      "confidence": 1.0,
+      "recommended_action": "先核对缺失原因与业务含义；补全前确认该缺失是否可观测，不要把缺失当 0 处理",
+      "missing_count": 11,
+      "missing_rate": 0.029973
+    },
+    {
+      "issue_id": "ISS-0006",
+      "issue_type": "duplicate_rows",
+      "severity": "medium",
+      "description": "发现 1 组整行重复，涉及 2 条记录（多出的重复行 1 条）",
+      "evidence": {
+        "file": "loan_test.csv",
+        "column": "(整行)",
+        "row_ids": [
+          39,
+          196
+        ],
+        "observed_value": {
+          "groups": [
+            [
+              39,
+              196
+            ]
+          ],
+          "duplicate_rows": 2
+        }
+      },
+      "confidence": 1.0,
+      "recommended_action": "核对是否为重复录入；保留原始 row_id 与原始文件，仅在实验副本去重",
+      "duplicate_groups": 1
+    },
+    {
+      "issue_id": "ISS-0007",
+      "issue_type": "type_or_format_error",
+      "severity": "medium",
+      "description": "字段「Dependents」看起来是数值列，但有 40 个值无法转成数值（例：3+, 3+, 3+）",
+      "evidence": {
+        "file": "loan_test.csv",
+        "column": "Dependents",
+        "row_ids": [
+          13,
+          18,
+          22,
+          50,
+          52,
+          60,
+          65,
+          81,
+          82,
+          92,
+          96,
+          99,
+          100,
+          108,
+          116,
+          123,
+          140,
+          142,
+          143,
+          169
+        ],
+        "observed_value": [
+          "3+",
+          "3+",
+          "3+",
+          "3+",
+          "3+",
+          "3+",
+          "3+",
+          "3+",
+          "3+",
+          "3+"
+        ]
+      },
+      "confidence": 0.9,
+      "recommended_action": "确认这些值是否录入错误或单位混写；人工确认后再决定改正还是排除"
+    },
+    {
+      "issue_id": "ISS-0008",
+      "issue_type": "numeric_outlier",
+      "severity": "high",
+      "description": "字段「Applicant_Income」按 IQR 规则有 32 个可疑离群值（q1=2.864e+05, q3=5.06e+05, 上界=8.354e+05）",
+      "evidence": {
+        "file": "loan_test.csv",
+        "column": "Applicant_Income",
+        "row_ids": [
+          82,
+          144,
+          280,
+          273,
+          264,
+          324,
+          180,
+          303,
+          231,
+          9,
+          92,
+          189,
+          146,
+          125,
+          14,
+          145,
+          185,
+          285,
+          195,
+          248
+        ],
+        "observed_value": [
+          7252900.0,
+          3200000.0,
+          2916700.0,
+          2479700.0,
+          1884000.0,
+          1600000.0,
+          1531200.0,
+          1498700.0,
+          1491100.0,
+          1363300.0,
+          1351800.0,
+          1308300.0,
+          1294100.0,
+          1250000.0,
+          1217300.0,
+          1089000.0,
+          1016600.0,
+          1000000.0,
+          1000000.0,
+          1000000.0
+        ]
+      },
+      "confidence": 0.75,
+      "recommended_action": "仅标记为可疑记录，转人工复核；不要直接删除或截断。需核对单位/录入是否出错",
+      "stats": {
+        "q1": 286400.0,
+        "q3": 506000.0,
+        "iqr": 219600.0,
+        "lower": -43000.0,
+        "upper": 835400.0,
+        "outlier_count": 32
+      }
+    }
+  ],
+  "needs_human_review_example": {
+    "issue_id": "ISS-0004",
+    "issue_type": "numeric_outlier",
+    "severity": "medium",
+    "description": "字段「Goal Scored」按 IQR 规则有 1 个可疑离群值（q1=0, q3=2, 上界=5）",
+    "evidence": {
+      "file": "FIFA_2018_Stats.csv",
+      "column": "Goal Scored",
+      "row_ids": [
+        59
+      ],
+      "observed_value": [
+        6.0
+      ]
+    },
+    "confidence": 0.75,
+    "recommended_action": "仅标记为可疑记录，转人工复核；不要直接删除或截断。需核对单位/录入是否出错",
+    "stats": {
+      "q1": 0.0,
+      "q3": 2.0,
+      "iqr": 2.0,
+      "lower": -3.0,
+      "upper": 5.0,
+      "outlier_count": 1
+    }
+  }
+}
