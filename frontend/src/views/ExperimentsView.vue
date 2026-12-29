@@ -2,21 +2,32 @@
 import { computed, defineAsyncComponent } from 'vue'
 import type { Result } from '../types/governance'
 import { display, percent } from '../utils/numbers'
+import { sampleDetectors, sampleFills } from '../utils/chartData'
 
 const SampleChart = defineAsyncComponent(() => import('../components/SampleChart.vue'))
+const RowPlot = defineAsyncComponent(() => import('../components/RowPlot.vue'))
 const props = defineProps<{ result: Result, tab: number }>()
 const table = computed(() => props.result.table)
 const comparisons = computed(() => [
   { name: '合成参考值', data: props.result.missing.map(row => row.reference!) },
   ...props.result.fills.map(item => ({ name: item.method, data: props.result.missing.map(() => Number(item.value.toFixed(2))) })),
 ])
-const values = computed(() => table.value.rows.map(row => row.value))
+const fills = computed(() => sampleFills(props.result))
+const detectors = computed(() => sampleDetectors(props.result).reverse())
+const indices = (method: string) => props.result.detectors.find(item => item.method === method)?.indices ?? []
+const flagged = computed(() => new Set(props.result.issues.map(issue => String(issue.row))))
 </script>
 
 <template>
   <template v-if="tab === 0">
-    <h3>{{ table.valueLabel }} · 补全值与合成参考值</h3>
     <template v-if="result.missing.length">
+      <RowPlot :runs="fills" sample>
+        <template #default="{ row }">
+          <RouterLink v-if="flagged.has(row.id)" class="inline-link"
+            :to="{ path: '/diagnosis', query: { row: row.id, sample: table.id } }">定位证据</RouterLink>
+        </template>
+      </RowPlot>
+      <h3 class="compare">{{ table.valueLabel }} · 补全值与合成参考值</h3>
       <SampleChart :labels="result.missing.map(row => '第 ' + row.index + ' 行')" :series="comparisons" :unit="table.unit" />
       <p class="callout">
         用 {{ table.rows.length - result.missing.length }} 个非空观测值计算。均值为 {{ display(result.fills[0].value) }} {{ table.unit }}，
@@ -26,19 +37,23 @@ const values = computed(() => table.value.rows.map(row => row.value))
     <p v-else class="callout">此样例没有缺失值，无需补全。</p>
   </template>
   <template v-else-if="tab === 1">
-    <div class="toolbar">
-      <h3>{{ table.valueLabel }} · 按原始行号排列</h3>
-      <span class="note"><i></i>橙色为疑似异常，空缺位置无观测值</span>
-    </div>
-    <SampleChart :labels="table.rows.map(row => String(row.index))" :unit="table.unit"
-      :series="[{ name: table.valueLabel, data: values }]" :marked="result.detectors[1].indices" />
-    <p class="callout">
-      四分位距法的参考区间为 [{{ display(result.lower) }}, {{ display(result.upper) }}] {{ table.unit }}。
-      <template v-if="result.detectors[1].indices.length">
-        第 {{ result.detectors[1].indices.join('、') }} 行超出范围，请复核。
+    <RowPlot :runs="detectors" sample>
+      <template #default="{ row }">
+        <RouterLink v-if="flagged.has(row.id)" class="inline-link"
+          :to="{ path: '/diagnosis', query: { row: row.id, sample: table.id } }">定位证据</RouterLink>
       </template>
-      <template v-else>没有观测值超出范围。</template>
-    </p>
+      <template #note="{ run }">
+        <p class="callout">
+          散点纵轴为原始观测值，空值不绘点。
+          <template v-if="run.method === result.detectors[1].method">
+            四分位距法的参考区间为 [{{ display(result.lower) }}, {{ display(result.upper) }}] {{ table.unit }}。
+          </template>
+          <template v-else>3σ 法标记与均值相差超过 3 个总体标准差的观测值。</template>
+          <template v-if="indices(run.method).length">第 {{ indices(run.method).join('、') }} 行超出范围，请复核。</template>
+          <template v-else>没有观测值超出范围。</template>
+        </p>
+      </template>
+    </RowPlot>
   </template>
   <template v-else>
     <div class="toolbar">
@@ -63,5 +78,5 @@ const values = computed(() => table.value.rows.map(row => row.value))
 </template>
 
 <style scoped>
-i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; background: #f29351; border-radius: 3px; }
+.compare { margin-top: 26px; }
 </style>

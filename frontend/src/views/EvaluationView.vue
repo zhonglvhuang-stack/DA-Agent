@@ -7,6 +7,9 @@ const SampleChart = defineAsyncComponent(() => import('../components/SampleChart
 const props = defineProps<{ result: Result, tab: number }>()
 const fills = computed(() => props.result.fills.slice(0, props.tab + 1))
 const detectors = computed(() => props.result.detectors.slice(0, props.tab + 1))
+const detectionSeries = computed(() => detectors.value.map(item => ({
+  name: item.method, data: [item.precision, item.recall, item.f1].map(rate => Number((rate * 100).toFixed(1))),
+})))
 const series = computed(() => fills.value.map(item => ({
   name: item.method, data: [item.mae, item.rmse].map(value => Number.isFinite(value) ? Number(value.toFixed(2)) : null),
 })))
@@ -56,6 +59,7 @@ const conclusion = computed(() => {
     </table>
   </div>
   <p class="note foot">仅对非空观测值检测。预设标签不参与阈值计算，分母为零的检测指标按 0 展示。</p>
+  <SampleChart v-if="tab === 1" class="detection-comparison" :labels="['精确率', '召回率', 'F1']" :series="detectionSeries" unit="%" :maximum="100" />
 </template>
 
 <style scoped>

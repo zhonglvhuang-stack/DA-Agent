@@ -3,8 +3,10 @@ import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { ChevronLeft, ChevronRight } from '@lucide/vue'
 import type { Result } from '../types/governance'
 import { display, percent } from '../utils/numbers'
+import { sampleProfile } from '../utils/chartData'
 
 const SampleChart = defineAsyncComponent(() => import('../components/SampleChart.vue'))
+const ProfileCharts = defineAsyncComponent(() => import('../components/ProfileCharts.vue'))
 const props = defineProps<{ result: Result, tab: number }>()
 const table = computed(() => props.result.table)
 const filter = ref('全部记录')
@@ -31,6 +33,7 @@ const fields = computed(() => {
     describe(valueLabel, '数值', rows.map(row => row.value)),
   ]
 })
+const profile = computed(() => sampleProfile(props.result, fields.value))
 const distribution = computed(() => {
   const labels = [...new Set(table.value.rows.map(row => row.group))]
   const counts = labels.map(group => table.value.rows.filter(row => row.group === group).length)
@@ -82,6 +85,7 @@ const distribution = computed(() => {
     </div>
   </template>
   <template v-else-if="tab === 1">
+    <ProfileCharts :profile="profile" />
     <div class="table-wrap">
       <table aria-label="字段统计" class="stack-table">
         <thead><tr><th>字段</th><th>类型</th><th>有效值</th><th>不同取值</th><th>缺失数</th><th>缺失率</th></tr></thead>
