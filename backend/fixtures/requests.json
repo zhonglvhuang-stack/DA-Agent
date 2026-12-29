@@ -1,0 +1,5 @@
+[
+  {"case_id":"demo_02","mode":"diagnose","goal":"检查成绩表的缺失和重复","params":{}},
+  {"case_id":"demo_01","mode":"completion","goal":"验证缺失值补全","params":{"missing_rate":0.2,"seed":42}},
+  {"case_id":"demo_01","mode":"anomaly","goal":"定位可疑温度记录","params":{}}
+]

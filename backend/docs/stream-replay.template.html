@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DA-Agent · 传记电影治理过程回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#183246;font:15px/1.8 "Microsoft YaHei",sans-serif}
+main,header>div{max-width:1140px;margin:auto;padding:0 26px}header{background:#112f40;color:white;padding:18px 0}
+header>div,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header b{font-size:18px}small{font-size:12px;letter-spacing:.06em}header small{color:#b9dadf}
+main{display:grid;grid-template-columns:248px minmax(0,1fr);gap:30px;padding-top:28px}aside{position:sticky;top:18px;height:max-content}
+h1{font-size:24px;line-height:1.45;margin:8px 0}h2{margin:0;font-size:18px}aside p,.sub{font-size:13px;color:#567080}
+button,a,select{font:inherit;font-size:13px;border:1px solid #c7d7dc;color:#174a60;background:white;padding:6px 12px;border-radius:8px;cursor:pointer;text-decoration:none}
+button:hover,a:hover{background:#e7f5fc}button.primary,a.primary{background:#007969;border-color:#007969;color:white}
+input{display:block;width:100%;accent-color:#007969;margin:12px 0}.clock{font-variant-numeric:tabular-nums;font-size:13px;color:#406274}
+nav{display:grid;gap:6px;margin:20px 0}nav button{text-align:left;background:none;border:0;padding:9px 10px;font-size:14px;color:#69828f}
+nav button.done{color:#126650}nav button.active{background:#d9eee8;color:#006653;font-weight:bold}
+.box,article{background:white;border:1px solid #dce6e9;border-radius:16px;padding:20px 24px;margin-bottom:18px;box-shadow:0 4px 9px #19395104}
+.box{background:#e4edf6}.box small{color:#235d8c}article{scroll-margin-top:18px}article.live{border-color:#51a99a}
+.tag{font-size:12px;color:#127567;background:#e6f5ee;border-radius:20px;padding:2px 10px}.live .tag{color:#97580c;background:#fff1d2}
+.head span:first-child{color:#148379;font-variant-numeric:tabular-nums;margin-right:10px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stat{flex:1;min-width:110px;background:#f3f8f9;padding:10px 14px;border-radius:9px}
+.stat b{display:block;font-size:19px}.stat small{color:#506b79}table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}td,th{text-align:left;padding:6px;border-bottom:1px solid #e5edef;overflow-wrap:anywhere}
+summary{cursor:pointer;color:#056e65;font-size:13px}details{margin:8px 0}code{color:#32627a;overflow-wrap:anywhere}
+.text{white-space:pre-line;margin:5px 0 0;overflow-wrap:anywhere}.live .text:after{content:"▍";color:#148370;animation:blink 1s infinite} @keyframes blink{50%{opacity:0}}
+section{padding-bottom:15vh}.label{display:block;margin:13px 0 0;color:#007969;font-size:13px}footer{font-size:12px;color:#5f7987}a{display:inline-block;margin:6px 8px 0 0}
+@media(max-width:780px){main{display:block;padding:12px}aside{background:#f3f6f7;z-index:3;top:0;padding:10px 2px}aside p,nav,aside small,h1{display:none}article,.box{padding:15px}article{scroll-margin-top:155px}header{padding:10px 0}header small{display:none}}
+</style>
+<header><div><b>DA-Agent　/　任务回放</b><small>DEEPSEEK FLASH　 ·　 HTTP / SSE　 ·　 本地实录</small></div></header>
+<main><aside><small>FIVE THIRTY EIGHT　/　01</small><h1>传记电影数据诊断</h1><p>按客户端的实际接收时间播放。可暂停、拖动或跳到任一消息，回放不调用模型。</p>
+<div class="row"><button id="play" class="primary">暂停</button><button id="reset">重播</button><select id="speed" aria-label="速度"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+<input type="range" min="0" value="0" step="1" id="slider" aria-label="进度"><div class="row clock"><span id="clock"></span><button id="all">查看全部</button></div>
+<nav></nav><p id="count"></p></aside><section><div class="box"><small>用户提交的任务　·　biopics.csv</small><div id="goal"></div></div>
+<div id="feed"></div><footer id="foot"></footer></section></main>
+<script>
+const frames=__FRAMES__,payload=__INPUT__,files=__REPORTS__;
+const $=id=>document.getElementById(id), starts=frames.filter(x=>x.event==='message.start'), total=frames.at(-1).at_ms;
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+$('slider').max=total;$('goal').textContent=payload.goal;
+let playing=true,t=0,last=performance.now(),cursor=0,follow=true,active=0;
+function table(cols,rows){return '<table><thead><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function showData(node,d){
+ let h='';
+ if(d.label)h+='<b>'+esc(d.label)+'</b>　';
+ if(d.tool)h+='<code>'+esc(d.tool)+'</code>';
+ if(d.metrics?.length)h+='<div class="stats">'+d.metrics.map(m=>'<div class="stat"><small>'+esc(m.label)+'</small><b>'+esc(m.display_value)+'</b></div>').join('')+'</div>';
+ if(d.fields)h+='<div class="sub">分析字段　'+esc(d.fields.join('　/　'))+'</div>';
+ if(d.issues)h+='<div class="sub">待核查问题　'+d.issues.length+' 项</div>';
+ if(d.distribution?.length)h+='<details><summary>展开 '+d.distribution.length+' 种字段组合与样例行号</summary>'+table(['race_known','subject_race','条数','样例行'],d.distribution.map(c=>[...c.values,c.count,c.sample_lines.join(', ')]))+'</details>';
+ if(d.parameters)h+=table(['名称','本轮取值','含义'],d.parameters.map(x=>[x.label,x.display_value,x.description]));
+ if(d.checks)h+=table(['验证项目','验证状态'],d.checks.map(x=>[x.label,x.passed?'通过':'未通过']));
+ if(d.downloads)h+='<p>诊断已完成，原始数据未修改。</p>'+['md','json'].map(k=>'<a class="primary" href="data:application/octet-stream;base64,'+files[k]+'" download="biopics-report.'+k+'">下载 '+(k==='md'?'Markdown':'JSON')+'</a>').join('');
+ node.querySelector('.data').innerHTML=h
+}
+function frame(e){
+ if(e.event==='task.end'){$('foot').textContent='任务已完成　·　'+e.task_id;return}
+ if(e.event==='message.start'){
+ active=e.index;const el=document.createElement('article');el.className='live';el.id=e.message_id;
+ el.innerHTML='<div class="head"><h2><span>0'+e.index+'</span>'+esc(e.title)+'</h2><span class="tag">进行中</span></div><div class="sub">'+(e.at_ms/1000).toFixed(2)+' 秒'+(e.round?'　·　第 '+e.round+' 轮':'')+'</div><div class="data"></div>'+(e.index===6?'':'<b class="label">详细解读</b><div class="text"></div>');
+ $('feed').append(el);return
+ }
+ const n=$(e.message_id);
+ if(e.event==='message.data'){n.model={...n.model,...e.data};showData(n,n.model)}
+ if(e.event==='message.delta')n.querySelector('.text').textContent+=e.text;
+ if(e.event==='message.end'){n.classList.remove('live');n.querySelector('.tag').textContent='已完成';if(e.text)n.querySelector('.text').textContent=e.text}
+}
+function render(){
+ const prev=cursor;
+ while(cursor<frames.length&&frames[cursor].at_ms<=t)frame(frames[cursor++]);
+ $('slider').value=t;$('clock').textContent=(t/1000).toFixed(2)+' / '+(total/1000).toFixed(2)+' 秒';$('count').textContent='已接收 '+cursor+' / '+frames.length+' 个事件';
+ document.querySelectorAll('nav button').forEach((b,i)=>b.className=i+1===active&&t<total?'active':i<active?'done':'');
+ if(t>=total)playing=false;
+ $('play').textContent=playing?'暂停':t>=total?'重播':'继续';
+ if(follow&&cursor!==prev)window.scrollTo(0,document.body.scrollHeight);
+}
+function seek(time,run){cursor=0;active=0;t=time;playing=run;last=performance.now();$('feed').replaceChildren();$('foot').textContent='';render()}
+starts.forEach(e=>{let b=document.createElement('button');b.textContent='0'+e.index+'　'+e.title;b.onclick=()=>{follow=false;seek(frames.find(f=>f.message_id===e.message_id&&f.event==='message.end').at_ms,false);$(e.message_id).scrollIntoView()};document.querySelector('nav').append(b)});
+$('all').onclick=()=>{follow=false;seek(total,false);window.scrollTo(0,0)};
+$('slider').oninput=e=>{follow=true;seek(+e.target.value,false)};
+$('reset').onclick=()=>{follow=true;seek(0,true)};
+$('play').onclick=()=>{if(t>=total)$('reset').click();else{playing=!playing;follow=true;last=performance.now();render()}};
+window.addEventListener('wheel',()=>follow=false);window.addEventListener('touchmove',()=>follow=false);
+function tick(now){if(playing){t=Math.min(total,t+Math.max(0,now-last)*Number($('speed').value));render()}last=now;requestAnimationFrame(tick)}
+render();requestAnimationFrame(tick)
+</script></html>

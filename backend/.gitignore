@@ -1,0 +1,17 @@
+.env
+providers.json
+outputs/
+*.log
+__pycache__/
+.pytest_cache/
+*.pyc
+
+storage/
+.env.*
+!.env.example
+.idea/
+.run/
+.vscode/
+.venv/
+venv/
+.ruff_cache/

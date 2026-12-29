@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1200" viewBox="0 0 1180 1200">
+<title>治理流程与存储改动</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path fill="none" stroke="#87939a" stroke-width="1.4" d="M1 1L9 5L1 9"/></marker></defs><rect width="1180" height="1200" fill="white"/><g font-family="Microsoft YaHei" text-anchor="middle"><rect x="89" y="18" width="222" height="60" rx="17" fill="#e5f3ff" stroke="#cfdbe4" stroke-width="1.2" /><text x="200" y="54" font-size="17" fill="#075bb0" font-weight="600">用户提交治理任务</text>
+<rect x="80" y="123" width="240" height="60" rx="17" fill="#e5f3ff" stroke="#cfdbe4" stroke-width="1.2" /><text x="200" y="159" font-size="17" fill="#075bb0" font-weight="600">A岗 FastAPI 接收任务</text>
+<rect x="80" y="228" width="240" height="60" rx="17" fill="#dceaff" stroke="#3874ff" stroke-width="1.2" /><text x="200" y="264" font-size="17" fill="#075bb0" font-weight="600">A岗 Controller 控制器</text>
+<rect x="84" y="333" width="232" height="60" rx="17" fill="#e5f3ff" stroke="#cfdbe4" stroke-width="1.2" /><text x="200" y="369" font-size="17" fill="#075bb0" font-weight="600">B岗 数据读取与画像</text>
+<rect x="55" y="438" width="290" height="60" rx="17" fill="#f2eaff" stroke="#a54cff" stroke-width="1.2" /><text x="200" y="474" font-size="17" fill="#075bb0" font-weight="600">大模型① 分析数据质量问题</text>
+<rect x="89" y="545" width="326" height="60" rx="17" fill="#f2eaff" stroke="#a54cff" stroke-width="1.2" /><text x="252" y="581" font-size="17" fill="#075bb0" font-weight="600">大模型② Planner 制定治理计划</text>
+<path d="M200 78V122" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M200 183V227" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M200 288V332" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M200 393V437" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M200 498V544" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="426" y="18" width="278" height="60" rx="17" fill="#dceaff" stroke="#3874ff" stroke-width="1.2" /><text x="565" y="54" font-size="17" fill="#075bb0" font-weight="600">A岗 Tool Router 工具路由</text>
+<path d="M365 545V529Q365 521 373 521H385Q393 521 393 513V103Q393 95 401 95H474Q482 95 482 87V79" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="460" y="123" width="192" height="60" rx="17" fill="#e5f3ff" stroke="#cfdbe4" stroke-width="1.2" /><text x="556" y="159" font-size="17" fill="#075bb0" font-weight="600">B岗 规则检查</text>
+<rect x="695" y="123" width="198" height="60" rx="17" fill="#e5f3ff" stroke="#cfdbe4" stroke-width="1.2" /><text x="794" y="159" font-size="17" fill="#075bb0" font-weight="600">C岗 缺失值补全</text>
+<rect x="936" y="123" width="192" height="60" rx="17" fill="#e5f3ff" stroke="#cfdbe4" stroke-width="1.2" /><text x="1032" y="159" font-size="17" fill="#075bb0" font-weight="600">D岗 异常检测</text>
+<path d="M556 78V122" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M615 78V101Q615 109 623 109H786Q794 109 794 117V122" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M675 78V85Q675 93 683 93H1024Q1032 93 1032 101V122" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="493" y="228" width="266" height="60" rx="17" fill="#fff3c8" stroke="#ff901f" stroke-width="1.2" /><text x="626" y="264" font-size="17" fill="#075bb0" font-weight="600">D岗 验证执行结果</text>
+<path d="M556 183V227" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M794 183V192Q794 200 786 200H634Q626 200 626 208V227" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1032 183V208Q1032 216 1024 216H704Q696 216 696 224V227" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="498" y="333" width="256" height="60" rx="17" fill="#dceaff" stroke="#3874ff" stroke-width="1.2" stroke-dasharray="3 3"/><text x="626" y="369" font-size="17" fill="#075bb0" font-weight="600">A岗 Controller 判断</text>
+<path d="M626 288V332" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M550 393V415Q550 423 542 423H458Q450 423 450 431V518Q450 526 442 526H409Q401 526 401 534V544" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M626 393V544" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M702 393V415Q702 423 710 423H912Q920 423 920 431V544" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="399" y="452" width="102" height="32" rx="17" fill="#f5faff" stroke="#cbdcec" stroke-width="1.2" /><text x="450" y="474" font-size="15" fill="#075bb0" font-weight="600">需要继续</text>
+<rect x="560" y="452" width="132" height="32" rx="17" fill="#f5faff" stroke="#cbdcec" stroke-width="1.2" /><text x="626" y="474" font-size="15" fill="#075bb0" font-weight="600">验证未通过</text>
+<rect x="817" y="452" width="206" height="32" rx="17" fill="#f5faff" stroke="#cbdcec" stroke-width="1.2" /><text x="920" y="474" font-size="15" fill="#075bb0" font-weight="600">验证通过且任务完成</text>
+<rect x="523" y="545" width="206" height="60" rx="17" fill="#e5f3ff" stroke="#cfdbe4" stroke-width="1.2" /><text x="626" y="581" font-size="17" fill="#075bb0" font-weight="600">转人工复核</text>
+<rect x="785" y="545" width="270" height="60" rx="17" fill="#f2eaff" stroke="#a54cff" stroke-width="1.2" /><text x="920" y="581" font-size="17" fill="#075bb0" font-weight="600">大模型③ 解释治理结果</text>
+<rect x="511" y="646" width="230" height="60" rx="17" fill="#e5f3ff" stroke="#cfdbe4" stroke-width="1.2" /><text x="626" y="682" font-size="17" fill="#075bb0" font-weight="600">仅生成诊断说明</text>
+<rect x="785" y="646" width="270" height="60" rx="17" fill="#e5f3ff" stroke="#cfdbe4" stroke-width="1.2" /><text x="920" y="682" font-size="17" fill="#075bb0" font-weight="600">A岗 调用 E岗 报告模块</text>
+<path d="M626 605V645" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M920 605V645" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="75" y="646" width="270" height="60" rx="17" fill="#e5f3ff" stroke="#cfdbe4" stroke-width="1.2" /><text x="210" y="682" font-size="17" fill="#075bb0" font-weight="600">Benchmark Adapter · 实验</text>
+<path d="M810 605V616Q810 624 802 624H637Q626 607 615 624H218Q210 624 210 632V645" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="81" y="732" width="258" height="60" rx="17" fill="#e0f9e9" stroke="#27b86a" stroke-width="1.2" /><text x="210" y="768" font-size="17" fill="#075bb0" font-weight="600">官方 Evaluator 评分</text>
+<path d="M210 706V731" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="571" y="732" width="366" height="60" rx="17" fill="#dceaff" stroke="#3874ff" stroke-width="1.2" /><text x="754" y="768" font-size="17" fill="#075bb0" font-weight="600">A岗 后端统一管理文件与索引</text>
+<path d="M626 706V731" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M920 706V731" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="25" y="824" width="1130" height="358" rx="23" stroke="#57ba87" stroke-dasharray="6 5" fill="#fafffc" stroke-width="1.5"/><text x="159" y="855" font-size="17" fill="#138456" font-weight="600">本次改动 · 存储与展示</text>
+<path d="M754 792V842Q754 850 746 850H408Q400 850 400 858V883" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="215" y="884" width="370" height="76" rx="17" fill="#e0f9e9" stroke="#27b86a" stroke-width="1.2" /><text x="400" y="917" font-size="17" fill="#075bb0" font-weight="600">① 本地服务器保存文件</text>
+<text x="400" y="943" font-size="14" fill="#446989" font-weight="600">报告 · 任务快照 · 可选调试实录</text>
+<rect x="699" y="884" width="372" height="76" rx="17" fill="#e0f9e9" stroke="#27b86a" stroke-width="1.2" /><text x="885" y="917" font-size="17" fill="#075bb0" font-weight="600">② MySQL 保存索引与业务状态</text>
+<text x="885" y="943" font-size="14" fill="#446989" font-weight="600">相对路径 · 大小 · SHA-256 · 阶段事件</text>
+<path d="M585 922H698" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="642" y="909" font-size="14" fill="#35745c" font-weight="600">校验通过</text>
+<path d="M400 960V982Q400 990 408 990H582Q590 990 590 998V1006" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M885 960V982Q885 990 877 990H598Q590 990 590 998V1006" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="421.5" y="1007" width="337" height="60" rx="17" fill="#dceaff" stroke="#3874ff" stroke-width="1.2" /><text x="590" y="1043" font-size="17" fill="#075bb0" font-weight="600">A岗 FastAPI 查询与下载</text>
+<path d="M475 1067V1075Q475 1083 467 1083H226Q218 1083 218 1091V1101" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M590 1067V1101" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M705 1067V1075Q705 1083 713 1083H962Q970 1083 970 1091V1101" stroke="#959da3" stroke-width="1.35" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="49" y="1102" width="338" height="76" rx="17" fill="#e0f9e9" stroke="#27b86a" stroke-width="1.2" /><text x="218" y="1135" font-size="17" fill="#075bb0" font-weight="600">E岗 Vue 绘制时间线和图表</text>
+<text x="218" y="1161" font-size="14" fill="#446989" font-weight="600">timeline 提供进度 · result 提供结果</text>
+<rect x="439" y="1102" width="302" height="76" rx="17" fill="#e5f3ff" stroke="#cfdbe4" stroke-width="1.2" /><text x="590" y="1135" font-size="17" fill="#075bb0" font-weight="600">前端下载治理报告</text>
+<text x="590" y="1161" font-size="14" fill="#446989" font-weight="600">report · JSON / Markdown</text>
+<rect x="807" y="1102" width="326" height="76" rx="17" fill="#fff3c8" stroke="#ff901f" stroke-width="1.2" /><text x="970" y="1135" font-size="17" fill="#075bb0" font-weight="600">管理员查看调试实录</text>
+<text x="970" y="1161" font-size="14" fill="#446989" font-weight="600">trace · 可关闭采集，保留进度</text>
+</g></svg>
