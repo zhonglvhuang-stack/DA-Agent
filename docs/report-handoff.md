@@ -1,0 +1,63 @@
+# E 的正式报告与团队数据对接
+
+## 给 A 的接入步骤
+
+入口为 [reports/render.py](../reports/render.py) 中的 `render_report(record)`，仅使用 Python 标准库。它返回 `{"json": str, "md": str}`，可直接接入 A 分支 `7285055` 的冻结数据类 `agent.ports.Modules`。JSON 和 Markdown 的明细使用同一份公开快照，函数不修改原始任务、写数据库或访问模型。现有 A 服务的配置未更改。
+
+在集成分支合入根目录的 `reports/` 包，确保仓库根目录在 Python 搜索路径中。例如启动目录是 `backend/` 时，可以在启动进程的环境中将仓库根目录加入 `PYTHONPATH`。在组装正式模块时使用以下方式替换报告函数。模拟测试可继续使用原 TEAM。
+
+```python
+from dataclasses import replace
+from reports.render import render_report
+
+team = replace(team, render_report=render_report)
+```
+
+`workflow.publish` 继续负责生成状态快照，`store.save` 负责同一次保存，下载接口继续使用 `GET /api/tasks/{task_id}/report?format=json` 及 `format=md`。E 不新增 HTTP 服务。当前线上下载的仍是 A 服务中已入库的报告。
+
+**兼容性注意事项**　A 的模拟测试 `test_full_path` 有一项断言要求整个 JSON 等于原始任务状态。正式渲染器会过滤模型尝试记录、原文和未公开字段，不保证与内部状态逐字段相等。接入正式模块时建议独立核对任务编号、来源、状态、公开结果和两种报告的同源性。保留现有 mock 断言供模拟模块使用。
+
+## 输入与发布边界
+
+| 场景 | 要求与处理 |
+| --- | --- |
+| 任务 | `task_id`、`status`、`request.mode`，以及 `request.case_id` 或 `request.dataset_id` 二选一。工作表序号从 0 开始。任务信息、画像和结果来源冲突时拒绝生成 |
+| 正常完成 | `succeeded`。支持 `diagnose`、`completion`、`anomaly`。展示目标、问题、证据、模型规划、实际调用、算法结果、统一验证与风险提示。来源中的 mock 和 replay 独立标明 |
+| 待复核 | `needs_review` 仅返回任务来源、公开诊断说明和问题依据。原始行、补全矩阵、预测值、工具执行日志及效果指标均不发布 |
+| 失败或非终态 | 直接拒绝渲染。沿用控制器的状态流转，不生成成功报告 |
+| 统一验证 | 算法结果必须有 `verification` 或最后一步 `executions[].verification`，要求 `passed=true` 且 `checks` 非空并逐项为真，最后一轮不能要求继续。规划记录和实际调用分开。Evaluator 结果不决定运行状态 |
+| 内容安全 | 仅交接已获授权的公开任务快照。不要向报告传递原始提示、管理员实录、凭据或评测参考答案。文本过滤无法替代上游对业务内容的脱敏 |
+
+## 对接 C 和 D
+
+- C 分支 `08b8692`。支持 `result` 为 `CompletionResult`、其 `.report` 字典或 `{"report": ...}`。只从报告读取 `imputed_cells[].row_id/column_name/predicted_value`。调用 C 的补全工具时需要显式传原始行标识和列名，C 的位置索引不能作为稳定标识。原生缺失不计算 MAE、RMSE。受控遮蔽时将 `calculate_metrics` 返回的 `n_evaluated/mae/rmse` 合并到 `result.metrics`，没有正分母就不展示误差。不要传入隐藏真值矩阵。
+- D 分支 `ced947d`。接收 `detect_for_a(..., as_json=False)` 的字典，要求 `status=succeeded`、`verified=true`。全表 `predictions` 包含 `row_id/predicted_label/score`，`issues` 仅含复核行，`additional_evidence` 保留为同一行的补充依据。优先核查属于待复核的子集。兼容 A 旧版 `row_ids/scores/labels` 和 D 的 `rows[].label`。
+- 真值开关沿用前端约定。D 的独立输出不会自动声明标签来源。只有 A 或 D 已确认独立真实标签齐全时，才在结果或任务层提供 `has_ground_truth: true`。缺失或冲突时不开放 Precision、Recall、F1 等效果指标。
+- C 的补全对比、D 的真实有标签效果、A 服务正式注入和入库下载仍需对应团队环境验收。当前只完成历史响应和结构样例验证。
+
+## 本地复测
+
+在仓库根目录执行，使用新的输出目录。输入为已授权的单个任务快照，不能使用评测器答卷、原始提示或单独的 CSV。
+
+```powershell
+python.exe -B -X utf8 -m unittest discover -s tests -v
+python.exe -B -X utf8 -m reports path/to/task.json .tools/report-preview
+```
+
+成功后得到同目录下的 `report.json` 和 `report.md`。工具拒绝覆盖已有输出目录。测试源码见 [test_reports.py](../tests/test_reports.py)。
+
+## B 的真实诊断回放
+
+本轮使用 B 分支 `46b7e95` 的 `src/b_data_diagnosis/handoff_E`。在仓库根目录运行以下命令，最后一个参数替换为 B 的本地交接目录。
+
+```powershell
+python.exe -B -X utf8 scripts/prepare_b_handoff.py path/to/handoff_E
+```
+
+[本地准备脚本](../scripts/prepare_b_handoff.py) 校验同一案例的画像、问题清单与完整 CSV，检查源文件、列、行数、各列缺失量、重复标识及证据映射。生成 `.tools/b-handoff.json`，不会修改 B 的文件。Vite 开发模式只允许本机同源读取该文件。也可通过「读取交接文件」在浏览器内导入，手动读取的内容不会发送至 A。单文件离线版与公开演示构建不提供该入口。
+
+- 打开[本地画像](http://localhost:5173/profile?source=b)，选择已准备的案例，核对字段、行数和缺失量。
+- 进入[本地诊断](http://localhost:5173/diagnosis?source=b)，检查问题清单和重复组的原始记录。
+- 在「字段画像」点击分布图例可进入对应问题清单。按文件与稳定 `row_id` 查找原行，`source_lines` 单独显示。多次引用同一行不等于多条不同记录，示例条数也不能代替实际缺失总数。这里展示的是 B 提供的规则检查结果，不能用于推断智能体基准成绩。
+
+前端复测见 [handoff.spec.ts](../frontend/tests/handoff.spec.ts)。真实输入、缓存、报告样本与本机验收截图均留在 Git 忽略目录。
