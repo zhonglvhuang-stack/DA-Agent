@@ -27,6 +27,10 @@ function readBase() {
   }
 }
 export const apiBase = readBase()
+export function apiUrl(path: string) {
+  if (!apiBase) throw new ApiError('后端地址无效，请检查 VITE_API_BASE_URL。')
+  return apiBase + (apiBase.endsWith('/api') && path.startsWith('/api/') ? path.slice(4) : path)
+}
 export function secureTransport(address: string) {
   const url = new URL(address)
   return url.protocol === 'https:' || ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
@@ -46,7 +50,13 @@ const fields = new Map(Object.entries({
   timeout: '超时', enabled: '启用状态', case_id: '数据案例', mode: '运行模式', goal: '治理目标',
   params: '运行参数', model_id: '运行模型', 'x-admin-token': '管理员令牌',
 }))
-function problem(status: number, body: unknown) {
+function problem(status: number, body: unknown, fileError?: string) {
+  if (fileError && object(body)) {
+    const detail = body.message ?? body.detail
+    if (typeof detail === 'string' && detail.trim() && detail.length <= 240 &&
+      !/authorization|password|api.?key|token|secret|bearer|sk-|traceback|[<>]/i.test(detail)) return detail.trim()
+  }
+  if (fileError) return fileError
   if (status === 422 && object(body) && Array.isArray(body.detail)) {
     const invalid = new Set<string>()
     for (const issue of body.detail) {
@@ -75,12 +85,14 @@ interface RequestOptions {
   adminToken?: string
   timeout?: number
   report?: 'json' | 'md'
+  dataset?: boolean
 }
 
 export async function request(path: string, options: RequestOptions): Promise<unknown> {
   if (!apiBase) throw new ApiError('后端地址无效，请检查 VITE_API_BASE_URL。')
   const headers = new Headers({ Accept: options.report === 'md' ? 'text/markdown, text/plain, application/octet-stream' : 'application/json' })
-  if (options.body) headers.set('Content-Type', 'application/json')
+  const form = options.body instanceof FormData ? options.body : undefined
+  if (options.body && !form) headers.set('Content-Type', 'application/json')
   if (options.adminToken !== undefined) {
     if (!path.startsWith('/api/model-configs') || !/^[\x21-\x7E]+$/.test(options.adminToken)) {
       throw new ApiError('管理员令牌格式无效，请核对后再试。')
@@ -89,16 +101,22 @@ export async function request(path: string, options: RequestOptions): Promise<un
   }
   const deadline = AbortSignal.timeout(options.timeout ?? 12000)
   try {
-    const response = await fetch(apiBase + path, {
+    const response = await fetch(apiUrl(path), {
       method: options.method ?? 'GET', headers,
-      body: options.body ? JSON.stringify(options.body) : undefined,
+      body: form ?? (options.body ? JSON.stringify(options.body) : undefined),
       credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', redirect: 'error',
       signal: AbortSignal.any([options.signal, deadline]),
     })
     if (!response.ok) {
       let detail: unknown
-      if (response.status === 422) detail = await response.json().catch(() => null)
-      throw new ApiError(problem(response.status, detail) + '（HTTP ' + response.status + '）', response.status)
+      if (response.status === 422 || options.dataset) detail = await response.json().catch(() => null)
+      const fileErrors: Record<number, string> = {
+        404: '文件编号不存在或已过期，请重新选择文件。', 413: '文件或表格超过大小限制。', 415: '不支持这种文件格式。',
+        422: '请检查表头、文件内容与工作表序号。', 503: '文件读取或存储服务暂时不可用。',
+      }
+      const message = options.dataset ? problem(response.status, detail, fileErrors[response.status])
+        : problem(response.status, detail)
+      throw new ApiError(message + '（HTTP ' + response.status + '）', response.status)
     }
     if (options.method === 'DELETE') {
       if (response.status !== 204) throw new ApiError('删除结果未确认，请重新读取配置。')

@@ -1,4 +1,5 @@
 import { object, type JsonObject } from '../api/http'
+import { taskLayers } from './taskResults'
 import type { TaskState } from '../api/tasks'
 
 const groups: Record<string, Record<string, string>> = {
@@ -14,9 +15,11 @@ const groups: Record<string, Record<string, string>> = {
   '/experiments': {
     experiments: '实验结果', experiment: '实验结果', algorithms: '算法', completion: '缺失补全',
     anomaly: '异常检测', anomalies: '异常记录', imputation: '补全结果', changes: '治理变化',
+    prediction: '补全预测矩阵', threshold: '检测阈值',
   },
   '/evaluation': {
     evaluation: '实验评测', metrics: '评测指标', baseline: '基线', comparison: '对比结果', scores: '评分',
+    benchmark_summary: '独立基准数据',
   },
   '/reports': { report: '报告摘要', report_summary: '报告摘要' },
 }
@@ -25,12 +28,19 @@ export function taskSections(body: JsonObject | undefined, path: string, state: 
   const labels = groups[path]
   const blocks: { title: string, key: string, value: unknown }[] = []
   if (!body || !labels) return blocks
-  const data = [body, body.result, body.data, body.output].filter(object)
+  if (state !== 'complete' && path !== '/diagnosis') return blocks
+  const layers = taskLayers(body)
+  const data = path === '/diagnosis'
+    ? layers.flatMap(layer => object(layer.diagnosis) ? [layer, layer.diagnosis] : [layer])
+    : layers
   for (const [key, title] of Object.entries(labels)) {
     const source = data.find(item => Object.hasOwn(item, key) && item[key] != null)
     if (!source) continue
     const value = source[key]
-    if (state !== 'complete' && (typeof value !== 'string' || path !== '/diagnosis')) continue
+    if (key === 'report' && object(value) && (value.mode === 'real_completion' ||
+      value.mode === 'controlled_completion' || Array.isArray(value.predictions))) continue
+    if (path === '/evaluation' && object(value) && !Object.keys(value).length) continue
+    if (path === '/evaluation' && Array.isArray(value) && value.every(item => object(item) && !Object.keys(item).length)) continue
     blocks.push({ title, key, value })
   }
   return blocks

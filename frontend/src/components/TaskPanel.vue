@@ -4,6 +4,7 @@ import { Activity, ArrowRight, CirclePause, Copy, RefreshCw, Search } from '@luc
 import { states } from '../api/tasks'
 import { useTasks } from '../stores/tasks'
 import { useConnection } from '../stores/connection'
+import StreamFeed from './StreamFeed.vue'
 
 const tasks = useTasks()
 const connection = useConnection()
@@ -47,35 +48,44 @@ defineExpose({ focus: () => panel.value?.focus() })
           <span v-if="copyHint" class="muted">{{ copyHint }}</span>
         </div>
         <div v-if="tasks.progress" class="line status-line muted">
-          <span v-if="tasks.progress.status">状态 {{ tasks.progress.status }}</span>
+          <span v-if="tasks.progress.status && tasks.state !== 'failed' && tasks.state !== 'review'">状态 {{ tasks.progress.status }}</span>
           <span v-if="tasks.progress.stage">阶段 {{ tasks.progress.stage }}</span>
           <span v-if="tasks.progress.source">来源 {{ tasks.progress.source }}</span>
         </div>
         <p v-if="tasks.progress?.message" class="muted status-line">{{ tasks.progress.message }}</p>
         <p v-if="tasks.paused" class="message">已暂停查询。后端任务不会因此取消，可按原编号继续。</p>
-        <p v-else-if="tasks.state === 'review'" class="message warn">结果待复核，报告可能仅包含诊断说明。</p>
+        <div v-else-if="tasks.state === 'review'" class="message warn">
+          <p v-if="tasks.result?.message && tasks.result.message !== tasks.progress?.message">{{ tasks.result.message }}</p>
+          <p v-if="String(tasks.result?.message ?? tasks.progress?.message).includes('APIConnectionError')">
+            模型连接失败，诊断未完成。请联系后端同学检查模型服务连接。重新查询只会读取原任务。
+          </p>
+          <p v-else>请到智能诊断核对问题和证据。报告仅供复核。</p>
+        </div>
         <p v-else-if="tasks.state === 'failed'" class="message bad">后端任务未成功，请核对任务信息和配置后再决定是否重新提交。</p>
-        <div v-if="tasks.result || tasks.canReport" class="line spaced">
+        <div v-if="tasks.progress || tasks.polling || tasks.result" class="line spaced">
           <RouterLink v-if="tasks.result" class="link" to="/diagnosis">查看任务结果 <ArrowRight :size="15" /></RouterLink>
-          <RouterLink v-if="tasks.canReport" class="link" to="/reports">查看报告 <ArrowRight :size="15" /></RouterLink>
+          <RouterLink class="link" to="/diagnosis?tab=execution">查看执行过程 <Activity :size="15" /></RouterLink>
+          <RouterLink v-if="tasks.canReport && !tasks.cards.length" class="link" to="/reports">查看报告 <ArrowRight :size="15" /></RouterLink>
         </div>
       </template>
     </div>
     <div v-if="tasks.error || tasks.uncertain" role="alert" class="message bad">
       {{ tasks.error }}
+      <button v-if="tasks.otherCase" :disabled="tasks.busy" @click="tasks.openOriginal()">切换到原案例并重新查询</button>
       <template v-if="tasks.uncertain">
         提交是否成功尚未确认，请先核对后端记录，避免重复提交。
         <button @click="tasks.uncertain = false; tasks.error = ''">已核对，允许再次提交</button>
       </template>
     </div>
+    <StreamFeed v-if="tasks.current" :key="tasks.current.id" />
     <details class="spaced">
       <summary>按任务编号查询</summary>
       <form class="lookup" @submit.prevent="tasks.recover(entry)">
-        <input v-model="entry" class="control" aria-label="任务编号" placeholder="输入你有权查看的任务编号" :disabled="tasks.busy" required>
-        <button class="secondary" :disabled="tasks.busy || !entry.trim()"><Search :size="16" />查询</button>
+        <input v-model="entry" class="control" aria-label="任务编号" placeholder="输入你有权查看的任务编号" :disabled="connection.sending" required>
+        <button class="secondary" :disabled="connection.sending || !entry.trim()"><Search :size="16" />查询</button>
       </form>
-      <p class="muted">刷新后需重新输入编号。下方仅保留本页提交的最近 10 个任务。</p>
-      <button v-for="job in tasks.history" :key="job.id" class="entry" :disabled="tasks.busy" @click="tasks.recover(job.id)">
+      <p class="muted">下方只显示最近 10 次提交中属于当前来源的任务。切换任务只停止当前页面的订阅。</p>
+      <button v-for="job in tasks.history" :key="job.id" class="entry" :disabled="connection.sending" @click="tasks.recover(job.id)">
         <b>{{ job.title }}</b><span>{{ job.id }}</span>
       </button>
     </details>

@@ -5,6 +5,8 @@ const value = (loadEnv('development', process.cwd(), 'VITE_API_BASE_URL').VITE_A
 const endpoints = [
   'GET /health', 'GET /api/models', 'GET /api/cases', 'POST /api/tasks',
   'GET /api/tasks/{task_id}', 'GET /api/tasks/{task_id}/result', 'GET /api/tasks/{task_id}/report',
+  'GET /api/tasks/{task_id}/timeline',
+  'GET /api/tasks/{task_id}/stream', 'POST /api/datasets/upload', 'GET /api/datasets/{dataset_id}/preview',
   'GET /api/model-configs', 'POST /api/model-configs', 'POST /api/model-configs/test',
   'GET /api/model-configs/{config_id}', 'PATCH /api/model-configs/{config_id}',
   'DELETE /api/model-configs/{config_id}', 'POST /api/model-configs/{config_id}/test',
@@ -15,7 +17,7 @@ function baseAddress() {
     if (!/^(?:https?:\/\/|\/(?!\/))/i.test(value) || /[\\?#]/.test(value)) return ''
     const url = new URL(value, origin)
     if (url.username || url.password || /\/(?:docs|openapi\.json)\/?$/.test(url.pathname)) return ''
-    return url.href.replace(/\/+$/, '')
+    return url.href.replace(/\/+$/, '').replace(/\/api$/, '')
   } catch { return '' }
 }
 

@@ -1,12 +1,15 @@
 import { computed, ref, shallowRef } from 'vue'
 import { defineStore } from 'pinia'
-import { getCases, getHealth, getModels, wireMode, type ModelDirectory, type RemoteCase } from '../api/catalog'
+import { getCases, getHealth, getModels, missingRates, rateHint, wireMode, type ModelDirectory, type RemoteCase } from '../api/catalog'
 import { explain } from '../api/http'
 import type { Mode } from '../types/governance'
 import { useConnection } from './connection'
+import { useDataset } from './dataset'
+import type { TaskRequest } from '../api/tasks'
 
 export const useCatalog = defineStore('remote-catalog', () => {
   const connection = useConnection()
+  const dataset = useDataset()
   const cases = shallowRef<RemoteCase[]>([])
   const directory = shallowRef<ModelDirectory>({ models: [], defaultId: '' })
   const health = shallowRef<Awaited<ReturnType<typeof getHealth>>>()
@@ -17,21 +20,28 @@ export const useCatalog = defineStore('remote-catalog', () => {
   const modelId = ref('')
   const goal = ref('')
   const missingRate = ref('')
+  const rate = computed(() => missingRates.find(value => String(value) === missingRate.value))
   const seed = ref('')
   const notice = ref('')
   const current = computed(() => cases.value.find(item => item.id === caseId.value))
   const defaultModel = computed(() => directory.value.models.find(item => item.id === directory.value.defaultId))
   const selected = computed(() => modelId.value ? directory.value.models.find(item => item.id === modelId.value) : defaultModel.value)
-  const ready = computed(() => !loading.value && !!current.value?.modes.includes(mode.value) && selected.value?.configured === true)
+  const ready = computed(() => !loading.value && selected.value?.configured === true &&
+    (dataset.active ? dataset.ready && mode.value === 'diagnose' : !!current.value?.modes.includes(mode.value)))
   let pending: AbortController | undefined
 
   function selectCase(id: string) {
+    const autofill = !goal.value.trim() || goal.value === current.value?.goal
     caseId.value = id
+    if (dataset.active) { mode.value = 'diagnose'; return }
+    if (autofill) goal.value = current.value?.goal ?? ''
     const available = current.value?.modes ?? []
     if (!available.includes(mode.value)) mode.value = available[0] ?? 'diagnose'
   }
 
   function reset() {
+    dataset.reset()
+    dataset.active = false
     mode.value = 'diagnose'
     selectCase(cases.value.find(item => item.modes.length)?.id ?? '')
     modelId.value = ''
@@ -83,17 +93,22 @@ export const useCatalog = defineStore('remote-catalog', () => {
 
   const validation = computed(() => {
     if (!ready.value) return '请选择可用的案例、运行模式和模型。'
-    if (!goal.value.trim() || Array.from(goal.value.trim()).length > 500) return '请填写 1 至 500 个字符的治理目标。'
+    if ((!dataset.active && !goal.value.trim()) || Array.from(goal.value.trim()).length > 500) return '请填写 1 至 500 个字符的治理目标。'
     if (mode.value === 'impute') {
-      const rate = Number(missingRate.value)
-      if (missingRate.value && !(rate >= 0 && rate <= 1)) return '缺失比例应在 0 到 1 之间。'
+      if (missingRate.value !== '' && rate.value === undefined) return rateHint
       if (seed.value && !Number.isSafeInteger(Number(seed.value))) return '随机种子应为整数。'
     }
     return ''
   })
-  function payload() {
+  function payload(): TaskRequest {
+    if (dataset.active) {
+      const sheet = dataset.data?.sheet
+      return { dataset_id: dataset.data?.id ?? '', ...(sheet != null ? { sheet_index: sheet } : {}),
+        mode: 'diagnose', goal: goal.value.trim() || '检查缺失值、重复记录和数值离群点', params: {},
+        ...(modelId.value ? { model_id: modelId.value } : {}) }
+    }
     const params = {
-      ...(missingRate.value ? { missing_rate: Number(missingRate.value) } : {}),
+      ...(rate.value !== undefined ? { missing_rate: rate.value } : {}),
       ...(seed.value ? { seed: Number(seed.value) } : {}),
     }
     return {

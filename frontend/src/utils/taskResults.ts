@@ -1,0 +1,255 @@
+import { object, type JsonObject } from '../api/http'
+import type { DistributionRow } from '../types/diagnosis'
+
+// Only descend through task envelopes. A row's own id, status or scores do not
+// describe the task, and a verifier inside an envelope cannot be ignored.
+export function taskLayers(data: JsonObject) {
+  const layers = [data]
+  for (const layer of layers) {
+    if (object(layer.report) && (layer.report.mode === 'real_completion' ||
+      layer.report.mode === 'controlled_completion' || Array.isArray(layer.report.predictions))) {
+      layers.push(layer.report)
+    }
+    for (const child of [layer.result, layer.data, layer.output]) {
+      if (object(child)) layers.push(child)
+    }
+  }
+  return layers
+}
+
+function truthFlag(data: JsonObject): boolean | undefined {
+  const flags = [data.has_ground_truth, data.hasGroundTruth, data.ground_truth_available,
+    data.has_labels, data.has_true_labels, data.labels_available]
+  for (const labels of [data.ground_truth, data.true_labels, data.y_true, data.injected_labels]) {
+    if (Array.isArray(labels)) flags.push(labels.some(value => value != null))
+    else if (object(labels)) flags.push(labels.available)
+    else if (typeof labels === 'boolean' || labels === null) flags.push(labels === true)
+  }
+  if (flags.includes(false)) return false
+  if (flags.includes(true)) return true
+}
+
+export function groundTruth(layers: JsonObject[], previous?: boolean): boolean | undefined {
+  const flags = layers.flatMap(layer => [layer, layer.metadata, layer.metrics].filter(object).map(truthFlag))
+  if (previous === false || flags.includes(false)) return false
+  if (previous === true || flags.includes(true)) return true
+}
+
+// Accept key/value metrics and tabular metrics such as { metric: 'F1', value: 0.9 }.
+// A detector's predicted labels and scores alone are not evaluation ground truth.
+const detectionMetric = /^(?:micro|macro|weighted|binary|avg|mean|anomaly|detection)?(?:f1(?:score|分数)?|precision|recall|accuracy|auc|rocauc|prauc|averageprecision|精确率|精准率|查准率|召回率|查全率|准确率)(?:micro|macro|weighted|score)?$/i
+function isMetric(name: unknown) {
+  return typeof name === 'string' && detectionMetric.test(name.replace(/[\s_-]/g, ''))
+}
+
+// Plain text and Markdown are opaque server artifacts. Reject explicit
+// unsupported scores instead of rewriting the signed-off report.
+export function hasDetectionScore(text: string) {
+  const plain = text.replace(/[*_~]/g, '')
+  if (/(?:\b(?:f1(?:[- ]?score)?|precision|recall|accuracy|roc[- ]?auc|pr[- ]?auc)\b|精确率|查准率|召回率|查全率|准确率)\s*(?:[：:=|]|为)?\s*\d/i.test(plain)) return true
+  const lines = plain.split(/\r?\n/)
+  return lines.some((line, i) => {
+    if (!line.includes('|') || !/^\s*\|?[\s:|-]+$/.test(lines[i + 1] ?? '')) return false
+    const cells = line.split('|')
+    for (let j = i + 2; j < lines.length && lines[j].includes('|'); j++) {
+      const row = lines[j].split('|')
+      if (cells.some((key, index) => isMetric(key) && /^\s*\d/.test(row[index] ?? ''))) return true
+    }
+    return false
+  })
+}
+
+// Only the dedicated execution adapter may read step metadata. Keep raw calls,
+// prompts and arguments out of every generic table and the expandable JSON.
+const privateField = /api[_-]?key|token|password|secret|authorization|trace|raw[_-]?(?:request|response|output)|tool[_-]?(?:call|output)|headers|prompt|^(?:raw|arguments|inputs?|params|parameters|logs?|plan|planning|agent_plan|execution|execution_steps|execution_log|timeline|steps|events)$/i
+const credentialValue = /\b(?:bearer\s+\S+|sk-[\w-]{8,})|(?:api[_-]?key|password|token|secret|authorization)\s*["']?\s*[:=]/i
+
+export function publicText(value: unknown) {
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value)
+  if (typeof value !== 'string' || credentialValue.test(value)) return ''
+  return value.trim()
+}
+
+// A review attachment is returned verbatim. Check the whole JSON document,
+// including nested evidence, before making that original file available.
+const reviewOutput = new Set(['raw', 'processed_data', 'processed_file', 'completed_data', 'completion',
+  'imputation', 'anomaly', 'anomalies', 'output_ref', 'evaluation', 'metrics', 'scores'])
+export function containsReviewOutput(report: JsonObject): boolean {
+  function inspect(value: unknown): boolean {
+    if (Array.isArray(value)) return value.some(inspect)
+    return object(value) && Object.entries(value).some(([key, child]) => {
+      if (child == null) return false
+      // The public report echoes request.params even for a parameterless
+      // diagnosis. Only this exact, empty object is safe to pass through.
+      if (value === report.request && value.mode === 'diagnose' && key === 'params'
+        && object(child) && !Object.keys(child).length) return false
+      return privateField.test(key) || reviewOutput.has(key) || inspect(child)
+    })
+  }
+  return inspect(report)
+}
+
+// Filter the stored copy as well as the tables so the expandable field view
+// cannot expose a value that has been withheld from evaluation.
+export function publicResult(data: JsonObject, truth: boolean | undefined) {
+  let hiddenMetrics = false
+  const nativeMissing = taskLayers(data).some(layer => layer.mode === 'real_completion')
+  function filter(value: unknown, inherited: boolean | undefined): unknown {
+    if (Array.isArray(value)) return value.map(item => filter(item, inherited)).filter(item => item !== undefined)
+    if (typeof value === 'string' && credentialValue.test(value)) return undefined
+    if (!inherited && typeof value === 'string' && hasDetectionScore(value)) {
+      hiddenMetrics = true
+      return undefined
+    }
+    if (!object(value)) return value
+    const supported = inherited === false ? false : truthFlag(value) ?? inherited
+    if (!supported && (isMetric(value.metric) || isMetric(value.metric_name)
+      || ('value' in value && isMetric(value.name)))) {
+      hiddenMetrics = true
+      return undefined
+    }
+    const entries: [string, unknown][] = []
+    for (const [key, item] of Object.entries(value)) {
+      // Legacy algorithm metric arrays remain available. Agent batches are read separately.
+      if (key === 'benchmark_summary' && object(item) && ('cases' in item || 'batches' in item)) continue
+      if (nativeMissing && /^(?:mae|rmse)$/i.test(key)) continue
+      if (['completed_values', 'imputed_mask', 'evaluation_mask', 'ground_truth', 'true_labels', 'y_true'].includes(key)) continue
+      if (privateField.test(key) || /^(?:reference[_-]?(?:answer|solution|output)|gold[_-]?answer|evaluator)$/i.test(key)
+        || ['request', 'rounds', 'executions', 'planner_source', 'model_id'].includes(key)) continue
+      if (!supported && isMetric(key)) {
+        hiddenMetrics = true
+        continue
+      }
+      const filtered = filter(item, supported)
+      if (filtered !== undefined) entries.push([key, filtered])
+    }
+    return Object.fromEntries(entries)
+  }
+  const body = filter(data, truth)
+  return { body: object(body) ? body : {}, hiddenMetrics }
+}
+
+// Review is a diagnostic view, never a dump of the unverified tool response.
+const diagnosticFields: Record<string, string> = {
+  issue: '问题类型', recommended_action: '治理建议', q1: '第一四分位数', q3: '第三四分位数',
+  iqr: '四分位距', lower: '下界', upper: '上界', outlier_count: '离群数量', duplicate_groups: '重复组数',
+  issue_id: '问题编号', issue_type: '问题类型', type: '类型', kind: '类型', title: '标题', description: '描述',
+  id: '编号', category: '类别', level: '等级', source_row_ids: '原行标识', locations: '位置',
+  basis: '判定依据', threshold: '阈值', lower_bound: '下界', upper_bound: '上界', summary: '摘要',
+  valid_count: '有效数', mean: '均值', median: '中位数', min: '最小值', max: '最大值', std: '标准差',
+  suggestions: '建议', recommendations: '建议', row_count: '记录数', invalid_count: '格式错误数',
+  reason: '原因', message: '说明', severity: '严重程度', confidence: '置信度',
+  file: '文件', filename: '文件名', file_name: '文件名', source_file: '源文件', table: '表名',
+  column: '列名', columns: '列名', field: '字段', fields: '字段', column_name: '列名',
+  row: '行号', row_id: '原行标识', row_ids: '原行标识', row_index: '行索引', row_number: '行号',
+  line: '行号', line_number: '行号', sample_id: '样本编号', source_row_id: '原行标识',
+  location: '位置', evidence: '证据', statistics: '统计依据', stats: '统计依据', statistic: '统计量',
+  source_lines: '源文件行号',
+  count: '数量', total: '总数', ratio: '占比', missing_count: '缺失数', missing_rate: '缺失率',
+  duplicate_count: '重复数', duplicate_rate: '重复率', affected_count: '影响范围',
+  expected_type: '预期类型', actual_type: '实际类型', rule: '规则', suggestion: '建议',
+  recommendation: '建议', requires_human_review: '需人工复核',
+}
+export function diagnosticLabel(key: string) {
+  return Object.hasOwn(diagnosticFields, key) ? diagnosticFields[key] : key
+}
+export function diagnosticValue(value: unknown): unknown {
+  if (typeof value === 'string' && (credentialValue.test(value) || hasDetectionScore(value))) return undefined
+  if (Array.isArray(value)) return value.map(diagnosticValue).filter(item => item != null)
+  if (!object(value)) return value
+  const entries = Object.entries(value).filter(([key]) => Object.hasOwn(diagnosticFields, key))
+    .map(([key, item]) => [key, diagnosticValue(item)] as const).filter(([, item]) => item != null)
+  return entries.length ? Object.fromEntries(entries) : undefined
+}
+
+export function distributionFields(value: unknown) {
+  return Array.isArray(value) ? value.map(publicText) : []
+}
+
+// Only use combinations returned by the backend. A sample line is a source
+// file position, not a row_id, and a missing count is not a zero.
+export function distributionRows(value: unknown): DistributionRow[] {
+  if (!Array.isArray(value)) return []
+  return value.filter(object).flatMap(row => {
+    if (!Array.isArray(row.values) || !row.values.length) return []
+    const values = row.values.map((v: unknown) => {
+      if (v === '') return '空字符串'
+      if (v === null) return '空值'
+      const text = typeof v === 'boolean' ? String(v) : publicText(v)
+      return text && !hasDetectionScore(text) ? text : '—'
+    })
+    const count = typeof row.count === 'number' && Number.isSafeInteger(row.count) && row.count >= 0
+      ? row.count : undefined
+    const lines = Array.isArray(row.sample_lines) ? row.sample_lines.filter(n => Number.isSafeInteger(n) && n > 0) : []
+    return [{ values, count, lines }]
+  })
+}
+
+function diagnosticEntry(item: unknown, includeCells: boolean) {
+  const entry = diagnosticValue(item)
+  if (object(item) && object(entry) && item.row_id != null && publicText(item.anomaly_type)) {
+    entry.issue_type = 'numeric_outlier'
+    entry.title = publicText(item.anomaly_type)
+    entry.severity = item.priority === 'high' ? 'high' : '待核查'
+    if (includeCells) {
+      entry.basis = [['异常分数', item.score], ['实际值', item.actual_value], ['预期值', item.expected_value],
+        ['差值', item.difference], ['公式', item.formula]].flatMap(([name, v]) =>
+        publicText(v) && !hasDetectionScore(publicText(v)) ? [name + ' ' + publicText(v)] : [])
+    }
+  }
+  if (!object(item) || !object(entry) || !Array.isArray(item.cells)) return entry
+  const rows = distributionRows(item.cells)
+  if (!rows.length) return entry
+  // Joint-distribution responses repeat serialized cells and full CSV lines
+  // inside these two strings. Keep compact descriptions and structured data.
+  for (const key of ['description', 'evidence']) {
+    const text = entry[key]
+    if (typeof text === 'string' && (text.length > 300 || /[\r\n]|sample_lines/.test(text))) delete entry[key]
+  }
+  entry.basis ??= '联合分布 · 已返回 ' + rows.length + ' 个组合'
+  if (includeCells) entry.distribution = rows
+  return entry
+}
+
+// Results may repeat the whole issues array at the top and under result.
+// Keep multiplicity inside one source, including two identical-looking issues.
+export function diagnosticEntries(sources: JsonObject[], key: string, includeCells = false) {
+  const seen = new Set<string>()
+  return sources.flatMap(source => {
+    const value = source[key]
+    const rows = (Array.isArray(value) ? value : [value])
+      .map(item => diagnosticEntry(item, includeCells)).filter(item => item != null)
+    if (!rows.length) return []
+    const signature = JSON.stringify(rows)
+    if (seen.has(signature)) return []
+    seen.add(signature)
+    return rows
+  })
+}
+
+export function diagnosticResult(layers: JsonObject[], review: boolean) {
+  const body: JsonObject = {}
+  const sources = review ? layers.flatMap(layer => [layer, layer.diagnosis, layer.verification].filter(object)) : layers
+  for (const layer of sources) {
+    for (const key of ['reason', 'error', 'message', 'description', 'note', 'summary', 'diagnosis']) {
+      if (typeof layer[key] === 'string' && (review || key === 'reason' || key === 'error')) {
+        const text = diagnosticValue(layer[key])
+        if (text) body[key] ??= text
+      }
+    }
+    if (!review) continue
+    for (const key of ['source_file', 'file', 'filename', 'file_name']) {
+      if (publicText(layer[key])) body[key] ??= publicText(layer[key])
+    }
+    for (const key of ['recommendations', 'suggestions', 'warnings']) {
+      const value = diagnosticValue(layer[key])
+      if (value == null) continue
+      body[key] ??= value
+    }
+  }
+  if (review) for (const key of ['issues', 'findings', 'evidence']) {
+    const items = diagnosticEntries(sources, key)
+    if (items.length) body[key] = items
+  }
+  return body
+}

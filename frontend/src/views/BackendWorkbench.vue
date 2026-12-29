@@ -7,22 +7,38 @@ import {
 import PageHeading from '../components/PageHeading.vue'
 import ModeSelector from '../components/ModeSelector.vue'
 import TaskPanel from '../components/TaskPanel.vue'
+import DatasetUpload from '../components/DatasetUpload.vue'
+import { useDataset } from '../stores/dataset'
 import { modes } from '../stores/workbench'
 import { useConnection } from '../stores/connection'
 import { useCatalog } from '../stores/catalog'
 import { useTasks } from '../stores/tasks'
 import { apiBase } from '../api/http'
+import { missingRates } from '../api/catalog'
 
 const connection = useConnection()
 const catalog = useCatalog()
 const tasks = useTasks()
+const dataset = useDataset()
+const sourceTitle = computed(() => dataset.active ? dataset.data?.filename : catalog.current?.name)
+function chooseSource(upload: boolean) {
+  if (dataset.active === upload || connection.sending) return
+  tasks.clearCurrent()
+  dataset.reset()
+  dataset.active = upload
+  attempted.value = false
+  catalog.mode = 'diagnose'
+  catalog.goal = upload ? '' : catalog.current?.goal ?? ''
+  if (!upload) catalog.selectCase(catalog.caseId)
+}
 const confirmation = ref<HTMLDialogElement>()
 const panel = ref<InstanceType<typeof TaskPanel>>()
 const attempted = ref(false)
 const locked = computed(() => catalog.loading || tasks.busy)
 // Reconcile the selected option after Vue has updated the asynchronous option lists.
+const archived = computed(() => catalog.cases.length > 0 && !!catalog.caseId && !catalog.current)
 const caseChoice = computed({
-  get: () => catalog.current?.id ?? '',
+  get: () => catalog.current?.id ?? (archived.value ? catalog.caseId : ''),
   set: (id: string) => catalog.selectCase(id),
 })
 const modelChoice = computed({
@@ -35,6 +51,7 @@ const sourceName = (value: string) => ({ mock: '模拟', live: '实时', synthet
 
 function reset() {
   attempted.value = false
+  tasks.clearCurrent()
   catalog.reset()
 }
 function review() {
@@ -44,7 +61,7 @@ function review() {
 async function send() {
   confirmation.value?.close()
   if (locked.value || tasks.uncertain || catalog.validation) return
-  const title = [catalog.current?.name, modeTitle.value, catalog.modelId || '后端默认'].join(' · ')
+  const title = [sourceTitle.value, modeTitle.value, catalog.modelId || '后端默认'].join(' · ')
   void tasks.submit(catalog.payload(), title)
   await nextTick()
   panel.value?.focus()
@@ -52,7 +69,7 @@ async function send() {
 </script>
 
 <template>
-  <PageHeading title="数据治理工作台" description="选择后端案例与模型，提交或查询治理任务。" />
+  <PageHeading title="数据治理工作台" description="选择预置案例或上传文件，提交或查询治理任务。" />
   <form class="card" aria-labelledby="backend-title" @submit.prevent="review">
     <div class="line between">
       <h2 id="backend-title"><SlidersHorizontal :size="21" />任务配置</h2>
@@ -82,13 +99,22 @@ async function send() {
       <span class="muted">规划来源 {{ sourceName(catalog.health.planner) }} · {{ catalog.health.planner }}</span>
     </div>
     <p v-if="catalog.notice" class="message warn" role="status">{{ catalog.notice }}</p>
+    <div class="line spaced">
+      <span class="caption">数据来源</span>
+      <div class="sources" role="group" aria-label="数据来源">
+        <button v-for="(label, i) in ['预置案例', '上传文件']" :key="label" type="button" :disabled="connection.sending"
+          :aria-pressed="dataset.active === Boolean(i)" @click="chooseSource(Boolean(i))">{{ label }}</button>
+      </div>
+    </div>
+    <DatasetUpload v-if="dataset.active" :locked="connection.sending" />
     <div class="columns spaced">
-      <div class="field-body">
+      <div v-if="!dataset.active" class="field-body">
         <label class="caption" for="online-case">数据案例</label>
         <div class="pick">
           <Database :size="18" />
-          <select id="online-case" class="control" v-model="caseChoice" :disabled="locked || !catalog.cases.length">
+          <select id="online-case" class="control" v-model="caseChoice" :disabled="catalog.loading || connection.sending || !catalog.cases.length">
             <option value="" disabled>{{ catalog.cases.length ? '选择后端案例' : '等待案例目录' }}</option>
+            <option v-if="archived" :value="catalog.caseId" disabled>历史案例 · {{ catalog.caseId }}</option>
             <option v-for="item in catalog.cases" :key="item.id" :value="item.id" :disabled="!item.modes.length">
               {{ item.name }}
             </option>
@@ -96,6 +122,7 @@ async function send() {
           <ChevronDown :size="17" />
         </div>
         <p v-if="catalog.current" class="muted">{{ catalog.current.id }} · {{ sourceName(catalog.current.source) }}</p>
+        <p v-else-if="archived" class="muted">案例已不在当前目录，仅可查询历史任务。</p>
       </div>
       <div class="field-body">
         <div class="line between">
@@ -119,15 +146,19 @@ async function send() {
         <p v-else-if="catalog.directory.models.some(item => item.configured)" class="muted">当前没有可用的默认配置，请手动选择。</p>
       </div>
     </div>
-    <ModeSelector v-model="catalog.mode" backend :available="catalog.current?.modes" :disabled="locked" />
-    <p v-if="catalog.current?.reason" class="message warn">{{ catalog.current.reason }}</p>
+    <ModeSelector v-if="!dataset.active" v-model="catalog.mode" backend :available="catalog.current?.modes" :disabled="locked" />
+    <p v-else class="message">数据质量诊断 · 仅检查问题并提供复核建议，不会修改原文件。</p>
+    <p v-if="!dataset.active && catalog.current?.reason" class="message warn">{{ catalog.current.reason }}</p>
     <details v-if="catalog.mode === 'impute'" class="spaced">
       <summary>补全参数（选填）</summary>
       <div class="columns spaced">
-        <label class="field-body"><span class="caption">缺失比例</span>
-          <input class="control" type="number" step="any" min="0" max="1" placeholder="例如 0.2，留空采用后端默认值"
-            :value="catalog.missingRate" :disabled="locked" @input="catalog.missingRate = ($event.target as HTMLInputElement).value">
-        </label>
+        <div class="field-body">
+          <label class="caption" for="missing-rate">缺失比例</label>
+          <select id="missing-rate" v-model="catalog.missingRate" class="control" :disabled="locked">
+            <option value="">使用后端默认值</option>
+            <option v-for="rate in missingRates" :key="rate" :value="String(rate)">{{ rate * 100 }}%</option>
+          </select>
+        </div>
         <label class="field-body"><span class="caption">随机种子</span>
           <input class="control" type="number" step="1" placeholder="例如 42，留空采用后端默认值"
             :value="catalog.seed" :disabled="locked" @input="catalog.seed = ($event.target as HTMLInputElement).value">
@@ -136,14 +167,15 @@ async function send() {
     </details>
     <div class="field-body spaced">
       <div class="line between">
-        <label for="online-goal" class="caption">治理目标 <span class="required">必填</span></label>
-        <button type="button" class="link" :disabled="locked" @click="catalog.goal = selection.example">
+        <label for="online-goal" class="caption">治理目标 <span v-if="!dataset.active" class="required">必填</span></label>
+        <button type="button" class="link" :disabled="locked" @click="catalog.goal = !dataset.active && catalog.current?.goal || selection.example">
           <WandSparkles :size="15" />填入示例
         </button>
       </div>
       <div class="goal">
         <textarea id="online-goal" v-model="catalog.goal" class="control" rows="2" maxlength="500"
-          aria-required="true" aria-label="治理目标" :disabled="locked" placeholder="描述希望解决的问题，避免填写密钥和敏感资料…"></textarea>
+          :aria-required="!dataset.active" aria-label="治理目标" :disabled="locked"
+          :placeholder="dataset.active ? '检查缺失值、重复记录和数值离群点' : '描述希望解决的问题，避免填写密钥和敏感资料…'"></textarea>
         <span>{{ catalog.goal.length }} / 500</span>
       </div>
     </div>
@@ -155,16 +187,17 @@ async function send() {
       </button>
     </div>
   </form>
-  <TaskPanel ref="panel" />
+  <TaskPanel :key="dataset.active ? 'upload:' + dataset.data?.id + ':' + dataset.index : catalog.caseId" ref="panel" />
   <dialog ref="confirmation" aria-labelledby="submit-title">
     <div class="line between">
       <h2 id="submit-title">核对治理任务</h2>
       <button class="icon-button" aria-label="关闭" @click="confirmation?.close()"><X :size="20" /></button>
     </div>
-    <p class="spaced"><b>{{ catalog.current?.name }}</b> · {{ modeTitle }}</p>
+    <p class="spaced"><b>{{ sourceTitle }}</b> · {{ modeTitle }}</p>
+    <p v-if="dataset.active && dataset.data?.sheet != null" class="muted">工作表 {{ dataset.data.sheets[dataset.data.sheet] }}</p>
     <p class="muted">{{ catalog.modelId || '跟随后端默认' }} · {{ catalog.selected?.model }}</p>
-    <p v-if="catalog.payload().params" class="muted">补全参数 {{ JSON.stringify(catalog.payload().params) }}</p>
-    <p class="note">{{ catalog.goal.trim() }}</p>
+    <p v-if="!dataset.active && catalog.payload().params" class="muted">补全参数 {{ JSON.stringify(catalog.payload().params) }}</p>
+    <p class="note">{{ catalog.payload().goal }}</p>
     <p class="muted">服务地址 {{ apiBase }}</p>
     <p class="message warn">确认后将创建后端任务，可能调用模型并产生费用。当前接口不支持取消已提交的任务。</p>
     <div class="line end spaced">
@@ -175,6 +208,9 @@ async function send() {
 </template>
 
 <style scoped>
+.sources { display: flex; border-radius: 9px; padding: 3px; background: #f0f4fb; }
+.sources button { padding: 7px 16px; border-radius: 7px; color: #566887; font-size: 14px; }
+.sources button[aria-pressed=true] { background: #fff; color: var(--blue); box-shadow: 0 1px 5px #1934611c; font-weight: 600; }
 .controls .text-action { font-size: 13px; }
 .service { margin-top: 16px; border-bottom: 1px solid #edf1f7; padding-bottom: 15px; }
 .connect-error { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start;
