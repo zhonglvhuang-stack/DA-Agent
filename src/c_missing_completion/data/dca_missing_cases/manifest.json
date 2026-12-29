@@ -1,0 +1,52 @@
+{
+  "name": "DCA-Bench missing-value case subset",
+  "selection_rule": "DCA-Bench tasks tagged data-problem/missing-value with locally available CSVs containing numeric cell-level missingness or markers",
+  "cases": [
+    {
+      "case_id": "d566c52d-fcff-4c77-b7ca-87fb5e41bfed",
+      "title": "Incorrect data format, maybe corrupted data",
+      "platform": "OpenML",
+      "file": "ozone_level.csv",
+      "source": "benchmark/platforms/OpenML/files/d566c52d-fcff-4c77-b7ca-87fb5e41bfed/ozone_level.csv",
+      "missing_kind": "Numeric cells use ? as a missing-value marker",
+      "role": "representative runnable case",
+      "packaged_file": "d566c52d-fcff-4c77-b7ca-87fb5e41bfed\\ozone_level.csv",
+      "size_bytes": 803118,
+      "sha256": "5f69e3124401c8edb920af8e3854ff7e398e8c9b454ee61546f843cb2a0690d6"
+    },
+    {
+      "case_id": "21ca944c-cf82-4764-bb2c-4c8db0cee950",
+      "title": "Missing values on 'einstein' dataset",
+      "platform": "Kaggle",
+      "file": "diagnosis-of-covid-19-and-its-clinical-spectrum.csv",
+      "source": "benchmark/platforms/Kaggle/files/21ca944c-cf82-4764-bb2c-4c8db0cee950/diagnosis-of-covid-19-and-its-clinical-spectrum.csv",
+      "missing_kind": "High native missingness in clinical fields",
+      "role": "included as a missing-value case; too sparse for representative completion",
+      "packaged_file": "21ca944c-cf82-4764-bb2c-4c8db0cee950\\diagnosis-of-covid-19-and-its-clinical-spectrum.csv",
+      "size_bytes": 1336975,
+      "sha256": "58e5fc16a4522406344cb1c8132748b9267c438a6064d6abd7ada6d244380cbf"
+    },
+    {
+      "case_id": "741cf143-3c86-44e9-91e2-bfe502ab6356",
+      "title": "Noisy dataset",
+      "platform": "Kaggle",
+      "file": "student_performance_prediction.csv",
+      "source": "benchmark/platforms/Kaggle/files/741cf143-3c86-44e9-91e2-bfe502ab6356/student_performance_prediction.csv",
+      "missing_kind": "Numeric fields contain blank cells alongside other reported value-quality issues",
+      "role": "included as a missing-value case",
+      "packaged_file": "741cf143-3c86-44e9-91e2-bfe502ab6356\\student_performance_prediction.csv",
+      "size_bytes": 1498278,
+      "sha256": "de7b9f9b1595693815e4fb69b83850221d3314ca91ff0eb45f0d51d2f4c19a85"
+    }
+  ],
+  "excluded_examples": [
+    {
+      "case_id": "b8a33a9a-1d33-47c3-9e23-0d0b4d2493f4",
+      "reason": "downloaded CSV has no parsed blank/NA cells; issue describes columns becoming unavailable after a date"
+    },
+    {
+      "case_id": "7ae9545d-8713-4029-9958-351214e80cfd",
+      "reason": "single malformed row/column example; insufficient numeric matrix for completion"
+    }
+  ]
+}
