@@ -1,0 +1,31 @@
+Potential issues found in `psyco.csv` under **“issues with unclear data representation and terminology”**:
+
+```json
+[
+  {
+    "issue": "Duplicate and blank column headers in psyco.csv",
+    "evidence": "age, gender, occupation, line_of_work, time_bp, time_dp, travel_time, easeof_online, home_env, prod_inc, sleep_bal, new_skill, fam_connect, relaxed, self_time, like_hw, dislike_hw, prefer, certaindays_hw, , time_bp, travel+work",
+    "description": "The header contains two columns named 'time_bp' and one unnamed/blank column between 'certaindays_hw' and the second 'time_bp'. This makes column references ambiguous and prevents clean interpretation of which 'time_bp' field is intended."
+  },
+  {
+    "issue": "Age column contains date-like values instead of age bands",
+    "evidence": "Dec-18, Male, Student in School, , 7, 11, 0.5, 4, 2, -0.5, 0.5, -1, 1, 1, 1, 1111, 1110, Complete Physical Attendance, No, , 7, ",
+    "description": "The 'age' column includes values such as 'Dec-18' alongside expected bands like '19-25', '33-40', and '60+'. 'Dec-18' appears to be a spreadsheet-autoconverted date rather than an age category, creating unclear and inconsistent data representation."
+  },
+  {
+    "issue": "Undefined abbreviations and ambiguous encoded values",
+    "evidence": "prod_inc, sleep_bal, new_skill, fam_connect, like_hw, dislike_hw, prefer, certaindays_hw ... 100, 1, Complete Physical Attendance, Yes, , 7, ",
+    "description": "Many column names are abbreviated without definitions, and fields such as 'like_hw'/'dislike_hw' contain values like '100', '1111', '10', and '1' without delimiters or a codebook. It is unclear whether these are binary flags, multi-select encodings, or numeric scores."
+  },
+  {
+    "issue": "Inconsistent uncontrolled vocabulary in occupation/line_of_work fields",
+    "evidence": "19-25, Male, Working Professional, APSPDCL , 5, 5, 1.5, 2, 2, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1110, 1101, Complete Physical Attendance, Maybe, , 5, ",
+    "description": "'line_of_work' mixes organization names such as 'APSPDCL ' with trailing whitespace, job fields such as 'Engineering' and 'Teaching', and blank values. This inconsistent terminology prevents reliable categorization."
+  },
+  {
+    "issue": "Unclear meaning of 'prefer' and 'certaindays_hw'",
+    "evidence": "prefer, certaindays_hw ... Complete Physical Attendance, Yes, , 7, ",
+    "description": "'prefer' contains attendance-mode values such as 'Complete Physical Attendance' and 'Work/study from home', while 'certaindays_hw' contains 'Yes'/'No'/'Maybe'. The column names do not clearly state what is being preferred or what 'certaindays_hw' means, and the value types are inconsistent."
+  }
+]
+```

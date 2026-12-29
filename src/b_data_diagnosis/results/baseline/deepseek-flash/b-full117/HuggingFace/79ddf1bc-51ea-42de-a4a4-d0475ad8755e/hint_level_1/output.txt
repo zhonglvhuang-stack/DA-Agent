@@ -1,0 +1,5 @@
+{
+  "issue": "Dataset file could not be read; question-type consistency cannot be verified",
+  "evidence": "Error reading E:\\deepseek-harness\\data-governance-agent\\dca-bench\\benchmark\\platforms\\HuggingFace\\files\\79ddf1bc-51ea-42de-a4a4-d0475ad8755e\\train-00000-of-00001.parquet:",
+  "description": "The provided parquet file returned a read error and no schema, rows, or question/type fields were available. Therefore I cannot compare question types across the dataset or confirm an inconsistency. This blocks review under the hint 'inconsistency in question types within a dataset file'."
+}

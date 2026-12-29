@@ -1,0 +1,110 @@
+{
+  "profile_version": "1.0",
+  "case_id": "5c1af0c8-56ef-495b-b137-15c7531270b9",
+  "file": "classes.json",
+  "generated_at": "2026-12-29T22:27:24+08:00",
+  "row_count": 6,
+  "column_count": 3,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "title",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 6,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        "Water",
+        "Land (unpaved area)",
+        "Road"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 19,
+      "top_values": [
+        {
+          "value": "Water",
+          "count": 1
+        },
+        {
+          "value": "Land (unpaved area)",
+          "count": 1
+        },
+        {
+          "value": "Road",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "shape",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 6,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "polygon",
+        "polygon",
+        "polygon"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 7,
+      "top_values": [
+        {
+          "value": "polygon",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "color",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 6,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        "#50E3C2",
+        "#F5A623",
+        "#DE597F"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 7,
+      "top_values": [
+        {
+          "value": "#50E3C2",
+          "count": 1
+        },
+        {
+          "value": "#F5A623",
+          "count": 1
+        },
+        {
+          "value": "#DE597F",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 548,
+  "sha256": "b8413b32e0c86d48ec8e340935cde24a516d7190cc98c310f1b2fe4230ce7ecc",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Wrong color code",
+  "profile_scope": "full",
+  "source_row_count": 6,
+  "generated_by": "scripts/profile_all_cases.py"
+}

@@ -1,0 +1,5 @@
+{
+  "issue": "Missing/uninformative license information in datacard.md",
+  "evidence": "Front matter: `license:\n- unknown`\n\nAdditional Information section: `### Licensing Information\n\n[More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)`",
+  "description": "The dataset card does not provide usable license information. The metadata declares the license only as `unknown`, and the `Licensing Information` section contains only a placeholder link to contribution instructions. This fails to identify the actual license or terms of use for the dataset, leaving users unable to determine permitted usage, attribution, or redistribution requirements."
+}

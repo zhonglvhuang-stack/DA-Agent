@@ -1,0 +1,15 @@
+{
+  "issue": "Unclosed parenthesis in Settlement_name (character rendering/truncation)",
+  "evidence": "אבו ג'ווייעד (שבט, 967, 1, 425, 66, 5, 61, 4, 0, 49, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 4, 1, 0, 0, 0, 0, 0, 0",
+  "description": "The Settlement_name field contains an opening parenthesis before 'שבט' but no matching closing parenthesis. This indicates a character rendering/truncation issue in the CSV text. The label should be consistently closed, e.g. 'אבו ג'ווייעד (שבט)', similar to other tribal labels such as 'אבו עבדון (שבט), 958'."
+}
+{
+  "issue": "Unclosed parenthesis in Settlement_name (character rendering/truncation)",
+  "evidence": "אבו קרינאת (יישוב, 1342, 1, 154, 65, 1, 64, 4, 0, 50, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 4, 0, 0, 0, 1, 0, 2",
+  "description": "The Settlement_name field has an opening parenthesis before 'יישוב' without a closing parenthesis. This is a malformed/truncated character rendering in the CSV; the expected name should be 'אבו קרינאת (יישוב)'."
+}
+{
+  "issue": "Truncated Settlement_name and double-space character rendering issue",
+  "evidence": "אשדות יעקב  (איחו, 199, 1, 607, 449, 1, 448, 261, 0, 1, 0, 0, 0, 20, 0, 0, 0, 23, 6, 44, 29, 0, 0, 0, 0, 58, 0, 0, 5, 0, 0, 1\nאשדות יעקב  (מאוח, 188, 1, 424, 296, 0, 296, 175, 1, 0, 0, 0, 0, 9, 0, 0, 0, 19, 9, 30, 14, 0, 0, 0, 0, 34, 0, 0, 1, 3, 0, 1",
+  "description": "These Settlement_name values contain a double space before the parenthesis, unclosed parentheses, and truncated words 'איחו' and 'מאוח'. This is a character rendering/truncation issue; the full names should appear as 'אשדות יעקב (איחוד)' and 'אשדות יעקב (מאוחד)'."
+}

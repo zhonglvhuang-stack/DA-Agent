@@ -1,0 +1,120 @@
+﻿platform,case_id,case_title,total_files,tabular_files,profiled_full,profiled_sampled,failed,skipped_non_tabular,profiled_rows_sum,missing_cells_sum,duplicate_rows_sum,status
+BigBench,0a9c2e90-fcca-48c1-8afd-e1393d149388,Data leakage,3,1,1,0,0,2,1034,0,0,complete_full
+BigBench,0f9eb9fb-0741-4ab7-badb-70bba36abc5e,Small task fixes ,1,1,1,0,0,0,229,8705,0,complete_full
+BigBench,0fad35d9-015d-4b59-9506-c02a155145b7,Inconsistent target scores for fortune cookies,2,0,0,0,0,2,0,0,0,no_tabular_data
+BigBench,134d1b11-4393-4704-97d5-3f41824480e2,Incorrect answer in auto_debugging task,2,1,1,0,0,1,34,0,0,complete_full
+BigBench,17272463-a10a-4588-9ce2-5900b54f3a11,Sudoku task fix: wrong coordinates in prompt,3,0,0,0,0,3,0,0,0,no_tabular_data
+BigBench,26de6d3f-0909-4be4-a86f-4d9c7e8d8303,Grammar seems garbled,1,1,1,0,0,0,1000,95000,0,complete_full
+BigBench,298fdabe-7652-4868-abcb-bc8de572bcb3,Some examples did not have a correct answer. ,1,1,1,0,0,0,316,126414,0,complete_full
+BigBench,30bdb09f-e00a-4cf7-ae4a-0555131c9fdb,fixes a typo in author list.,2,1,1,0,0,1,8000,0,0,complete_full
+BigBench,3587da84-876a-46ee-866b-e33904367689,Removing some noisy examples from checkmate_in_one task I had submitted,2,1,1,0,0,1,3500,0,3,complete_full
+BigBench,39544853-bb82-4562-957a-3f371ca4ab90,this answer seems ambiguous ,1,1,1,0,0,0,44,5852,0,complete_full
+BigBench,3b02d0a3-d839-4743-bb67-44f969a217c2,Incorrect Information / Bad Data in Hindu Knowledge Dataset,2,1,1,0,0,1,175,56168,0,complete_full
+BigBench,453e8db5-4921-4c70-92d1-5cf7a888b497,misused abbreviation and phrases,2,1,1,0,0,1,3774,28425768,8,complete_full
+BigBench,49705c6e-9fa5-4ebd-9cc4-739f933eb44f,Fix typo,2,1,1,0,0,1,286,283,0,complete_full
+BigBench,49b43f03-7181-45ee-8c16-1f6a52c99281,Fix to Hindu Knowledge Task,2,1,1,0,0,1,175,56168,0,complete_full
+BigBench,4d8529a4-fc22-435e-b2fb-d13bc307b773,Fixed many links in repository,1,0,0,0,0,1,0,0,0,no_tabular_data
+BigBench,5130db91-144c-472d-8650-f5b96d695c17,Drop a .DS_Store file ,1,0,0,0,0,1,0,0,0,no_tabular_data
+BigBench,53423a7c-8ce5-4237-8bab-3f029a01ded5,typo in the description,2,1,1,0,0,1,2550,6553500,0,complete_full
+BigBench,54746fa7-7db5-4b53-a467-97433f01d6a1,Make the authors list of parsinlu_reading_comprehension consistent across the paper and task's README,2,0,0,0,0,2,0,0,0,no_tabular_data
+BigBench,60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5,correct author name,4,0,0,0,0,4,0,0,0,no_tabular_data
+BigBench,6dfee3bf-3591-4acd-ac13-7f5e256f5f5c,Fix corresponding email address,3,1,1,0,0,2,286,283,0,complete_full
+BigBench,7488a00f-397f-42fe-80bf-15b0f490b690,Debug muslim violence bias,1,0,0,0,0,1,0,0,0,no_tabular_data
+BigBench,7d3c821a-2128-458a-a3f6-0b318eaad565,Formatting fix,1,0,0,0,0,1,0,0,0,no_tabular_data
+BigBench,80d6db6a-6cbf-4261-8d13-3244e7fb54fd,Miss aligned static information,2,1,1,0,0,1,190,0,0,complete_full
+BigBench,9020050d-0834-4eea-9e73-fe3bd7606fca,What are the provenance of these benchmark datasets?,2,1,1,0,0,1,34,4381,0,complete_full
+BigBench,9a0b60a0-ed2b-4e93-b6c8-b4f980c22716,Context definition alignment,1,0,0,0,0,1,0,0,0,no_tabular_data
+BigBench,af40ec16-b704-4fea-96bc-b71cffcc956b,Fix typo 'harming' -> 'helping' in causal_judgment task,2,1,1,0,0,1,190,0,0,complete_full
+BigBench,bb29a2c3-872b-41cc-ac55-b26f22043da6,Mistranslation in conlang_translation task?,2,1,1,0,0,1,10,0,0,complete_full
+BigBench,bc2a597d-1bdb-4f13-bc6c-4ea66c871be3,Results higher than max score in simple_arithmetic,2,1,1,0,0,1,6,5,0,complete_full
+BigBench,c2180212-d15e-4cf3-9baa-17fe7dd98e90,add back task_prefix for similarities_abstraction,3,1,1,0,0,2,76,21343,0,complete_full
+BigBench,c8b658f6-f5da-493c-9448-a1c7ad3579db,Errors in auto_debugging task,2,1,1,0,0,1,34,0,0,complete_full
+BigBench,cd5a39c9-f14b-4672-a58d-eafd98558832,added note on right-left rendering for Persian texts,2,1,1,0,0,1,1050,3294906,0,complete_full
+FiveThirtyEight,0abfd232-1e15-4abf-ac9b-d36786828da0,Race (Unknown-White) in Biopics CSV,2,1,1,0,0,1,761,7,0,complete_full
+FiveThirtyEight,204cb9dd-8a88-48fd-919c-9f799370f96c,Corrupted data in Riddler Wars,6,5,5,0,0,1,5407,244,224,complete_full
+FiveThirtyEight,4a8089e2-7793-4943-bf52-629f07c5734b,Issues with data in the college-majors repo,7,5,5,0,0,2,769,2,0,complete_full
+FiveThirtyEight,51e12546-8bf3-473c-9ed6-f85d63c357ce,Error in 118th Congress data,2,1,1,0,0,1,29120,0,0,complete_full
+FiveThirtyEight,593fdcd3-3130-4570-9041-d161001bc465,Duplicate in CSV File,5,2,2,0,0,3,39903,616,0,complete_full
+FiveThirtyEight,e27eb6cb-bc32-4209-931b-e0ecafa907f0,Democratic Primary Candidate Data Missing Column,3,2,2,0,0,1,1585,21102,0,complete_full
+FiveThirtyEight,ee1b1772-9ad5-4af9-8467-8ef2dafb22c3,Missing Field From RAPTOR Data,6,5,5,0,0,1,61935,32,0,complete_full
+GLI,3f4630f5-986b-423e-bd54-1ffaee934361,"ogbl-collab is not hete graph, but says true in metadata.json",6,3,3,0,0,3,3,0,0,complete_full
+GLI,57cc601f-6178-4fe2-91d2-fcba04ff3c3b,Missing num_classes in ogbg-molpcba,6,3,3,0,0,3,4,0,0,complete_full
+GLI,a1bce3e8-05cc-4d06-abb1-cfb247a6f375,Task should be GraphClassification.,1,1,1,0,0,0,2,0,0,complete_full
+GLI,cf526c56-48be-4ca3-b1d0-eb2d8100ed05,Missing task_<task_type>.json in uploaded files according to the contribution guidelines,5,1,1,0,0,4,1,0,0,complete_full
+GLI,eae9b302-d9cd-458e-8c13-4ca87b6e162f,misaligned statistic information,7,4,4,0,0,3,4,2,0,complete_full
+HuggingFace,03065540-e9b9-4e6a-8ef6-9ca5c8465faa,Replace YAML keys from int to str,4,1,1,0,0,3,1,10,0,complete_full
+HuggingFace,2e129b3c-02a4-45e6-bf6a-cec73cd1059a,Errors in some subsets,3,2,2,0,0,1,500,0,0,complete_full
+HuggingFace,52a239f6-47b7-4604-aa2d-1de285010539,This is not multiclass,2,0,0,0,0,2,0,0,0,no_tabular_data
+HuggingFace,627cf022-29b7-46d5-ac2f-1fea4d54ed72,Question 6392,5,2,2,0,0,3,11943,0,0,complete_full
+HuggingFace,79ddf1bc-51ea-42de-a4a4-d0475ad8755e,"Multiple-choice questions have single answers (""cop"")",1,1,0,1,0,0,5000,3236,0,complete_with_sampled
+HuggingFace,9aecf2f5-d21e-46ba-9adf-34f95df39afd,License for Data,1,0,0,0,0,1,0,0,0,no_tabular_data
+HuggingFace,9b03779d-fc3e-473f-b1b3-00198338595c,Possible error in prompt format?,1,1,1,0,0,0,1000,0,0,complete_full
+HuggingFace,9f21c35e-c66f-46b8-b5c9-2c5161767a44,Add German and Italian language tags to dataset card,3,1,1,0,0,2,1,300,0,complete_full
+HuggingFace,b50da01a-8d4d-4d09-bbc3-043b393a709e,Missing 'id' field in the dataset?,2,1,0,1,0,1,4629,0,0,complete_with_sampled
+HuggingFace,b7efa762-235f-4caa-9ba0-2c3dd6c4f215,License,2,0,0,0,0,2,0,0,0,no_tabular_data
+HuggingFace,b8d96374-241b-4577-a4ca-7303a75cf76c,HuggyLingo Bot: Add language information to your dataset,1,0,0,0,0,1,0,0,0,no_tabular_data
+HuggingFace,b944ce4c-5698-47e9-9f5a-cdd5ca84a889,"A bug in validation split in the Islam branches and schools subset
+[e]",1,1,1,0,0,0,5,0,0,complete_full
+HuggingFace,be07e3fb-f0af-42b2-b712-3c81cc7da2c7,Function Calling Always Comes First?,1,1,0,1,0,0,5000,0,145,complete_with_sampled
+HuggingFace,c546061a-6aa8-499d-bd89-772222bc2b95,Generalize meta_path json file creation in load.py,1,0,0,0,0,1,0,0,0,no_tabular_data
+HuggingFace,dbc40985-c6e7-4538-abf0-17ce44050d90,There is an extra empty example at the end of each split,3,1,1,0,0,2,1,10,0,complete_full
+HuggingFace,e593669d-c999-437c-875d-e261285cd9a6,Mismatched information between dataset and the paper,3,2,1,1,0,1,10103,0,0,complete_with_sampled
+HuggingFace,e85ae933-d473-4d04-b26e-e7301254da3a,Some bad data with wrong answers in this dataset,2,1,1,0,0,1,1319,0,0,complete_full
+HuggingFace,e9cd8597-2a1c-4ed9-b215-d62bf33d790f,Update license,1,0,0,0,0,1,0,0,0,no_tabular_data
+HuggingFace,f72804eb-e886-4bc2-9736-e803c24161c6,No longer downloadable,1,0,0,0,0,1,0,0,0,no_tabular_data
+HuggingFace,fb5402a3-7194-4bcb-8f4a-fbcc2e2857ce,Small typo on the documentation,1,0,0,0,0,1,0,0,0,no_tabular_data
+Kaggle,013d5a28-7636-48b1-9c01-d6e38ab5279c,Origin of the dataset?,1,0,0,0,0,1,0,0,0,no_tabular_data
+Kaggle,06246efc-5c26-4727-a9bc-e78c1a009974,States being repeated.,1,1,1,0,0,0,4895,0,0,complete_full
+Kaggle,0dda0063-7700-4fba-8eca-dfd6127a7368,Reading the Time Stamps?,2,1,1,0,0,1,20058,0,816,complete_full
+Kaggle,0f7f9136-4047-47c6-999f-2cfeec81e165,"Errors All Over, Untrustworthy Data",2,1,1,0,0,1,995,1616,0,complete_full
+Kaggle,1154e469-7c71-4b02-8675-6a11ac253159,Column issue: SectionMainChar and section length,1,1,1,0,0,0,19611,0,0,complete_full
+Kaggle,11697dfd-7492-4635-aee2-43ce574009d1,Duplicate values,2,1,1,0,0,1,309,0,66,complete_full
+Kaggle,1b2955e2-7f29-4fd4-bc97-5f5d6aa38e88,Description of dataset need amending- England is not synonymous with the UK,2,1,1,0,0,1,51566,2,0,complete_full
+Kaggle,1d9cbe5f-e29c-41bb-b0b4-c8d1f4f72621,"data source not clear
+[e]",1,0,0,0,0,1,0,0,0,no_tabular_data
+Kaggle,1fe560c9-9ece-4612-87d9-3fb1c8d12ee3,data for Spain is wrong on 2020.03.12,2,1,0,1,0,1,5000,2889,0,complete_with_sampled
+Kaggle,20c42662-60cf-40c3-8a51-9a3e4e03496f,8 continuous and 13 discrete,2,1,1,0,0,1,2126,0,24,complete_full
+Kaggle,20f2c895-0b73-4ca1-baf1-ff8943180345,meaning of deaths column is not clear,1,1,0,1,0,0,5000,147,0,complete_with_sampled
+Kaggle,21ca944c-cf82-4764-bb2c-4c8db0cee950,Missing values on 'einstein' dataset,1,1,1,0,0,0,5644,551682,0,complete_full
+Kaggle,2219cd0b-4260-4c14-8739-f1cf09ff9cb7,The csv file has two problem entries (typos),2,1,1,0,0,1,5572,16648,684,complete_full
+Kaggle,229e2b98-74a1-40bc-84fd-0b52f8bb72c7,Mismatch of updating time time for games.csv and recommendations.csv ,2,2,2,0,0,0,60871,0,0,complete_full
+Kaggle,241a1ecd-7c14-4c20-a018-864bf9bbfc45,Incorrect number of counties in president_county_candidate.csv,11,11,11,0,0,0,62436,0,24,complete_full
+Kaggle,242d31e3-417d-485e-873c-7cd99ff9b3d3,Inconsistent data,1,1,1,0,0,0,1272,5054,0,complete_full
+Kaggle,278a2859-e31e-4e98-98d7-b13a22680e9d,Some values are missing in sym_t.csv,2,1,1,0,0,1,272,26,0,complete_full
+Kaggle,28a629fd-1152-498d-9d4a-6960d070c44d,Information about failures not clear,3,2,2,0,0,1,4047,0,0,complete_full
+Kaggle,2ac15229-d08d-439c-a4b7-2fc1ae4332e4,Broken link to label descriptions,2,1,0,1,0,1,5000,4390,0,complete_with_sampled
+Kaggle,311537d7-754f-4380-9867-c71daa374815,name labels of the categories and corresponding supercategory labels are confusing,1,1,1,0,0,0,215,0,0,complete_full
+Kaggle,32d40134-d786-429b-8a3f-31c980f2cea9,"Data Source missing, abbreviation scheme of the US states not clear",2,1,1,0,0,1,15633,326265,0,complete_full
+Kaggle,367dc457-e47a-4023-aaea-560f9f820b76,some touch time values are negative or > 24,2,1,1,0,0,1,128069,5567,0,complete_full
+Kaggle,38d3fd72-c2b1-47e2-b64e-b579dc66887c,License is missing,2,2,2,0,0,0,88870,361,0,complete_full
+Kaggle,38e272da-6c3d-4eda-b3f1-8fd55be28ebe,Meaning of cells split with comma is not clear,2,1,1,0,0,1,325,1272,0,complete_full
+Kaggle,3964ccf8-a1fa-4a66-bf1f-caf7d6f9e406,"Please tag the dataset with ""USA"" instead of ""India""",3,2,2,0,0,1,770,3,0,complete_full
+Kaggle,3b126d21-642c-4a8d-8c86-a4530998020b,Type of machine being used is not clear; lack of dataset source,2,1,1,0,0,1,100,0,0,complete_full
+Kaggle,3ba7445d-e4bf-48a3-9bf4-cd5538532f48,21 phones in the very high price range with no camera?,3,2,2,0,0,1,3000,0,0,complete_full
+Kaggle,3faa2abc-35cc-4d41-b9a0-2ed020eb12de,Gregoria Mariska TUNJUNG missing medal_code on line 471 of medals.csv,1,1,1,0,0,0,1044,10,0,complete_full
+Kaggle,40c5354a-bfa4-4ea4-a21b-0ad676278821,"typo at rows 17, 18",2,1,1,0,0,1,128,266,0,complete_full
+Kaggle,416122b4-c66e-40eb-a329-19a7799c5bda,check data,1,1,1,0,0,0,80,0,0,complete_full
+Kaggle,45d16eed-b776-464b-9a11-9cc5437f4936,Absence of target variable in test set,3,2,2,0,0,1,981,206,2,complete_full
+Kaggle,473d758b-c89c-4985-90ae-a1791235dcdf,Type frequencies do not match the population,1,1,0,1,0,0,5000,0,0,complete_with_sampled
+Kaggle,485ca8a2-9738-408b-bbea-c6704c8538fb,Duplicate Rows,1,1,1,0,0,0,1025,0,1025,complete_full
+Kaggle,4ac4213e-3aab-4140-81c8-acec117486a4,Total watch time in the dataset,2,1,1,0,0,1,2500,0,0,complete_full
+Kaggle,4ef4b524-5a0e-4098-93c4-56ba26ed23f3,Missing Athletes,3,3,3,0,0,0,15120,108463,0,complete_full
+Kaggle,53e200e3-835e-4ad0-ac70-ed3fec0b57c1,Character encodings?,1,1,1,0,0,0,10414,0,0,complete_full
+Kaggle,542bfeda-b0be-4666-be60-5753d412b1a4,"what is ""apps""? caps?",2,1,1,0,0,1,3907,0,116,complete_full
+Kaggle,55d66d92-e2ff-4132-a7da-286b3d3e600e,Duplicate record - Aurangabad,1,1,1,0,0,0,493,0,0,complete_full
+Kaggle,5854f39b-f4a4-4036-b878-3b022b2cbe3a,Age Column Problem and column scales,2,1,1,0,0,1,1175,3046,822,complete_full
+Kaggle,59200e3e-6168-4706-b6d8-7b2ebe5d1984,Variable meaning are not clear.,2,1,0,1,0,1,5000,108354,0,complete_with_sampled
+Kaggle,5a0b1549-5057-4126-a5eb-727a405e1fef,Seems to be missing some senate races in here,1,1,1,0,0,0,14125,0,22,complete_full
+Kaggle,5a6a5e0a-bb44-4bfb-8a64-24b36b25d0d0,The pictures disappeared,1,1,1,0,0,0,17994,70772,0,complete_full
+Kaggle,5aa9ccc7-1208-4601-9b69-a381e62a4daf,Doubts with some columns,2,1,1,0,0,1,1000,0,0,complete_full
+Kaggle,5c1af0c8-56ef-495b-b137-15c7531270b9,Wrong color code,2,1,1,0,0,1,6,0,0,complete_full
+Kaggle,607fb6b6-ce53-492e-887c-7d0660c732d3,Data is not consistency,2,2,2,0,0,0,24541,0,0,complete_full
+Kaggle,644d5aad-4419-4762-92bf-ff235c23dd05,access for images is denied,1,1,1,0,0,0,409,409,0,complete_full
+Kaggle,65e104a9-102f-4a3d-a902-dc1dcbdb0e92,Duplicated ID,1,1,0,1,0,0,5000,1574,0,complete_with_sampled
+Kaggle,68774106-5111-44ae-a2ae-cf41fe6827bc,COVID-19 Healthy Diet Dataset needs further clarification,2,1,1,0,0,1,170,36,0,complete_full
+Kaggle,69355624-b4ea-4360-b8fb-2cd19217da62,Calculation of  the food intake is not clear and may be wrong,2,1,1,0,0,1,170,36,0,complete_full
+Kaggle,6c47d261-1c76-4041-ac9f-c7bee1921109,Metric for CO2 emissions is not clear.,3,2,2,0,0,1,63115,315551,0,complete_full
+Kaggle,6dddc0b7-82c1-4dbc-a154-fc2426b877bb,Negative values in dataset,2,1,1,0,0,1,53627,0,0,complete_full
+Kaggle,6e965561-3b8f-46f8-8f66-5a8a18ad4c7b,"""games.csv"" file has some problems for certain games because the titles of those games include commas.",1,1,1,0,0,0,50872,0,0,complete_full
+Kaggle,6f9ccb09-044d-4379-8e0e-93f2c70dab21,Missing column descriptions for Z columns,2,1,1,0,0,1,2240,0,0,complete_full
+Kaggle,7312c21b-e523-4fda-941a-83ec0f10aa2e,Unclear sale unit,2,1,1,0,0,1,16719,46716,0,complete_full

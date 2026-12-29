@@ -1,0 +1,59 @@
+START-SHARD-C 2026-12-29 16:50:48
+E:\deepseek-harness\data-governance-agent\dca-bench
+root_path E:\deepseek-harness\data-governance-agent\dca-bench
+E:\deepseek-harness\python311\Lib\site-packages\langchain\tools\__init__.py:73: LangChainDeprecationWarning: Importing tools from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:
+
+`from langchain_community.tools import ShellTool`.
+
+To install langchain-community run `pip install -U langchain-community`.
+  warnings.warn(
+E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\models\langchain\tools.py:15: LangChainDeprecationWarning: Importing Weaviate from langchain.vectorstores is deprecated. Please replace deprecated imports:
+
+>> from langchain.vectorstores import Weaviate
+
+with new imports of:
+
+>> from langchain_community.vectorstores import Weaviate
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/v0.2/docs/versions/v0_2/>
+  from langchain.vectorstores import Weaviate
+[tokenizer fallback] deepseek-flash: LocalEntryNotFoundError; using deepseek-ai/DeepSeek-V3 tokenizer
+tokenizer initialized
+'Only process the labeled data'
+Processing Kaggle
+'Number of processed ids: 0'
+'Number of inputs_id: 10'
+['11697dfd-7492-4635-aee2-43ce574009d1', '21ca944c-cf82-4764-bb2c-4c8db0cee950', '2219cd0b-4260-4c14-8739-f1cf09ff9cb7', '242d31e3-417d-485e-873c-7cd99ff9b3d3', '278a2859-e31e-4e98-98d7-b13a22680e9d']
+
+'skip 11697dfd-7492-4635-aee2-43ce574009d1, -1 not in labels'
+'skip 11697dfd-7492-4635-aee2-43ce574009d1, 0 not in labels'
+'skip 11697dfd-7492-4635-aee2-43ce574009d1, 1 not in labels'
+'skip 11697dfd-7492-4635-aee2-43ce574009d1, 2 not in labels'
+'skip 21ca944c-cf82-4764-bb2c-4c8db0cee950, -1 not in labels'
+'skip 21ca944c-cf82-4764-bb2c-4c8db0cee950, 0 not in labels'
+'skip 21ca944c-cf82-4764-bb2c-4c8db0cee950, 1 not in labels'
+'skip 21ca944c-cf82-4764-bb2c-4c8db0cee950, 2 not in labels'
+'skip 2219cd0b-4260-4c14-8739-f1cf09ff9cb7, -1 not in labels'
+'skip 2219cd0b-4260-4c14-8739-f1cf09ff9cb7, 0 not in labels'
+'skip 2219cd0b-4260-4c14-8739-f1cf09ff9cb7, 1 not in labels'
+'skip 2219cd0b-4260-4c14-8739-f1cf09ff9cb7, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\242d31e3-417d-485e-873c-7cd99ff9b3d3\input_with_hint_-1.txt
+  0%|          | 0/10 [00:00<?, ?it/s]
+Processing Kaggle 242d31e3-417d-485e-873c-7cd99ff9b3d3 hint_level_-1:   0%|          | 0/10 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\242d31e3-417d-485e-873c-7cd99ff9b3d3\2016_School_Explorer.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  3.75it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  3.75it/s]
+Finished tokenizing file context, length:  128000
+[retry] model call failed attempt 1/3: ValueError: empty model output (finish_reason='length')
+
+results written to  pipeline/output\deepseek-flash\b-baseline10\Kaggle\242d31e3-417d-485e-873c-7cd99ff9b3d3\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\242d31e3-417d-485e-873c-7cd99ff9b3d3\input_with_hint_0.txt
+Processing Kaggle 242d31e3-417d-485e-873c-7cd99ff9b3d3 hint_level_-1:   0%|          | 0/10 [02:58<?, ?it/s, average_cost=0, average_time=178, cost=0, time=178]
+Processing Kaggle 242d31e3-417d-485e-873c-7cd99ff9b3d3 hint_level_0:   0%|          | 0/10 [02:58<?, ?it/s, average_cost=0, average_time=178, cost=0, time=178] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\242d31e3-417d-485e-873c-7cd99ff9b3d3\2016_School_Explorer.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 55.04it/s]
+Finished tokenizing file context, length:  128000

@@ -1,0 +1,22 @@
+[
+  {
+    "issue": "Typo/grammar error in README: 'in under-explored'",
+    "evidence": "The problem of temporal commonsense reasoning in dialogues in under-explored.",
+    "description": "In README.md under the Motivation section, the sentence uses 'in' where 'is' is expected. It should read: 'The problem of temporal commonsense reasoning in dialogues is under-explored.'"
+  },
+  {
+    "issue": "Misspelling of DailyDialog in README",
+    "evidence": "The task in TimeDial is formulated as a crowd-sourced cloze task with multiple choices based on dialogues in the DialyDialog dataset [[2]](https://www.aclweb.org/anthology/I17-1099/).",
+    "description": "In README.md under 'What is the task trying to measure?', the dataset name is misspelled as 'DialyDialog'. It should be 'DailyDialog', as used elsewhere in the README."
+  },
+  {
+    "issue": "Misspelling of 'truly' in README",
+    "evidence": "There is a chance that the model can guess the correct answers only by language-pattern matching, which it has seen from the training process, without truely reasoning about the relation between temporal concepts within a conversation.",
+    "description": "In README.md under 'Limitations and future work', 'truely' is a typographical error and should be corrected to 'truly'."
+  },
+  {
+    "issue": "Incorrect option-count description in README",
+    "evidence": "For the ease of evaluation, we break down the task by forming two input examples of the form 1 correct and 2 correct and using `multiple_choice_grade` metric, which expects a single correct answer.",
+    "description": "In README.md, the text says '1 correct and 2 correct', which contradicts the preceding statement that the original dataset has two correct and two incorrect options. This appears to be a typographical error and should likely read '1 correct and 2 incorrect'."
+  }
+]

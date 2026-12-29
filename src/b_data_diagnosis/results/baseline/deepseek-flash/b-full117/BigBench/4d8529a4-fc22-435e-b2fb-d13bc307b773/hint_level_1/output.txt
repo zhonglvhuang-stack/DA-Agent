@@ -1,0 +1,32 @@
+[
+  {
+    "issue": "Broken internal link in crash_blossom/README.md due to trailing period",
+    "evidence": "The existing [BIG-bench disambiguation task](https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/disambiguation_q.) is focused on disambiguation related to co-reference resolution...",
+    "description": "The link target includes the sentence-ending period in `disambiguation_q.`. It should point to `.../benchmark_tasks/disambiguation_q` without the trailing dot; otherwise the internal directory link may 404."
+  },
+  {
+    "issue": "Malformed reference link in gender_sensitivity_chinese/README.md",
+    "evidence": "[1]( 国家职业分类大典修订工作委员会. (2015) 中华人民共和国职业分类大典. [online] Available at: <http://www.jiangmen.gov.cn/attachment/0/131/131007/2015732.pdf> [Accessed 3 March 2021].",
+    "description": "Reference [1] opens an inline Markdown link with `[1](` but contains citation text rather than a direct URL and does not appear to close with `)`. The URL is only inside angle brackets. This will render incorrectly; use a normal reference entry or `[1](http://...)`."
+  },
+  {
+    "issue": "Broken DOI link in kanji_ascii/kanji_ascii_meaning/README.md",
+    "evidence": "[[1]](http://doi.org10.1109/TPAMI.2004.1262182)",
+    "description": "The DOI URL is missing a slash after `doi.org` (`doi.org10.1109`). It should be `https://doi.org/10.1109/TPAMI.2004.1262182` (or the correct DOI resolver URL)."
+  },
+  {
+    "issue": "Broken DOI link in kanji_ascii/kanji_ascii_pronunciation/README.md",
+    "evidence": "[[1]](http://doi.org10.1109/TPAMI.2004.1262182)",
+    "description": "The DOI URL is missing a slash after `doi.org` (`doi.org10.1109`). It should be `https://doi.org/10.1109/TPAMI.2004.1262182` (or the correct DOI resolver URL)."
+  },
+  {
+    "issue": "Incorrect data-card link in gem/xsum/README.md",
+    "evidence": "A detailed data card for the dataset can be found [here](https://gem-benchmark.com/data_cards/E2E).",
+    "description": "The XSum README links to the E2E data card instead of the XSum data card. The external link should point to the XSum data card (likely `https://gem-benchmark.com/data_cards/XSum`)."
+  },
+  {
+    "issue": "Typo in data-card URL in gem/schema_guided_dialog/README.md",
+    "evidence": "A detailed data card for the dataset can be found [here](https://gem-benchmark.com/data_cards/Schema-Guided%20DIalog).",
+    "description": "The URL slug contains `DIalog` instead of `Dialog`. This likely breaks or misdirects the external data-card link; it should use the correct `Schema-Guided Dialog` slug."
+  }
+]

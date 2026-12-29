@@ -1,0 +1,24 @@
+No specific hint was provided (`None`), so the issues below are internal-consistency findings from `files/task.json`.
+
+[
+  {
+    "issue": "Task type conflicts with graph-level target",
+    "evidence": "\"type\": \"NodeClassification\" ... \"target\": {\"object\": \"Graph\", \"attribute\": \"GraphLabel\", \"num_classes\": 40}",
+    "description": "The task declares NodeClassification, but the target is a Graph object with GraphLabel, which indicates graph-level prediction. For molecular property prediction such as molhiv, this should be graph classification, not node classification. The mismatch can cause incorrect data loading and evaluation."
+  },
+  {
+    "issue": "Incorrect num_classes for molhiv",
+    "evidence": "\"num_classes\": 40 ... \"file\": \"ogbn-molhiv_task.npz\" ... description says molecular properties are cast as binary labels",
+    "description": "The referenced dataset is molhiv, a binary molecular property prediction task. `num_classes: 40` conflicts with the binary-label description and with molhiv. For a single binary task, this should be 2, not 40."
+  },
+  {
+    "issue": "Dataset identifier uses likely wrong OGB prefix",
+    "evidence": "\"file\": \"ogbn-molhiv_task.npz\"",
+    "description": "OGB naming uses `ogbn-*` for node-level tasks and `ogbg-*` for graph-level tasks. molhiv is a graph-level molecular dataset, so the identifier should likely be `ogbg-molhiv`, not `ogbn-molhiv`."
+  },
+  {
+    "issue": "Generic multi-task description conflicts with molhiv task metadata",
+    "evidence": "\"some datasets (e.g., ogbg-molpcba) can have multiple tasks, and can contain nan\" ... \"num_classes\": 40 ... \"file\": \"ogbn-molhiv_task.npz\"",
+    "description": "The description is generic and references multi-task molpcba, while the task file points to molhiv. Combined with `num_classes: 40`, this suggests metadata may have been copied from a multi-task/multi-class context, creating ambiguity about whether `num_classes` means classes or tasks."
+  }
+]

@@ -1,0 +1,302 @@
+{
+  "profile_version": "1.0",
+  "case_id": "1b2955e2-7f29-4fd4-bc97-5f5d6aa38e88",
+  "file": "open_pubs.csv",
+  "generated_at": "2026-12-29T22:27:58+08:00",
+  "row_count": 51566,
+  "column_count": 9,
+  "missing_cells": 2,
+  "columns": [
+    {
+      "name": "fas_id",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 51566,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 51566,
+      "example_values": [
+        24,
+        30,
+        63
+      ],
+      "min": 24,
+      "max": 514817,
+      "mean": 257639.559884,
+      "std": 146746.59227
+    },
+    {
+      "name": "name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 51566,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 35636,
+      "example_values": [
+        "Anchor Inn",
+        "Angel Inn",
+        "Black Boy Hotel"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 71,
+      "top_values": [
+        {
+          "value": "The Red Lion",
+          "count": 193
+        },
+        {
+          "value": "The Royal Oak",
+          "count": 165
+        },
+        {
+          "value": "Red Lion",
+          "count": 138
+        }
+      ]
+    },
+    {
+      "name": "address",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 51566,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 50162,
+      "example_values": [
+        "Upper Street, Stratford St Mary, COLCHESTER, Essex",
+        "Egremont Street, Glemsford, SUDBURY, Suffolk",
+        "7 Market Hill, SUDBURY, Suffolk"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 136,
+      "top_values": [
+        {
+          "value": "Lancaster University, Bailrigg Lane, Lan",
+          "count": 8
+        },
+        {
+          "value": "Butlins Skyline Ltd, Roman Bank, Ingoldm",
+          "count": 7
+        },
+        {
+          "value": "Fantasy Island, Sea Lane, Ingoldmells Sk",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "postcode",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 51566,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 46625,
+      "example_values": [
+        "CO7 6LW",
+        "CO10 7SA",
+        "CO10 2EA"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "L2 6RE",
+          "count": 10
+        },
+        {
+          "value": "NE1 5TG",
+          "count": 9
+        },
+        {
+          "value": "GU24 0NY",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "name": "easting",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 51566,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 43172,
+      "example_values": [
+        604748,
+        582888,
+        587356
+      ],
+      "min": 78110,
+      "max": 655277,
+      "mean": 425990.079083,
+      "std": 97946.049466
+    },
+    {
+      "name": "northing",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 51566,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 43945,
+      "example_values": [
+        234405.0,
+        247368.0,
+        241327.0
+      ],
+      "min": -5527598.0,
+      "max": 1030836.0,
+      "mean": 307109.906564,
+      "std": 272154.955922
+    },
+    {
+      "name": "latitude",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 51566,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 46655,
+      "example_values": [
+        "51.97039",
+        "52.094427",
+        "52.038683"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "\\N",
+          "count": 70
+        },
+        {
+          "value": "53.406065",
+          "count": 10
+        },
+        {
+          "value": "54.133465",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "name": "longitude",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 51566,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 46735,
+      "example_values": [
+        "0.979328",
+        "0.668408",
+        "0.730226"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "\\N",
+          "count": 70
+        },
+        {
+          "value": "-1.315878",
+          "count": 10
+        },
+        {
+          "value": "-1.6003",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "name": "local_authority",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 51564,
+      "null_count": 2,
+      "null_rate": 3.9e-05,
+      "unique_count": 376,
+      "example_values": [
+        "Babergh",
+        "Babergh",
+        "Babergh"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 28,
+      "top_values": [
+        {
+          "value": "County Durham",
+          "count": 679
+        },
+        {
+          "value": "Wiltshire",
+          "count": 626
+        },
+        {
+          "value": "Leeds",
+          "count": 624
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "local_authority": {
+      "null_count": 2,
+      "null_rate": 3.9e-05,
+      "row_ids_sample": [
+        769,
+        43213
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "fas_id": {
+      "count": 51566,
+      "min": 24,
+      "q1": 141059.25,
+      "median": 261943.5,
+      "q3": 377987.5,
+      "max": 514817,
+      "mean": 257639.559884,
+      "std": 146746.59227
+    },
+    "easting": {
+      "count": 51566,
+      "min": 78110,
+      "q1": 358294.25,
+      "median": 425932.0,
+      "q3": 506401.5,
+      "max": 655277,
+      "mean": 425990.079083,
+      "std": 97946.049466
+    },
+    "northing": {
+      "count": 51566,
+      "min": -5527598.0,
+      "q1": 180491.0,
+      "median": 290127.0,
+      "q3": 410857.75,
+      "max": 1030836.0,
+      "mean": 307109.906564,
+      "std": 272154.955922
+    }
+  },
+  "size_bytes": 6277608,
+  "sha256": "7c959f01bac4f176fd34c15cb786cdf2932eb17f3b381d6431348ff474b09fb9",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Description of dataset need amending- England is not synonymous with the UK",
+  "profile_scope": "full",
+  "source_row_count": 51566,
+  "generated_by": "scripts/profile_all_cases.py"
+}

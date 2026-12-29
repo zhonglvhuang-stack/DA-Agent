@@ -1,0 +1,19 @@
+{
+  "issues": [
+    {
+      "issue": "Inconsistent turn separator uses literal escaped newline",
+      "evidence": "Row 3 contains: `</s>\\n<s>[INST] EarthBound suena divertido, puedes contarme más sobre su historia [/INST]` while row 0 is a single-turn record ending at `</s>` with no such separator.",
+      "description": "Multi-turn conversations use the literal characters `\\n` between `</s>` and `<s>`, rather than an actual newline or a consistent structured separator. Single-turn records have no separator at all. This is inconsistent formatting across records and can cause conversation turn boundaries to be parsed as plain text."
+    },
+    {
+      "issue": "Markdown code fences contain literal escape sequences instead of real newlines/tabs",
+      "evidence": "Row 7 contains: ` ```csharp\\nclass PaperPlanePhysics {\\n\\t// Physikalische Konstanten\\n\\tpublic float rho = 1.2041f; // Luftdichte, kg/m³\\n`",
+      "description": "The code block in row 7 uses literal `\\n` and `\\t` escapes inside a Markdown code fence instead of actual line breaks and tabs. This malforms the Markdown rendering and is inconsistent with normal human-readable conversation/code formatting."
+    },
+    {
+      "issue": "Blank/whitespace-only row mixed with formatted conversation rows",
+      "evidence": "Row index 9 in the text column contains no visible conversation text (blank/whitespace-only), while rows 0–8 contain `<s>[INST] ... [/INST] ... </s>` conversations.",
+      "description": "The dataset includes an empty or whitespace-only record alongside fully formatted `<s>[INST] ... </s>` records. This violates consistent row-level formatting and should either be removed or populated with valid conversation text in the same format."
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "profile_version": "1.0",
+  "case_id": "241a1ecd-7c14-4c20-a018-864bf9bbfc45",
+  "file": "senate_county.csv",
+  "generated_at": "2026-12-29T22:27:32+08:00",
+  "row_count": 3582,
+  "column_count": 5,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "state",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 3582,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 34,
+      "example_values": [
+        "Delaware",
+        "Delaware",
+        "Delaware"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 14,
+      "top_values": [
+        {
+          "value": "Maine",
+          "count": 498
+        },
+        {
+          "value": "Massachusetts",
+          "count": 351
+        },
+        {
+          "value": "Georgia",
+          "count": 318
+        }
+      ]
+    },
+    {
+      "name": "county",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 3582,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2426,
+      "example_values": [
+        "Kent County",
+        "New Castle County",
+        "Sussex County"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 27,
+      "top_values": [
+        {
+          "value": "Jackson County",
+          "count": 19
+        },
+        {
+          "value": "Lincoln County",
+          "count": 19
+        },
+        {
+          "value": "Washington County",
+          "count": 19
+        }
+      ]
+    },
+    {
+      "name": "current_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 3582,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3266,
+      "example_values": [
+        84975,
+        279462,
+        126498
+      ],
+      "min": 0,
+      "max": 2289749,
+      "mean": 25258.036293,
+      "std": 87340.408597
+    },
+    {
+      "name": "total_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 3582,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3147,
+      "example_values": [
+        87025,
+        287633,
+        129352
+      ],
+      "min": 0,
+      "max": 2417649,
+      "mean": 25650.714685,
+      "std": 89405.738703
+    },
+    {
+      "name": "percent",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 3582,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 24,
+      "example_values": [
+        100,
+        100,
+        100
+      ],
+      "min": 69,
+      "max": 100,
+      "mean": 99.441374,
+      "std": 2.14506
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 2,
+    "duplicate_groups": 1,
+    "row_ids": [
+      51,
+      3471
+    ],
+    "groups": [
+      [
+        51,
+        3471
+      ]
+    ]
+  },
+  "numeric_summary": {
+    "current_votes": {
+      "count": 3582,
+      "min": 0,
+      "q1": 2323.5,
+      "median": 6816.5,
+      "q3": 16558.75,
+      "max": 2289749,
+      "mean": 25258.036293,
+      "std": 87340.408597
+    },
+    "total_votes": {
+      "count": 3582,
+      "min": 0,
+      "q1": 2335.25,
+      "median": 6916.5,
+      "q3": 16885.0,
+      "max": 2417649,
+      "mean": 25650.714685,
+      "std": 89405.738703
+    },
+    "percent": {
+      "count": 3582,
+      "min": 69,
+      "q1": 100.0,
+      "median": 100.0,
+      "q3": 100.0,
+      "max": 100,
+      "mean": 99.441374,
+      "std": 2.14506
+    }
+  },
+  "size_bytes": 132509,
+  "sha256": "0cb5586f8399f30d3f07817735691fcedac24924fda72fd7f44e19a9e1c4d929",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Incorrect number of counties in president_county_candidate.csv",
+  "profile_scope": "full",
+  "source_row_count": 3582,
+  "generated_by": "scripts/profile_all_cases.py"
+}

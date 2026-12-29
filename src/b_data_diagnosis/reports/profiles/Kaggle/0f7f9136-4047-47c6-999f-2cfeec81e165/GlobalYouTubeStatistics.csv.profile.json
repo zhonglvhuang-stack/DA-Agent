@@ -1,0 +1,1232 @@
+{
+  "profile_version": "1.0",
+  "case_id": "0f7f9136-4047-47c6-999f-2cfeec81e165",
+  "file": "GlobalYouTubeStatistics.csv",
+  "generated_at": "2026-12-29T22:27:33+08:00",
+  "row_count": 995,
+  "column_count": 28,
+  "missing_cells": 1616,
+  "columns": [
+    {
+      "name": "rank",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 995,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 995,
+      "example_values": [
+        1,
+        2,
+        3
+      ],
+      "min": 1,
+      "max": 995,
+      "mean": 498.0,
+      "std": 287.37606
+    },
+    {
+      "name": "Youtuber",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 995,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 995,
+      "example_values": [
+        "T-Series",
+        "YouTube Movies",
+        "MrBeast"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 51,
+      "top_values": [
+        {
+          "value": "T-Series",
+          "count": 1
+        },
+        {
+          "value": "YouTube Movies",
+          "count": 1
+        },
+        {
+          "value": "MrBeast",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "subscribers",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 995,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 289,
+      "example_values": [
+        245000000,
+        170000000,
+        166000000
+      ],
+      "min": 12300000,
+      "max": 245000000,
+      "mean": 22982412.060302,
+      "std": 17526105.340936
+    },
+    {
+      "name": "video views",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 995,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 988,
+      "example_values": [
+        228000000000.0,
+        0.0,
+        28368841870.0
+      ],
+      "min": 0.0,
+      "max": 228000000000.0,
+      "mean": 11039537052.03819,
+      "std": 14110844376.829668
+    },
+    {
+      "name": "category",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 949,
+      "null_count": 46,
+      "null_rate": 0.046231,
+      "unique_count": 18,
+      "example_values": [
+        "Music",
+        "Film & Animation",
+        "Entertainment"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 21,
+      "top_values": [
+        {
+          "value": "Entertainment",
+          "count": 241
+        },
+        {
+          "value": "Music",
+          "count": 202
+        },
+        {
+          "value": "People & Blogs",
+          "count": 132
+        }
+      ]
+    },
+    {
+      "name": "Title",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 995,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 992,
+      "example_values": [
+        "T-Series",
+        "youtubemovies",
+        "MrBeast"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 49,
+      "top_values": [
+        {
+          "value": "Like Nastya Vlog",
+          "count": 2
+        },
+        {
+          "value": "Preston",
+          "count": 2
+        },
+        {
+          "value": "#Refugio Mental",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "uploads",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 995,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 777,
+      "example_values": [
+        20082,
+        1,
+        741
+      ],
+      "min": 0,
+      "max": 301308,
+      "mean": 9187.125628,
+      "std": 34151.352254
+    },
+    {
+      "name": "Country",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 873,
+      "null_count": 122,
+      "null_rate": 0.122613,
+      "unique_count": 49,
+      "example_values": [
+        "India",
+        "United States",
+        "United States"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "United States",
+          "count": 313
+        },
+        {
+          "value": "India",
+          "count": 168
+        },
+        {
+          "value": "Brazil",
+          "count": 62
+        }
+      ]
+    },
+    {
+      "name": "Abbreviation",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 873,
+      "null_count": 122,
+      "null_rate": 0.122613,
+      "unique_count": 49,
+      "example_values": [
+        "IN",
+        "US",
+        "US"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 2,
+      "top_values": [
+        {
+          "value": "US",
+          "count": 313
+        },
+        {
+          "value": "IN",
+          "count": 168
+        },
+        {
+          "value": "BR",
+          "count": 62
+        }
+      ]
+    },
+    {
+      "name": "channel_type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 965,
+      "null_count": 30,
+      "null_rate": 0.030151,
+      "unique_count": 14,
+      "example_values": [
+        "Music",
+        "Games",
+        "Entertainment"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 13,
+      "top_values": [
+        {
+          "value": "Entertainment",
+          "count": 304
+        },
+        {
+          "value": "Music",
+          "count": 216
+        },
+        {
+          "value": "People",
+          "count": 101
+        }
+      ]
+    },
+    {
+      "name": "video_views_rank",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 994,
+      "null_count": 1,
+      "null_rate": 0.001005,
+      "unique_count": 953,
+      "example_values": [
+        1.0,
+        4055159.0,
+        48.0
+      ],
+      "min": 1.0,
+      "max": 4057944.0,
+      "mean": 554248.904427,
+      "std": 1362782.209881
+    },
+    {
+      "name": "country_rank",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 879,
+      "null_count": 116,
+      "null_rate": 0.116583,
+      "unique_count": 246,
+      "example_values": [
+        1.0,
+        7670.0,
+        1.0
+      ],
+      "min": 1.0,
+      "max": 7741.0,
+      "mean": 386.05347,
+      "std": 1232.244746
+    },
+    {
+      "name": "channel_type_rank",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 962,
+      "null_count": 33,
+      "null_rate": 0.033166,
+      "unique_count": 286,
+      "example_values": [
+        1.0,
+        7423.0,
+        1.0
+      ],
+      "min": 1.0,
+      "max": 7741.0,
+      "mean": 745.719335,
+      "std": 1944.386561
+    },
+    {
+      "name": "video_views_for_the_last_30_days",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 939,
+      "null_count": 56,
+      "null_rate": 0.056281,
+      "unique_count": 908,
+      "example_values": [
+        2258000000.0,
+        12.0,
+        1348000000.0
+      ],
+      "min": 1.0,
+      "max": 6589000000.0,
+      "mean": 175610284.794462,
+      "std": 416378166.206619
+    },
+    {
+      "name": "lowest_monthly_earnings",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 995,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 557,
+      "example_values": [
+        564600.0,
+        0.0,
+        337000.0
+      ],
+      "min": 0.0,
+      "max": 850900.0,
+      "mean": 36886.148281,
+      "std": 71858.724092
+    },
+    {
+      "name": "highest_monthly_earnings",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 995,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 736,
+      "example_values": [
+        9000000.0,
+        0.05,
+        5400000.0
+      ],
+      "min": 0.0,
+      "max": 13600000.0,
+      "mean": 589807.847588,
+      "std": 1148622.478478
+    },
+    {
+      "name": "lowest_yearly_earnings",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 995,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 757,
+      "example_values": [
+        6800000.0,
+        0.04,
+        4000000.0
+      ],
+      "min": 0.0,
+      "max": 10200000.0,
+      "mean": 442257.392533,
+      "std": 861216.103943
+    },
+    {
+      "name": "highest_yearly_earnings",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 995,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 419,
+      "example_values": [
+        108400000.0,
+        0.58,
+        64700000.0
+      ],
+      "min": 0.0,
+      "max": 163400000.0,
+      "mean": 7081813.919528,
+      "std": 13797037.614956
+    },
+    {
+      "name": "subscribers_for_last_30_days",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 658,
+      "null_count": 337,
+      "null_rate": 0.338693,
+      "unique_count": 53,
+      "example_values": [
+        2000000.0,
+        8000000.0,
+        1000000.0
+      ],
+      "min": 1.0,
+      "max": 8000000.0,
+      "mean": 349079.132219,
+      "std": 614355.441025
+    },
+    {
+      "name": "created_year",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 990,
+      "null_count": 5,
+      "null_rate": 0.005025,
+      "unique_count": 19,
+      "example_values": [
+        2006.0,
+        2006.0,
+        2012.0
+      ],
+      "min": 1970.0,
+      "max": 2022.0,
+      "mean": 2012.630303,
+      "std": 4.512503
+    },
+    {
+      "name": "created_month",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 990,
+      "null_count": 5,
+      "null_rate": 0.005025,
+      "unique_count": 12,
+      "example_values": [
+        "Mar",
+        "Mar",
+        "Feb"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "Jan",
+          "count": 101
+        },
+        {
+          "value": "Sep",
+          "count": 96
+        },
+        {
+          "value": "Jul",
+          "count": 91
+        }
+      ]
+    },
+    {
+      "name": "created_date",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 990,
+      "null_count": 5,
+      "null_rate": 0.005025,
+      "unique_count": 31,
+      "example_values": [
+        13.0,
+        5.0,
+        20.0
+      ],
+      "min": 1.0,
+      "max": 31.0,
+      "mean": 15.746465,
+      "std": 8.77752
+    },
+    {
+      "name": "Gross tertiary education enrollment (%)",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 872,
+      "null_count": 123,
+      "null_rate": 0.123618,
+      "unique_count": 47,
+      "example_values": [
+        28.1,
+        88.2,
+        88.2
+      ],
+      "min": 7.6,
+      "max": 113.1,
+      "mean": 63.627752,
+      "std": 26.106893
+    },
+    {
+      "name": "Population",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 872,
+      "null_count": 123,
+      "null_rate": 0.123618,
+      "unique_count": 48,
+      "example_values": [
+        1366417754.0,
+        328239523.0,
+        328239523.0
+      ],
+      "min": 202506.0,
+      "max": 1397715000.0,
+      "mean": 430387266.752294,
+      "std": 472794722.464539
+    },
+    {
+      "name": "Unemployment rate",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 872,
+      "null_count": 123,
+      "null_rate": 0.123618,
+      "unique_count": 47,
+      "example_values": [
+        5.36,
+        14.7,
+        14.7
+      ],
+      "min": 0.75,
+      "max": 14.72,
+      "mean": 9.279278,
+      "std": 4.888354
+    },
+    {
+      "name": "Urban_population",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 872,
+      "null_count": 123,
+      "null_rate": 0.123618,
+      "unique_count": 48,
+      "example_values": [
+        471031528.0,
+        270663028.0,
+        270663028.0
+      ],
+      "min": 35588.0,
+      "max": 842933962.0,
+      "mean": 224214981.631881,
+      "std": 154687362.709486
+    },
+    {
+      "name": "Latitude",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 872,
+      "null_count": 123,
+      "null_rate": 0.123618,
+      "unique_count": 48,
+      "example_values": [
+        20.593684,
+        37.09024,
+        37.09024
+      ],
+      "min": -38.416097,
+      "max": 61.92411,
+      "mean": 26.632783,
+      "std": 20.560533
+    },
+    {
+      "name": "Longitude",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 872,
+      "null_count": 123,
+      "null_rate": 0.123618,
+      "unique_count": 48,
+      "example_values": [
+        78.96288,
+        -95.712891,
+        -95.712891
+      ],
+      "min": -172.104629,
+      "max": 138.252924,
+      "mean": -14.128146,
+      "std": 84.760809
+    }
+  ],
+  "missing_summary": {
+    "category": {
+      "null_count": 46,
+      "null_rate": 0.046231,
+      "row_ids_sample": [
+        6,
+        13,
+        19,
+        92,
+        103,
+        133,
+        156,
+        162,
+        174,
+        215,
+        256,
+        257,
+        262,
+        313,
+        320,
+        333,
+        356,
+        361,
+        425,
+        446
+      ]
+    },
+    "Country": {
+      "null_count": 122,
+      "null_rate": 0.122613,
+      "row_ids_sample": [
+        6,
+        13,
+        15,
+        39,
+        49,
+        52,
+        58,
+        63,
+        75,
+        76,
+        78,
+        101,
+        103,
+        104,
+        105,
+        110,
+        114,
+        115,
+        123,
+        136
+      ]
+    },
+    "Abbreviation": {
+      "null_count": 122,
+      "null_rate": 0.122613,
+      "row_ids_sample": [
+        6,
+        13,
+        15,
+        39,
+        49,
+        52,
+        58,
+        63,
+        75,
+        76,
+        78,
+        101,
+        103,
+        104,
+        105,
+        110,
+        114,
+        115,
+        123,
+        136
+      ]
+    },
+    "channel_type": {
+      "null_count": 30,
+      "null_rate": 0.030151,
+      "row_ids_sample": [
+        39,
+        58,
+        103,
+        150,
+        167,
+        179,
+        184,
+        191,
+        227,
+        237,
+        341,
+        441,
+        445,
+        446,
+        464,
+        469,
+        477,
+        509,
+        545,
+        549
+      ]
+    },
+    "video_views_rank": {
+      "null_count": 1,
+      "null_rate": 0.001005,
+      "row_ids_sample": [
+        736
+      ]
+    },
+    "country_rank": {
+      "null_count": 116,
+      "null_rate": 0.116583,
+      "row_ids_sample": [
+        6,
+        13,
+        15,
+        39,
+        49,
+        52,
+        58,
+        63,
+        75,
+        76,
+        78,
+        103,
+        105,
+        110,
+        114,
+        115,
+        123,
+        136,
+        141,
+        150
+      ]
+    },
+    "channel_type_rank": {
+      "null_count": 33,
+      "null_rate": 0.033166,
+      "row_ids_sample": [
+        6,
+        39,
+        58,
+        74,
+        103,
+        150,
+        167,
+        179,
+        184,
+        191,
+        227,
+        237,
+        341,
+        441,
+        445,
+        446,
+        464,
+        469,
+        477,
+        509
+      ]
+    },
+    "video_views_for_the_last_30_days": {
+      "null_count": 56,
+      "null_rate": 0.056281,
+      "row_ids_sample": [
+        6,
+        13,
+        58,
+        74,
+        103,
+        114,
+        123,
+        150,
+        165,
+        167,
+        181,
+        191,
+        218,
+        227,
+        237,
+        274,
+        300,
+        341,
+        349,
+        361
+      ]
+    },
+    "subscribers_for_last_30_days": {
+      "null_count": 337,
+      "null_rate": 0.338693,
+      "row_ids_sample": [
+        2,
+        6,
+        7,
+        8,
+        13,
+        15,
+        17,
+        19,
+        24,
+        28,
+        39,
+        52,
+        60,
+        62,
+        63,
+        69,
+        74,
+        75,
+        76,
+        78
+      ]
+    },
+    "created_year": {
+      "null_count": 5,
+      "null_rate": 0.005025,
+      "row_ids_sample": [
+        237,
+        469,
+        509,
+        736,
+        763
+      ]
+    },
+    "created_month": {
+      "null_count": 5,
+      "null_rate": 0.005025,
+      "row_ids_sample": [
+        237,
+        469,
+        509,
+        736,
+        763
+      ]
+    },
+    "created_date": {
+      "null_count": 5,
+      "null_rate": 0.005025,
+      "row_ids_sample": [
+        237,
+        469,
+        509,
+        736,
+        763
+      ]
+    },
+    "Gross tertiary education enrollment (%)": {
+      "null_count": 123,
+      "null_rate": 0.123618,
+      "row_ids_sample": [
+        6,
+        13,
+        15,
+        39,
+        49,
+        52,
+        58,
+        63,
+        75,
+        76,
+        78,
+        101,
+        103,
+        104,
+        105,
+        110,
+        114,
+        115,
+        123,
+        136
+      ]
+    },
+    "Population": {
+      "null_count": 123,
+      "null_rate": 0.123618,
+      "row_ids_sample": [
+        6,
+        13,
+        15,
+        39,
+        49,
+        52,
+        58,
+        63,
+        75,
+        76,
+        78,
+        101,
+        103,
+        104,
+        105,
+        110,
+        114,
+        115,
+        123,
+        136
+      ]
+    },
+    "Unemployment rate": {
+      "null_count": 123,
+      "null_rate": 0.123618,
+      "row_ids_sample": [
+        6,
+        13,
+        15,
+        39,
+        49,
+        52,
+        58,
+        63,
+        75,
+        76,
+        78,
+        101,
+        103,
+        104,
+        105,
+        110,
+        114,
+        115,
+        123,
+        136
+      ]
+    },
+    "Urban_population": {
+      "null_count": 123,
+      "null_rate": 0.123618,
+      "row_ids_sample": [
+        6,
+        13,
+        15,
+        39,
+        49,
+        52,
+        58,
+        63,
+        75,
+        76,
+        78,
+        101,
+        103,
+        104,
+        105,
+        110,
+        114,
+        115,
+        123,
+        136
+      ]
+    },
+    "Latitude": {
+      "null_count": 123,
+      "null_rate": 0.123618,
+      "row_ids_sample": [
+        6,
+        13,
+        15,
+        39,
+        49,
+        52,
+        58,
+        63,
+        75,
+        76,
+        78,
+        101,
+        103,
+        104,
+        105,
+        110,
+        114,
+        115,
+        123,
+        136
+      ]
+    },
+    "Longitude": {
+      "null_count": 123,
+      "null_rate": 0.123618,
+      "row_ids_sample": [
+        6,
+        13,
+        15,
+        39,
+        49,
+        52,
+        58,
+        63,
+        75,
+        76,
+        78,
+        101,
+        103,
+        104,
+        105,
+        110,
+        114,
+        115,
+        123,
+        136
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "rank": {
+      "count": 995,
+      "min": 1,
+      "q1": 249.5,
+      "median": 498.0,
+      "q3": 746.5,
+      "max": 995,
+      "mean": 498.0,
+      "std": 287.37606
+    },
+    "subscribers": {
+      "count": 995,
+      "min": 12300000,
+      "q1": 14500000.0,
+      "median": 17700000.0,
+      "q3": 24600000.0,
+      "max": 245000000,
+      "mean": 22982412.060302,
+      "std": 17526105.340936
+    },
+    "video views": {
+      "count": 995,
+      "min": 0.0,
+      "q1": 4288145410.0,
+      "median": 7760819588.0,
+      "q3": 13554701853.0,
+      "max": 228000000000.0,
+      "mean": 11039537052.03819,
+      "std": 14110844376.829668
+    },
+    "uploads": {
+      "count": 995,
+      "min": 0,
+      "q1": 194.5,
+      "median": 729.0,
+      "q3": 2667.5,
+      "max": 301308,
+      "mean": 9187.125628,
+      "std": 34151.352254
+    },
+    "video_views_rank": {
+      "count": 994,
+      "min": 1.0,
+      "q1": 323.0,
+      "median": 915.5,
+      "q3": 3584.5,
+      "max": 4057944.0,
+      "mean": 554248.904427,
+      "std": 1362782.209881
+    },
+    "country_rank": {
+      "count": 879,
+      "min": 1.0,
+      "q1": 11.0,
+      "median": 51.0,
+      "q3": 123.0,
+      "max": 7741.0,
+      "mean": 386.05347,
+      "std": 1232.244746
+    },
+    "channel_type_rank": {
+      "count": 962,
+      "min": 1.0,
+      "q1": 27.0,
+      "median": 65.5,
+      "q3": 139.75,
+      "max": 7741.0,
+      "mean": 745.719335,
+      "std": 1944.386561
+    },
+    "video_views_for_the_last_30_days": {
+      "count": 939,
+      "min": 1.0,
+      "q1": 20137500.0,
+      "median": 64085000.0,
+      "q3": 168826500.0,
+      "max": 6589000000.0,
+      "mean": 175610284.794462,
+      "std": 416378166.206619
+    },
+    "lowest_monthly_earnings": {
+      "count": 995,
+      "min": 0.0,
+      "q1": 2700.0,
+      "median": 13300.0,
+      "q3": 37900.0,
+      "max": 850900.0,
+      "mean": 36886.148281,
+      "std": 71858.724092
+    },
+    "highest_monthly_earnings": {
+      "count": 995,
+      "min": 0.0,
+      "q1": 43500.0,
+      "median": 212700.0,
+      "q3": 606800.0,
+      "max": 13600000.0,
+      "mean": 589807.847588,
+      "std": 1148622.478478
+    },
+    "lowest_yearly_earnings": {
+      "count": 995,
+      "min": 0.0,
+      "q1": 32650.0,
+      "median": 159500.0,
+      "q3": 455100.0,
+      "max": 10200000.0,
+      "mean": 442257.392533,
+      "std": 861216.103943
+    },
+    "highest_yearly_earnings": {
+      "count": 995,
+      "min": 0.0,
+      "q1": 521750.0,
+      "median": 2600000.0,
+      "q3": 7300000.0,
+      "max": 163400000.0,
+      "mean": 7081813.919528,
+      "std": 13797037.614956
+    },
+    "subscribers_for_last_30_days": {
+      "count": 658,
+      "min": 1.0,
+      "q1": 100000.0,
+      "median": 200000.0,
+      "q3": 400000.0,
+      "max": 8000000.0,
+      "mean": 349079.132219,
+      "std": 614355.441025
+    },
+    "created_year": {
+      "count": 990,
+      "min": 1970.0,
+      "q1": 2009.0,
+      "median": 2013.0,
+      "q3": 2016.0,
+      "max": 2022.0,
+      "mean": 2012.630303,
+      "std": 4.512503
+    },
+    "created_date": {
+      "count": 990,
+      "min": 1.0,
+      "q1": 8.0,
+      "median": 16.0,
+      "q3": 23.0,
+      "max": 31.0,
+      "mean": 15.746465,
+      "std": 8.77752
+    },
+    "Gross tertiary education enrollment (%)": {
+      "count": 872,
+      "min": 7.6,
+      "q1": 36.3,
+      "median": 68.0,
+      "q3": 88.2,
+      "max": 113.1,
+      "mean": 63.627752,
+      "std": 26.106893
+    },
+    "Population": {
+      "count": 872,
+      "min": 202506.0,
+      "q1": 83355411.0,
+      "median": 328239523.0,
+      "q3": 328239523.0,
+      "max": 1397715000.0,
+      "mean": 430387266.752294,
+      "std": 472794722.464539
+    },
+    "Unemployment rate": {
+      "count": 872,
+      "min": 0.75,
+      "q1": 5.27,
+      "median": 9.365,
+      "q3": 14.7,
+      "max": 14.72,
+      "mean": 9.279278,
+      "std": 4.888354
+    },
+    "Urban_population": {
+      "count": 872,
+      "min": 35588.0,
+      "q1": 55908316.0,
+      "median": 270663028.0,
+      "q3": 270663028.0,
+      "max": 842933962.0,
+      "mean": 224214981.631881,
+      "std": 154687362.709486
+    },
+    "Latitude": {
+      "count": 872,
+      "min": -38.416097,
+      "q1": 20.593684,
+      "median": 37.09024,
+      "q3": 37.09024,
+      "max": 61.92411,
+      "mean": 26.632783,
+      "std": 20.560533
+    },
+    "Longitude": {
+      "count": 872,
+      "min": -172.104629,
+      "q1": -95.712891,
+      "median": -51.92528,
+      "q3": 78.96288,
+      "max": 138.252924,
+      "mean": -14.128146,
+      "std": 84.760809
+    }
+  },
+  "size_bytes": 200279,
+  "sha256": "3dc30df259f358a41fcea2a24e3b9df4405dbe0788f5a8a75719bb7c15fd6a7e",
+  "format": "csv",
+  "encoding": "cp1252",
+  "platform": "Kaggle",
+  "case_title": "Errors All Over, Untrustworthy Data",
+  "profile_scope": "full",
+  "source_row_count": 995,
+  "generated_by": "scripts/profile_all_cases.py"
+}

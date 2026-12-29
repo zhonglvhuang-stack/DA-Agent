@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Unclear machine description in README",
+    "evidence": "\"Metadata of Machines (PdM_Machines.csv): Model type & age of the Machines.\" CSV header/sample: \"machineID, model, age\\n1, model3, 18\\n2, model4, 7\"",
+    "description": "The README does not define what model1–model4 represent, whether age is in years/months, or what machineID means relative to the other tables. The CSV uses categorical model labels and numeric age values, but these fields are not documented with definitions or units, making machine metadata ambiguous."
+  },
+  {
+    "issue": "Dataset source/provenance incomplete",
+    "evidence": "\"This dataset was available as a part of **Azure AI Notebooks for Predictive Maintenance**. But as of 15th Oct, 2020 the notebook ... is no longer available. However, the data can still be downloaded using the following URLs:\" followed by blob URLs.",
+    "description": "The README provides sample download URLs and mentions Azure AI Notebooks, but it does not include an explicit dataset license, citation/version, original publisher/author, or access terms. Source attribution and provenance are therefore incomplete."
+  },
+  {
+    "issue": "README references data files not included in upload",
+    "evidence": "\"Telemetry Time Series Data (PdM_telemetry.csv): ...\"; \"Error (PdM_errors.csv): ...\"; \"Maintenance (PdM_maint.csv): ...\"; \"Failures (PdM_failures.csv): ...\"",
+    "description": "The README documents four data files, but the uploaded dataset contains only PdM_machines.csv and readme.md. The package is incomplete relative to its documentation and cannot support the described predictive-maintenance analysis."
+  }
+]

@@ -1,0 +1,14 @@
+```json
+[
+  {
+    "issue": "Download URLs rely on hard-coded third-party host `the-eye.eu` in pile.py",
+    "evidence": "_HOST_URL = \"https://the-eye.eu\"\n_DATA_URLS = {\n    \"all\": {\n        \"train\": [f\"{_HOST_URL}/public/AI/pile/train/{i:0>2}.jsonl.zst\" for i in range(30)],\n        \"validation\": [f\"{_HOST_URL}/public/AI/pile/val.jsonl.zst\"],\n        \"test\": [f\"{_HOST_URL}/public/AI/pile/test.jsonl.zst\"],\n    },\n    ...\n    \"europarl\": f\"{_HOST_URL}/public/AI/pile_preliminary_components/EuroParliamentProceedings_1996_2011.jsonl.zst\",",
+    "description": "All Pile train/validation/test URLs and most subset URLs are built from `_HOST_URL = \"https://the-eye.eu\"`. This is a download issue because the script has no fallback mirror or alternate host; if `the-eye.eu` is unavailable, blocks requests, or no longer serves the Pile files, `_split_generators` will fail when calling `dl_manager.download(...)`. The script homepage is `https://pile.eleuther.ai/`, but that URL is not used for downloads."
+  },
+  {
+    "issue": "No download integrity or fallback handling in pile.py",
+    "evidence": "data_dir = dl_manager.download(_DATA_URLS[self.config.name])\n...\narchive = dl_manager.download(data_urls)",
+    "description": "The script passes download URLs directly to `dl_manager.download` without checksum/hash verification, retry/fallback logic, or validation that the downloaded content is the expected archive/JSONL file. A partial download, corrupted file, or HTML error page could be accepted as a cached download and only fail later at `zstd.open(...)` or `dl_manager.iter_archive(...)`, making the download failure harder to diagnose."
+  }
+]
+```

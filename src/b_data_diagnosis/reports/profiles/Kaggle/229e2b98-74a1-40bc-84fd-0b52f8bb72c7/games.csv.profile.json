@@ -1,0 +1,343 @@
+{
+  "profile_version": "1.0",
+  "case_id": "229e2b98-74a1-40bc-84fd-0b52f8bb72c7",
+  "file": "games.csv",
+  "generated_at": "2026-12-29T22:27:58+08:00",
+  "row_count": 50872,
+  "column_count": 13,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "app_id",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 50872,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 50872,
+      "example_values": [
+        13500,
+        22364,
+        113020
+      ],
+      "min": 10,
+      "max": 2599300,
+      "mean": 1055223.805099,
+      "std": 610324.945457
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 50872,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 50751,
+      "example_values": [
+        "Prince of Persia: Warrior Within™",
+        "BRINK: Agents of Change",
+        "Monaco: What's Yours Is Mine"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 165,
+      "top_values": [
+        {
+          "value": "Loop",
+          "count": 4
+        },
+        {
+          "value": "Hide and Seek",
+          "count": 3
+        },
+        {
+          "value": "Flashback",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "date_release",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 50872,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4292,
+      "example_values": [
+        "2008-11-21",
+        "2011-08-03",
+        "2013-04-24"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "2020-06-18",
+          "count": 92
+        },
+        {
+          "value": "2022-01-20",
+          "count": 68
+        },
+        {
+          "value": "2020-10-15",
+          "count": 57
+        }
+      ]
+    },
+    {
+      "name": "win",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 50872,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "mac",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 50872,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "linux",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 50872,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "rating",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 50872,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9,
+      "example_values": [
+        "Very Positive",
+        "Positive",
+        "Very Positive"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 23,
+      "top_values": [
+        {
+          "value": "Positive",
+          "count": 13502
+        },
+        {
+          "value": "Very Positive",
+          "count": 13139
+        },
+        {
+          "value": "Mixed",
+          "count": 12157
+        }
+      ]
+    },
+    {
+      "name": "positive_ratio",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 50872,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 100,
+      "example_values": [
+        84,
+        85,
+        92
+      ],
+      "min": 0,
+      "max": 100,
+      "mean": 77.052033,
+      "std": 18.253592
+    },
+    {
+      "name": "user_reviews",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 50872,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4847,
+      "example_values": [
+        2199,
+        21,
+        3722
+      ],
+      "min": 10,
+      "max": 7494460,
+      "mean": 1824.424988,
+      "std": 40073.521653
+    },
+    {
+      "name": "price_final",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 50872,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 436,
+      "example_values": [
+        9.99,
+        2.99,
+        14.99
+      ],
+      "min": 0.0,
+      "max": 299.99,
+      "mean": 8.620325,
+      "std": 11.514164
+    },
+    {
+      "name": "price_original",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 50872,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 183,
+      "example_values": [
+        9.99,
+        2.99,
+        14.99
+      ],
+      "min": 0.0,
+      "max": 299.99,
+      "mean": 8.726788,
+      "std": 11.507021
+    },
+    {
+      "name": "discount",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 50872,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 75,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 90.0,
+      "mean": 5.592212,
+      "std": 18.606679
+    },
+    {
+      "name": "steam_deck",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 50872,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "app_id": {
+      "count": 50872,
+      "min": 10,
+      "q1": 528737.5,
+      "median": 986085.0,
+      "q3": 1524895.0,
+      "max": 2599300,
+      "mean": 1055223.805099,
+      "std": 610324.945457
+    },
+    "positive_ratio": {
+      "count": 50872,
+      "min": 0,
+      "q1": 67.0,
+      "median": 81.0,
+      "q3": 91.0,
+      "max": 100,
+      "mean": 77.052033,
+      "std": 18.253592
+    },
+    "user_reviews": {
+      "count": 50872,
+      "min": 10,
+      "q1": 19.0,
+      "median": 49.0,
+      "q3": 206.0,
+      "max": 7494460,
+      "mean": 1824.424988,
+      "std": 40073.521653
+    },
+    "price_final": {
+      "count": 50872,
+      "min": 0.0,
+      "q1": 0.99,
+      "median": 4.99,
+      "q3": 10.99,
+      "max": 299.99,
+      "mean": 8.620325,
+      "std": 11.514164
+    },
+    "price_original": {
+      "count": 50872,
+      "min": 0.0,
+      "q1": 0.99,
+      "median": 4.99,
+      "q3": 11.99,
+      "max": 299.99,
+      "mean": 8.726788,
+      "std": 11.507021
+    },
+    "discount": {
+      "count": 50872,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 90.0,
+      "mean": 5.592212,
+      "std": 18.606679
+    }
+  },
+  "size_bytes": 4863790,
+  "sha256": "8886585fefd521f43a92d1018cd944a7265e82c0c509f0abb6103d38ae10072a",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Mismatch of updating time time for games.csv and recommendations.csv ",
+  "profile_scope": "full",
+  "source_row_count": 50872,
+  "generated_by": "scripts/profile_all_cases.py"
+}

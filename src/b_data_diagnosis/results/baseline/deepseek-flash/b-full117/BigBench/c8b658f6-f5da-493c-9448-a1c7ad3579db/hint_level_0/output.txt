@@ -1,0 +1,37 @@
+[
+  {
+    "issue": "Incorrect target for x[7] in task.json",
+    "evidence": "\"input\": \"```\\nx = [2*i for i in range(10)]\\n```\\nWhat is x[7] after this program executes?\", \"target\": \"12\"",
+    "description": "The list is [0, 2, 4, 6, 8, 10, 12, 14, 16, 18], so x[7] is 14, not 12. The target should be \"14\"."
+  },
+  {
+    "issue": "Incorrect target for list-element multiplication loop",
+    "evidence": "\"input\": \"```\\nx = [i for i in range(10)]\\nfor x_elem in x:\\n\\tx_elem *= 3\\n```\\nWhat is x at the end of this program?\", \"target\": \"[0, 3, 6, 9, 12, 15, 18, 21, 24, 27]\"",
+    "description": "Iterating over a list yields values; reassigning the loop variable x_elem does not mutate the list. The list x remains [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], not the multiplied list."
+  },
+  {
+    "issue": "Incorrect target for dictionary loop",
+    "evidence": "\"d = {1: 'hello', 2: 'bye', 3: 'good morning'}\\nstr_ = ''\\nfor i in range(len(d)):\\n\\tif i % 2 == 1:\\n\\t\\tstr_ += d[i]\\n```\\nWhat is the value of str_ after this program executes?\", \"target\": \"hellogood morning\"",
+    "description": "len(d) is 3, so range(len(d)) gives i = 0, 1, 2. Only i = 1 is odd, so str_ becomes d[1] = \"hello\". The value \""good morning\"" would require i = 3, which is not in the range. The target should be \"hello\"."
+  },
+  {
+    "issue": "Incorrect target because MySuperClass constructor is misspelled",
+    "evidence": "\"class MySuperClass():\\n\\tdef __init(self, superparam):\\n\\t\\tself.superparam = superparam\\nclass MySubClass(MySuperClass):\\n\\tdef __init__(self, subparam):\\n\\t\\tself.subparam = subparam\\nx = MySuperClass(5)\\ny = MySubClass(x.superparam)\\n```\\nWhat is the value of y.subparam at the end of this program?\", \"target\": \"5\"",
+    "description": "The method is named __init (missing trailing underscores), so it is not Python's special constructor method. MySuperClass(5) will raise a TypeError before x or y is assigned, so y.subparam cannot be 5."
+  },
+  {
+    "issue": "Incorrect target for MyClass constructor/attribute example",
+    "evidence": "\"class MyClass():\\n\\tdef __init__(self):\\n\\t\\tprint(param)\\nx = MyClass(5)\\n```\\nWhat is the value of x.param at the end of this program?\", \"target\": \"None\"",
+    "description": "MyClass(5) passes an argument to __init__(self), which accepts only self, causing a TypeError. If the signature were changed to accept an argument, print(param) would still raise NameError unless param were defined, and self.param is never set. x.param cannot evaluate to None as written."
+  },
+  {
+    "issue": "Incorrect target for f1/f2 function-call example",
+    "evidence": "\"def f1():\\n\\treturn str(x) + 'hello'\\ndef f2():\\n\\treturn f1(2*x)\\nx = f2(524)\\n```\\nWhat is the value of x at the end of this program?\", \"target\": \"'1048hello'\"",
+    "description": "f2 is defined with no parameters but is called as f2(524), which raises TypeError; f1 is also defined with no parameters but called with an argument. The program never assigns x, so the target value is impossible as written."
+  },
+  {
+    "issue": "Incorrect target due to indentation error in while-loop example",
+    "evidence": "\"while(x < 7):\\n\\ty += 2\\n\\t x+=1 ```\\nWhat is the value of y at the end of this program?\", \"target\": \"6\"",
+    "description": "The line containing x+=1 has a tab followed by a space, creating inconsistent/extra indentation after y += 2. As written, the program raises an IndentationError/TabError instead of completing with y = 6. If the indentation were corrected so x+=1 is inside the loop, y would indeed end at 6, but not for the code shown."
+  }
+]

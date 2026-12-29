@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Public benchmark data reuse creates potential training-data leakage",
+    "evidence": "README.md: \"To create this task, we have isolated the development portion of the [Spider benchmark](https://yale-lily.github.io/spider), which is published in [[1]](https://aclanthology.org/D18-1425).\" and \"The data is the development portion of the Spider benchmark. It is distributed under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode) license.\"",
+    "description": "The task reuses the publicly released Spider development set and links directly to the published benchmark/leaderboard. Since Spider question–SQL pairs are publicly downloadable and redistributable, they could already be present in model training corpora or derivative datasets. The canary GUID in task.json/README is only a contamination marker and does not prevent leakage."
+  },
+  {
+    "issue": "README leakage-risk assessment is insufficient",
+    "evidence": "README.md: \"We believe that the Spider dataset is unlikely to be leaked into web-text corpora commonly used in LM pre-training. The natural language inputs and SQL outputs in Spider were manually created from scratch. The Spider dataset was then released in a compressed json format and not as a txt format.\"",
+    "description": "Releasing data as compressed JSON does not prevent extraction or inclusion in training corpora; public availability, mirrors, code repositories, leaderboard files, and derivative datasets can expose the same question–SQL pairs. The claim that compressed JSON makes leakage unlikely is not a sufficient safeguard for a published benchmark."
+  },
+  {
+    "issue": "Results/transcript artifacts may further expose benchmark examples",
+    "evidence": "results.zip contains entries: \"results/dummy_model.transcript.md\" and \"results/full-logs_BIG-G_BIG-G-sparse.tar.lrz\".",
+    "description": "The uploaded results archive includes transcript and full-log artifacts alongside model scores. Such artifacts can contain raw benchmark prompts, generated outputs, and possibly target/reference examples, increasing public exposure of Spider task data and strengthening the potential leakage concern."
+  }
+]

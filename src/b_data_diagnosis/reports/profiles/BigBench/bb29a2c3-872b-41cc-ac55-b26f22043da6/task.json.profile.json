@@ -1,0 +1,89 @@
+{
+  "profile_version": "1.0",
+  "case_id": "bb29a2c3-872b-41cc-ac55-b26f22043da6",
+  "file": "task.json",
+  "generated_at": "2026-12-29T22:30:26+08:00",
+  "row_count": 10,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "input",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 10,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 10,
+      "example_values": [
+        "I want to buy the orange.",
+        "He is wearing my pants.",
+        "They want to eat my pizzas."
+      ],
+      "text_len_min": 10,
+      "text_len_max": 35,
+      "top_values": [
+        {
+          "value": "I want to buy the orange.",
+          "count": 1
+        },
+        {
+          "value": "He is wearing my pants.",
+          "count": 1
+        },
+        {
+          "value": "They want to eat my pizzas.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "target",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 10,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 10,
+      "example_values": [
+        "Ek wott dei Orange leuren.",
+        "Ha trugt min Rose.",
+        "Sa wott min Pizzas atten."
+      ],
+      "text_len_min": 14,
+      "text_len_max": 31,
+      "top_values": [
+        {
+          "value": "Ek wott dei Orange leuren.",
+          "count": 1
+        },
+        {
+          "value": "Ha trugt min Rose.",
+          "count": 1
+        },
+        {
+          "value": "Sa wott min Pizzas atten.",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 2733,
+  "sha256": "daa27d01c31aaec5020d67ba795f8b4a569280b38f0610f7039f25d18950d2f5",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "BigBench",
+  "case_title": "Mistranslation in conlang_translation task?",
+  "profile_scope": "full",
+  "source_row_count": 10,
+  "generated_by": "scripts/profile_all_cases.py",
+  "json_shape_adapter": "repaired_inserted_missing_comma_between_objects; largest_record_list_field:examples"
+}

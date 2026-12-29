@@ -1,0 +1,36 @@
+I reviewed the CSV for record-level missing data. The visible rows do not generally have blank `total_votes` cells, but many counties are missing candidate rows.
+
+```json
+[
+  {
+    "issue": "Missing major-party candidate rows in Georgia counties",
+    "evidence": "Georgia, Appling County, Jon Ossoff, DEM, 1753\nGeorgia, Appling County, Shane Hazel, LIB, 128\n\nGeorgia, Bibb County, David Perdue, REP, 26645\nGeorgia, Bibb County, Shane Hazel, LIB, 1414",
+    "description": "Appling County has no David Perdue (REP) row, while Bibb County has no Jon Ossoff (DEM) row. These are major-party Senate candidates, so candidate/vote records are missing for those counties."
+  },
+  {
+    "issue": "Missing major-party candidate rows in Delaware counties",
+    "evidence": "Delaware, Kent County, Lauren Witzke, REP, 38571\nDelaware, Kent County, Mark Turley, IPD, 1553\nDelaware, Kent County, Nadine Frost, LIB, 958\n\nDelaware, Sussex County, Christopher Coons, DEM, 56137\nDelaware, Sussex County, Mark Turley, IPD, 2003\nDelaware, Sussex County, Nadine Frost, LIB, 956",
+    "description": "Kent County lacks Christopher Coons (DEM), and Sussex County lacks Lauren Witzke (REP). The county-level candidate records are incomplete."
+  },
+  {
+    "issue": "Missing major-party candidate rows in Idaho counties",
+    "evidence": "Idaho, Ada County, Paulette Jordan, DEM, 118718\nIdaho, Ada County, Natalie Fleming, IND, 6940\nIdaho, Ada County, Ray Writz, CST, 1910\n\nIdaho, Blaine County, Jim Risch, REP, 4225\nIdaho, Blaine County, Natalie Fleming, IND, 288\nIdaho, Blaine County, Ray Writz, CST, 54",
+    "description": "Ada County has no Jim Risch (REP) row, while Blaine County has no Paulette Jordan (DEM) row. This indicates missing candidate entries."
+  },
+  {
+    "issue": "Missing major-party candidate rows in Illinois counties",
+    "evidence": "Illinois, Adams County, Dick Durbin, DEM, 8835\nIllinois, Adams County, Danny Malouf, LIB, 393\nIllinois, Adams County, Willie Wilson, OTH, 246\n\nIllinois, Champaign County, Mark Curran, REP, 35276\nIllinois, Champaign County, Danny Malouf, LIB, 1547\nIllinois, Champaign County, Willie Wilson, OTH, 1485",
+    "description": "Adams County lacks Mark Curran (REP), and Champaign County lacks Dick Durbin (DEM). Candidate records are absent for those counties."
+  },
+  {
+    "issue": "Missing major-party candidate rows in Iowa counties",
+    "evidence": "Iowa, Adair County, Theresa Greenfield, DEM, 1207\nIowa, Adair County, Rick Stewart, LIB, 89\nIowa, Adair County, Suzanne Herzog, IND, 36\n\nIowa, Black Hawk County, Joni Ernst, REP, 29222\nIowa, Black Hawk County, Rick Stewart, LIB, 1301\nIowa, Black Hawk County, Suzanne Herzog, IND, 490",
+    "description": "Adair County has no Joni Ernst (REP) row, and Black Hawk County has no Theresa Greenfield (DEM) row. This is missing candidate-level data."
+  },
+  {
+    "issue": "Missing major candidate rows in Louisiana parishes",
+    "evidence": "Louisiana, Acadia Parish, Adrian Perkins, DEM, 2243\nLouisiana, Acadia Parish, Derrick Edwards, DEM, 1499\nLouisiana, Acadia Parish, Dustin Murphy, REP, 572\n\nLouisiana, Orleans Parish, Derrick Edwards, DEM, 33660\nLouisiana, Orleans Parish, Bill Cassidy, REP, 29745",
+    "description": "Acadia Parish has no Bill Cassidy (REP) row, while Orleans Parish has no Adrian Perkins (DEM) row. The parish-level candidate records are incomplete."
+  }
+]
+```

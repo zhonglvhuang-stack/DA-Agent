@@ -1,0 +1,14 @@
+```json
+[
+  {
+    "issue": "Malformed JSON in task.json prevents validation of the translation example",
+    "evidence": "Error reading E:\\deepseek-harness\\data-governance-agent\\dca-bench\\benchmark\\platforms\\BigBench\\files\\bb29a2c3-872b-41cc-ac55-b26f22043da6\\task.json: Expecting ',' delimiter: line 14 column 6 (char 2188)",
+    "description": "The uploaded task.json is not valid JSON: the parser expects a comma delimiter at line 14, column 6. Because the file cannot be parsed, any translation example contained in it cannot be inspected or checked for correctness. This is a potential location for the hinted incorrect translation example; the JSON must be fixed before the translation can be reviewed."
+  },
+  {
+    "issue": "Referenced translation/source README is not included",
+    "evidence": "See README under `gornam_from`.",
+    "description": "README.md points to a separate README under `gornam_from`, but only README.md and task.json were uploaded. Without that referenced README, the expected translation format/source cannot be verified, making it harder to confirm whether a JSON translation example is incorrect."
+  }
+]
+```

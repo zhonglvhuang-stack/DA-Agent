@@ -1,0 +1,9 @@
+```json
+[
+  {
+    "issue": "Incorrect cumulative Congress count for Lewis Heisler Ball",
+    "evidence": "66, 1919-03-04, Senate, DE, 200, BALL, Lewis Heisler, B000100, 1861-09-21, 3, 2, 20982, 57.4455852156057, Missionary\n67, 1921-03-04, Senate, DE, 200, BALL, Lewis Heisler, B000100, 1861-09-21, 4, 3, 21713, 59.4469541409993, Missionary\n68, 1923-03-04, Senate, DE, 200, BALL, Lewis Heisler, B000100, 1861-09-21, 5, 4, 22443, 61.4455852156057, Missionary",
+    "description": "The `cmltv_cong` values for Lewis Heisler Ball are too low. `cmltv_cong` is the cumulative number of Congresses served across chambers; Ball served in the 57th, 58th, 59th, 60th, 61st, and 66th Congresses by the 66th-Congress row. Therefore the 66th row should have `cmltv_cong=6`, the 67th should be `7`, and the 68th should be `8`, not `3`, `4`, and `5`. This is an inaccurate data entry in `data_aging_congress.csv`."
+  }
+]
+```

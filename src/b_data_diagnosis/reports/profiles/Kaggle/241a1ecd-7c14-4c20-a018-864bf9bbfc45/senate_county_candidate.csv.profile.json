@@ -1,0 +1,245 @@
+{
+  "profile_version": "1.0",
+  "case_id": "241a1ecd-7c14-4c20-a018-864bf9bbfc45",
+  "file": "senate_county_candidate.csv",
+  "generated_at": "2026-12-29T22:27:35+08:00",
+  "row_count": 14125,
+  "column_count": 5,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "state",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 14125,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 34,
+      "example_values": [
+        "Delaware",
+        "Delaware",
+        "Delaware"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 14,
+      "top_values": [
+        {
+          "value": "Georgia",
+          "count": 3386
+        },
+        {
+          "value": "Maine",
+          "count": 1992
+        },
+        {
+          "value": "Tennessee",
+          "count": 950
+        }
+      ]
+    },
+    {
+      "name": "county",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 14125,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2426,
+      "example_values": [
+        "Kent County",
+        "Kent County",
+        "Kent County"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 27,
+      "top_values": [
+        {
+          "value": "Jackson County",
+          "count": 80
+        },
+        {
+          "value": "Washington County",
+          "count": 79
+        },
+        {
+          "value": "Jefferson County",
+          "count": 75
+        }
+      ]
+    },
+    {
+      "name": "candidate",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 14125,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 148,
+      "example_values": [
+        "Lauren Witzke",
+        "Mark Turley",
+        "Nadine Frost"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 24,
+      "top_values": [
+        {
+          "value": " Write-ins",
+          "count": 1738
+        },
+        {
+          "value": "Lisa Savage",
+          "count": 498
+        },
+        {
+          "value": "Max Linn",
+          "count": 498
+        }
+      ]
+    },
+    {
+      "name": "party",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 14125,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 19,
+      "example_values": [
+        "REP",
+        "IPD",
+        "LIB"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "DEM",
+          "count": 3924
+        },
+        {
+          "value": "IND",
+          "count": 2954
+        },
+        {
+          "value": "LIB",
+          "count": 1915
+        }
+      ]
+    },
+    {
+      "name": "total_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 14125,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3481,
+      "example_values": [
+        38571,
+        1553,
+        958
+      ],
+      "min": 0,
+      "max": 984203,
+      "mean": 2509.658336,
+      "std": 16881.038151
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 22,
+    "duplicate_groups": 11,
+    "row_ids": [
+      14,
+      55,
+      65,
+      112,
+      126,
+      309,
+      325,
+      328,
+      344,
+      350,
+      353,
+      11122,
+      11486,
+      11564,
+      11983,
+      12098,
+      13776,
+      13910,
+      13930,
+      14065,
+      14105,
+      14125
+    ],
+    "groups": [
+      [
+        14,
+        11122
+      ],
+      [
+        55,
+        11486
+      ],
+      [
+        65,
+        11564
+      ],
+      [
+        112,
+        11983
+      ],
+      [
+        126,
+        12098
+      ],
+      [
+        309,
+        13776
+      ],
+      [
+        325,
+        13910
+      ],
+      [
+        328,
+        13930
+      ],
+      [
+        344,
+        14065
+      ],
+      [
+        350,
+        14105
+      ],
+      [
+        353,
+        14125
+      ]
+    ]
+  },
+  "numeric_summary": {
+    "total_votes": {
+      "count": 14125,
+      "min": 0,
+      "q1": 24.0,
+      "median": 117.0,
+      "q3": 781.0,
+      "max": 984203,
+      "mean": 2509.658336,
+      "std": 16881.038151
+    }
+  },
+  "size_bytes": 618153,
+  "sha256": "b568cc42df9df1f793b16ad69e129267db88c5ad4fcf399f56c448538da796e0",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Incorrect number of counties in president_county_candidate.csv",
+  "profile_scope": "full",
+  "source_row_count": 14125,
+  "generated_by": "scripts/profile_all_cases.py"
+}

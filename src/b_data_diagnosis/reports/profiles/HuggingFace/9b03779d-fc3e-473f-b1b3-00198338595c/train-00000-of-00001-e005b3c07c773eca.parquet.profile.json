@@ -1,0 +1,58 @@
+{
+  "profile_version": "1.0",
+  "case_id": "9b03779d-fc3e-473f-b1b3-00198338595c",
+  "file": "train-00000-of-00001-e005b3c07c773eca.parquet",
+  "generated_at": "2026-12-29T22:27:36+08:00",
+  "row_count": 1000,
+  "column_count": 1,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "text",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1000,
+      "example_values": [
+        "<s>[INST] Me gradué hace poco de la carrera de medicina ¿Me ",
+        "<s>[INST] Самый великий человек из всех живших на планете? [",
+        "<s>[INST] Compose a professional email with the following po"
+      ],
+      "text_len_min": 58,
+      "text_len_max": 11443,
+      "top_values": [
+        {
+          "value": "<s>[INST] Me gradué hace poco de la carr",
+          "count": 1
+        },
+        {
+          "value": "<s>[INST] Самый великий человек из всех ",
+          "count": 1
+        },
+        {
+          "value": "<s>[INST] Compose a professional email w",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 966969,
+  "sha256": "525d00a1f11e311064c91462d60b6f6b25e1ae734698999b3220e16957d56393",
+  "format": "parquet",
+  "encoding": "binary",
+  "platform": "HuggingFace",
+  "case_title": "Possible error in prompt format?",
+  "profile_scope": "full",
+  "source_row_count": 1000,
+  "generated_by": "scripts/profile_all_cases.py"
+}

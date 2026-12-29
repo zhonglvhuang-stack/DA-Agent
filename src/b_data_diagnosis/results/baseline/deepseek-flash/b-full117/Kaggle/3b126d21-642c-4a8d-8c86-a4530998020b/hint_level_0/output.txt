@@ -1,0 +1,22 @@
+[
+  {
+    "issue": "Missing column-level data dictionary for PdM_machines.csv",
+    "evidence": "'- **Metadata of Machines (PdM_Machines.csv)**: Model type & age of the Machines.' and CSV header 'machineID, model, age'",
+    "description": "The README only gives a one-line description of PdM_Machines.csv. It does not define machineID format/uniqueness, allowed values or meanings for model, age data type/range, missing-value handling, duplicate expectations, or how this file should join to the other tables. This leaves the dataset description unclear and missing essential schema information."
+  },
+  {
+    "issue": "Age field lacks unit and reference date",
+    "evidence": "'Model type & age of the Machines.' and CSV samples '13, model1, 15' and '39, model4, 0'",
+    "description": "The age column contains values such as 0 and 15, but the README does not state whether age is in years, months, or another unit, nor the date at which age is measured. Without a reference date, users cannot tell whether age is at the start/end of 2015 or at some other snapshot."
+  },
+  {
+    "issue": "Model categories are unexplained",
+    "evidence": "'Model type & age of the Machines.' and CSV samples '1, model3, 18' and '2, model4, 7'",
+    "description": "The CSV uses model1, model2, model3, and model4, but the README does not explain what these categories represent, whether they are ordered, or whether other model values are possible. This is missing information needed to interpret the model column."
+  },
+  {
+    "issue": "Dataset description references files not present in the upload",
+    "evidence": "'Telemetry Time Series Data (PdM_telemetry.csv)', 'Error (PdM_errors.csv)', 'Maintenance (PdM_maint.csv)', 'Failures (PdM_failures.csv)', and 'Metadata of Machines (PdM_Machines.csv)'",
+    "description": "The README describes a five-file predictive maintenance dataset, but the uploaded files include only PdM_machines.csv and readme.md. The README does not state whether the other files are intentionally omitted or required, so the dataset scope and completeness are unclear."
+  }
+]

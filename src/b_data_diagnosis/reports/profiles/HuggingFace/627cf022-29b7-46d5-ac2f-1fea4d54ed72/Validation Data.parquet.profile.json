@@ -1,0 +1,298 @@
+{
+  "profile_version": "1.0",
+  "case_id": "627cf022-29b7-46d5-ac2f-1fea4d54ed72",
+  "file": "Validation Data.parquet",
+  "generated_at": "2026-12-29T22:30:26+08:00",
+  "row_count": 70,
+  "column_count": 8,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "question_id",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 70,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 70,
+      "example_values": [
+        0,
+        1,
+        2
+      ],
+      "min": 0,
+      "max": 69,
+      "mean": 34.5,
+      "std": 20.351085
+    },
+    {
+      "name": "question",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 70,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 70,
+      "example_values": [
+        "The symmetric group $S_n$ has $\nactorial{n}$ elements, hence",
+        "Let V be the set of all real polynomials p(x). Let transform",
+        "Let A be the set of all ordered pairs of integers (m, n) suc"
+      ],
+      "text_len_min": 25,
+      "text_len_max": 2028,
+      "top_values": [
+        {
+          "value": "The symmetric group $S_n$ has $\nactorial",
+          "count": 1
+        },
+        {
+          "value": "Let V be the set of all real polynomials",
+          "count": 1
+        },
+        {
+          "value": "Let A be the set of all ordered pairs of",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "options",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 70,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 70,
+      "example_values": [
+        [
+          "0",
+          "30",
+          "3",
+          "10",
+          "12",
+          "50",
+          "2",
+          "100",
+          "20",
+          "5"
+        ],
+        [
+          "ST + TS is the identity map of V onto itself.",
+          "TS = 0",
+          "ST = 1",
+          "ST - TS = 0",
+          "ST = T",
+          "ST = 0",
+          "ST = TS",
+          "ST - TS is the identity map of V onto itself.",
+          "TS = T",
+          "ST = S"
+        ],
+        [
+          "-5",
+          "0",
+          "-3",
+          "-7",
+          "-4",
+          "-6",
+          "-1",
+          "-2",
+          "-9",
+          "N/A"
+        ]
+      ],
+      "text_len_min": 44,
+      "text_len_max": 984,
+      "top_values": [
+        {
+          "value": "['0' '30' '3' '10' '12' '50' '2' '100' '",
+          "count": 1
+        },
+        {
+          "value": "['ST + TS is the identity map of V onto ",
+          "count": 1
+        },
+        {
+          "value": "['-5' '0' '-3' '-7' '-4' '-6' '-1' '-2' ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "answer",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 70,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 10,
+      "example_values": [
+        "A",
+        "H",
+        "E"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "A",
+          "count": 11
+        },
+        {
+          "value": "B",
+          "count": 9
+        },
+        {
+          "value": "E",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "answer_index",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 70,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 10,
+      "example_values": [
+        0,
+        7,
+        4
+      ],
+      "min": 0,
+      "max": 9,
+      "mean": 4.285714,
+      "std": 3.130694
+    },
+    {
+      "name": "cot_content",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 70,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 70,
+      "example_values": [
+        "A: Let's think step by step. A characteristic of a ring is R",
+        "A: Let's think step by step. For a given polynomial $p$ we h",
+        "A: Let's think step by step. We have 12n = 22 - 7m and one o"
+      ],
+      "text_len_min": 130,
+      "text_len_max": 1184,
+      "top_values": [
+        {
+          "value": "A: Let's think step by step. A character",
+          "count": 1
+        },
+        {
+          "value": "A: Let's think step by step. For a given",
+          "count": 1
+        },
+        {
+          "value": "A: Let's think step by step. We have 12n",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "category",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 70,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 14,
+      "example_values": [
+        "math",
+        "math",
+        "math"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 16,
+      "top_values": [
+        {
+          "value": "math",
+          "count": 5
+        },
+        {
+          "value": "health",
+          "count": 5
+        },
+        {
+          "value": "physics",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "name": "src",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 70,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 40,
+      "example_values": [
+        "cot_lib-abstract_algebra",
+        "cot_lib-college_mathematics",
+        "cot_lib-college_mathematics"
+      ],
+      "text_len_min": 15,
+      "text_len_max": 43,
+      "top_values": [
+        {
+          "value": "cot_lib-electrical_engineering",
+          "count": 5
+        },
+        {
+          "value": "cot_lib-high_school_psychology",
+          "count": 4
+        },
+        {
+          "value": "cot_lib-college_mathematics",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "question_id": {
+      "count": 70,
+      "min": 0,
+      "q1": 17.25,
+      "median": 34.5,
+      "q3": 51.75,
+      "max": 69,
+      "mean": 34.5,
+      "std": 20.351085
+    },
+    "answer_index": {
+      "count": 70,
+      "min": 0,
+      "q1": 1.0,
+      "median": 4.0,
+      "q3": 7.0,
+      "max": 9,
+      "mean": 4.285714,
+      "std": 3.130694
+    }
+  },
+  "size_bytes": 45308,
+  "sha256": "bc621c6682fd99d9817e14b57efe0501e682283b47b117d3b6541a14e8b6a69f",
+  "format": "parquet",
+  "encoding": "binary",
+  "platform": "HuggingFace",
+  "case_title": "Question 6392",
+  "profile_scope": "full",
+  "source_row_count": 70,
+  "generated_by": "scripts/profile_all_cases.py"
+}

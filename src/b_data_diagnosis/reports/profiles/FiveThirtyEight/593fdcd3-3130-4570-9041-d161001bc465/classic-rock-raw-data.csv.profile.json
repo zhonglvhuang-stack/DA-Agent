@@ -1,0 +1,349 @@
+{
+  "profile_version": "1.0",
+  "case_id": "593fdcd3-3130-4570-9041-d161001bc465",
+  "file": "classic-rock-raw-data.csv",
+  "generated_at": "2026-12-29T22:27:57+08:00",
+  "row_count": 37673,
+  "column_count": 9,
+  "missing_cells": 39,
+  "columns": [
+    {
+      "name": "SONG RAW",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 37673,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3710,
+      "example_values": [
+        "Caught Up In (live)",
+        "Caught Up In You",
+        "Caught Up In You"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 71,
+      "top_values": [
+        {
+          "value": "Dream On",
+          "count": 126
+        },
+        {
+          "value": "Sweet Emotion",
+          "count": 126
+        },
+        {
+          "value": "You Shook Me All Night Long",
+          "count": 122
+        }
+      ]
+    },
+    {
+      "name": "Song Clean",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 37647,
+      "null_count": 26,
+      "null_rate": 0.00069,
+      "unique_count": 2158,
+      "example_values": [
+        "Caught Up in You",
+        "Caught Up in You",
+        "Caught Up in You"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 59,
+      "top_values": [
+        {
+          "value": "Dream On",
+          "count": 142
+        },
+        {
+          "value": "Sweet Emotion",
+          "count": 141
+        },
+        {
+          "value": "All Along the Watchtower",
+          "count": 141
+        }
+      ]
+    },
+    {
+      "name": "ARTIST RAW",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 37668,
+      "null_count": 5,
+      "null_rate": 0.000133,
+      "unique_count": 867,
+      "example_values": [
+        ".38 Special",
+        ".38 Special",
+        ".38 Special"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 47,
+      "top_values": [
+        {
+          "value": "Led Zeppelin",
+          "count": 1363
+        },
+        {
+          "value": "Van Halen",
+          "count": 1122
+        },
+        {
+          "value": "Pink Floyd",
+          "count": 912
+        }
+      ]
+    },
+    {
+      "name": "ARTIST CLEAN",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 37665,
+      "null_count": 8,
+      "null_rate": 0.000212,
+      "unique_count": 476,
+      "example_values": [
+        ".38 Special",
+        ".38 Special",
+        ".38 Special"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 47,
+      "top_values": [
+        {
+          "value": "Led Zeppelin",
+          "count": 1556
+        },
+        {
+          "value": "Van Halen",
+          "count": 1243
+        },
+        {
+          "value": "Rolling Stones",
+          "count": 1161
+        }
+      ]
+    },
+    {
+      "name": "CALLSIGN",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 37673,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 25,
+      "example_values": [
+        "KGLK",
+        "KGB",
+        "KGB"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "KSEG",
+          "count": 1821
+        },
+        {
+          "value": "WXGL",
+          "count": 1797
+        },
+        {
+          "value": "WCSX",
+          "count": 1789
+        }
+      ]
+    },
+    {
+      "name": "TIME",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 37673,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3599,
+      "example_values": [
+        1402943314,
+        1403398735,
+        1403243924
+      ],
+      "min": 1402878494,
+      "max": 1403481559,
+      "mean": 1403187319.706607,
+      "std": 173048.38173
+    },
+    {
+      "name": "UNIQUE_ID",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 37673,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 37673,
+      "example_values": [
+        "KGLK1536",
+        "KGB0260",
+        "KGB0703"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "KGLK1536",
+          "count": 1
+        },
+        {
+          "value": "KGB0260",
+          "count": 1
+        },
+        {
+          "value": "KGB0703",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "COMBINED",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 37673,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2231,
+      "example_values": [
+        "Caught Up in You by .38 Special",
+        "Caught Up in You by .38 Special",
+        "Caught Up in You by .38 Special"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 80,
+      "top_values": [
+        {
+          "value": "Dream On by Aerosmith",
+          "count": 142
+        },
+        {
+          "value": "Sweet Emotion by Aerosmith",
+          "count": 141
+        },
+        {
+          "value": "All Along the Watchtower by Jimi Hendrix",
+          "count": 141
+        }
+      ]
+    },
+    {
+      "name": "First?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 37673,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        "1",
+        "0",
+        "0"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "0",
+          "count": 35438
+        },
+        {
+          "value": "1",
+          "count": 2233
+        },
+        {
+          "value": "#REF!",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "Song Clean": {
+      "null_count": 26,
+      "null_rate": 0.00069,
+      "row_ids_sample": [
+        25326,
+        25327,
+        25328,
+        25329,
+        25330,
+        25331,
+        25332,
+        25333,
+        25334,
+        25335,
+        25336,
+        25337,
+        25338,
+        25339,
+        25340,
+        25341,
+        25342,
+        25343,
+        37666,
+        37667
+      ]
+    },
+    "ARTIST RAW": {
+      "null_count": 5,
+      "null_rate": 0.000133,
+      "row_ids_sample": [
+        37666,
+        37669,
+        37671,
+        37672,
+        37673
+      ]
+    },
+    "ARTIST CLEAN": {
+      "null_count": 8,
+      "null_rate": 0.000212,
+      "row_ids_sample": [
+        37666,
+        37667,
+        37668,
+        37669,
+        37670,
+        37671,
+        37672,
+        37673
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "TIME": {
+      "count": 37673,
+      "min": 1402878494,
+      "q1": 1403049267.0,
+      "median": 1403193554.0,
+      "q3": 1403330309.0,
+      "max": 1403481559,
+      "mean": 1403187319.706607,
+      "std": 173048.38173
+    }
+  },
+  "size_bytes": 4371746,
+  "sha256": "b3fc569f0fa37b1906cfc8370015ee3d7feef543187c167106e5e5ef07d58858",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "FiveThirtyEight",
+  "case_title": "Duplicate in CSV File",
+  "profile_scope": "full",
+  "source_row_count": 37673,
+  "generated_by": "scripts/profile_all_cases.py"
+}

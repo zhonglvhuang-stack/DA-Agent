@@ -1,0 +1,60 @@
+## Review of `athletes.csv` (only file visible in context; `medallists.csv` and `teams.csv` content was not provided, so they could not be verified)
+
+The `<hint>` is empty (`None`), so I performed a general data-quality sweep of the schema, reference integrity, formatting and encoding of the supplied file.
+
+```json
+[
+  {
+    "issue": "Truncated final record / file cut off mid-field",
+    "evidence": "1537144, VEGA Jerome, VEGA J, Jerome VEGA, Male, Athlete, PUR, Puerto Rico, Puerto Rico, United States, United States of Americ",
+    "description": "The last row of athletes.csv ends abruptly in the middle of the nationality_full value ('United States of Americ'). The record is missing the remaining columns (height, weight, disciplines, events, birth_date, etc.), so the CSV is either truncated or the row was written incomplete. A reviewer cannot confirm the file parsed into a valid rectangular table (every row should contain the same 32 columns)."
+  },
+  {
+    "issue": "Character-encoding corruption (mojibake '?') in place-name fields",
+    "evidence": "1992-03-18, ZIT?CUARO, Mexico / 1998-03-28, COMPI?GNE, France / 1994-08-09, TORRE?N, Mexico",
+    "description": "Accented characters were replaced by '?' when the file was written, corrupting birth_place values: 'ZIT?CUARO' (Zitácuaro), 'COMPI?GNE' (Compiègne), 'TORRE?N' (Torreón). This is an encoding loss (UTF-8 read/written as ASCII/latin-1) and makes the geocoding fields non-searchable/mismatched against standard place references."
+  },
+  {
+    "issue": "Copy-paste error: wrong athlete's name inside RODRIGUEZ Samanta's biography",
+    "evidence": "1533240 RODRIGUEZ Samanta ... 'When Rubio was a strong enough swimmer, her mother was given a choice between the aquatic sports, and she picked artistic swimming'",
+    "description": "The reason/bio field of Samanta RODRIGUEZ refers to 'Rubio', a different athlete (artistic swimmer Samanta Rubio). The narrative was copied from another profile without replacing the name, so the field contradicts the `name` column for this record."
+  },
+  {
+    "issue": "name_short format inconsistency (initial missing, surname duplicated)",
+    "evidence": "1535513, RENTERIA RENTERIA Tatiana, RENTERIA RENTERIA, Tatiana RENTERIA RENTERIA, Female, Athlete, COL",
+    "description": "Every other row uses the pattern 'SURNAME + first initial' (e.g., 'GALSTYAN S', 'McKENZIE A'), yet this row's name_short is 'RENTERIA RENTERIA'. This breaks the naming convention used across the dataset and likely comes from a 'surname given' concatenation bug for double-barrelled surnames (also note the double surname is itself suspicious — likely 'Rentería Rentería' should not be duplicated)."
+  },
+  {
+    "issue": "Placeholder date of birth (01 January) used for several athletes",
+    "evidence": "1533364, ISMAIL Mohamed ... 1997-01-01, ... ; 1533371, HASSAN Ibrahim ... 1997-01-01, ... ; 1536233, YASEEN Taha Hussein ... 1998-01-01, Iraq",
+    "description": "Multiple records store 1 January as the birth date, with birth_place blank. This is a common placeholder value (day/month unknown) and is non-compliant with the ISO date convention used elsewhere in the file (real dates such as 1991-10-21, 1999-01-22, etc.). These dates will distort age computations and should be flagged as approximate/unknown rather than stored as valid dates."
+  },
+  {
+    "issue": "Missing height/weight encoded as 0 / 0.0, conflicting with the athlete's weight class",
+    "evidence": "1537012, SAIKHOM Mirabai Chanu ... 0, 0.0, ['Weightlifting'], [\"Women's 49kg\"] ; 1532872, ALEKSANYAN Artur ... 0, 0.0, ['Wrestling'], [\"Men's Greco-Roman 97kg\"]",
+    "description": "Zero is used as the 'unknown' sentinel for height (cm) and weight (kg). These zeros are indistinguishable from real measurements and produce contradictions: a weightlifter entered in the 49 kg category cannot weigh 0.0 kg, and a Greco-Roman 97 kg wrestler cannot have height 0. The dataset should use a null/empty marker and a documented unit (cm/kg), plus a validation rule that weight > 0 when an event encodes a weight class."
+  },
+  {
+    "issue": "Stray markup and typos in free-text fields",
+    "evidence": "1537053 ... 'br>Developed the habit of running while helping his family as a shepherd' ; 1536683 ... 'br>In middle school, her gym teacher insisted...' ; 1533209 SAADI Maesha ... family: 'Fther, Abdou-Salam'",
+    "description": "Several text fields contain orphaned HTML fragments ('br>' with the leading '<' stripped) and spelling errors ('Fther' instead of 'Father'). Because the dataset mixes <br>/</p><p> tags freely, the stripping of opening angle brackets indicates an inconsistent sanitisation step that leaves malformed markup in the delivered CSV."
+  },
+  {
+    "issue": "Inconsistent controlled vocabulary for military occupation / function values",
+    "evidence": "occupation values: 'sport soldier' (1532944, 1533230, 1533231, 1533237), 'Armed forces athlete' (1535343, 1535348, 1535364), 'Armed Forces athlete' (1535346), 'Military athlete' (1535367, 1535440), 'soldier' (1536196?), 'serves in the navy' (1535191), 'sport soldier' (1533374, 1533372)",
+    "description": "The same occupational category is written with at least five different spellings/capitalisations ('sport soldier', 'Armed forces athlete', 'Armed Forces athlete', 'Military athlete', 'soldier with the Djiboutian Republican Guard', 'serves in the navy'). This is uncontrolled text without a vocabulary mapping, so filtering/aggregating athletes by occupation will fragment the same group across multiple values."
+  },
+  {
+    "issue": "Sparse/incomplete records with no mandatory core data (alternate athletes)",
+    "evidence": "1533243, INZUNZA Glenda, INZUNZA G, Glenda INZUNZA, Female, Alternate Athlete, MEX, Mexico, Mexico, Mexico, Mexico, MEX, 0, 0.0, ['Artistic Swimming'], ['Team'], 2000-03-12, , , , , , , , , , , , , , , , , , , ,",
+    "description": "Some rows (e.g., alternates and several Iraqi/Djibouti entrants such as 1535609 ABDOLI Samyar, 1535913 HUSSEIN AMER, 1536157 MPALI Adam) contain only identifiers and are blank for nearly all descriptive fields (birth_place, residence, occupation, education, coach, family, etc.). If the dataset's schema declares these columns as required attributes, this represents an unmet completeness/validation rule and should be reported with a completeness rate rather than silently delivered."
+  },
+  {
+    "issue": "Country/nationality naming is not normalised (IOC abbreviations used as country name)",
+    "evidence": "1535373 GRIGORIAN Aram ... UAE, UA Emirates, United Arab Emirates, United Arab Emirates, United Arab Emirates, UAE ; 1536045 SALIMI Arian ... IRI, IR Iran, Islamic Republic of Iran, IR Iran, Islamic Republic of Iran, IRI",
+    "description": "The `country` column stores shortened IOC forms ('UA Emirates', 'IR Iran') while `country_long` stores the spelled-out official names, and for the same athlete `nationality` and `country` disagree in form. Delivering two inconsistent representations of the same country in adjacent columns breaks joins to standard country reference tables (ISO 3166) and should be documented or mapped via a code field."
+  }
+]
+```
+
+**Summary of the most severe findings:** (1) the last record is truncated mid-value, which suggests the file itself may be malformed or incomplete; (2) place names suffer from '?' encoding loss; (3) a copy-paste biography error attributes the record to a different athlete ('Rubio'); (4) sentinel `0`/`0.0` values in height/weight contradict declared weight classes; (5) placeholder `01-01` birth dates. Additionally, `medallists.csv` and `teams.csv` were not included in the provided context and therefore were not reviewed — they should be supplied to complete the audit.

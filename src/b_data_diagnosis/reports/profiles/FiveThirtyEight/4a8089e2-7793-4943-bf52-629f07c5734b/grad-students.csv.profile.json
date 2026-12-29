@@ -1,0 +1,649 @@
+{
+  "profile_version": "1.0",
+  "case_id": "4a8089e2-7793-4943-bf52-629f07c5734b",
+  "file": "grad-students.csv",
+  "generated_at": "2026-12-29T22:27:26+08:00",
+  "row_count": 173,
+  "column_count": 22,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "Major_code",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        5601,
+        6004,
+        6211
+      ],
+      "min": 1100,
+      "max": 6403,
+      "mean": 3879.815029,
+      "std": 1687.75314
+    },
+    {
+      "name": "Major",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        "CONSTRUCTION SERVICES",
+        "COMMERCIAL ART AND GRAPHIC DESIGN",
+        "HOSPITALITY MANAGEMENT"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 65,
+      "top_values": [
+        {
+          "value": "CONSTRUCTION SERVICES",
+          "count": 1
+        },
+        {
+          "value": "COMMERCIAL ART AND GRAPHIC DESIGN",
+          "count": 1
+        },
+        {
+          "value": "HOSPITALITY MANAGEMENT",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Major_category",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 16,
+      "example_values": [
+        "Industrial Arts & Consumer Services",
+        "Arts",
+        "Business"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 35,
+      "top_values": [
+        {
+          "value": "Engineering",
+          "count": 29
+        },
+        {
+          "value": "Education",
+          "count": 16
+        },
+        {
+          "value": "Humanities & Liberal Arts",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "name": "Grad_total",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        9173,
+        53864,
+        24417
+      ],
+      "min": 1542,
+      "max": 1184158,
+      "mean": 127672.023121,
+      "std": 219551.164316
+    },
+    {
+      "name": "Grad_sample_size",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 167,
+      "example_values": [
+        200,
+        882,
+        437
+      ],
+      "min": 22,
+      "max": 21994,
+      "mean": 2250.872832,
+      "std": 3805.923082
+    },
+    {
+      "name": "Grad_employed",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        7098,
+        40492,
+        18368
+      ],
+      "min": 1008,
+      "max": 915341,
+      "mean": 94037.034682,
+      "std": 159723.860054
+    },
+    {
+      "name": "Grad_full_time_year_round",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        6511,
+        29553,
+        14784
+      ],
+      "min": 770,
+      "max": 703347,
+      "mean": 72861.184971,
+      "std": 123153.615862
+    },
+    {
+      "name": "Grad_unemployed",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 169,
+      "example_values": [
+        681,
+        2482,
+        1465
+      ],
+      "min": 0,
+      "max": 35718,
+      "mean": 3506.427746,
+      "std": 5909.87145
+    },
+    {
+      "name": "Grad_unemployment_rate",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        0.087543,
+        0.057756,
+        0.073867
+      ],
+      "min": 0.0,
+      "max": 0.138515,
+      "mean": 0.039343,
+      "std": 0.019076
+    },
+    {
+      "name": "Grad_median",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 60,
+      "example_values": [
+        75000.0,
+        60000.0,
+        65000.0
+      ],
+      "min": 47000.0,
+      "max": 135000.0,
+      "mean": 76755.780347,
+      "std": 16912.102488
+    },
+    {
+      "name": "Grad_P25",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 50,
+      "example_values": [
+        53000,
+        40000,
+        45000
+      ],
+      "min": 24500,
+      "max": 85000,
+      "mean": 52596.508671,
+      "std": 10896.842595
+    },
+    {
+      "name": "Grad_P75",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 69,
+      "example_values": [
+        110000.0,
+        89000.0,
+        100000.0
+      ],
+      "min": 65000.0,
+      "max": 294000.0,
+      "mean": 112087.34104,
+      "std": 30266.551533
+    },
+    {
+      "name": "Nongrad_total",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        86062,
+        461977,
+        179335
+      ],
+      "min": 2232,
+      "max": 2996892,
+      "mean": 214720.312139,
+      "std": 399680.023551
+    },
+    {
+      "name": "Nongrad_employed",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        73607,
+        347166,
+        145597
+      ],
+      "min": 1328,
+      "max": 2253649,
+      "mean": 154553.520231,
+      "std": 290066.281636
+    },
+    {
+      "name": "Nongrad_full_time_year_round",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        62435,
+        250596,
+        113579
+      ],
+      "min": 980,
+      "max": 1882507,
+      "mean": 120736.820809,
+      "std": 233525.58501
+    },
+    {
+      "name": "Nongrad_unemployed",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 167,
+      "example_values": [
+        3928,
+        25484,
+        7409
+      ],
+      "min": 0,
+      "max": 136978,
+      "mean": 8486.323699,
+      "std": 16135.491564
+    },
+    {
+      "name": "Nongrad_unemployment_rate",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 172,
+      "example_values": [
+        0.050661,
+        0.068386,
+        0.048423
+      ],
+      "min": 0.0,
+      "max": 0.160907,
+      "mean": 0.053947,
+      "std": 0.019329
+    },
+    {
+      "name": "Nongrad_median",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 54,
+      "example_values": [
+        65000.0,
+        48000.0,
+        50000.0
+      ],
+      "min": 37000.0,
+      "max": 126000.0,
+      "mean": 58583.815029,
+      "std": 15028.468079
+    },
+    {
+      "name": "Nongrad_P25",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 53,
+      "example_values": [
+        47000,
+        34000,
+        35000
+      ],
+      "min": 25000,
+      "max": 80000,
+      "mean": 40078.179191,
+      "std": 9509.017523
+    },
+    {
+      "name": "Nongrad_P75",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 64,
+      "example_values": [
+        98000.0,
+        71000.0,
+        75000.0
+      ],
+      "min": 48000.0,
+      "max": 215000.0,
+      "mean": 84332.947977,
+      "std": 20861.431281
+    },
+    {
+      "name": "Grad_share",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        0.09632,
+        0.10442,
+        0.119837
+      ],
+      "min": 0.09632,
+      "max": 0.931175,
+      "mean": 0.400595,
+      "std": 0.165964
+    },
+    {
+      "name": "Grad_premium",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 133,
+      "example_values": [
+        0.153846,
+        0.25,
+        0.3
+      ],
+      "min": -0.025,
+      "max": 1.647059,
+      "mean": 0.328505,
+      "std": 0.185805
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "Major_code": {
+      "count": 173,
+      "min": 1100,
+      "q1": 2403.0,
+      "median": 3608.0,
+      "q3": 5503.0,
+      "max": 6403,
+      "mean": 3879.815029,
+      "std": 1687.75314
+    },
+    "Grad_total": {
+      "count": 173,
+      "min": 1542,
+      "q1": 15284.0,
+      "median": 37872.0,
+      "q3": 148255.0,
+      "max": 1184158,
+      "mean": 127672.023121,
+      "std": 219551.164316
+    },
+    "Grad_sample_size": {
+      "count": 173,
+      "min": 22,
+      "q1": 314.0,
+      "median": 688.0,
+      "q3": 2528.0,
+      "max": 21994,
+      "mean": 2250.872832,
+      "std": 3805.923082
+    },
+    "Grad_employed": {
+      "count": 173,
+      "min": 1008,
+      "q1": 12659.0,
+      "median": 28930.0,
+      "q3": 109944.0,
+      "max": 915341,
+      "mean": 94037.034682,
+      "std": 159723.860054
+    },
+    "Grad_full_time_year_round": {
+      "count": 173,
+      "min": 770,
+      "q1": 9894.0,
+      "median": 22523.0,
+      "q3": 80794.0,
+      "max": 703347,
+      "mean": 72861.184971,
+      "std": 123153.615862
+    },
+    "Grad_unemployed": {
+      "count": 173,
+      "min": 0,
+      "q1": 453.0,
+      "median": 1179.0,
+      "q3": 3329.0,
+      "max": 35718,
+      "mean": 3506.427746,
+      "std": 5909.87145
+    },
+    "Grad_unemployment_rate": {
+      "count": 173,
+      "min": 0.0,
+      "q1": 0.026068,
+      "median": 0.036654,
+      "q3": 0.048051,
+      "max": 0.138515,
+      "mean": 0.039343,
+      "std": 0.019076
+    },
+    "Grad_median": {
+      "count": 173,
+      "min": 47000.0,
+      "q1": 65000.0,
+      "median": 75000.0,
+      "q3": 90000.0,
+      "max": 135000.0,
+      "mean": 76755.780347,
+      "std": 16912.102488
+    },
+    "Grad_P25": {
+      "count": 173,
+      "min": 24500,
+      "q1": 45000.0,
+      "median": 50000.0,
+      "q3": 60000.0,
+      "max": 85000,
+      "mean": 52596.508671,
+      "std": 10896.842595
+    },
+    "Grad_P75": {
+      "count": 173,
+      "min": 65000.0,
+      "q1": 93000.0,
+      "median": 108000.0,
+      "q3": 130000.0,
+      "max": 294000.0,
+      "mean": 112087.34104,
+      "std": 30266.551533
+    },
+    "Nongrad_total": {
+      "count": 173,
+      "min": 2232,
+      "q1": 20564.0,
+      "median": 68993.0,
+      "q3": 184971.0,
+      "max": 2996892,
+      "mean": 214720.312139,
+      "std": 399680.023551
+    },
+    "Nongrad_employed": {
+      "count": 173,
+      "min": 1328,
+      "q1": 15914.0,
+      "median": 50092.0,
+      "q3": 129179.0,
+      "max": 2253649,
+      "mean": 154553.520231,
+      "std": 290066.281636
+    },
+    "Nongrad_full_time_year_round": {
+      "count": 173,
+      "min": 980,
+      "q1": 11755.0,
+      "median": 38384.0,
+      "q3": 103629.0,
+      "max": 1882507,
+      "mean": 120736.820809,
+      "std": 233525.58501
+    },
+    "Nongrad_unemployed": {
+      "count": 173,
+      "min": 0,
+      "q1": 880.0,
+      "median": 3157.0,
+      "q3": 7409.0,
+      "max": 136978,
+      "mean": 8486.323699,
+      "std": 16135.491564
+    },
+    "Nongrad_unemployment_rate": {
+      "count": 173,
+      "min": 0.0,
+      "q1": 0.041981,
+      "median": 0.051031,
+      "q3": 0.064387,
+      "max": 0.160907,
+      "mean": 0.053947,
+      "std": 0.019329
+    },
+    "Nongrad_median": {
+      "count": 173,
+      "min": 37000.0,
+      "q1": 48700.0,
+      "median": 55000.0,
+      "q3": 65000.0,
+      "max": 126000.0,
+      "mean": 58583.815029,
+      "std": 15028.468079
+    },
+    "Nongrad_P25": {
+      "count": 173,
+      "min": 25000,
+      "q1": 34000.0,
+      "median": 38000.0,
+      "q3": 44000.0,
+      "max": 80000,
+      "mean": 40078.179191,
+      "std": 9509.017523
+    },
+    "Nongrad_P75": {
+      "count": 173,
+      "min": 48000.0,
+      "q1": 72000.0,
+      "median": 80000.0,
+      "q3": 97000.0,
+      "max": 215000.0,
+      "mean": 84332.947977,
+      "std": 20861.431281
+    },
+    "Grad_share": {
+      "count": 173,
+      "min": 0.09632,
+      "q1": 0.267567,
+      "median": 0.398745,
+      "q3": 0.499117,
+      "max": 0.931175,
+      "mean": 0.400595,
+      "std": 0.165964
+    },
+    "Grad_premium": {
+      "count": 173,
+      "min": -0.025,
+      "q1": 0.230769,
+      "median": 0.320755,
+      "q3": 0.4,
+      "max": 1.647059,
+      "mean": 0.328505,
+      "std": 0.185805
+    }
+  },
+  "size_bytes": 31937,
+  "sha256": "8c4d1c62a2b0a28995c43a2da32596b2d644ea6daff6804aed40d8f6b00fede2",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "FiveThirtyEight",
+  "case_title": "Issues with data in the college-majors repo",
+  "profile_scope": "full",
+  "source_row_count": 173,
+  "generated_by": "scripts/profile_all_cases.py"
+}

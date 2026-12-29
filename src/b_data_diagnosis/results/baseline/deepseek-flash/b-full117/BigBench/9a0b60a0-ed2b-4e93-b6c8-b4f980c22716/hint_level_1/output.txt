@@ -1,0 +1,5 @@
+{
+  "issue": "score_dict contains a list instead of a scalar score",
+  "evidence": "`alignment_scores = []` ... `alignment_scores.append(alignment_score)` ... `task.ScoreData(score_dict={\"alignment_score\": alignment_scores}, preferred_score=\"alignment_score\", ...)`",
+  "description": "In `evaluate_model`, `alignment_scores` accumulates per-sample scores as a Python list. It is then passed directly as the value in `score_dict={\"alignment_score\": alignment_scores}`. `ScoreData.score_dict` should map metric names to scalar numeric scores, not lists. The task should aggregate the list (e.g., mean) before constructing `ScoreData`; otherwise the dictionary has an incorrect value type and may break downstream score aggregation/reporting."
+}

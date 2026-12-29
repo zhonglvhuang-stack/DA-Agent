@@ -1,0 +1,26 @@
+Potential issues found:
+
+```json
+[
+  {
+    "issue": "Incorrect local_authority designation for Wyboston pub",
+    "evidence": "3206, The Crown Inn, Crown Inn Public House, Phoenix Park, Wyboston, Bedford, PE19 8EN, 516904, 258028, 52.208094, -0.290575, Huntingdonshire",
+    "description": "The record places a Wyboston pub under local_authority 'Huntingdonshire'. Wyboston is in Bedfordshire / Bedford Borough, not Huntingdonshire (Cambridgeshire). The local_authority value conflicts with the address and geographical designation."
+  },
+  {
+    "issue": "Invalid/missing geographical coordinates for The Greenstone",
+    "evidence": "5501, The Greenstone, Napier Way, Dereham, Norfolk, NR19 1FS, 622675, -5527598, \\N, \\N, Breckland",
+    "description": "The northing value '-5527598' is far outside the valid British National Grid range for England, and latitude/longitude are both missing ('\\N'). This makes the geographical designation unusable and inconsistent with the Dereham/Breckland address."
+  },
+  {
+    "issue": "Invalid/missing geographical coordinates for Oyster Bay Sports & Wine Bar",
+    "evidence": "9360, Oyster Bay Sports & Wine Bar, Unit 4, Casino Parade, Eastern Esplanade, Canvey Island, SS8 7FJ, 622675, -5527598, \\N, \\N, Castle Point",
+    "description": "The record uses the same invalid northing '-5527598' and missing latitude/longitude ('\\N') as another unrelated record. This is not a valid geographical designation for Canvey Island / Castle Point."
+  },
+  {
+    "issue": "Coordinates do not match Cheshunt/Broxbourne address",
+    "evidence": "7506, JJ & SM Catering, The Cheshunt Club, Albury Ride, Cheshunt, Hertfordshire, EN8 8XG, 518933, 217122, 51.84005, -0.275105, Broxbourne",
+    "description": "The address and local_authority indicate Cheshunt in Broxbourne, but the easting/northing and latitude/longitude are inconsistent with Cheshunt's location. The coordinates appear to place the venue well outside the stated local authority area."
+  }
+]
+```

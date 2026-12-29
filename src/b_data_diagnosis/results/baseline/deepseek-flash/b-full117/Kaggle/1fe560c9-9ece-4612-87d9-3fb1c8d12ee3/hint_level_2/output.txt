@@ -1,0 +1,5 @@
+{
+  "issue": "Incorrect confirmed cases and death count for Spain on 2020-03-12 in covid-19-all.csv",
+  "evidence": "covid-19-all.csv: the Spain row dated 2020-03-12 reports confirmed cases = 2,277 and deaths = 54. Actualizacion_42_COVID-19.pdf: '... se han confirmado 2.968 casos de COVID-19, 84 de ellos han fallecido ...'",
+  "description": "The CSV row for Spain on 2020-03-12 does not match the Spanish Ministry update in Actualizacion_42_COVID-19.pdf. The PDF reports 2,968 confirmed cases and 84 deaths, while covid-19-all.csv reports 2,277 confirmed cases and 54 deaths. The CSV appears to carry forward the previous day's figures for the 2020-03-12 record, undercounting confirmed cases by 691 and deaths by 30. The 2020-03-12 Spain record should be corrected to 2,968 confirmed cases and 84 deaths."
+}

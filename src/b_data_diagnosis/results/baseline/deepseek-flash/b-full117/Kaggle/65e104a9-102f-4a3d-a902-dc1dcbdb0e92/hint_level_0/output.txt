@@ -1,0 +1,10 @@
+{
+    "issue": "Duplicate records with different IDs in application_record.csv",
+    "evidence": "5008804, M, Y, Y, 0, 427500.0, Working, Higher education, Civil marriage, Rented apartment, -12005, -4542, 1, 1, 0, 0, , 2.0\n5008805, M, Y, Y, 0, 427500.0, Working, Higher education, Civil marriage, Rented apartment, -12005, -4542, 1, 1, 0, 0, , 2.0",
+    "description": "These two records are identical in every field except ID. This indicates duplicate entries in the dataset. Because the ID differs, an exact-row duplicate check that includes ID may miss the duplication, but the repeated applicant attributes can inflate row counts and bias analysis or model training. The records should be reviewed for deduplication or confirmed as distinct applications."
+},
+{
+    "issue": "Repeated duplicate record groups across multiple IDs in application_record.csv",
+    "evidence": "5008808, F, N, Y, 0, 270000.0, Commercial associate, Secondary / secondary special, Single / not married, House / apartment, -19110, -3051, 1, 0, 1, 1, Sales staff, 1.0\n5008809, F, N, Y, 0, 270000.0, Commercial associate, Secondary / secondary special, Single / not married, House / apartment, -19110, -3051, 1, 0, 1, 1, Sales staff, 1.0\n5008810, F, N, Y, 0, 270000.0, Commercial associate, Secondary / secondary special, Single / not married, House / apartment, -19110, -3051, 1, 0, 1, 1, Sales staff, 1.0\n5008811, F, N, Y, 0, 270000.0, Commercial associate, Secondary / secondary special, Single / not married, House / apartment, -19110, -3051, 1, 0, 1, 1, Sales staff, 1.0",
+    "description": "Four records share all non-ID fields, indicating that duplicate entries are not isolated. This pattern appears repeatedly elsewhere in the file as well. Such duplication may overrepresent certain applicant profiles and should be addressed through deduplication or documented as intentional."
+}

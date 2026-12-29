@@ -1,0 +1,5 @@
+{
+  "issue": "Missing structured language metadata in README YAML front matter",
+  "evidence": "The YAML front matter begins with `license: cc-by-3.0` and `dataset_info:` but contains no `language` or `languages` key. The only language declaration appears in the README body as `Languages: English`.",
+  "description": "The dataset language is stated only in prose under the Summary section. It is not present as machine-readable metadata in the YAML front matter, such as `language: en`. This prevents automated dataset-card metadata parsing from detecting the dataset language. Add structured language metadata to the README front matter."
+}

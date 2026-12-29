@@ -1,0 +1,10 @@
+{
+    “issue”: “COVID columns contain non-percentage/missing values despite `Unit` = `%`”,
+    “evidence”: “Header includes: `Confirmed, Deaths, Recovered, Active, Population, Unit (all except Population)`. Row: `French Polynesia, ... 1.1129, NA, 4.2, NA, NA, NA, NA, 280000, %`; row: `Canada, ... 2.10996072270228, 0.0542026708562451, 1.90984812778214, NA, 38190000, %`”,
+    “description”: “The `Unit` column states that all fields except Population are percentages, but the COVID fields contain `NA` in multiple rows (e.g., French Polynesia has `NA` for Confirmed/Deaths/Recovered/Active; Canada has `NA` for Active). `NA` is not a percentage value, so these cells contradict the stated unit and should be marked/documented as missing rather than percentage data.”
+},
+{
+    “issue”: “README does not specify the year/reference period for food supply quantity data”,
+    “evidence”: “`Data for different food group supply quantities, nutrition values, obesity, and undernourished percentages are obtained from Food and Agriculture Organization of the United Nations [FAO website ]...`; `Current version include COVID data from the week of 02/06/2021`”,
+    “description”: “The README identifies FAO as the source for food-group supply quantities but gives no year or time period for those supply figures. Only the COVID data is dated (`02/06/2021`), leaving the temporal alignment of the food supply data with COVID/obesity/undernourished data unclear.”
+}

@@ -1,0 +1,19 @@
+```json
+[
+  {
+    "issue": "Unclear overlap/segregation between PdM_maint.csv and PdM_failures.csv",
+    "evidence": "Maintenance (PdM_maint.csv): \"If a component of a machine is replaced, that is captured as a record in this table. Components are replaced under two situations: 1. During the regular scheduled visit, the technician replaced it (Proactive Maintenance) 2. A component breaks down and then the technician does an unscheduled maintenance to replace the component. This is considered as a failure and corresponding data is captured under Failures.\" ... Failures (PdM_failures.csv): \"Each record represents replacement of a component due to failure. This data is a subset of Maintenance data.\"",
+    "description": "The README states that maintenance captures both proactive and reactive replacements, while failures are a subset of maintenance. It does not clearly specify whether failure-related rows remain in PdM_maint.csv, are duplicated there, or should be excluded when analyzing maintenance. This creates ambiguous content segregation between the two files and leaves the authoritative source for failure records unclear."
+  },
+  {
+    "issue": "No documented field or rule to distinguish proactive vs reactive maintenance in PdM_maint.csv",
+    "evidence": "Maintenance (PdM_maint.csv): \"Components are replaced under two situations: 1. During the regular scheduled visit, the technician replaced it (Proactive Maintenance) 2. A component breaks down and then the technician does an unscheduled maintenance to replace the component.\" File header: \"datetime, machineID, comp\"",
+    "description": "The README describes two distinct maintenance situations, but the maintenance file schema contains only datetime, machineID, and comp. There is no maintenance-type/status field and no documented rule for distinguishing proactive scheduled replacements from reactive failure replacements, except by undocumented cross-referencing with PdM_failures.csv."
+  },
+  {
+    "issue": "Unclear schema mapping between maintenance component and failure component",
+    "evidence": "PdM_maint.csv header: \"datetime, machineID, comp\"; PdM_failures.csv header: \"datetime, machineID, failure\"; README: \"This data is a subset of Maintenance data.\"",
+    "description": "The README says PdM_failures.csv is a subset of maintenance data, but it does not document that the failures `failure` column maps to the maintenance `comp` column or state the exact join keys/temporal relationship. This makes the intended segregation and deduplication rule between the two files unclear."
+  }
+]
+```

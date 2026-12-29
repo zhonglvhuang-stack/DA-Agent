@@ -1,0 +1,46 @@
+Potential issues found in `datacard.md`:
+
+```json
+[
+  {
+    "issue": "Missing repository, paper, and point-of-contact documentation",
+    "evidence": "- **Repository:** [More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)\n- **Paper:** [More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)\n- **Point of Contact:** [More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)",
+    "description": "The dataset card leaves the repository, paper, and contact fields as placeholders. This prevents users from locating the authoritative source, paper, or support contact for the dataset."
+  },
+  {
+    "issue": "Missing supported tasks and leaderboard information",
+    "evidence": "### Supported Tasks and Leaderboards\n\n[More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)",
+    "description": "The section that should describe supported tasks and leaderboards contains only a placeholder. The documentation does not explain how the dataset is intended to be used or evaluated."
+  },
+  {
+    "issue": "Missing language documentation",
+    "evidence": "### Languages\n\n[More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)",
+    "description": "Although the metadata lists `language: - en`, the narrative language section is empty. The documentation does not describe language coverage, variants, or relevant language considerations."
+  },
+  {
+    "issue": "Missing licensing information",
+    "evidence": "license:\n- unknown\n\n### Licensing Information\n\n[More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)",
+    "description": "The metadata marks the license as `unknown`, and the licensing section is a placeholder. Users cannot determine reuse, redistribution, or compliance requirements."
+  },
+  {
+    "issue": "Missing dataset creation and annotation documentation",
+    "evidence": "### Curation Rationale\n\n[More Information Needed](...)\n\n#### Initial Data Collection and Normalization\n\n[More Information Needed](...)\n\n#### Who are the source language producers?\n\n[More Information Needed](...)\n\n#### Annotation process\n\n[More Information Needed](...)\n\n#### Who are the annotators?\n\n[More Information Needed](...)",
+    "description": "The card does not document curation rationale, source data collection, normalization, source language producers, annotation process, or annotator details. This makes provenance and quality assessment difficult."
+  },
+  {
+    "issue": "Missing personal and sensitive information disclosure",
+    "evidence": "### Personal and Sensitive Information\n\n[More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)",
+    "description": "The card does not state whether the dataset contains personal or sensitive information. This is especially relevant because the additional config includes the field `turkIdAnonymized` (`str`): `Anonymized crowd-worker ID`."
+  },
+  {
+    "issue": "Missing social impact, bias, and limitation documentation",
+    "evidence": "### Social Impact of Dataset\n\n[More Information Needed](...)\n\n### Discussion of Biases\n\n[More Information Needed](...)\n\n### Other Known Limitations\n\n[More Information Needed](...)",
+    "description": "The documentation does not discuss social impact, known biases, or limitations. Users cannot assess risks or appropriateness for downstream use."
+  },
+  {
+    "issue": "Missing dataset curator information",
+    "evidence": "### Dataset Curators\n\n[More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)",
+    "description": "The curator section is a placeholder. The card does not identify the dataset curators, reducing accountability and contact clarity."
+  }
+]
+```

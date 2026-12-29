@@ -1,0 +1,51 @@
+# Dataset Review Report
+
+Based on my review of `datacard.md`, `diabetes.csv`, and `metadata.json`, I have identified the following issues:
+
+---
+
+**Issue 1: Missing values encoded as "0" are undocumented**
+
+```json
+{
+    "issue": "Undocumented missing value encoding (0) in clinical predictor columns",
+    "evidence": "From diabetes.csv: '1, 0, 48, 20, 0, 24.7, 0.14, 22, 0' (row 77 — Glucose=0, Insulin=0) and '0, 94, 0, 0, 0, 0, 0.256, 25, 0' (row 495 — BloodPressure=0, SkinThickness=0, Insulin=0, BMI=0). Also '8, 125, 96, 0, 0, 0, 0.232, 54, 1' (BMI=0). From metadata.json field descriptions: Glucose is described only as 'Plasma glucose concentration a 2 hours in an oral glucose tolerance test' and BMI as 'Body mass index (weight in kg/(height in m)^2)'. From datacard.md: 'Predictor variables includes the number of pregnancies the patient has had, their BMI, insulin level, age, and so on.' — no mention of missing-value handling anywhere.",
+    "description": "Multiple clinical columns (Glucose, BloodPressure, SkinThickness, Insulin, BMI) contain the value 0, which is physiologically impossible for a living patient (e.g., BMI=0, Glucose=0, BloodPressure=0). In this dataset, 0 is a well-known placeholder for missing measurements. However, neither the datacard nor the Croissant metadata documents this encoding, nor gives any guidance on how users should treat these values. Downstream users may naively use these zeros as real measurements, leading to severe modeling bias."
+}
+```
+
+---
+
+**Issue 2: Croissant metadata defines bias / sensitive-info / collection fields but never populates them**
+
+```json
+{
+    "issue": "Incomplete Croissant metadata — schema fields defined in @context but not used",
+    "evidence": "From metadata.json @context: '\"dataBiases\": \"cr:dataBiases\"', '\"dataCollection\": \"cr:dataCollection\"', '\"personalSensitiveInformation\": \"cr:personalSensitiveInformation\"'. These terms are declared but never referenced in the recordSet or dataset-level metadata. Only 'license', 'distribution', 'recordSet', 'creator', 'publisher', 'description' etc. are actually populated.",
+    "description": "The dataset involves sensitive medical and demographic data (per datacard.md: 'all patients here are females at least 21 years old of Pima Indian heritage'). The Croissant schema explicitly supports documenting data biases, data collection methodology, and personal sensitive information, and the @context declares these fields — but they are left empty in the actual metadata. This means users have no structured documentation of known sampling biases (e.g., all-female, Pima-only cohort), collection process (selection constraints mentioned in the datacard are not reflected in the metadata), or handling of personal/sensitive health data."
+}
+```
+
+---
+
+**Issue 3: Extreme physiologically implausible outliers present and undocumented**
+
+```json
+{
+    "issue": "Undocumented extreme outliers / physiologically abnormal values",
+    "evidence": "From diabetes.csv: '2, 197, 70, 99, 0, 34.7, 0.575, 62, 1' (SkinThickness=99 — normal triceps skinfold is far below this); '0, 129, 110, 46, 130, 67.1, 0.319, 26, 1' (BMI=67.1); '1, 88, 30, 42, 99, 55, 0.496, 26, 1' (BloodPressure=30 mmHg); '1, 189, 60, 23, 846, 30.1, 0.398, 59, 1' (Insulin=846 mu U/ml). From metadata.json the corresponding field descriptions contain no note about outliers or validation ranges: e.g., SkinThickness = 'Triceps skin fold thickness (mm)'.",
+    "description": "The CSV contains several values that are far outside typical clinical ranges (SkinThickness=99 mm, BMI=67.1, diastolic BP=30 mmHg, serum insulin=846 µU/ml). Neither the datacard nor the metadata flags these as potential outliers, measurement errors, or values requiring cleaning. Because the datacard states the dataset is used for diagnostic prediction, undocumented outliers can significantly skew models and analyses."
+}
+```
+
+---
+
+**Issue 4: Class imbalance described only in a field description, not in the datacard or at dataset level**
+
+```json
+{
+    "issue": "Class imbalance and target distribution not documented at dataset level",
+    "evidence": "From metadata.json Outcome field description: 'Class variable (0 or 1) 268 of 768 are 1, the others are 0'. The datacard.md description only states: 'one target variable, `Outcome`' — with no mention of the 268/500 class split.",
+    "description": "The target variable is imbalanced (~35% positive vs ~65% negative), but this is only noted buried inside an individual field's description in metadata.json. The datacard.md (the primary human-readable documentation) does not mention the imbalance at all, which is important context for anyone training predictive models on this dataset."
+}
+```

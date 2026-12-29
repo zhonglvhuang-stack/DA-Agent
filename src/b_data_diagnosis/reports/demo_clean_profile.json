@@ -1,0 +1,142 @@
+{
+  "profile_version": "1.0",
+  "case_id": null,
+  "file": "demo_clean.json",
+  "generated_at": "2026-12-26T22:41:09+08:00",
+  "row_count": 8,
+  "column_count": 4,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "id",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 8,
+      "example_values": [
+        "S001",
+        "S002",
+        "S003"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "S001",
+          "count": 1
+        },
+        {
+          "value": "S002",
+          "count": 1
+        },
+        {
+          "value": "S003",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 8,
+      "example_values": [
+        "alpha",
+        "bravo",
+        "charlie"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 7,
+      "top_values": [
+        {
+          "value": "alpha",
+          "count": 1
+        },
+        {
+          "value": "bravo",
+          "count": 1
+        },
+        {
+          "value": "charlie",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "score",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 8,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 8,
+      "example_values": [
+        78,
+        82,
+        75
+      ],
+      "min": 75,
+      "max": 91,
+      "mean": 82.875,
+      "std": 5.409978
+    },
+    {
+      "name": "date",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 8,
+      "example_values": [
+        "2024-01-01",
+        "2024-01-02",
+        "2024-01-03"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "2024-01-01",
+          "count": 1
+        },
+        {
+          "value": "2024-01-02",
+          "count": 1
+        },
+        {
+          "value": "2024-01-03",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "score": {
+      "count": 8,
+      "min": 75,
+      "q1": 78.75,
+      "median": 83.0,
+      "q3": 86.5,
+      "max": 91,
+      "mean": 82.875,
+      "std": 5.409978
+    }
+  },
+  "size_bytes": 565,
+  "sha256": "1e890aab2ebdc90a5e8d5419446604460dadf3eeca23b7b37aaeeddc2950086a",
+  "format": "json",
+  "encoding": "utf-8-sig"
+}

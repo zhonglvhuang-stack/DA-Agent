@@ -1,0 +1,5 @@
+{
+  "issue": "Broken link to label descriptions in datacard.md",
+  "evidence": "## Descriptions\n\n[Link to label descriptions](https://github.com/selfagency/bs-detector/blob/master/chrome/data/data.json)",
+  "description": "The 'Descriptions' section of datacard.md provides a 'Link to label descriptions' pointing to `https://github.com/selfagency/bs-detector/blob/master/chrome/data/data.json`. This link is broken, so users cannot access the referenced label descriptions needed to understand dataset labels such as 'bs' and 'junksci'. The link should be corrected or replaced with a valid working URL."
+}

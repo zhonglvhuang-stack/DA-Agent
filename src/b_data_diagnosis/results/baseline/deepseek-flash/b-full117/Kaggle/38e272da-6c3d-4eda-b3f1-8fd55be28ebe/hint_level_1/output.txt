@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Ambiguous numeric formatting in PRODES columns",
+    "evidence": "tserof.csv: \"0000.00.0268;APA do Tapajos;Yes;3.144, 00;3.437, 90;2.843, 10;3.170, 20;2.267, 60\"; readme.md: \"Area deforested by clearcut, in hectares, inside Federal conservation Units between 2012 and 2017\"",
+    "description": "The PRODES numeric fields use Brazilian-style formatting with '.' as a thousands separator and ',' as a decimal separator, e.g. \"3.144, 00\". The README does not document the numeric locale or separator convention. Depending on the parser, \"3.144, 00\" could be interpreted as 3.14400, 3144.00, or left as text. The values should be normalized or the formatting convention explicitly documented."
+  },
+  {
+    "issue": "Blank numeric PRODES values are ambiguous when monitoring is marked Yes",
+    "evidence": "tserof.csv: \"0000.00.0043;ARIE Projeto Dinamica Biologica de Fragmentos Florestais;Yes;;;;;\" and \"0000.00.0022;APA do Igarape Gelado;Yes;0, 1;;;9, 9;\"",
+    "description": "Rows with monitoring_prodes = \"Yes\" contain blank prodes_2016 through prodes_2012 cells. Without a missing-value definition, these blanks cannot be distinguished from zero deforestation, not reported, or unavailable data. This makes the numeric values ambiguous for analysis."
+  },
+  {
+    "issue": "Inconsistent numeric precision and separators within the same columns",
+    "evidence": "tserof.csv: \"0000.00.0044;ARIE Seringal Nova Esperanca;Yes;78, 4;89, 4;137;31, 4;236\"; tserof.csv: \"0000.00.0268;APA do Tapajos;Yes;3.144, 00;3.437, 90;2.843, 10;3.170, 20;2.267, 60\"",
+    "description": "The same PRODES columns mix plain integers such as \"137\" and \"236\", comma-decimal values such as \"78, 4\", and thousands/decimal formatted values such as \"3.144, 00\". This inconsistent representation can cause parsers to infer different data types or misread values, so the numeric columns are ambiguous unless a consistent format is enforced."
+  }
+]

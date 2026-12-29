@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Incorrect score denominator in task.py when max_examples is used",
+    "evidence": "In files/task.py: `if max_examples:\n            trials = int(max_examples / 5)` and later `{\"exact_str_match\": score / self.num_trials}`",
+    "description": "The task evaluates `trials` examples per digit level when `max_examples` is provided, but the returned `exact_str_match` score divides by `self.num_trials` (default 100). It should divide by `trials`. This mismatch causes over- or under-scaled scores; the JSON values 1.78 and 1.28 are consistent with raw correct counts being divided by 100 while 178 trials were run."
+  },
+  {
+    "issue": "Impossible subtask scores and inflated aggregate score in scores_GPT_GPT-3-200B.json",
+    "evidence": "In files/scores_GPT_GPT-3-200B.json: `\"high_score\": 1.0`, `\"exact_str_match\": 1.78`, `\"exact_str_match\": 1.28`, and `\"score_dict\": {\n        \"exact_str_match\": 0.66,\n        \"normalized_aggregate_score\": 66.0\n      }`",
+    "description": "The `exact_str_match` scores 1.78 and 1.28 exceed the declared `high_score` of 1.0, so they are not valid normalized accuracy values. The aggregate values 0.66 and 66.0 are computed from these inflated subtask scores; their mean is `(1.78 + 1.28 + 0.23 + 0.01 + 0.0) / 5 = 0.66`. The per-subtask scores must be corrected first, then `exact_str_match` and `normalized_aggregate_score` must be recomputed."
+  }
+]

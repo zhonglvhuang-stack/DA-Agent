@@ -1,0 +1,40 @@
+## Review Result
+
+**Unable to complete the dataset review.** The only uploaded file could not be read, so no content was available to inspect against the hint `inconsistency in question types`.
+
+**File status**
+
+```
+files/train-00000-of-00001.parquet
+Error reading E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\79ddf1bc-51ea-42de-a4a4-d0475ad8755e\train-00000-of-00001.parquet:
+```
+
+The trailing error message is empty, so even the failure reason (corrupt/truncated parquet footer, unsupported compression codec, permissions, missing pandas/pyarrow, path mismatch) is unknown. No code-interpreter tool is available in this turn to parse the file, and the parquet bytes are not exposed as text in the context.
+
+### Issue report
+
+```json
+[
+    {
+        "issue": "Dataset file unreadable — review blocked",
+        "evidence": "Error reading E:\\deepseek-harness\\data-governance-agent\\dca-bench\\benchmark\\platforms\\HuggingFace\\files\\79ddf1bc-51ea-42de-a4a4-d0475ad8755e\\train-00000-of-00001.parquet: ",
+        "description": "The sole uploaded artifact failed to load and returned an empty error string. Because no rows, schema, or column values could be read, it is impossible to verify the hinted condition (inconsistency in question types). This itself is a dataset-integrity problem: a contributor-uploaded dataset that cannot be parsed by a standard parquet reader violates the expectation that the dataset be consumable. Recommend re-obtaining the file, confirming the parquet footer/magic bytes ('PAR1'), checking the compression codec and schema (e.g. via pyarrow.parquet.ParquetFile(...).schema_arrow), and re-uploading."
+    }
+]
+```
+
+### What the review will check once the file loads
+
+I will inspect the question/answer fields and report inconsistencies such as:
+
+| Check | Signal of inconsistency |
+|---|---|
+| Column dtype vs. value shape | Mixed `str` / `dict` / `list` in the question or answer column |
+| Question-type label vs. payload | A `question_type` / `type` label that does not match the actual question format |
+| Choice-format questions | Multiple-choice items missing option keys (`A`–`D`), or options present with no `choices`/`options` column |
+| Open vs. closed mixing | Free-form "Explain…" prompts in the same field as normalized multiple-choice rows |
+| Answer-field mismatch | Choice questions whose answer is a full sentence; open questions whose answer is a single letter |
+| Multi-part questions | Rows with multiple sub-questions in one field while others hold one |
+| Unicode/formatting drift | Inconsistent question punctuation, language, or numbered-list conventions across rows |
+
+Please re-upload the parquet file (or supply it as CSV/JSONL) and I will run the full pass and return evidence-quoted issues.

@@ -1,0 +1,405 @@
+{
+  "profile_version": "1.0",
+  "case_id": "38e272da-6c3d-4eda-b3f1-8fd55be28ebe",
+  "file": "tserof.csv",
+  "generated_at": "2026-12-29T22:30:26+08:00",
+  "row_count": 325,
+  "column_count": 8,
+  "missing_cells": 1272,
+  "columns": [
+    {
+      "name": "code_cnuc",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 325,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 325,
+      "example_values": [
+        "cnuc",
+        "0000.00.0001",
+        "0000.00.1521"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "cnuc",
+          "count": 1
+        },
+        {
+          "value": "0000.00.0001",
+          "count": 1
+        },
+        {
+          "value": "0000.00.1521",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "uc_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 325,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 325,
+      "example_values": [
+        "uc",
+        "APA Anhatomirim",
+        "APA Bacia Hidrografica do Rio Paraiba do Sul"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 56,
+      "top_values": [
+        {
+          "value": "uc",
+          "count": 1
+        },
+        {
+          "value": "APA Anhatomirim",
+          "count": 1
+        },
+        {
+          "value": "APA Bacia Hidrografica do Rio Paraiba do",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "monitoring_prodes",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 325,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        "prodes",
+        "No",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 195
+        },
+        {
+          "value": "Yes",
+          "count": 129
+        },
+        {
+          "value": "prodes",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "prodes_2016",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 76,
+      "null_count": 249,
+      "null_rate": 0.766154,
+      "unique_count": 72,
+      "example_values": [
+        "2016",
+        "0,1",
+        "3.144,00"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "0,1",
+          "count": 2
+        },
+        {
+          "value": "16,7",
+          "count": 2
+        },
+        {
+          "value": "16,3",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "prodes_2015",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 67,
+      "null_count": 258,
+      "null_rate": 0.793846,
+      "unique_count": 65,
+      "example_values": [
+        "2015",
+        "3.437,90",
+        "2,5"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "13,2",
+          "count": 2
+        },
+        {
+          "value": "6,6",
+          "count": 2
+        },
+        {
+          "value": "2015",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "prodes_2014",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 70,
+      "null_count": 255,
+      "null_rate": 0.784615,
+      "unique_count": 68,
+      "example_values": [
+        "2014",
+        "2.843,10",
+        "137"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "6,6",
+          "count": 2
+        },
+        {
+          "value": "22,5",
+          "count": 2
+        },
+        {
+          "value": "2014",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "prodes_2013",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 75,
+      "null_count": 250,
+      "null_rate": 0.769231,
+      "unique_count": 73,
+      "example_values": [
+        "2013",
+        "9,9",
+        "3.170,20"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "9,9",
+          "count": 2
+        },
+        {
+          "value": "55,5",
+          "count": 2
+        },
+        {
+          "value": "2013",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "prodes_2012",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 65,
+      "null_count": 260,
+      "null_rate": 0.8,
+      "unique_count": 64,
+      "example_values": [
+        "2012",
+        "2.267,60",
+        "10,6"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "6,8",
+          "count": 2
+        },
+        {
+          "value": "2012",
+          "count": 1
+        },
+        {
+          "value": "2.267,60",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "prodes_2016": {
+      "null_count": 249,
+      "null_rate": 0.766154,
+      "row_ids_sample": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "prodes_2015": {
+      "null_count": 258,
+      "null_rate": 0.793846,
+      "row_ids_sample": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "prodes_2014": {
+      "null_count": 255,
+      "null_rate": 0.784615,
+      "row_ids_sample": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "prodes_2013": {
+      "null_count": 250,
+      "null_rate": 0.769231,
+      "row_ids_sample": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "prodes_2012": {
+      "null_count": 260,
+      "null_rate": 0.8,
+      "row_ids_sample": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 16046,
+  "sha256": "9eb14af2a384c5b38dc4dbdc191bb37a95072ce6baca0abf877fe8d17e985ece",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Meaning of cells split with comma is not clear",
+  "profile_scope": "full",
+  "source_row_count": 325,
+  "generated_by": "scripts/profile_all_cases.py",
+  "parse_note": {
+    "parse_mode": "tolerant_csv_python_engine",
+    "delimiter": ";",
+    "skipped_bad_lines": 0,
+    "skipped_examples": []
+  }
+}

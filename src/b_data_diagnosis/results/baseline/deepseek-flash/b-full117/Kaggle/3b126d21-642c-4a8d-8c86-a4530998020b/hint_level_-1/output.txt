@@ -1,0 +1,9 @@
+```json
+{
+  "issue": "Uploaded dataset is incomplete: README references companion CSV files that are not present",
+  "evidence": "Telemetry Time Series Data (PdM_telemetry.csv): ...; Error (PdM_errors.csv): ...; Maintenance (PdM_maint.csv): ...; Failures (PdM_failures.csv): ...; Metadata of Machines (PdM_Machines.csv): Model type & age of the Machines.",
+  "description": "The README describes five CSV components of the Microsoft Azure Predictive Maintenance dataset, but the uploaded files contain only PdM_machines.csv and readme.md. The four referenced companion files (PdM_telemetry.csv, PdM_errors.csv, PdM_maint.csv, PdM_failures.csv) are missing. This makes the uploaded dataset incomplete and prevents reproducing or validating the full predictive-maintenance dataset described in the README."
+}
+```
+
+No additional data-quality issue was identified in `PdM_machines.csv`: it contains 100 rows with `machineID` values 1–100 and no missing or duplicate IDs.

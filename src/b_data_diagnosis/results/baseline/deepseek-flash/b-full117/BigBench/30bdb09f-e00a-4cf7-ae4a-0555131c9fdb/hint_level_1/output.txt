@@ -1,0 +1,5 @@
+{
+  "issue": "Typo in author email address in README",
+  "evidence": "**Authors:** Aditya Gupta (gaditya@google.com), Jiacheng Xu(jcxu@cs.utexas.edy), Shyam Upadhyay (shyamupa@google.com),  Diyi Yang (diyi.yang@cc.gatech.edu), Manaal Faruqui (mfaruqui@google.com).",
+  "description": "The email address listed for Jiacheng Xu contains a domain typo: “jcxu@cs.utexas.edy” should be “jcxu@cs.utexas.edu”. The top-level domain “.edy” is invalid for this institutional address."
+}

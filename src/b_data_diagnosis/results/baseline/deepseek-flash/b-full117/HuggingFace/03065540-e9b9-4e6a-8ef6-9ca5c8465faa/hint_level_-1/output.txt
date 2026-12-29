@@ -1,0 +1,45 @@
+## Dataset Review Findings
+
+Below are the potential issues identified across the uploaded files, focusing on the primary problem signaled by `issue.md` and other consistency problems.
+
+---
+
+### Issue 1: Integer keys used for `class_label` names in README `dataset_info` (server-side YAML key coercion problem)
+
+```json
+{
+    "issue": "Integer YAML keys in `dataset_info` `class_label.names` (not string keys)",
+    "evidence": "From files/README.md, YAML front matter:\n\n        names:\n          0: B-long\n          1: B-short\n          2: I-long\n          3: I-short\n          4: O",
+    "description": "The README's YAML `dataset_info` section uses integer keys (`0`, `1`, `2`, ...) for `class_label.names`. As documented in files/issue.md, YAML integer keys are not preserved server-side and are transformed to strings (e.g., `'0': B-long`), and the Hub is planning to enforce only string keys. This dataset card is therefore using the deprecated/unsupported integer-key format. The `names` entries should be updated to string keys ('0', '1', '2', '3', '4') to match the enforced server-side format (consistent with how transformers stores `id2label` as string keys)."
+}
+```
+
+---
+
+### Issue 2: License is inconsistent between the README YAML front matter and the Licensing Information section
+
+```json
+{
+    "issue": "Conflicting license declarations in README",
+    "evidence": "From files/README.md:\n\nYAML front matter:\nlicense:\n- mit\n\n\"Licensing Information\" section:\nThe dataset provided for this shared task is licensed under CC BY-NC-SA 4.0 international license.",
+    "description": "The dataset card declares the license as `mit` in the YAML front matter, but the body of the card states the dataset is licensed under 'CC BY-NC-SA 4.0 international license.' These two license declarations conflict. The YAML front matter should reflect the actual license (CC BY-NC-SA 4.0), or the body text should be corrected, so downstream consumers know the true licensing terms."
+}
+```
+
+---
+
+### Issue 3: Empty `license` field in `datasets_Info.json` conflicts with README license metadata
+
+```json
+{
+    "issue": "Empty license field in dataset info",
+    "evidence": "From files/datasets_Info.json:\n\n\"license\": \"\",",
+    "description": "The `datasets_Info.json` records an empty string for `license`, while the README declares `mit` in its YAML front matter and CC BY-NC-SA 4.0 in its Licensing Information section. The dataset's metadata expose no license at all, which is inconsistent with the card and leaves the license unspecified to programmatic consumers. This should be populated (and reconciled with Issue 2)."
+}
+```
+
+---
+
+### Summary
+
+The primary issue matching the `issue.md` context is **Issue 1**: the README `dataset_info` `class_label.names` uses integer keys (`0`, `1`, ...) that the server transforms to strings and plans to enforce as string-only. Items 2 and 3 are auxiliary metadata inconsistencies (licensing) discovered in the same upload. The builder script `acronym_identification.py` and the `datasets_Info.json` feature definitions are otherwise consistent with each other regarding the five `ClassLabel` names and the `O`-filled test labels.

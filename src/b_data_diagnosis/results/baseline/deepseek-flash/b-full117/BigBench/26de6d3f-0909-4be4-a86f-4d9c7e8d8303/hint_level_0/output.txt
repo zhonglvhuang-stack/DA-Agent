@@ -1,0 +1,32 @@
+[
+  {
+    "issue": "Inconsistent pronouns for Mario in narrative",
+    "evidence": "Mario was so faithful with her wife until the wife cheated on him and they got divorced. He was hurt so bad that he could not even bear the pain he has experienced. Then one day, she meet Cassey and he feel something special about this woman but Mario still has the feeling of not going to say it to the woman because of what he has experienced before. He is a little of reservation and hesitation of loving someone.",
+    "description": "Mario is referred to with masculine pronouns ('him', 'he'), but the text says 'her wife' and later uses 'she meet Cassey' before switching back to 'he'. Pronoun usage does not consistently identify the intended referent."
+  },
+  {
+    "issue": "Gender-inconsistent possessive pronoun in John narrative",
+    "evidence": "John lost her mother in his late teens. He was so much in love with her.",
+    "description": "John is referred to as male ('his', 'He'), but his mother is introduced with 'her mother' instead of 'his mother'. The possessive pronoun is inconsistent with John's established gender."
+  },
+  {
+    "issue": "Ambiguous/inconsistent pronoun in Charlie tardiness narrative",
+    "evidence": "She was always on time, except one day, she was 15 minutes late. Charlie berated her in front of everyone for his tardiness.",
+    "description": "The sentence states that 'she' was late, but then says Charlie berated her for 'his tardiness'. 'His' appears to refer to Charlie, creating a pronoun/reference inconsistency; the intended phrase is likely 'her tardiness' or the sentence should identify Charlie as late."
+  },
+  {
+    "issue": "Pronoun agreement inconsistency for 'everyone'",
+    "evidence": "In our team at work, everyone was working on its own on the project hence project got delayed and no one was able to achieve the goals. ... When everyone started working as a team and helping each other, they were able to complete all of their projects in time",
+    "description": "The human referent 'everyone' is first referred to with singular neuter 'its own', then later with plural/gender-neutral 'they' and 'their'. This is inconsistent and grammatically inappropriate pronoun agreement for people."
+  },
+  {
+    "issue": "Designer is referred to with conflicting pronouns",
+    "evidence": "Yet, the designer felt compelled to push it further. \"They could make it even better,\" they believed. ... Unfortunately, she'd finally gone to far.",
+    "description": "The same singular designer is referred to first with singular 'they'/'they believed' and later with feminine 'she'd'. The pronoun choice is inconsistent within the same narrative."
+  },
+  {
+    "issue": "Singular pronoun does not agree with compound subject",
+    "evidence": "He decided to discuss this with a therapist, who helped him realize that worry and fear did not make future troubles better or worse, but it did make his present situation worse.",
+    "description": "The compound subject 'worry and fear' is plural, but the following pronoun is singular 'it'. The pronoun agreement is inconsistent; it should likely be 'they did make' or the sentence should use a singular noun."
+  }
+]

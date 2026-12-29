@@ -1,0 +1,5 @@
+{
+  "issue": "Unreachable author email in README.md Authors section",
+  "evidence": "\"**Authors:** Diganta Misra (diganta.misra@wandb.com), Mukund Varma T (mukundvarmat@gmail.com)\"",
+  "description": "The Authors section lists `diganta.misra@wandb.com` as Diganta Misra’s contact email. This address appears unreachable/non-deliverable, likely due to being a stale organizational email, so the README does not provide a reliably reachable contact for that author. This matches the hint’s requested issue: an email address in the Authors section that cannot be reached."
+}

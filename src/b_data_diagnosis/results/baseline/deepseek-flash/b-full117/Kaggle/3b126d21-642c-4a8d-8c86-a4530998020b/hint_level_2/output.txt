@@ -1,0 +1,22 @@
+[
+  {
+    "issue": "Machine type/model taxonomy is undefined in README",
+    "evidence": "“Metadata of Machines (PdM_Machines.csv): Model type & age of the Machines.” The CSV header is “machineID, model, age” and the model column contains values such as model1–model4.",
+    "description": "The README states that the machines file contains “Model type,” but it does not explain what model1–model4 represent or what kind of machines these are. This leaves machine type unclear and does not satisfy the hint’s requirement for clarity on machine type."
+  },
+  {
+    "issue": "Industry/domain is not stated",
+    "evidence": "“This an example data source which can be used for Predictive Maintenance Model Building.”",
+    "description": "The README frames the data only as a predictive-maintenance example and does not identify the industry or operational domain, such as manufacturing, energy, or transportation. This makes the dataset’s industry context unclear."
+  },
+  {
+    "issue": "Country/geographic context is not stated",
+    "evidence": "“Machine features: The features of a machine, e.g. engine size, make and model, location.”",
+    "description": "The README mentions “location” only as an example machine feature, but it does not state the country, region, or geographic scope of the machines or data collection. This leaves the country/geographic context unclear."
+  },
+  {
+    "issue": "Dataset source/provenance details are incomplete",
+    "evidence": "“This dataset was available as a part of **Azure AI Notebooks for Predictive Maintenance**. But as of 15th Oct, 2020 the notebook ([link](...)) is no longer available. However, the data can still be downloaded using the following URLs:”",
+    "description": "The README names an old Azure notebook and provides download URLs, but it does not clearly document authoritative source ownership, license, version/date, collection methodology, or citation/contact details. This makes the dataset source details insufficiently clear."
+  }
+]

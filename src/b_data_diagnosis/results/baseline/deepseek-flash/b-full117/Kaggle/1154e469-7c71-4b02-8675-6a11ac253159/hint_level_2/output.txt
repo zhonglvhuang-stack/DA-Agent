@@ -1,0 +1,10 @@
+{
+  "issue": "SectionMainChar is inconsistent/constant zero despite nonzero SectionMaxChar",
+  "evidence": "Header segment: '... SectionMaxPointerData, SectionMaxChar, SectionMainChar, DirectoryEntryImport, ...'. Row 1 segment: '... 245248, 0, 3758096608, 0, 7, 152, ...'. Row 2 segment: '... 314880, 0, 3791650880, 0, 16, 311, ...'.",
+  "description": "In the provided rows, SectionMainChar is 0 while SectionMaxChar contains nonzero PE section-characteristic bitmasks such as 3758096608 and 3791650880. If SectionMainChar is intended to represent the main section's characteristics, it should correspond to one of the section-characteristic values; instead it appears constant zero and has no consistent relationship with SectionMaxChar. This suggests an extraction/labeling inconsistency or a dead feature."
+},
+{
+  "issue": "SectionsLength has unclear meaning and duplicates NumberOfSections",
+  "evidence": "Header segment: '... SuspiciousNameSection, SectionsLength, SectionMinEntropy, ...'. Row 1 segment: '... 34404, 6, 1236512358, ... 1, 0, 0, 6, 0.0, 0, 512, ...'. Row 2 segment: '... 332, 5, 1365109591, ... 1, 0, 0, 5, 3.815280874881673, ...'.",
+  "description": "The column name SectionsLength implies a byte/structural length, but the observed values equal NumberOfSections: 6 when NumberOfSections=6, and 5 when NumberOfSections=5. This makes the column semantics unclear—it appears to duplicate section count rather than represent a length. If it is a count, it should be renamed to NumberOfSections; if it is a length, its values/units are inconsistent and need correction or documentation."
+}

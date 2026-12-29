@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Incorrect task category 'text-generation' in README metadata",
+    "evidence": "README.md YAML:\n```\ntask_categories:\n- text-classification\n- question-answering\n- zero-shot-classification\n- text-generation\n```",
+    "description": "The README classifies Russian SuperGLUE as including `text-generation`, but the provided configs and builder script only expose classification/NLI/QA-style tasks such as `rcb`, `terra`, `parus`, `danetqa`, `muserc`, and `rucos`. There is no generative text target or generation feature, so `text-generation` is an incorrect task/classification type in the markdown metadata."
+  },
+  {
+    "issue": "Classification label names in README Data Fields do not match declared ClassLabel names",
+    "evidence": "README.md dataset_info declares for MuSeRC/RUSSE/RWSD/DaNetQA:\n```\nlabel:\n  dtype:\n    class_label:\n      names:\n        '0': 'False'\n        '1': 'True'\n```\nBut Data Fields says: `possible values `false` (0) , `true` (1)`.",
+    "description": "The README describes the binary classification labels as lowercase `false`/`true`, while the actual `ClassLabel` names in dataset_info and the builder script are `False`/`True`. Since ClassLabel names are case-sensitive, the markdown misstates the classification label values."
+  }
+]

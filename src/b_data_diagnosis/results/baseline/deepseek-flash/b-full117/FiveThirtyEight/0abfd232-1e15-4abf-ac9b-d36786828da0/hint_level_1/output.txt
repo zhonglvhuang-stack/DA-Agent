@@ -1,0 +1,21 @@
+I found the following potential correlation/consistency issues in `files/biopics.csv`:
+
+```json
+[
+  {
+    "issue": "Inconsistent correlation between subject_race and person_of_color",
+    "evidence": "files/biopics.csv: `Che: Part One, http://www.imdb.com/title/tt0892255/, US, 2008, $1.73M, Steven Soderbergh, 1, Che Guevara, Activist, Known, Hispanic (Latin American), 0, Male, Benicio Del Toro` and `Frida, http://www.imdb.com/title/tt0120679/, US/Canada, 2002, $25.8M, Julie Taymor, 1, Frida Kahlo, Artist, Known, Hispanic (Latin American), 1, Female, Salma Hayek`; files/README.md: `person_of_color | Dummy variable that indicates person of color.`",
+    "description": "The same subject_race value, `Hispanic (Latin American)`, is assigned both `person_of_color=0` and `person_of_color=1`. Since `person_of_color` is defined as a dummy variable indicating person of color, it should be consistently derived from `subject_race`. This indicates either an ambiguous coding rule or mislabeled rows and is a correlation/consistency issue between the two columns."
+  },
+  {
+    "issue": "race_known and subject_race contradict each other",
+    "evidence": "files/biopics.csv: `127 Hours, http://www.imdb.com/title/tt1542344/, US/UK, 2010, $18.3M, Danny Boyle, 1, Aron Ralston, Athlete, Unknown, White, 0, Male, James Franco`; files/README.md: `race_known | Indicates whether the subject’s race was discernible based on background of self, parent, or grandparent.`",
+    "description": "The row records `race_known=Unknown` while `subject_race=White`. If the subject’s race was not discernible, a specific race value should not be asserted. This creates an inconsistency/correlation issue between `race_known` and `subject_race`; similar combinations appear in other rows."
+  },
+  {
+    "issue": "person_of_color inconsistent for Multi racial subjects",
+    "evidence": "files/biopics.csv: `Anna and the King of Siam, http://www.imdb.com/title/tt0038303/, US, 1946, -, John Cromwell, 1, Anna Leonowens, Other, Known, Multi racial, 0, Female, Irene Dunne` and `Coal Miner's Daughter, http://www.imdb.com/title/tt0080549/, US, 1980, $79.9M, Michael Apted, 1, Loretta Lynn, Singer, Known, Multi racial, 1, Female, Sissy Spacek`; files/README.md: `person_of_color | Dummy variable that indicates person of color.`",
+    "description": "Both rows have `subject_race=Multi racial` and `race_known=Known`, but `person_of_color` is `0` in one row and `1` in the other. This breaks the expected deterministic relationship between `subject_race` and `person_of_color` and shows inconsistent coding of the dummy variable."
+  }
+]
+```

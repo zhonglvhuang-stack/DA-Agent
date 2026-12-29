@@ -1,0 +1,64 @@
+# Dataset Review Report — TimeDial (`task.json`, `README.md`)
+
+I reviewed both uploaded files and identified several potential issues, ranging from documentation accuracy to data-quality inconsistencies and a clear temporal-labeling error.
+
+---
+
+```json
+[
+  {
+    "issue": "Invalid JSON in README example (trailing comma)",
+    "evidence": "\"target_scores\": {\n        \"forty-eight hours\": 1,\n        \"12 days \": 0,\n        \"two hours \": 0,\n      }",
+    "description": "The example JSON snippet in README.md contains a trailing comma after the last key/value pair (`\"two hours \": 0,`). This makes the snippet invalid JSON per RFC 8259. It is presentational but misleading, as the surrounding text presents the example as a valid JSON object."
+  },
+  {
+    "issue": "Self-contradictory typo in README describing task construction",
+    "evidence": "\"The original dataset consists of two correct and two incorrect options per masked span. For the ease of evaluation, we break down the task by forming two input examples of the form 1 correct and 2 correct and using `multiple_choice_grade` metric...\"",
+    "description": "The README states the original span has 'two correct and two incorrect' options, then describes the split as '1 correct and 2 correct' — which is impossible. The correct phrasing should be '1 correct and 2 incorrect' (verified against the actual examples, each of which contains exactly one correct and two incorrect options)."
+  },
+  {
+    "issue": "Keyword metadata mismatch between README and task.json",
+    "evidence": "README: \"Keywords:** [common sense](../keywords_to_tasks.md#common-sense), [implicit reasoning](../keywords_to_tasks.md#implicit-reasoning), [json](../keywords_to_tasks.md#json), [logical reasoning](../keywords_to_tasks.md#logical-reasoning), [multiple choice](../keywords_to_tasks.md#multiple-choice), [social reasoning](../keywords_to_tasks.md#social-reasoning)\"\ntask.json: \"keywords\": [\"common sense\", \"implicit reasoning\", \"logical reasoning\", \"social reasoning\"]",
+    "description": "The task.json keyword list omits 'json' and 'multiple choice', even though README declares them and the metric literally is multiple choice. This metadata inconsistency can affect downstream filtering/indexing of the benchmark."
+  },
+  {
+    "issue": "AM/PM labeling error on correct answers for the lunchtime slot",
+    "evidence": "\"A: Ok. Next thing is laying the corner-stone for the new plant at 10 AM. At <MASK>, back here for lunch. ... At 2 PM, give a presentation here with the press. ...\"\nExample 1: \"9:00 PM\": 0, \"2:00 PM\": 0, \"12:00 AM\": 1\nExample 2: \"9:00 PM\": 0, \"2:00 PM\": 0, \"1:00 AM\": 1",
+    "description": "Both examples mark the correct lunch time as a.m. values ('12:00 AM' = midnight, '1:00 AM' = 1 a.m.), even though the surrounding context is explicitly daytime (10 AM corner-stone and 2 PM presentation bracket the lunch slot). These should be '12:00 PM' and '1:00 PM'. Under the standard 12-hour AM/PM convention used throughout the rest of the examples (e.g. '2:00 PM', '10:00 AM'), the ground-truth labels are invalid."
+  },
+  {
+    "issue": "Systematically corrupted text in task.json dialogue contexts",
+    "evidence": "\"It's a quick leamer, Mr.Jenkins.\"\n\"we had a meting about it yesterday afternoon.\"\n\"award prizes to the stafffor preventatives.\"\n\"He must leave for Hong Kong right away.\"\n\"Umm hmm.Do you have a diver's license?\"\n\"Do you have a diver's license?\"\n\"Let me see. teetee Training School...\"\n\"B: Du Tao. D-U for Du and T-A - 0 for Tao.\"",
+    "description": "Multiple dialogue turns contain obvious OCR-style corruption: 'leamer'→'learner', 'meting'→'meeting', 'stafffor'→'staff for', 'diver's license'→'driver's license', 'T-A - 0 for Tao'→'T-A-O for Tao'. Since the task asks models to reason over the dialogue context, corrupted tokens inject noise unrelated to the intended temporal reasoning and can mislead models."
+  },
+  {
+    "issue": "Grammatically malformed temporal expressions used as correct answers",
+    "evidence": "\"5 and half years \": 1\n\"two and half hours\": 0\n\"two and half month\": 1\n\"more than one and half year \": 1\n\"one and half month ago\": 0\n\"two week\": 1",
+    "description": "Several ground-truth answers use non-standard English: missing article ('a') and/or singular/plural mismatches ('two week', 'two and half month', 'more than one and half year'). Examples: 'two and half hours' should be 'two and a half hours'; 'two week' should be 'two weeks'. Because the correct choice may be distinguishable by surface ungrammaticality alone (a model could prefer grammatically incorrect options), these are data-quality defects that weaken the benchmark."
+  },
+  {
+    "issue": "Inconsistent formatting across examples (Context prefix / trailing whitespace in target keys)",
+    "evidence": "\"input\": \"Which phrase best fits the <MASK> span? Context: \\nA: We need to take...\"\nvs.\n\"input\": \"Which phrase best fits the <MASK> span? Context:\\nA: We need to take...\"\nand target scores: \"12 days \": 0, \"two hours \": 0 vs. \"forty-eight hours\": 1",
+    "description": "Inputs inconsistently use 'Context: ' (with trailing space) versus 'Context:' (no space), and target-score keys inconsistently include trailing spaces (e.g., '12 days ', 'two hours ', '50 hours '). This could cause answer-matching discrepancies if a scorer normalizes strings strictly, and it also indicates the examples were assembled from multiple pipelines rather than normalized."
+  },
+  {
+    "issue": "README example does not match task.json input contract",
+    "evidence": "README example input: \"A:We need to take the accounts system offline... B:That's fine . We've allowed <MASK> to be on the safe side .\"\ntask.json inputs begin with: \"Which phrase best fits the <MASK> span? Context: ...\"",
+    "description": "The README example shows a raw dialogue string, whereas the actual task.json examples always wrap the dialogue with the prefix 'Which phrase best fits the <MASK> span? Context:' (driven by `example_input_prefix`/description). The README example is thus stale/misleading relative to the actual evaluation prompt format, and additionally mixes spacing conventions ('upgrade .', 'hours ' time') that don't appear in task.json."
+  },
+  {
+    "issue": "Task.json contains pairs whose two candidate correct answers are near-duplicates differing only by punctuation/whitespace",
+    "evidence": "\"12 days \": 0,\n\"two hours \": 0,\n\"forty-eight hours\": 1\n... (second example) \"50 hours \": 1\nAlso: \"about 14 hours \": 0, \"about 36 days \": 0, \"about five years\": 1 / \"more than one and half year \": 1",
+    "description": "In several example pairs, the two designated-correct answers are extremely close numerically (e.g., 'forty-eight hours' vs '50 hours'; 'about five years' vs 'more than one and half year') while the two designated-incorrect answers remain identical. Because only one is marked correct per example, the ground truth cannot be disambiguated from the dialogue alone — the 'correctness' is effectively chosen arbitrarily from the original two-correct annotation. For a multiple-choice benchmark this produces unresolvable ambiguity for the model."
+  }
+]
+```
+
+## Summary of Highest-Impact Issues
+
+1. **AM/PM ground-truth error** (lunch slot labeled as `12:00 AM` / `1:00 AM`) — verifiably wrong answer key.
+2. **Invalid JSON in README example** (trailing comma).
+3. **README self-contradiction** ("1 correct and 2 correct").
+4. **Pervasive text corruption** (`leamer`, `diver's license`, `stafffor`, `T-A-0`), which pollutes the reasoning context.
+5. **Malformed temporal phrases** as correct answers (`two and half month`, `two week`), enabling shallow surface-pattern solutions.
+6. **Keyword metadata mismatch** between README and `task.json`.

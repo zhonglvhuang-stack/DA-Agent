@@ -1,0 +1,34 @@
+```json
+[
+  {
+    "issue": "Missing data completeness / missing-value information",
+    "evidence": "## About Dataset\nThis dataset contains extensive health information for 2,149 patients, each uniquely identified with IDs ranging from 4751 to 6900. The dataset includes demographic details, lifestyle factors, medical history, clinical measurements, cognitive and functional assessments, symptoms, and a diagnosis of Alzheimer's Disease.",
+    "description": "The datacard lists variables and ranges but does not state whether any fields contain missing values, how missing values are encoded, or how missingness should be handled. This is required to assess dataset completeness and usability."
+  },
+  {
+    "issue": "Missing diagnosis provenance and class distribution",
+    "evidence": "## Diagnosis Information\nDiagnosis: Diagnosis status for Alzheimer's Disease, where 0 indicates No and 1 indicates Yes.",
+    "description": "The datacard does not describe how the Diagnosis label was determined, who assigned it, what diagnostic criteria were used, or the counts/prevalence of Diagnosis=0 and Diagnosis=1. This limits assessment of label quality and class imbalance."
+  },
+  {
+    "issue": "Missing ethics, consent, and de-identification details",
+    "evidence": "## Confidential Information\nDoctorInCharge: This column contains confidential information about the doctor in charge, with \"XXXConfid\" as the value for all patients.",
+    "description": "The datacard notes that DoctorInCharge is confidential but does not state whether patient consent was obtained, whether IRB/ethics approval exists, or how patient-level data were de-identified. Privacy and governance information is missing."
+  },
+  {
+    "issue": "Missing collection provenance and real-vs-synthetic status",
+    "evidence": "This dataset contains extensive health information for 2,149 patients... This dataset, shared by Rabie El Kharoua, is original and has never been shared before.",
+    "description": "The datacard does not identify the source institution, collection period, sampling method, clinical setting, or whether the records are real patient data or synthetic. Provenance information is missing."
+  },
+  {
+    "issue": "Missing dataset schema and file-format details",
+    "evidence": "The dataset includes demographic details, lifestyle factors, medical history, clinical measurements, cognitive and functional assessments, symptoms, and a diagnosis of Alzheimer's Disease.",
+    "description": "The datacard describes many variables but does not specify the file format, exact column count/order, data types, encoding, or a machine-readable schema. This makes ingestion and validation less reliable."
+  },
+  {
+    "issue": "Missing representativeness, sampling, and limitation information",
+    "evidence": "Age: The age of the patients ranges from 60 to 90 years.\nGender: Gender of the patients, where 0 represents Male and 1 represents Female.\nEthnicity: The ethnicity of the patients, coded as follows:",
+    "description": "The datacard gives variable ranges/codings but does not state the sampling frame, geographic region, inclusion/exclusion criteria, demographic distributions, or known limitations/bias. Representativeness cannot be assessed."
+  }
+]
+```

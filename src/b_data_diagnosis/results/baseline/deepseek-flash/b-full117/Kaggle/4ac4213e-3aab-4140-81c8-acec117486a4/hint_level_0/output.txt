@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Missing dataset column: Account Status",
+    "evidence": "datacard.md states: 'Additional columns have been included to provide insights into user behavior and preferences. These columns include Device Type (e.g., Smart TV, Mobile, Desktop, Tablet) and Account Status (whether the account is active or not). Total Watch Time is also included.' The CSV header is: 'User ID, Subscription Type, Monthly Revenue, Join Date, Last Payment Date, Country, Age, Gender, Device, Plan Duration'.",
+    "description": "The datacard documents an 'Account Status' column as included in the dataset, but the CSV header contains no 'Account Status' column. This is a missing dataset column relative to the documented schema."
+  },
+  {
+    "issue": "Missing dataset column: Total Watch Time",
+    "evidence": "datacard.md states: 'Total Watch Time is also included.' The CSV header is: 'User ID, Subscription Type, Monthly Revenue, Join Date, Last Payment Date, Country, Age, Gender, Device, Plan Duration'.",
+    "description": "The datacard documents 'Total Watch Time' as an included column, but the CSV header does not contain a 'Total Watch Time' column. This is a missing dataset column relative to the documented schema."
+  }
+]

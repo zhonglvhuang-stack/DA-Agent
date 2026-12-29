@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Missing GLI task configuration file (`task_<task_type>.json`)",
+    "evidence": "Uploaded files are only `files/MUTAG.ipynb`, `files/LICENSE`, `files/metadata.json`, `files/README.md`, and `files/DATASET_SUBMISSION.md`; no `task_*.json` file is present. `DATASET_SUBMISSION.md` requires: “`task_<task_type>.json`：A task configuration file that stores an available task on the given dataset.” `README.md` states: “The goal is to predict the mutagenicity of a given compound on Salmonella Typhimurium, which is denoted by the attribute 'label' on nodes of type 'd'.”",
+    "description": "The dataset submission is missing the required GLI task configuration file. Although `README.md` describes a supervised prediction target (`label` on node type `d`) and `metadata.json` contains `label`, `labels`, `train_mask`, and `test_mask`, there is no `task_<task_type>.json` declaring the task type, target, number of classes, and data splits in the standard GLI task format. This violates the Step 3 folder-structure requirement in `DATASET_SUBMISSION.md`."
+  }
+]

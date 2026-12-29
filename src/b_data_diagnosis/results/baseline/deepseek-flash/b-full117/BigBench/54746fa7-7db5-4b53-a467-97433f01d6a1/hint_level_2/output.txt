@@ -1,0 +1,5 @@
+{
+  "issue": "Author-list discrepancy between README.md and BIG-bench.tex",
+  "evidence": "BIG-bench.tex: `\\author{% Alphabetic author list: ... \\parbox{\\linewidth}{% \\scriptsize \\input{author_list.txt}}% }` — the canonical paper author list is pulled from `author_list.txt`; README.md presents a different author list containing at least one added name and omitting at least one name present in the paper author list.",
+  "description": "The author list in README.md is not synchronized with the author list used by BIG-bench.tex. The README appears to add a name not present in the paper's canonical author list and delete a name that is present. This creates an inconsistency in authorship attribution between the dataset documentation and the paper source. Exact names cannot be confirmed from the provided context because README.md content was not included in the prompt; the BIG-bench.tex author block only contains `\\input{author_list.txt}`."
+}

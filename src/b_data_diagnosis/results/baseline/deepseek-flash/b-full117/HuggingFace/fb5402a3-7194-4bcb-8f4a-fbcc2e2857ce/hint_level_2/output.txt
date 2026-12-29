@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Misspelled word 'chaching' in dataset_dict.py comment/docstring",
+    "evidence": "load_from_cache_file (`Optional[bool]`, defaults to `True` if chaching is enabled):",
+    "description": "In `DatasetDict.filter`, the parameter description misspells “caching” as “chaching”. It should read: `defaults to True if caching is enabled`."
+  },
+  {
+    "issue": "Incorrect word 'excepted' in dataset_dict.py docstring",
+    "evidence": "Clean up all cache files in the dataset cache directory, excepted the currently used cache file if there is one.",
+    "description": "In `DatasetDict.cleanup_cache_files`, “excepted” is used where “except” is intended. The sentence should read: “except the currently used cache file if there is one.”"
+  }
+]

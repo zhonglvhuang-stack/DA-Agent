@@ -1,0 +1,7 @@
+I cannot substantiate a confirmed “incorrect data entry” issue from the supplied context. The file list includes `covid-19-all.csv`, but no CSV rows were provided; the PDF text is also not decoded in the context (streams are Flate-compressed).
+
+{
+  "issue": "Unverifiable CSV/PDF data-entry content in review package",
+  "evidence": "uploaded files: [files\\Actualizacion_42_COVID-19.pdf, files\\covid-19-all.csv]. No rows from covid-19-all.csv appear in the supplied context, and the PDF contains compressed streams such as: '4 0 obj <</Filter/FlateDecode/Length 8395>> stream'.",
+  "description": "A precise incorrect-data-entry finding cannot be quoted because the CSV records are absent and the PDF page text is not extracted. To verify entries such as dates, country names, confirmed cases, deaths, or recovered counts, provide the full CSV content and decoded PDF text."
+}

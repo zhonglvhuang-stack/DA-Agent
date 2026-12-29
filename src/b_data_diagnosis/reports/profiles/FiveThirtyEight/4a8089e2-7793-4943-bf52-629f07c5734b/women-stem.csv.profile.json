@@ -1,0 +1,285 @@
+{
+  "profile_version": "1.0",
+  "case_id": "4a8089e2-7793-4943-bf52-629f07c5734b",
+  "file": "women-stem.csv",
+  "generated_at": "2026-12-29T22:27:25+08:00",
+  "row_count": 76,
+  "column_count": 9,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "Rank",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 76,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 76,
+      "example_values": [
+        1,
+        2,
+        3
+      ],
+      "min": 1,
+      "max": 76,
+      "mean": 38.5,
+      "std": 22.083176
+    },
+    {
+      "name": "Major_code",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 76,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 76,
+      "example_values": [
+        2419,
+        2416,
+        2415
+      ],
+      "min": 1301,
+      "max": 6199,
+      "mean": 3580.026316,
+      "std": 1437.455038
+    },
+    {
+      "name": "Major",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 76,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 76,
+      "example_values": [
+        "PETROLEUM ENGINEERING",
+        "MINING AND MINERAL ENGINEERING",
+        "METALLURGICAL ENGINEERING"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 58,
+      "top_values": [
+        {
+          "value": "PETROLEUM ENGINEERING",
+          "count": 1
+        },
+        {
+          "value": "MINING AND MINERAL ENGINEERING",
+          "count": 1
+        },
+        {
+          "value": "METALLURGICAL ENGINEERING",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Major_category",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 76,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        "Engineering",
+        "Engineering",
+        "Engineering"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 23,
+      "top_values": [
+        {
+          "value": "Engineering",
+          "count": 29
+        },
+        {
+          "value": "Biology & Life Science",
+          "count": 14
+        },
+        {
+          "value": "Health",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "name": "Total",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 76,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 76,
+      "example_values": [
+        2339,
+        756,
+        856
+      ],
+      "min": 609,
+      "max": 280709,
+      "mean": 25515.289474,
+      "std": 43998.008553
+    },
+    {
+      "name": "Men",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 76,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 76,
+      "example_values": [
+        2057,
+        679,
+        725
+      ],
+      "min": 488,
+      "max": 111762,
+      "mean": 12800.763158,
+      "std": 21307.554101
+    },
+    {
+      "name": "Women",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 76,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 76,
+      "example_values": [
+        282,
+        77,
+        131
+      ],
+      "min": 77,
+      "max": 187621,
+      "mean": 12714.526316,
+      "std": 29056.014723
+    },
+    {
+      "name": "ShareWomen",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 76,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 76,
+      "example_values": [
+        0.120564,
+        0.101852,
+        0.153037
+      ],
+      "min": 0.077453,
+      "max": 0.967998,
+      "mean": 0.436929,
+      "std": 0.232176
+    },
+    {
+      "name": "Median",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 76,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 41,
+      "example_values": [
+        110000,
+        75000,
+        73000
+      ],
+      "min": 26000,
+      "max": 110000,
+      "mean": 46118.421053,
+      "std": 13187.223216
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "Rank": {
+      "count": 76,
+      "min": 1,
+      "q1": 19.75,
+      "median": 38.5,
+      "q3": 57.25,
+      "max": 76,
+      "mean": 38.5,
+      "std": 22.083176
+    },
+    "Major_code": {
+      "count": 76,
+      "min": 1301,
+      "q1": 2409.75,
+      "median": 3601.5,
+      "q3": 5002.25,
+      "max": 6199,
+      "mean": 3580.026316,
+      "std": 1437.455038
+    },
+    "Total": {
+      "count": 76,
+      "min": 609,
+      "q1": 3782.0,
+      "median": 11047.5,
+      "q3": 27509.25,
+      "max": 280709,
+      "mean": 25515.289474,
+      "std": 43998.008553
+    },
+    "Men": {
+      "count": 76,
+      "min": 488,
+      "q1": 2047.75,
+      "median": 4583.0,
+      "q3": 11686.5,
+      "max": 111762,
+      "mean": 12800.763158,
+      "std": 21307.554101
+    },
+    "Women": {
+      "count": 76,
+      "min": 77,
+      "q1": 1227.5,
+      "median": 5217.5,
+      "q3": 12463.5,
+      "max": 187621,
+      "mean": 12714.526316,
+      "std": 29056.014723
+    },
+    "ShareWomen": {
+      "count": 76,
+      "min": 0.077453,
+      "q1": 0.247918,
+      "median": 0.405868,
+      "q3": 0.591803,
+      "max": 0.967998,
+      "mean": 0.436929,
+      "std": 0.232176
+    },
+    "Median": {
+      "count": 76,
+      "min": 26000,
+      "q1": 36150.0,
+      "median": 44350.0,
+      "q3": 52250.0,
+      "max": 110000,
+      "mean": 46118.421053,
+      "std": 13187.223216
+    }
+  },
+  "size_bytes": 6445,
+  "sha256": "0a0fc80f4bd66328a1e74ab1718ca1603753118323f8243bb0c461d9c4426f32",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "FiveThirtyEight",
+  "case_title": "Issues with data in the college-majors repo",
+  "profile_scope": "full",
+  "source_row_count": 76,
+  "generated_by": "scripts/profile_all_cases.py"
+}

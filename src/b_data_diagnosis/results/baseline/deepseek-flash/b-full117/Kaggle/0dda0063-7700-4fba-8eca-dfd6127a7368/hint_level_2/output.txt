@@ -1,0 +1,19 @@
+```json
+[
+  {
+    "issue": "Ambiguous timestamp columns in games.csv",
+    "evidence": "games.csv header: \"id, rated, created_at, last_move_at, turns, victory_status, winner, increment_code...\" and first row: \"TZJHLljE, FALSE, 1.50421E+12, 1.50421E+12, 13, outoftime...\"",
+    "description": "The timestamp columns `created_at` and `last_move_at` are present only as scientific-notation numeric values such as `1.50421E+12`. The dataset does not make clear whether these are Unix epoch seconds or milliseconds, what timezone they represent, or whether `created_at` maps to the datacard's \"Start Time\" and `last_move_at` maps to \"End Time\". This creates ambiguity for parsing and analysis."
+  },
+  {
+    "issue": "Lack of timestamp processing guidance in datacard.md",
+    "evidence": "datacard.md: \"This set contains the:\\n\\n-   Game ID;\\n-   Rated (T/F);\\n-   Start Time;\\n-   End Time;\\n-   Number of Turns;\\n-   Game Status;\\n-   Winner;\\n-   Time Increment;\"",
+    "description": "The datacard lists \"Start Time\" and \"End Time\" but provides no guidance on timestamp units, timezone, epoch conversion, precision, or handling of equal timestamps such as the first row where both timestamp fields are `1.50421E+12`. This deviates from the hint requesting review of lack of processing guidance for ambiguous timestamps."
+  },
+  {
+    "issue": "Datacard labels do not explicitly map to CSV column names",
+    "evidence": "datacard.md uses labels: \"Game ID; Rated (T/F); Start Time; End Time; Number of Turns; Game Status; Winner; Time Increment...\" while games.csv uses header: \"id, rated, created_at, last_move_at, turns, victory_status, winner, increment_code...\"",
+    "description": "The datacard describes fields with human-readable labels, while the CSV uses different column names. In particular, the mapping between `Start Time`/`End Time` and `created_at`/`last_move_at` is not explicitly documented, increasing the risk of incorrect timestamp interpretation during dataset processing."
+  }
+]
+```

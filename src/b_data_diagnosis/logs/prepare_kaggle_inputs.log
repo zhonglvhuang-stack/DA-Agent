@@ -1,0 +1,266 @@
+E:\deepseek-harness\data-governance-agent\dca-bench
+root_path E:\deepseek-harness\data-governance-agent\dca-bench
+013d5a28-7636-48b1-9c01-d6e38ab5279c Kaggle hints: 4 files: files\datacard.md
+  wrote hint_level -1 len 1606
+  wrote hint_level 0 len 1621
+  wrote hint_level 1 len 1640
+  wrote hint_level 2 len 1651
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+06246efc-5c26-4727-a9bc-e78c1a009974 Kaggle hints: 4 files: files\shootings.csv
+  wrote hint_level -1 len 1608
+  wrote hint_level 0 len 1638
+  wrote hint_level 1 len 1653
+  wrote hint_level 2 len 1689
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+0dda0063-7700-4fba-8eca-dfd6127a7368 Kaggle hints: 4 files: files\datacard.md, files\games.csv
+  wrote hint_level -1 len 1623
+  wrote hint_level 0 len 1661
+  wrote hint_level 1 len 1682
+  wrote hint_level 2 len 1710
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+0f7f9136-4047-47c6-999f-2cfeec81e165 Kaggle hints: 4 files: files\datacard.md, files\GlobalYouTubeStatistics.csv
+  wrote hint_level -1 len 1641
+  wrote hint_level 0 len 1660
+  wrote hint_level 1 len 1694
+  wrote hint_level 2 len 1812
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+1154e469-7c71-4b02-8675-6a11ac253159 Kaggle hints: 4 files: files\dataset_malwares.csv
+  wrote hint_level -1 len 1615
+  wrote hint_level 0 len 1667
+  wrote hint_level 1 len 1659
+  wrote hint_level 2 len 1721
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+1b2955e2-7f29-4fd4-bc97-5f5d6aa38e88 Kaggle hints: 4 files: files\datacard.md, files\open_pubs.csv
+  wrote hint_level -1 len 1627
+  wrote hint_level 0 len 1657
+  wrote hint_level 1 len 1672
+  wrote hint_level 2 len 1734
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+1d9cbe5f-e29c-41bb-b0b4-c8d1f4f72621 Kaggle hints: 4 files: files\readme.md
+  wrote hint_level -1 len 1604
+  wrote hint_level 0 len 1619
+  wrote hint_level 1 len 1638
+  wrote hint_level 2 len 1644
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+1fe560c9-9ece-4612-87d9-3fb1c8d12ee3 Kaggle hints: 4 files: files\Actualizacion_42_COVID-19.pdf, files\covid-19-all.csv
+  wrote hint_level -1 len 1648
+  wrote hint_level 0 len 1664
+  wrote hint_level 1 len 1696
+  wrote hint_level 2 len 1767
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+20c42662-60cf-40c3-8a51-9a3e4e03496f Kaggle hints: 4 files: files\datacard.md, files\fetal_health.csv
+  wrote hint_level -1 len 1630
+  wrote hint_level 0 len 1655
+  wrote hint_level 1 len 1688
+  wrote hint_level 2 len 1694
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+20f2c895-0b73-4ca1-baf1-ff8943180345 Kaggle hints: 4 files: files\us_counties_covid19_daily.csv
+  wrote hint_level -1 len 1624
+  wrote hint_level 0 len 1648
+  wrote hint_level 1 len 1662
+  wrote hint_level 2 len 1699
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+229e2b98-74a1-40bc-84fd-0b52f8bb72c7 Kaggle hints: 4 files: files\games.csv, files\recommendations.csv_small.csv
+  wrote hint_level -1 len 1641
+  wrote hint_level 0 len 1673
+  wrote hint_level 1 len 1708
+  wrote hint_level 2 len 1697
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+241a1ecd-7c14-4c20-a018-864bf9bbfc45 Kaggle hints: 4 files: files\governors_county.csv, files\governors_county_candidate.csv, files\governors_state.csv, files\house_candidate.csv, files\house_state.csv, files\president_county.csv, files\president_county_candidate.csv, files\president_state.csv, files\senate_county.csv, files\senate_county_candidate.csv, files\senate_state.csv
+  wrote hint_level -1 len 1907
+  wrote hint_level 0 len 1932
+  wrote hint_level 1 len 1946
+  wrote hint_level 2 len 1995
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+28a629fd-1152-498d-9d4a-6960d070c44d Kaggle hints: 4 files: files\PdM_failures.csv, files\PdM_maint.csv, files\readme_past.md
+  wrote hint_level -1 len 1654
+  wrote hint_level 0 len 1676
+  wrote hint_level 1 len 1698
+  wrote hint_level 2 len 1728
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+2ac15229-d08d-439c-a4b7-2fc1ae4332e4 Kaggle hints: 4 files: files\datacard.md, files\fake.csv
+  wrote hint_level -1 len 1622
+  wrote hint_level 0 len 1637
+  wrote hint_level 1 len 1660
+  wrote hint_level 2 len 1707
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+311537d7-754f-4380-9867-c71daa374815 Kaggle hints: 4 files: files\_annotations.coco.json
+  wrote hint_level -1 len 1617
+  wrote hint_level 0 len 1647
+  wrote hint_level 1 len 1653
+  wrote hint_level 2 len 1703
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+32d40134-d786-429b-8a3f-31c980f2cea9 Kaggle hints: 4 files: files\readme.md, files\us_states_covid19_daily.csv
+  wrote hint_level -1 len 1639
+  wrote hint_level 0 len 1686
+  wrote hint_level 1 len 1717
+  wrote hint_level 2 len 1832
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+367dc457-e47a-4023-aaea-560f9f820b76 Kaggle hints: 4 files: files\readme.md, files\shot_logs.csv
+  wrote hint_level -1 len 1625
+  wrote hint_level 0 len 1644
+  wrote hint_level 1 len 1652
+  wrote hint_level 2 len 1684
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+38d3fd72-c2b1-47e2-b64e-b579dc66887c Kaggle hints: 4 files: files\images.csv, files\styles.csv
+  wrote hint_level -1 len 1623
+  wrote hint_level 0 len 1635
+  wrote hint_level 1 len 1657
+  wrote hint_level 2 len 1694
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+38e272da-6c3d-4eda-b3f1-8fd55be28ebe Kaggle hints: 4 files: files\readme.md, files\tserof.csv
+  wrote hint_level -1 len 1622
+  wrote hint_level 0 len 1659
+  wrote hint_level 1 len 1656
+  wrote hint_level 2 len 1728
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+3964ccf8-a1fa-4a66-bf1f-caf7d6f9e406 Kaggle hints: 4 files: files\datacard.md, files\diabetes.csv, files\metadata.json
+  wrote hint_level -1 len 1647
+  wrote hint_level 0 len 1673
+  wrote hint_level 1 len 1700
+  wrote hint_level 2 len 1764
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+3b126d21-642c-4a8d-8c86-a4530998020b Kaggle hints: 4 files: files\PdM_machines.csv, files\readme.md
+  wrote hint_level -1 len 1628
+  wrote hint_level 0 len 1675
+  wrote hint_level 1 len 1706
+  wrote hint_level 2 len 1707
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+3faa2abc-35cc-4d41-b9a0-2ed020eb12de Kaggle hints: 4 files: files\medals.csv
+  wrote hint_level -1 len 1605
+  wrote hint_level 0 len 1619
+  wrote hint_level 1 len 1633
+  wrote hint_level 2 len 1669
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+45d16eed-b776-464b-9a11-9cc5437f4936 Kaggle hints: 4 files: files\loan_test.csv, files\loan_train.csv, files\readme.md
+  wrote hint_level -1 len 1647
+  wrote hint_level 0 len 1666
+  wrote hint_level 1 len 1686
+  wrote hint_level 2 len 1698
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+473d758b-c89c-4985-90ae-a1791235dcdf Kaggle hints: 4 files: files\mbti_1.csv
+  wrote hint_level -1 len 1605
+  wrote hint_level 0 len 1629
+  wrote hint_level 1 len 1648
+  wrote hint_level 2 len 1683
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+4ac4213e-3aab-4140-81c8-acec117486a4 Kaggle hints: 4 files: files\datacard.md, files\NetflixUserbase.csv
+  wrote hint_level -1 len 1633
+  wrote hint_level 0 len 1651
+  wrote hint_level 1 len 1697
+  wrote hint_level 2 len 1720
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+4ef4b524-5a0e-4098-93c4-56ba26ed23f3 Kaggle hints: 4 files: files\athletes.csv, files\medallists.csv, files\teams.csv
+  wrote hint_level -1 len 1646
+  wrote hint_level 0 len 1673
+  wrote hint_level 1 len 1737
+  wrote hint_level 2 len 1781
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+53e200e3-835e-4ad0-ac70-ed3fec0b57c1 Kaggle hints: 4 files: files\Israeli_Elections_1996-2019_Results.csv
+  wrote hint_level -1 len 1634
+  wrote hint_level 0 len 1660
+  wrote hint_level 1 len 1669
+  wrote hint_level 2 len 1737
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+542bfeda-b0be-4666-be60-5753d412b1a4 Kaggle hints: 4 files: files\datacard.md, files\SalaryPrediction.csv
+  wrote hint_level -1 len 1634
+  wrote hint_level 0 len 1666
+  wrote hint_level 1 len 1700
+  wrote hint_level 2 len 1737
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+55d66d92-e2ff-4132-a7da-286b3d3e600e Kaggle hints: 4 files: files\cities_r2.csv
+  wrote hint_level -1 len 1608
+  wrote hint_level 0 len 1644
+  wrote hint_level 1 len 1658
+  wrote hint_level 2 len 1680
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+5854f39b-f4a4-4036-b878-3b022b2cbe3a Kaggle hints: 4 files: files\psyco.csv, files\readme.md
+  wrote hint_level -1 len 1621
+  wrote hint_level 0 len 1672
+  wrote hint_level 1 len 1668
+  wrote hint_level 2 len 1706
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+59200e3e-6168-4706-b6d8-7b2ebe5d1984 Kaggle hints: 4 files: files\home_insurance.csv, files\readme.md
+  wrote hint_level -1 len 1630
+  wrote hint_level 0 len 1661
+  wrote hint_level 1 len 1684
+  wrote hint_level 2 len 1765
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+5a0b1549-5057-4126-a5eb-727a405e1fef Kaggle hints: 4 files: files\senate_county_candidate.csv
+  wrote hint_level -1 len 1622
+  wrote hint_level 0 len 1638
+  wrote hint_level 1 len 1652
+  wrote hint_level 2 len 1700
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+5a6a5e0a-bb44-4bfb-8a64-24b36b25d0d0 Kaggle hints: 4 files: files\complete.csv
+  wrote hint_level -1 len 1607
+  wrote hint_level 0 len 1628
+  wrote hint_level 1 len 1635
+  wrote hint_level 2 len 1674
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+5aa9ccc7-1208-4601-9b69-a381e62a4daf Kaggle hints: 4 files: files\readme.md, files\twitchdata-update.csv
+  wrote hint_level -1 len 1633
+  wrote hint_level 0 len 1670
+  wrote hint_level 1 len 1673
+  wrote hint_level 2 len 1720
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+607fb6b6-ce53-492e-887c-7d0660c732d3 Kaggle hints: 4 files: files\dailyActivity_merged.csv, files\hourlySteps_merged.csv
+  wrote hint_level -1 len 1649
+  wrote hint_level 0 len 1669
+  wrote hint_level 1 len 1694
+  wrote hint_level 2 len 1764
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+644d5aad-4419-4762-92bf-ff235c23dd05 Kaggle hints: 4 files: files\face_detection.json
+  wrote hint_level -1 len 1614
+  wrote hint_level 0 len 1637
+  wrote hint_level 1 len 1652
+  wrote hint_level 2 len 1681
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+65e104a9-102f-4a3d-a902-dc1dcbdb0e92 Kaggle hints: 4 files: files\application_record.csv
+  wrote hint_level -1 len 1617
+  wrote hint_level 0 len 1641
+  wrote hint_level 1 len 1640
+  wrote hint_level 2 len 1733
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+68774106-5111-44ae-a2ae-cf41fe6827bc Kaggle hints: 4 files: files\Protein_Supply_Quantity_Data.csv, files\readme.md
+  wrote hint_level -1 len 1644
+  wrote hint_level 0 len 1682
+  wrote hint_level 1 len 1719
+  wrote hint_level 2 len 1812
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+69355624-b4ea-4360-b8fb-2cd19217da62 Kaggle hints: 4 files: files\Food_Supply_Quantity_kg_Data.csv, files\readme.md
+  wrote hint_level -1 len 1644
+  wrote hint_level 0 len 1672
+  wrote hint_level 1 len 1689
+  wrote hint_level 2 len 1730
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+6c47d261-1c76-4041-ac9f-c7bee1921109 Kaggle hints: 4 files: files\GCB2022v27_MtCO2_flat.csv, files\GCB2022v27_MtCO2_flat_metadata.json, files\GCPfossilCO2_2022v27.pdf
+  wrote hint_level -1 len 1695
+  wrote hint_level 0 len 1711
+  wrote hint_level 1 len 1753
+  wrote hint_level 2 len 1844
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+6dddc0b7-82c1-4dbc-a154-fc2426b877bb Kaggle hints: 4 files: files\readme.md, files\SouthAfricaCrimeStats.csv
+  wrote hint_level -1 len 1637
+  wrote hint_level 0 len 1660
+  wrote hint_level 1 len 1674
+  wrote hint_level 2 len 1715
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+6e965561-3b8f-46f8-8f66-5a8a18ad4c7b Kaggle hints: 4 files: files\games_old.csv
+  wrote hint_level -1 len 1608
+  wrote hint_level 0 len 1626
+  wrote hint_level 1 len 1632
+  wrote hint_level 2 len 1665
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+6f9ccb09-044d-4379-8e0e-93f2c70dab21 Kaggle hints: 4 files: files\datacard.md, files\marketing_campaign.csv
+  wrote hint_level -1 len 1636
+  wrote hint_level 0 len 1659
+  wrote hint_level 1 len 1690
+  wrote hint_level 2 len 1737
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']
+7312c21b-e523-4fda-941a-83ec0f10aa2e Kaggle hints: 4 files: files\datacard.md, files\Video_Games_Sales_as_at_22_Dec_2016.csv
+  wrote hint_level -1 len 1653
+  wrote hint_level 0 len 1679
+  wrote hint_level 1 len 1703
+  wrote hint_level 2 len 1722
+  -> ['input_with_hint_-1.txt', 'input_with_hint_0.txt', 'input_with_hint_1.txt', 'input_with_hint_2.txt']

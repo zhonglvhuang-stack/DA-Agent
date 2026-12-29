@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Extra empty example emitted by the dataset loading script",
+    "evidence": "In files/bc2gm_corpus.py, `_generate_examples` yields an example and resets state when it encounters a blank line:\n\n```python\nif line == \"\" or line == \"\\n\":\n    if tokens:\n        yield guid, {\n            \"id\": str(guid),\n            \"tokens\": tokens,\n            \"ner_tags\": ner_tags,\n        }\n        guid += 1\n        tokens = []\n        ner_tags = []\n```\n\nAfter the loop, the script also unconditionally yields:\n\n```python\n# last example\nyield guid, {\n    \"id\": str(guid),\n    \"tokens\": tokens,\n    \"ner_tags\": ner_tags,\n}\n```",
+    "description": "The generator already yields the final valid sentence when it reaches a separating blank line and then clears `tokens` and `ner_tags`. Because the post-loop `yield` is unconditional, if a split TSV file ends with a blank line, the script emits an additional empty example with `tokens: []` and `ner_tags: []`. This creates an extra empty example and may make generated split counts inconsistent with `dataset_infos.json` (`train` 12501, `validation` 2501, `test` 5001). The trailing yield should be guarded by `if tokens:`."
+  }
+]

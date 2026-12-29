@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Malformed CSV row: unquoted comma in title causes extra field and column shift (games_old.csv)",
+    "evidence": "`287070, Battle, Academy, 2014-04-16, true, false, false, Very Positive, 86, 189, 14.99, 14.99, 0.0, true`; `589860, SoulSe,t, 2017-02-07, true, true, true, Very Positive, 91, 112, 8.49, 16.99, 50.0, true`; `353850, Reassembly Sou,ndtrack, 2015-03-02, false, false, false, Positive, 100, 10, 4.99, 4.99, 0.0, true`",
+    "description": "The `title` values contain unquoted commas (`Battle, Academy`, `SoulSe,t`, `Reassembly Sou,ndtrack`). A CSV parser will split these into extra fields, producing 14 fields instead of the 13 defined by the header. This shifts all subsequent columns and causes CSV parsing errors. Titles containing commas should be quoted, e.g. `\"Battle, Academy\"`."
+  },
+  {
+    "issue": "Additional malformed CSV rows with unquoted commas in title (games_old.csv)",
+    "evidence": "`914890, Nine Noir Liv,es, 2022-09-07, true, true, true, Positive, 87, 39, 19.99, 19.99, 0.0, true`; `1840660, Mad ,Adventures, 2022-11-22, true, false, false, Very Positive, 93, 829, 0.0, 0.0, 0.0, true`; `398000, Twinse,n's Little Big Adventure 2 Classic, 2015-10-20, true, false, false, Overwhelmingly Positive, 98, 606, 9.99, 9.99, 0.0, true`",
+    "description": "These rows also contain unquoted commas inside the `title` field (`Nine Noir Liv,es`, `Mad ,Adventures`, `Twinse,n's Little Big Adventure 2 Classic`). Each row will be parsed with an extra column and misaligned values. The title field must be quoted when it contains a comma."
+  },
+  {
+    "issue": "Malformed CSV row: unquoted comma in title (games_old.csv)",
+    "evidence": "`918670, Jewel Matc,h Twilight Solitaire, 2018-09-13, true, false, false, Very Positive, 95, 82, 9.99, 9.99, 0.0, true`",
+    "description": "The title `Jewel Matc,h Twilight Solitaire` contains an unquoted comma, causing the CSV parser to treat `Jewel Matc` and `h Twilight Solitaire` as separate fields. The row therefore has an extra field and shifted columns. Quote the title as `\"Jewel Matc,h Twilight Solitaire\"`."
+  }
+]

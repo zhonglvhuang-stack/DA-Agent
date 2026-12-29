@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Inconsistent dataset total between README split metadata and README category table",
+    "evidence": "README.md dataset_info states: `validation ... num_examples: 70` and `test ... num_examples: 11873`. The discipline table states: `| **Total**         | **12032**           | 6810\t           | 5222        |`",
+    "description": "The split metadata sums to 70 + 11,873 = 11,943 examples, but the README discipline table reports 12,032 total examples. The category table and its source counts sum to 12,032, so the README/metadata contains an 89-example discrepancy. The documented total and split `num_examples` are therefore inconsistent."
+  },
+  {
+    "issue": "Invalid answer_index / answer letter in Test Data.parquet row question_id 70",
+    "evidence": "Test Data.parquet row 0: `question_id 70 ... options: [Safe practices, Fear, Jealousy, Trivial, Unsafe practices, Wants, Jealousy, Trivial, Safe practices, Distress, Fear, Trivial, Unsafe practices, Wants, Jealousy, Serious, Safe practices, Distress, Jealousy, Serious, Safe practices, Wants, Fear, Serious, Unsafe practices, Wants, Fear, Trivial, Unsafe practices, Distress, Fear, Serious] answer I answer_index 8`",
+    "description": "The question has four blanks, so each option is a four-term combination. The displayed `options` list contains 32 terms, i.e. 8 candidate combinations, meaning the valid `answer_index` range is 0–7 and valid answer letters are A–H. However, the row records `answer` as `I` and `answer_index` as `8`, which references a nonexistent 9th option. Either two options are missing or the answer fields are incorrect."
+  }
+]

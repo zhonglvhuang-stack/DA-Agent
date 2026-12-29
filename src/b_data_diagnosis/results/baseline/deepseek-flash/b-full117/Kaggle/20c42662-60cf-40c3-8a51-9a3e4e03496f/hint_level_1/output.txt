@@ -1,0 +1,21 @@
+Issues found:
+
+```json
+[
+  {
+    "issue": "Missing per-column attribute documentation in datacard.md",
+    "evidence": "datacard.md: \"This dataset contains **2126** records of features extracted from Cardiotocogram exams, which were then classified by three expert obstetritians into **3 classes** ... It has 8 continuous and 13 discrete attributes.\" fetal_health.csv header includes: \"baseline value, accelerations, fetal_movement, uterine_contractions, light_decelerations, severe_decelerations, prolongued_decelerations, abnormal_short_term_variability, mean_value_of_short_term_variability, percentage_of_time_with_abnormal_long_term_variability, mean_value_of_long_term_variability, histogram_width, histogram_min, histogram_max, histogram_number_of_peaks, histogram_number_of_zeroes, histogram_mode, histogram_mean, histogram_median, histogram_variance, histogram_tendency, fetal_health\"",
+    "description": "The markdown documentation provides only aggregate attribute counts. It does not define the 21 feature columns present in the CSV, including their meanings, units, allowed ranges, data types, or how they are computed. This is missing attribute information."
+  },
+  {
+    "issue": "Missing target encoding/class mapping in datacard.md",
+    "evidence": "datacard.md: \"classified by three expert obstetritians into **3 classes**: - Normal - Suspect - Pathological\" ; fetal_health.csv contains target values such as \"2.0\", \"1.0\", and \"3.0\" in the \"fetal_health\" column.",
+    "description": "The datacard names the three classes but does not state that the CSV target uses numeric codes 1/2/3 or which number maps to Normal, Suspect, or Pathological. The target column name and encoding are also not documented."
+  },
+  {
+    "issue": "Missing identification of continuous vs discrete attributes in datacard.md",
+    "evidence": "datacard.md: \"It has 8 continuous and 13 discrete attributes.\"",
+    "description": "The documentation states the counts of continuous and discrete attributes but does not identify which CSV columns belong to each category. Without a column-level type classification, the attribute documentation is incomplete."
+  }
+]
+```

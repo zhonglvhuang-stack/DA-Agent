@@ -1,0 +1,114 @@
+{
+  "profile_version": "1.0",
+  "case_id": "b944ce4c-5698-47e9-9f5a-cdd5ca84a889",
+  "file": "validation-00000-of-00001-3.parquet",
+  "generated_at": "2026-12-29T22:27:25+08:00",
+  "row_count": 5,
+  "column_count": 3,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "id",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        "Islam branches and schools-33",
+        "Islam branches and schools-76",
+        "Islam branches and schools-52"
+      ],
+      "text_len_min": 29,
+      "text_len_max": 29,
+      "top_values": [
+        {
+          "value": "Islam branches and schools-33",
+          "count": 1
+        },
+        {
+          "value": "Islam branches and schools-76",
+          "count": 1
+        },
+        {
+          "value": "Islam branches and schools-52",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "question",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        "الإمامية يعتقدون بأن الإمام محمد الباقر كان الإمام الرابع عش",
+        "الإمامية يعتقدون بأن هناك اثنا عشر إمامًا رئيسيًا في التاريخ",
+        "الإمامية يعتقدون بأن الإمام الخامس عشر هو المهدي المنتظر."
+      ],
+      "text_len_min": 53,
+      "text_len_max": 70,
+      "top_values": [
+        {
+          "value": "الإمامية يعتقدون بأن الإمام محمد الباقر ",
+          "count": 1
+        },
+        {
+          "value": "الإمامية يعتقدون بأن هناك اثنا عشر إمامً",
+          "count": 1
+        },
+        {
+          "value": "الإمامية يعتقدون بأن الإمام الخامس عشر ه",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "answer",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "خطأ",
+        "صح",
+        "خطأ"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "خطأ",
+          "count": 3
+        },
+        {
+          "value": "صح",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 2705,
+  "sha256": "7654d59563f1a196e78363c55d7de71e1a242e47a185b6eae8a2eff100857948",
+  "format": "parquet",
+  "encoding": "binary",
+  "platform": "HuggingFace",
+  "case_title": "A bug in validation split in the Islam branches and schools subset\n[e]",
+  "profile_scope": "full",
+  "source_row_count": 5,
+  "generated_by": "scripts/profile_all_cases.py"
+}

@@ -1,0 +1,9 @@
+```json
+[
+  {
+    "issue": "Class color identifiers are inconsistent between classes.json and the README markdown",
+    "evidence": "classes.json: {\"title\": \"Water\", ... \"color\": \"#50E3C2\"}, {\"title\": \"Land (unpaved area)\", ... \"color\": \"#F5A623\"}, {\"title\": \"Road\", ... \"color\": \"#DE597F\"}, {\"title\": \"Building\", ... \"color\": \"#D0021B\"}, {\"title\": \"Vegetation\", ... \"color\": \"#417505\"}, {\"title\": \"Unlabeled\", ... \"color\": \"#9B9B9B\"}; readme: \"Building: #3C1098\\nLand (unpaved area): #8429F6\\nRoad: #6EC1E4\\nVegetation: #FEDD3A\\nWater: #E2A929\\nUnlabeled: #9B9B9B\"",
+    "description": "The class names match, but their color identifiers differ between the two files. JSON vs README: Building #D0021B vs #3C1098; Land (unpaved area) #F5A623 vs #8429F6; Road #DE597F vs #6EC1E4; Vegetation #417505 vs #FEDD3A; Water #50E3C2 vs #E2A929. Only Unlabeled matches (#9B9B9B). This inconsistency in class identifiers can cause ambiguous class-to-color mapping."
+  }
+]
+```

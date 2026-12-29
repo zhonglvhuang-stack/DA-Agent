@@ -1,0 +1,117 @@
+{
+  "profile_version": "1.0",
+  "case_id": "28a629fd-1152-498d-9d4a-6960d070c44d",
+  "file": "PdM_failures.csv",
+  "generated_at": "2026-12-29T22:27:26+08:00",
+  "row_count": 761,
+  "column_count": 3,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "datetime",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 302,
+      "example_values": [
+        "2015-01-05 06:00:00",
+        "2015-03-06 06:00:00",
+        "2015-04-20 06:00:00"
+      ],
+      "text_len_min": 19,
+      "text_len_max": 19,
+      "top_values": [
+        {
+          "value": "2015-01-02 03:00:00",
+          "count": 18
+        },
+        {
+          "value": "2015-04-02 06:00:00",
+          "count": 8
+        },
+        {
+          "value": "2015-04-20 06:00:00",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "name": "machineID",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 98,
+      "example_values": [
+        1,
+        1,
+        1
+      ],
+      "min": 1,
+      "max": 100,
+      "mean": 51.911958,
+      "std": 29.515542
+    },
+    {
+      "name": "failure",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        "comp4",
+        "comp1",
+        "comp2"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "comp2",
+          "count": 259
+        },
+        {
+          "value": "comp1",
+          "count": 192
+        },
+        {
+          "value": "comp4",
+          "count": 179
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "machineID": {
+      "count": 761,
+      "min": 1,
+      "q1": 24.0,
+      "median": 51.0,
+      "q3": 79.0,
+      "max": 100,
+      "mean": 51.911958,
+      "std": 29.515542
+    }
+  },
+  "size_bytes": 24336,
+  "sha256": "0c6c31a4fd52ef2df95ad7c44e8b0c8c32917bcef29ba5a1ba3ba45531ded3b7",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Information about failures not clear",
+  "profile_scope": "full",
+  "source_row_count": 761,
+  "generated_by": "scripts/profile_all_cases.py"
+}

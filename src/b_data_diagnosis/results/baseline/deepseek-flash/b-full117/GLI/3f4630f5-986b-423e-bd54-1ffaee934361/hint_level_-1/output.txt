@@ -1,0 +1,32 @@
+[
+  {
+    "issue": "README edge count inconsistent with processed data",
+    "evidence": "README.md: \"Statistics:\\n- Nodes: 235868\\n- Edges: 2358104\"; ogbl-collab.ipynb output: \"edge_weight (1285465,)\" and \"edge (1285465, 2)\"; notebook comment: \"edge_weight = g.edata[\\\"weight\\\"].numpy() # (2358104, )\"",
+    "description": "README.md reports 2,358,104 edges, and the notebook comment repeats that count, but the saved processed edge and edge_weight arrays contain 1,285,465 edges. This misstates the dataset size and suggests stale documentation or an incorrect preprocessing output."
+  },
+  {
+    "issue": "metadata marks a homogeneous graph as heterogeneous",
+    "evidence": "metadata.json: \"is_heterogeneous\": true; README.md: \"Each node represents an author and edges indicate the collaboration between authors.\"",
+    "description": "OGBL-COLLAB has one node type (authors) and one edge type (collaboration), so it is homogeneous. Setting is_heterogeneous to true misclassifies the dataset schema unless a different heterogeneity definition is explicitly documented."
+  },
+  {
+    "issue": "Task 1 lacks negative-edge source required by its description",
+    "evidence": "task_time_dependent_link_prediction_1.json: \"rank each true collaboration among a set of 100,000 randomly-sampled negative collaborations\"; task_time_dependent_link_prediction_2.json includes \"val_neg\": {\"file\": \"ogbl-collab_task_prestore_neg.npz\", \"key\": \"val_neg\"} and \"test_neg\"",
+    "description": "The task description requires ranking against 100,000 negative collaborations, but task_time_dependent_link_prediction_1.json provides no val_neg/test_neg source. Evaluation under Task 1 is therefore ambiguous or non-reproducible unless negative sampling is externally defined, which is not documented."
+  },
+  {
+    "issue": "Time windows may overlap at boundary years and leak future edges",
+    "evidence": "task_time_dependent_link_prediction_1.json and task_time_dependent_link_prediction_2.json: \"train_time_window\": [1963, 2018], \"val_time_window\": [2018, 2019], \"test_time_window\": [2019, 2020]",
+    "description": "Adjacent windows share 2018 and 2019. If the bracketed intervals are inclusive, train/validation and validation/test overlap, causing temporal leakage. The spec should clarify half-open intervals or adjust the endpoints."
+  },
+  {
+    "issue": "Saved edge_id array is undocumented in metadata",
+    "evidence": "ogbl-collab.ipynb: data includes \"edge_id\": edge_id and \"Save all dense arrays to ogbl-collab.npz, including ['node_feats', 'edge_year', 'edge_weight', 'edge', 'node_list', 'edge_list', 'edge_id']\"; metadata.json data section has no EdgeID/edge_id entry",
+    "description": "The processed npz contains an edge_id array, but metadata.json does not describe it. This makes the metadata schema incomplete and reduces traceability of saved fields."
+  },
+  {
+    "issue": "Metadata citation omits current OGB dataset citation",
+    "evidence": "metadata.json citation: \"@inproceedings{wang2020microsoft,...}\"; README.md Current Version citation: \"@article{hu2022stanford,...}\"",
+    "description": "The metadata cites only the original MAG paper, while README.md identifies the current dataset version as OGB and provides the OGB citation. Since the uploaded data is transformed from OGB, the metadata citation is incomplete or mismatched."
+  }
+]

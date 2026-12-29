@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Typo in README 'What is the task trying to measure?' section",
+    "evidence": "The task in TimeDial is formulated as a crowd-sourced cloze task with multiple choices based on dialogues in the DialyDialog dataset [[2]](https://www.aclweb.org/anthology/I17-1099/).",
+    "description": "The dataset name is misspelled as 'DialyDialog' in the 'What is the task trying to measure?' section. It should be 'DailyDialog' to match the dataset name used elsewhere in the README and the cited reference."
+  }
+]

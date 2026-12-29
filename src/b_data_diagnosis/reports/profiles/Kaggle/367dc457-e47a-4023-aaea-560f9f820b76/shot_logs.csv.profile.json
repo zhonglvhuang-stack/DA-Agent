@@ -1,0 +1,646 @@
+{
+  "profile_version": "1.0",
+  "case_id": "367dc457-e47a-4023-aaea-560f9f820b76",
+  "file": "shot_logs.csv",
+  "generated_at": "2026-12-29T22:28:00+08:00",
+  "row_count": 128069,
+  "column_count": 21,
+  "missing_cells": 5567,
+  "columns": [
+    {
+      "name": "GAME_ID",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 904,
+      "example_values": [
+        21400899,
+        21400899,
+        21400899
+      ],
+      "min": 21400001,
+      "max": 21400908,
+      "mean": 21400451.878761,
+      "std": 257.877259
+    },
+    {
+      "name": "MATCHUP",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1808,
+      "example_values": [
+        "MAR 04, 2015 - CHA @ BKN",
+        "MAR 04, 2015 - CHA @ BKN",
+        "MAR 04, 2015 - CHA @ BKN"
+      ],
+      "text_len_min": 24,
+      "text_len_max": 26,
+      "top_values": [
+        {
+          "value": "FEB 07, 2015 - DAL vs. POR",
+          "count": 105
+        },
+        {
+          "value": "JAN 29, 2015 - CHI @ LAL",
+          "count": 103
+        },
+        {
+          "value": "NOV 30, 2014 - TOR @ LAL",
+          "count": 102
+        }
+      ]
+    },
+    {
+      "name": "LOCATION",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "A",
+        "A",
+        "A"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "A",
+          "count": 64135
+        },
+        {
+          "value": "H",
+          "count": 63934
+        }
+      ]
+    },
+    {
+      "name": "W",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "W",
+        "W",
+        "W"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "W",
+          "count": 64595
+        },
+        {
+          "value": "L",
+          "count": 63474
+        }
+      ]
+    },
+    {
+      "name": "FINAL_MARGIN",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 88,
+      "example_values": [
+        24,
+        24,
+        24
+      ],
+      "min": -53,
+      "max": 53,
+      "mean": 0.208723,
+      "std": 13.233267
+    },
+    {
+      "name": "SHOT_NUMBER",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 38,
+      "example_values": [
+        1,
+        2,
+        3
+      ],
+      "min": 1,
+      "max": 38,
+      "mean": 6.506899,
+      "std": 4.71326
+    },
+    {
+      "name": "PERIOD",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 7,
+      "example_values": [
+        1,
+        1,
+        1
+      ],
+      "min": 1,
+      "max": 7,
+      "mean": 2.469427,
+      "std": 1.139919
+    },
+    {
+      "name": "GAME_CLOCK",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 719,
+      "example_values": [
+        "1:09",
+        "0:14",
+        "0:00"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "0:01",
+          "count": 859
+        },
+        {
+          "value": "0:02",
+          "count": 546
+        },
+        {
+          "value": "0:00",
+          "count": 480
+        }
+      ]
+    },
+    {
+      "name": "SHOT_CLOCK",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 122502,
+      "null_count": 5567,
+      "null_rate": 0.043469,
+      "unique_count": 241,
+      "example_values": [
+        10.8,
+        3.4,
+        10.3
+      ],
+      "min": 0.0,
+      "max": 24.0,
+      "mean": 12.453344,
+      "std": 5.763265
+    },
+    {
+      "name": "DRIBBLES",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 33,
+      "example_values": [
+        2,
+        0,
+        3
+      ],
+      "min": 0,
+      "max": 32,
+      "mean": 2.023355,
+      "std": 3.47776
+    },
+    {
+      "name": "TOUCH_TIME",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 313,
+      "example_values": [
+        1.9,
+        0.8,
+        2.7
+      ],
+      "min": -163.6,
+      "max": 24.9,
+      "mean": 2.765901,
+      "std": 3.043682
+    },
+    {
+      "name": "SHOT_DIST",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 448,
+      "example_values": [
+        7.7,
+        28.2,
+        10.1
+      ],
+      "min": 0.0,
+      "max": 47.2,
+      "mean": 13.571504,
+      "std": 8.888964
+    },
+    {
+      "name": "PTS_TYPE",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        2,
+        3,
+        2
+      ],
+      "min": 2,
+      "max": 3,
+      "mean": 2.26467,
+      "std": 0.441159
+    },
+    {
+      "name": "SHOT_RESULT",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "made",
+        "missed",
+        "missed"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "missed",
+          "count": 70164
+        },
+        {
+          "value": "made",
+          "count": 57905
+        }
+      ]
+    },
+    {
+      "name": "CLOSEST_DEFENDER",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 473,
+      "example_values": [
+        "Anderson, Alan",
+        "Bogdanovic, Bojan",
+        "Bogdanovic, Bojan"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 25,
+      "top_values": [
+        {
+          "value": "Ibaka, Serge",
+          "count": 814
+        },
+        {
+          "value": "Jordan, DeAndre",
+          "count": 795
+        },
+        {
+          "value": "Gasol, Pau",
+          "count": 754
+        }
+      ]
+    },
+    {
+      "name": "CLOSEST_DEFENDER_PLAYER_ID",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 474,
+      "example_values": [
+        101187,
+        202711,
+        202711
+      ],
+      "min": 708,
+      "max": 530027,
+      "mean": 159038.487284,
+      "std": 78791.172947
+    },
+    {
+      "name": "CLOSE_DEF_DIST",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 299,
+      "example_values": [
+        1.3,
+        6.1,
+        0.9
+      ],
+      "min": 0.0,
+      "max": 53.2,
+      "mean": 4.123015,
+      "std": 2.756446
+    },
+    {
+      "name": "FGM",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        1,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.452139,
+      "std": 0.497706
+    },
+    {
+      "name": "PTS",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        2,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 3,
+      "mean": 0.997314,
+      "std": 1.130978
+    },
+    {
+      "name": "player_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 281,
+      "example_values": [
+        "brian roberts",
+        "brian roberts",
+        "brian roberts"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 24,
+      "top_values": [
+        {
+          "value": "james harden",
+          "count": 1054
+        },
+        {
+          "value": "mnta ellis",
+          "count": 1052
+        },
+        {
+          "value": "lamarcus aldridge",
+          "count": 1050
+        }
+      ]
+    },
+    {
+      "name": "player_id",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 128069,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 281,
+      "example_values": [
+        203148,
+        203148,
+        203148
+      ],
+      "min": 708,
+      "max": 204060,
+      "mean": 157238.251247,
+      "std": 79362.389336
+    }
+  ],
+  "missing_summary": {
+    "SHOT_CLOCK": {
+      "null_count": 5567,
+      "null_rate": 0.043469,
+      "row_ids_sample": [
+        3,
+        25,
+        55,
+        77,
+        130,
+        135,
+        142,
+        146,
+        185,
+        205,
+        248,
+        251,
+        300,
+        311,
+        350,
+        454,
+        583,
+        601,
+        624,
+        889
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "GAME_ID": {
+      "count": 128069,
+      "min": 21400001,
+      "q1": 21400233.0,
+      "median": 21400449.0,
+      "q3": 21400673.0,
+      "max": 21400908,
+      "mean": 21400451.878761,
+      "std": 257.877259
+    },
+    "FINAL_MARGIN": {
+      "count": 128069,
+      "min": -53,
+      "q1": -8.0,
+      "median": 1.0,
+      "q3": 9.0,
+      "max": 53,
+      "mean": 0.208723,
+      "std": 13.233267
+    },
+    "SHOT_NUMBER": {
+      "count": 128069,
+      "min": 1,
+      "q1": 3.0,
+      "median": 5.0,
+      "q3": 9.0,
+      "max": 38,
+      "mean": 6.506899,
+      "std": 4.71326
+    },
+    "PERIOD": {
+      "count": 128069,
+      "min": 1,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 3.0,
+      "max": 7,
+      "mean": 2.469427,
+      "std": 1.139919
+    },
+    "SHOT_CLOCK": {
+      "count": 122502,
+      "min": 0.0,
+      "q1": 8.2,
+      "median": 12.3,
+      "q3": 16.675,
+      "max": 24.0,
+      "mean": 12.453344,
+      "std": 5.763265
+    },
+    "DRIBBLES": {
+      "count": 128069,
+      "min": 0,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 2.0,
+      "max": 32,
+      "mean": 2.023355,
+      "std": 3.47776
+    },
+    "TOUCH_TIME": {
+      "count": 128069,
+      "min": -163.6,
+      "q1": 0.9,
+      "median": 1.6,
+      "q3": 3.7,
+      "max": 24.9,
+      "mean": 2.765901,
+      "std": 3.043682
+    },
+    "SHOT_DIST": {
+      "count": 128069,
+      "min": 0.0,
+      "q1": 4.7,
+      "median": 13.7,
+      "q3": 22.5,
+      "max": 47.2,
+      "mean": 13.571504,
+      "std": 8.888964
+    },
+    "PTS_TYPE": {
+      "count": 128069,
+      "min": 2,
+      "q1": 2.0,
+      "median": 2.0,
+      "q3": 3.0,
+      "max": 3,
+      "mean": 2.26467,
+      "std": 0.441159
+    },
+    "CLOSEST_DEFENDER_PLAYER_ID": {
+      "count": 128069,
+      "min": 708,
+      "q1": 101249.0,
+      "median": 201949.0,
+      "q3": 203079.0,
+      "max": 530027,
+      "mean": 159038.487284,
+      "std": 78791.172947
+    },
+    "CLOSE_DEF_DIST": {
+      "count": 128069,
+      "min": 0.0,
+      "q1": 2.3,
+      "median": 3.7,
+      "q3": 5.3,
+      "max": 53.2,
+      "mean": 4.123015,
+      "std": 2.756446
+    },
+    "FGM": {
+      "count": 128069,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 0.452139,
+      "std": 0.497706
+    },
+    "PTS": {
+      "count": 128069,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 2.0,
+      "max": 3,
+      "mean": 0.997314,
+      "std": 1.130978
+    },
+    "player_id": {
+      "count": 128069,
+      "min": 708,
+      "q1": 101162.0,
+      "median": 201939.0,
+      "q3": 202704.0,
+      "max": 204060,
+      "mean": 157238.251247,
+      "std": 79362.389336
+    }
+  },
+  "size_bytes": 16423917,
+  "sha256": "e9c7fcd71e6f81ade108841449fe1bccda072ed98fae2b5dc86a3b9f29fe5c7c",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "some touch time values are negative or > 24",
+  "profile_scope": "full",
+  "source_row_count": 128069,
+  "generated_by": "scripts/profile_all_cases.py"
+}

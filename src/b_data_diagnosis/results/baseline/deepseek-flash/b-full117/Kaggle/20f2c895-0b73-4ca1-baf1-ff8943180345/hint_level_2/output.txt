@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Ambiguous 'deaths' column definition in us_counties_covid19_daily.csv",
+    "evidence": "us_counties_covid19_daily.csv header and rows: \"date, county, state, fips, cases, deaths\" and \"2020-02-29, King, Washington, 53033.0, 4, 1.0\"",
+    "description": "The 'deaths' column is named only 'deaths' and has no accompanying definition. It is unclear whether the values are cumulative or daily, confirmed or probable COVID-19 deaths, deaths by report date or death date, or whether they include non-COVID deaths. This ambiguity prevents reliable interpretation and aggregation of the column."
+  },
+  {
+    "issue": "Missing data dictionary/metadata for the 'deaths' field in us_counties_covid19_daily.csv",
+    "evidence": "The supplied file begins with only \"date, county, state, fips, cases, deaths\"; no README, data dictionary, units, or column description for 'deaths' is present in the provided content.",
+    "description": "The dataset lacks expected metadata/documentation for the 'deaths' column. There is no statement of units/count type, cumulative vs daily status, confirmed/probable classification, or handling of missing/unknown values. Observed float-formatted values such as \"0.0\" and \"1.0\" do not resolve the semantic ambiguity."
+  }
+]

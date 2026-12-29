@@ -1,0 +1,33 @@
+Identified duplicate-entry issues in `classic-rock-song-list.csv`:
+
+```json
+[
+  {
+    "issue": "Duplicate entry in classic-rock-song-list.csv: Rolling Stones - 'Get Off My Cloud' / 'Get Off Of My Cloud'",
+    "evidence": "Get Off My Cloud, Rolling Stones, 1965, Get Off My Cloud by Rolling Stones, 1, 1, 1, 1\nGet Off Of My Cloud, Rolling Stones, 1965, Get Off Of My Cloud by Rolling Stones, 1, 1, 17, 17",
+    "description": "The same Rolling Stones song from 1965 appears twice under title variants. This creates duplicate/overlapping song entries and can double-count play counts."
+  },
+  {
+    "issue": "Duplicate entry in classic-rock-song-list.csv: 'Under Pressure' by Queen / Queen & David Bowie",
+    "evidence": "Under Pressure, Queen, 1981, Under Pressure by Queen, 1, 1, 12, 12\nUnder Pressure, Queen / David Bowie, 1981, Under Pressure by Queen / David Bowie, 1, 1, 73, 73",
+    "description": "The same song and release year appears twice with different artist-credit formatting. This is a duplicate/overlapping entry in the CSV."
+  },
+  {
+    "issue": "Duplicate entry in classic-rock-song-list.csv: 'Uncle Albert/Admiral Halsey' by Paul McCartney credits",
+    "evidence": "Uncle Albert/Admiral Halsey, Paul McCartney & Linda McCartney, 1971, Uncle Albert/Admiral Halsey by Paul McCartney & Linda McCartney, 1, 1, 2, 2\nUncle Albert/Admiral Halsey, Paul McCartney & Wings, 1971, Uncle Albert/Admiral Halsey by Paul McCartney & Wings, 1, 1, 4, 4",
+    "description": "The same song title and year appears twice under two Paul McCartney artist-credit labels, creating duplicate/overlapping song-list entries."
+  },
+  {
+    "issue": "Duplicate entry in classic-rock-song-list.csv: Jackson Browne - 'Load Out/Stay' / 'The Load-out/stay'",
+    "evidence": "Load Out/Stay, Jackson Browne, 1977, Load Out/Stay by Jackson Browne, 1, 1, 2, 2\nThe Load-out/stay, Jackson Browne, 1977, The Load-out/stay by Jackson Browne, 1, 1, 21, 21",
+    "description": "The same Jackson Browne song appears twice with inconsistent title capitalization/wording. This is a duplicate/overlapping CSV entry."
+  },
+  {
+    "issue": "Duplicate entry in classic-rock-song-list.csv: Led Zeppelin - 'Hey, Hey (What Can I Do?)' / 'Hey Hey What Can I Do'",
+    "evidence": "Hey, Hey (What Can I Do?), Led Zeppelin, 1970, Hey, Hey (What Can I Do?) by Led Zeppelin, 1, 1, 0, 0\nHey Hey What Can I Do, Led Zeppelin, 1970, Hey Hey What Can I Do by Led Zeppelin, 1, 1, 32, 32",
+    "description": "The same Led Zeppelin song appears twice with punctuation/title-formatting differences, creating a duplicate/overlapping entry."
+  }
+]
+```
+
+Note: `classic-rock-raw-data.csv` was not reviewable from the supplied content because it produced a CSV parsing error: `new-line character seen in unquoted field - do you need to open the file with newline=''?`.

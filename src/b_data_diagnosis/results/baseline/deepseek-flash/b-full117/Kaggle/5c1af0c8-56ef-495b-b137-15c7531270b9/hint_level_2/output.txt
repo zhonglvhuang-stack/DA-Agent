@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Class color mismatch between classes.json and README",
+    "evidence": "classes.json contains: \"title\": \"Water\", \"color\": \"#50E3C2\"; \"title\": \"Land (unpaved area)\", \"color\": \"#F5A623\"; \"title\": \"Road\", \"color\": \"#DE597F\"; \"title\": \"Building\", \"color\": \"#D0021B\"; \"title\": \"Vegetation\", \"color\": \"#417505\"; \"title\": \"Unlabeled\", \"color\": \"#9B9B9B\". README contains: \"Building: #3C1098\", \"Land (unpaved area): #8429F6\", \"Road: #6EC1E4\", \"Vegetation: #FEDD3A\", \"Water: #E2A929\", \"Unlabeled: #9B9B9B\".",
+    "description": "The class color definitions in classes.json do not match the README for five of six classes: Water, Land, Road, Building, and Vegetation. Only Unlabeled matches. This inconsistency can cause incorrect class-color mapping or visualization. Align the color values between classes.json and the README, or clearly document the authoritative source."
+  },
+  {
+    "issue": "Class order differs between classes.json and README",
+    "evidence": "classes.json lists Water first, followed by Land (unpaved area), Road, Building, Vegetation, Unlabeled. README lists Building: #3C1098 first, followed by Land (unpaved area), Road, Vegetation, Water, Unlabeled.",
+    "description": "The class ordering is inconsistent between classes.json and the README. If downstream code infers class IDs from the README order, labels may be mismapped. Confirm and standardize the class order or explicitly define class IDs."
+  }
+]

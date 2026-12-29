@@ -1,0 +1,42 @@
+[
+  {
+    "issue": "Wrong data-card link in gem/xsum/README.md",
+    "evidence": "“A detailed data card for the dataset can be found [here](https://gem-benchmark.com/data_cards/E2E).”",
+    "description": "The XSum task’s documentation links to the E2E data card instead of the XSum data card. The link should be corrected to point to the XSum data card."
+  },
+  {
+    "issue": "Misspelled data-card URL in gem/schema_guided_dialog/README.md",
+    "evidence": "“A detailed data card for the dataset can be found [here](https://gem-benchmark.com/data_cards/Schema-Guided%20DIalog).”",
+    "description": "The URL path contains “DIalog” instead of “Dialog”. This capitalization/spelling typo can result in a broken or incorrect data-card link."
+  },
+  {
+    "issue": "Trailing period included in link in crash_blossom/README.md",
+    "evidence": "“The existing [BIG-bench disambiguation task](https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/disambiguation_q.) is focused on disambiguation related to co-reference resolution...”",
+    "description": "The URL ends with “disambiguation_q.” because the sentence’s period was placed inside the Markdown link. The trailing period should be removed from the URL so it points to the intended disambiguation_q task."
+  },
+  {
+    "issue": "Malformed DOI link in kanji_ascii/kanji_ascii_meaning/README.md",
+    "evidence": "“[[1]](http://doi.org10.1109/TPAMI.2004.1262182) Liu, C.-L., Jaeger, S. & Nakagawa, M. (2004) Online recognition of Chinese characters...”",
+    "description": "The DOI URL is missing the slash after “doi.org”, producing “http://doi.org10.1109/...”. It should be corrected to a valid DOI URL such as “https://doi.org/10.1109/TPAMI.2004.1262182”."
+  },
+  {
+    "issue": "Malformed DOI link in kanji_ascii/kanji_ascii_pronunciation/README.md",
+    "evidence": "“[[1]](http://doi.org10.1109/TPAMI.2004.1262182) Liu, C.-L., Jaeger, S. & Nakagawa, M. (2004) Online recognition of Chinese characters...”",
+    "description": "The same DOI URL error appears here: the slash between “doi.org” and the DOI is missing. The link should be corrected to “https://doi.org/10.1109/TPAMI.2004.1262182”."
+  },
+  {
+    "issue": "Malformed reference link in gender_sensitivity_chinese/README.md",
+    "evidence": "“[1]( 国家职业分类大典修订工作委员会. (2015) 中华人民共和国职业分类大典. [online] Available at: <http://www.jiangmen.gov.cn/attachment/0/131/131007/2015732.pdf> [Accessed 3 March 2021].”",
+    "description": "Reference [1] begins with “[1](” followed by a space and text rather than a valid link target, and it is not properly closed as a Markdown link. This should be corrected to a normal numbered reference or a valid Markdown link."
+  },
+  {
+    "issue": "Root-relative links likely broken in kanji_ascii/README.md",
+    "evidence": "“The [kanji_ascii_pronunciation](/bigbench/benchmark_tasks/kanji_ascii/kanji_ascii_pronunciation/) subtask involves kanji of the phono-semantic compound style...”",
+    "description": "Links beginning with “/bigbench/...” are root-relative and may resolve outside the repository root when rendered on GitHub, making them broken. They should use repository-relative paths or full GitHub URLs."
+  },
+  {
+    "issue": "Root-relative links likely broken in kanji_ascii/kanji_ascii_meaning/README.md",
+    "evidence": "“This task is related to the [ASCII MNIST](/bigbench/benchmark_tasks/MNISTascii_json/) task in terms of trying to test language models with a visual task by providing ASCII art.”",
+    "description": "The root-relative “/bigbench/.../” link can resolve to the wrong site path. It should be changed to a valid repository-relative or absolute GitHub URL."
+  }
+]

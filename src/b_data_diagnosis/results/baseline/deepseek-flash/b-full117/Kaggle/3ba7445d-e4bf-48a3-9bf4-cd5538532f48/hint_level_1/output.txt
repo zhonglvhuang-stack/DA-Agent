@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Truncated row in train.csv missing camera/resolution specs and price_range",
+    "evidence": "train.csv final line: `535, 1, 0.5, 1, 8, 1, 54, 0.5, 145, 8, 1`; datacard.md: `pc: Primary Camera mega pixels` and `price_range: This is the target variable...`",
+    "description": "The final train.csv record has only 11 fields. It includes `fc=8` and `pc=1`, but stops before `px_height`, `px_width`, `ram`, `sc_h`, `sc_w`, `talk_time`, `three_g`, `touch_screen`, `wifi`, and `price_range`. This contradicts the 21-column train schema and leaves camera/resolution features and the target missing."
+  },
+  {
+    "issue": "Invalid/placeholder pixel resolution height in test.csv",
+    "evidence": "test.csv id 820: `1992, 1, 1.3, 1, 8, 1, 43, 1, 153, 5, 15, 0, 883, 2179, 7, 6, 20, 1, 1, 0` (`px_height=0`); test.csv id 421: `986, 0, 2.8, 0, 0, 1, 26, 0.1, 80, 8, 9, 0, 1214, 1316, 7, 5, 8, 1, 0, 0` (`px_height=0`); datacard.md: `px_height: Pixel Resolution Height`.",
+    "description": "`px_height=0` is a physically impossible/placeholder value for phone pixel resolution height. These rows may contain missing or corrupted resolution/camera-related spec values and should be validated."
+  },
+  {
+    "issue": "test.csv omits price_range declared as target in datacard.md",
+    "evidence": "datacard.md: `price_range: This is the target variable with value of 0(low cost), 1(medium cost), 2(high cost) and 3(very high cost).`; test.csv header: `id, battery_power, blue, clock_speed, dual_sim, fc, four_g, int_memory, m_dep, mobile_wt, n_cores, pc, px_height, px_width, ram, sc_h, sc_w, talk_time, three_g, touch_screen, wifi`.",
+    "description": "The test CSV header does not contain the target column `price_range`. This is expected for a Kaggle prediction test file, but it is inconsistent with the datacard if the test file is expected to include labels for evaluation."
+  }
+]

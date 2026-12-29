@@ -1,0 +1,5 @@
+{
+  "issue": "Incorrect answer label for Imam Mahdi question (id: Islam branches and schools-39)",
+  "evidence": "id: Islam branches and schools-39 | question: \"الإمامية يعتقدون بأن الإمام الثالث عشر هو المهدي المنتظر.\" | answer: \"صح\"",
+  "description": "In Twelver/Imami Shia doctrine, the awaited Mahdi is the twelfth Imam, not the thirteenth. Therefore the statement that the thirteenth Imam is the awaited Mahdi is false, but the dataset labels it \"صح\" (True). This is incorrect data and also conflicts with the dataset row for id \"Islam branches and schools-52\", where the fifteenth Imam being the awaited Mahdi is labeled \"خطأ\" (False)."
+}

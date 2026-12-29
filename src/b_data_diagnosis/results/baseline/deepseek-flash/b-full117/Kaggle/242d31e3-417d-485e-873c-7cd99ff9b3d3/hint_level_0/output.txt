@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Potential duplicate/co-located school records with varying data at 185 1ST AVE",
+    "evidence": "Selected CSV fields: `P.S. 019 ASHER LEVY | 310100010019 | 01M019 | 1 | 40.729892 | -73.984231 | 185 1ST AVE NEW YORK, NY 10003 | ... | PK | 05`; `TECHNOLOGY, ARTS, AND SCIENCES STUDIO | 310100010301 | 01M301 | 1 | 40.729892 | -73.984231 | 185 1ST AVE NEW YORK, NY 10003 | ... | 06 | 08`",
+    "description": "Two records share the same address and exact coordinates but have different School Name, SED Code, Location Code, grade range, and performance data. This matches the hint 'Duplicate entries with varying data' and may indicate duplicate/co-located records that require a building ID or co-location flag to avoid double-counting or ambiguous joins."
+  },
+  {
+    "issue": "Multiple records with same address/coordinates but different school data at 600 E 6TH ST",
+    "evidence": "Selected CSV fields: `P.S. 064 ROBERT SIMON | 310100010064 | 01M064 | 1 | 40.723747 | -73.981602 | 600 E 6TH ST NEW YORK, NY 10009 | ... | PK | 05`; `EARTH SCHOOL | 310100010364 | 01M364 | 1 | 40.723747 | -73.981602 | 600 E 6TH ST NEW YORK, NY 10009 | ... | PK | 05`; `TOMPKINS SQUARE MIDDLE SCHOOL | 310100010839 | 01M839 | 1 | 40.723747 | -73.981602 | 600 E 6TH ST NEW YORK, NY 10009 | ... | 06 | 08`",
+    "description": "Three records share the same address and exact coordinates but differ in School Name, SED Code, Location Code, grades, and performance fields. This is a duplicate-site pattern with varying data; verify whether these are legitimate co-located schools and add a building/co-location identifier if so."
+  },
+  {
+    "issue": "Multiple records with same address/coordinates but different school data at 154 W 93RD ST",
+    "evidence": "Selected CSV fields: `M.S. 256 ACADEMIC & ATHLETIC EXCELLENCE | 310300010256 | 03M256 | 3 | 40.791685 | -73.97077 | 154 W 93RD ST NEW YORK, NY 10025 | ... | 06 | 08`; `COMMUNITY ACTION SCHOOL - MS 258 | 310300010258 | 03M258 | 3 | 40.791685 | -73.97077 | 154 W 93RD ST NEW YORK, NY 10025 | ... | 06 | 08`; `P.S. 333 MANHATTAN SCHOOL FOR CHILDREN | 310300010333 | 03M333 | 3 | 40.791685 | -73.97077 | 154 W 93RD ST NEW YORK, NY 10025 | ... | 0K | 08`",
+    "description": "Three school records share the same address and coordinates but have different Location Codes, SED Codes, names, grade ranges, and performance data. This is another potential duplicate-entry pattern with varying data; confirm whether these are distinct co-located schools and ensure the dataset distinguishes them by building or campus ID."
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "profile_version": "1.0",
+  "case_id": "e85ae933-d473-4d04-b26e-e7301254da3a",
+  "file": "test-00000-of-00001.parquet",
+  "generated_at": "2026-12-29T22:27:34+08:00",
+  "row_count": 1319,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "question",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1319,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1319,
+      "example_values": [
+        "Janet’s ducks lay 16 eggs per day. She eats three for breakf",
+        "A robe takes 2 bolts of blue fiber and half that much white ",
+        "Josh decides to try flipping a house.  He buys a house for $"
+      ],
+      "text_len_min": 73,
+      "text_len_max": 848,
+      "top_values": [
+        {
+          "value": "Janet’s ducks lay 16 eggs per day. She e",
+          "count": 1
+        },
+        {
+          "value": "A robe takes 2 bolts of blue fiber and h",
+          "count": 1
+        },
+        {
+          "value": "Josh decides to try flipping a house.  H",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "answer",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1319,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1319,
+      "example_values": [
+        "Janet sells 16 - 3 - 4 = <<16-3-4=9>>9 duck eggs a day.\nShe ",
+        "It takes 2/2=<<2/2=1>>1 bolt of white fiber\nSo the total amo",
+        "The cost of the house and repairs came out to 80,000+50,000="
+      ],
+      "text_len_min": 48,
+      "text_len_max": 1070,
+      "top_values": [
+        {
+          "value": "Janet sells 16 - 3 - 4 = <<16-3-4=9>>9 d",
+          "count": 1
+        },
+        {
+          "value": "It takes 2/2=<<2/2=1>>1 bolt of white fi",
+          "count": 1
+        },
+        {
+          "value": "The cost of the house and repairs came o",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 419088,
+  "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+  "format": "parquet",
+  "encoding": "binary",
+  "platform": "HuggingFace",
+  "case_title": "Some bad data with wrong answers in this dataset",
+  "profile_scope": "full",
+  "source_row_count": 1319,
+  "generated_by": "scripts/profile_all_cases.py"
+}

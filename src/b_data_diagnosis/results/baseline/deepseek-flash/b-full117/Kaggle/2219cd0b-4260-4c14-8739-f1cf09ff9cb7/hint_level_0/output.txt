@@ -1,0 +1,32 @@
+I found the following CSV format issues in the uploaded dataset:
+
+{
+    "issue": "CSV header contains extra blank/unnamed columns",
+    "evidence": "v1, v2, , , ",
+    "description": "The CSV header defines more than the expected two columns (`v1`, `v2`) and includes several empty/unnamed columns. This makes the schema ambiguous and can cause parsers to create extra blank fields for every row."
+},
+{
+    "issue": "Message field contains unquoted commas, breaking CSV column structure",
+    "evidence": "ham, Go until jurong point, crazy.. Available only in bugis n great world la e buffet... Cine there got amore wat..., , , ",
+    "description": "The `v2` SMS text contains commas but is not enclosed in double quotes. In CSV format, these commas are interpreted as field delimiters, so the message is split across multiple columns instead of remaining one text field."
+},
+{
+    "issue": "Inconsistent number of fields per row compared with header",
+    "evidence": "Header: `v1, v2, , , `; data row: `ham, Go until jurong point, crazy.. Available only in bugis n great world la e buffet... Cine there got amore wat..., , , `",
+    "description": "The header appears to define 5 fields, while the first data row appears to contain 6 fields due to unquoted commas in the message. Variable field counts violate standard CSV structure and will cause parsing errors or misaligned columns."
+},
+{
+    "issue": "Unescaped double quotes inside message text",
+    "evidence": "ham, Wow. I never realized that you were so embarassed by your accomodations. I thought you liked it, since i was doing the best i could and you always seemed so happy about \\the cave\\\". I'm sorry I didn't and don't have more to give. I'm sorry i offered. I'm sorry your room was so embarassing.\", , , ",
+    "description": "The message text contains double quote characters that are not escaped according to CSV rules. Unescaped quotes can prematurely end fields or cause parsers to treat subsequent text incorrectly."
+},
+{
+    "issue": "Embedded line break splits what should be one CSV record",
+    "evidence": "ham, Hi. Wk been ok - on hols now! Yes on for a bit of a run. Forgot that i have hairdressers appointment at four so need to get home n shower beforehand. Does that cause prob for u?\\\"\r\nham\", , , ",
+    "description": "There appears to be a carriage return/newline inside the `v2` message text followed by `ham`, splitting one logical SMS record across lines. In CSV, embedded newlines must be inside properly quoted fields; otherwise records are malformed."
+},
+{
+    "issue": "CSV schema contradicts datacard description of two columns",
+    "evidence": "Datacard: `Each line is composed by two columns: v1 contains the label (ham or spam) and v2 contains the raw text.` CSV header: `v1, v2, , , `",
+    "description": "The datacard states the file has two columns, but the CSV header includes extra blank columns. This mismatch between documented schema and actual CSV structure is a format/schema issue."
+}

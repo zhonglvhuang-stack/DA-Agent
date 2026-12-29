@@ -1,0 +1,27 @@
+[
+  {
+    "issue": "README column dictionary is incomplete",
+    "evidence": "README: \"Column descriptions are\n\ndate - date of observation\nstate - US state 2 digit code\npositive - number of tests with positive results\nnegative - number of tests with negative results \npending - number of test with pending results\ndeath - number of deaths\ntotal - total number of tests\"\nCSV header: \"date, state, positive, probableCases, negative, pending, totalTestResultsSource, totalTestResults, hospitalizedCurrently, hospitalizedCumulative, inIcuCurrently, ... fips, positiveIncrease, negativeIncrease, total, totalTestResultsIncrease, posNeg, deathIncrease, hospitalizedIncrease, hash, commercialScore, negativeRegularScore, negativeScore, positiveScore, score, grade\"",
+    "description": "The README documents only 7 fields, but the CSV contains 50+ columns. Many fields are undefined, including probableCases, hospitalization/ICU/ventilator fields, recovered, totalTestResultsSource, antibody/antigen tests, increases, fips, posNeg, hash, quality grades, and scores. This is missing information needed to interpret the dataset correctly."
+  },
+  {
+    "issue": "State code scheme is unclear/misdescribed",
+    "evidence": "README: \"state - US state 2 digit code\"\nCSV row: \"20201206, AK, 35720, , 1042056, , totalTestsViral, 1077776, ...\"\nCSV row: \"20201206, AL, 269877, 45962, 1421126, ...\"",
+    "description": "The README calls the state field a \"2 digit code\", but the CSV uses two-letter postal abbreviations such as \"AK\" and \"AL\". It does not clarify whether this is a postal abbreviation, a numeric code, or the separate \"fips\" field. This is an unclear abbreviation scheme."
+  },
+  {
+    "issue": "Undefined abbreviations and grade/source codes",
+    "evidence": "CSV header contains: \"totalTestResultsSource, ... dataQualityGrade, lastUpdateEt, ... posNeg, ... grade\"\nCSV row: \"20201206, AK, 35720, , 1042056, , totalTestsViral, 1077776, 164, 799, , , 21, , 7165, A, 12/6/2020 03:59, ...\"\nCSV row: \"20201206, AL, 269877, 45962, 1421126, , totalTestsPeopleViral, 1645041, ... A, ...\"",
+    "description": "The README provides no legend for values such as \"totalTestsViral\", \"totalTestsPeopleViral\", \"totalTestEncountersViral\", \"posNeg\", or quality grades \"A+\", \"A\", \"B\", \"C\", \"D\". It also does not define \"Et\" in lastUpdateEt/checkTimeEt or whether it means Eastern Time. These abbreviations and grading schemes are unclear."
+  },
+  {
+    "issue": "Dataset coverage description omits territories present in CSV",
+    "evidence": "README: \"This dataset has information from 50 US states and the District of Columbia at daily level.\"\nCSV rows: \"20201206, AS, 0, , 2140, ...\"; \"20201206, GU, 7004, 132, 79571, ...\"; \"20201206, MP, 106, , 17010, ...\"; \"20201206, PR, 56671, 1925, 305972, ...\"; \"20201206, VI, 1633, , 27660, ...\"",
+    "description": "The README says the dataset covers only 50 states and DC, but the CSV also includes territory codes such as AS, GU, MP, PR, and VI. The documented geographic coverage is therefore incomplete/inaccurate."
+  },
+  {
+    "issue": "Missing-value and data-quality semantics are undocumented",
+    "evidence": "README: \"Column descriptions are ...\" with no explanation of blank values or grade meanings.\nCSV row: \"20201206, AS, 0, , 2140, , totalTestsViral, 2140, , , , , , , , D, 12/1/2020 00:00, ...\"\nCSV row: \"20201206, AK, 35720, , 1042056, , totalTestsViral, ...\"",
+    "description": "Many fields are blank, and some rows have dataQualityGrade \"D\", but the README does not state whether blanks mean unknown, not reported, not applicable, or zero, nor what the quality grades mean. This missing information can lead to incorrect interpretation or aggregation."
+  }
+]

@@ -1,0 +1,164 @@
+START-SHARD-B 2026-12-29 16:50:45
+E:\deepseek-harness\data-governance-agent\dca-bench
+root_path E:\deepseek-harness\data-governance-agent\dca-bench
+E:\deepseek-harness\python311\Lib\site-packages\langchain\tools\__init__.py:73: LangChainDeprecationWarning: Importing tools from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:
+
+`from langchain_community.tools import ShellTool`.
+
+To install langchain-community run `pip install -U langchain-community`.
+  warnings.warn(
+E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\models\langchain\tools.py:15: LangChainDeprecationWarning: Importing Weaviate from langchain.vectorstores is deprecated. Please replace deprecated imports:
+
+>> from langchain.vectorstores import Weaviate
+
+with new imports of:
+
+>> from langchain_community.vectorstores import Weaviate
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/v0.2/docs/versions/v0_2/>
+  from langchain.vectorstores import Weaviate
+[tokenizer fallback] deepseek-flash: LocalEntryNotFoundError; using deepseek-ai/DeepSeek-V3 tokenizer
+tokenizer initialized
+'Only process the labeled data'
+Processing Kaggle
+'Number of processed ids: 0'
+'Number of inputs_id: 10'
+['11697dfd-7492-4635-aee2-43ce574009d1', '21ca944c-cf82-4764-bb2c-4c8db0cee950', '2219cd0b-4260-4c14-8739-f1cf09ff9cb7', '242d31e3-417d-485e-873c-7cd99ff9b3d3', '278a2859-e31e-4e98-98d7-b13a22680e9d']
+
+'skip 11697dfd-7492-4635-aee2-43ce574009d1, -1 not in labels'
+'skip 11697dfd-7492-4635-aee2-43ce574009d1, 0 not in labels'
+'skip 11697dfd-7492-4635-aee2-43ce574009d1, 1 not in labels'
+'skip 11697dfd-7492-4635-aee2-43ce574009d1, 2 not in labels'
+'skip 21ca944c-cf82-4764-bb2c-4c8db0cee950, -1 not in labels'
+'skip 21ca944c-cf82-4764-bb2c-4c8db0cee950, 0 not in labels'
+'skip 21ca944c-cf82-4764-bb2c-4c8db0cee950, 1 not in labels'
+'skip 21ca944c-cf82-4764-bb2c-4c8db0cee950, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\input_with_hint_-1.txt
+  0%|          | 0/10 [00:00<?, ?it/s]
+Processing Kaggle 2219cd0b-4260-4c14-8739-f1cf09ff9cb7 hint_level_-1:   0%|          | 0/10 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\datacard.md
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\SMSSpamCollection.csv
+Reading files:  50%|█████     | 1/2 [00:00<00:00,  3.16it/s][A
+
+Reading files: 100%|██████████| 2/2 [00:00<00:00,  4.83it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00,  4.48it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-baseline10\Kaggle\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\input_with_hint_0.txt
+Processing Kaggle 2219cd0b-4260-4c14-8739-f1cf09ff9cb7 hint_level_-1:   0%|          | 0/10 [01:02<?, ?it/s, average_cost=0, average_time=62.3, cost=0, time=62.3]
+Processing Kaggle 2219cd0b-4260-4c14-8739-f1cf09ff9cb7 hint_level_0:   0%|          | 0/10 [01:02<?, ?it/s, average_cost=0, average_time=62.3, cost=0, time=62.3] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\datacard.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\SMSSpamCollection.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 97.76it/s]
+Finished tokenizing file context, length:  128000
+
+Processing Kaggle 2219cd0b-4260-4c14-8739-f1cf09ff9cb7 hint_level_0:   0%|          | 0/10 [01:25<?, ?it/s, average_cost=0, average_time=42.8, cost=0, time=23.4]
+results written to  pipeline/output\deepseek-flash\b-baseline10\Kaggle\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\input_with_hint_1.txt
+Processing Kaggle 2219cd0b-4260-4c14-8739-f1cf09ff9cb7 hint_level_1:   0%|          | 0/10 [01:25<?, ?it/s, average_cost=0, average_time=42.8, cost=0, time=23.4]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\datacard.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\SMSSpamCollection.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 53.08it/s]
+Finished tokenizing file context, length:  128000
+
+Processing Kaggle 2219cd0b-4260-4c14-8739-f1cf09ff9cb7 hint_level_1:   0%|          | 0/10 [01:56<?, ?it/s, average_cost=0, average_time=38.9, cost=0, time=31.2]
+results written to  pipeline/output\deepseek-flash\b-baseline10\Kaggle\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\hint_level_1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\input_with_hint_2.txt
+Processing Kaggle 2219cd0b-4260-4c14-8739-f1cf09ff9cb7 hint_level_2:   0%|          | 0/10 [01:56<?, ?it/s, average_cost=0, average_time=38.9, cost=0, time=31.2]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\datacard.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\SMSSpamCollection.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 125.72it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-baseline10\Kaggle\2219cd0b-4260-4c14-8739-f1cf09ff9cb7\hint_level_2
+Processing Kaggle 2219cd0b-4260-4c14-8739-f1cf09ff9cb7 hint_level_2:   0%|          | 0/10 [02:14<?, ?it/s, average_cost=0, average_time=33.7, cost=0, time=18]  
+'skip 242d31e3-417d-485e-873c-7cd99ff9b3d3, -1 not in labels'
+'skip 242d31e3-417d-485e-873c-7cd99ff9b3d3, 0 not in labels'
+'skip 242d31e3-417d-485e-873c-7cd99ff9b3d3, 1 not in labels'
+'skip 242d31e3-417d-485e-873c-7cd99ff9b3d3, 2 not in labels'
+'skip 278a2859-e31e-4e98-98d7-b13a22680e9d, -1 not in labels'
+'skip 278a2859-e31e-4e98-98d7-b13a22680e9d, 0 not in labels'
+'skip 278a2859-e31e-4e98-98d7-b13a22680e9d, 1 not in labels'
+'skip 278a2859-e31e-4e98-98d7-b13a22680e9d, 2 not in labels'
+'skip 3ba7445d-e4bf-48a3-9bf4-cd5538532f48, -1 not in labels'
+'skip 3ba7445d-e4bf-48a3-9bf4-cd5538532f48, 0 not in labels'
+'skip 3ba7445d-e4bf-48a3-9bf4-cd5538532f48, 1 not in labels'
+'skip 3ba7445d-e4bf-48a3-9bf4-cd5538532f48, 2 not in labels'
+'skip 40c5354a-bfa4-4ea4-a21b-0ad676278821, -1 not in labels'
+'skip 40c5354a-bfa4-4ea4-a21b-0ad676278821, 0 not in labels'
+'skip 40c5354a-bfa4-4ea4-a21b-0ad676278821, 1 not in labels'
+'skip 40c5354a-bfa4-4ea4-a21b-0ad676278821, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\416122b4-c66e-40eb-a329-19a7799c5bda\input_with_hint_-1.txt
+Processing Kaggle 2219cd0b-4260-4c14-8739-f1cf09ff9cb7 hint_level_2:  30%|███       | 3/10 [02:14<05:14, 44.98s/it, average_cost=0, average_time=33.7, cost=0, time=18]
+Processing Kaggle 416122b4-c66e-40eb-a329-19a7799c5bda hint_level_-1:  30%|███       | 3/10 [02:14<05:14, 44.98s/it, average_cost=0, average_time=33.7, cost=0, time=18]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\416122b4-c66e-40eb-a329-19a7799c5bda\confirmed_acc.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  1257
+results written to  pipeline/output\deepseek-flash\b-baseline10\Kaggle\416122b4-c66e-40eb-a329-19a7799c5bda\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\416122b4-c66e-40eb-a329-19a7799c5bda\input_with_hint_0.txt
+Processing Kaggle 416122b4-c66e-40eb-a329-19a7799c5bda hint_level_-1:  30%|███       | 3/10 [02:25<05:14, 44.98s/it, average_cost=0, average_time=29, cost=0, time=10.3]
+Processing Kaggle 416122b4-c66e-40eb-a329-19a7799c5bda hint_level_0:  30%|███       | 3/10 [02:25<05:14, 44.98s/it, average_cost=0, average_time=29, cost=0, time=10.3] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\416122b4-c66e-40eb-a329-19a7799c5bda\confirmed_acc.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  1257
+
+Processing Kaggle 416122b4-c66e-40eb-a329-19a7799c5bda hint_level_0:  30%|███       | 3/10 [02:56<05:14, 44.98s/it, average_cost=0, average_time=29.4, cost=0, time=31.4]
+results written to  pipeline/output\deepseek-flash\b-baseline10\Kaggle\416122b4-c66e-40eb-a329-19a7799c5bda\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\416122b4-c66e-40eb-a329-19a7799c5bda\input_with_hint_1.txt
+Processing Kaggle 416122b4-c66e-40eb-a329-19a7799c5bda hint_level_1:  30%|███       | 3/10 [02:56<05:14, 44.98s/it, average_cost=0, average_time=29.4, cost=0, time=31.4]
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\416122b4-c66e-40eb-a329-19a7799c5bda\confirmed_acc.csv
+
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  1257
+results written to  pipeline/output\deepseek-flash\b-baseline10\Kaggle\416122b4-c66e-40eb-a329-19a7799c5bda\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\416122b4-c66e-40eb-a329-19a7799c5bda\input_with_hint_2.txt
+Processing Kaggle 416122b4-c66e-40eb-a329-19a7799c5bda hint_level_1:  30%|███       | 3/10 [03:04<05:14, 44.98s/it, average_cost=0, average_time=26.4, cost=0, time=8.15]
+Processing Kaggle 416122b4-c66e-40eb-a329-19a7799c5bda hint_level_2:  30%|███       | 3/10 [03:04<05:14, 44.98s/it, average_cost=0, average_time=26.4, cost=0, time=8.15]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\416122b4-c66e-40eb-a329-19a7799c5bda\confirmed_acc.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  1257
+results written to  pipeline/output\deepseek-flash\b-baseline10\Kaggle\416122b4-c66e-40eb-a329-19a7799c5bda\hint_level_2
+
+Processing Kaggle 416122b4-c66e-40eb-a329-19a7799c5bda hint_level_2:  30%|███       | 3/10 [03:07<05:14, 44.98s/it, average_cost=0, average_time=23.4, cost=0, time=2.18]
+'skip 485ca8a2-9738-408b-bbea-c6704c8538fb, -1 not in labels'
+'skip 485ca8a2-9738-408b-bbea-c6704c8538fb, 0 not in labels'
+'skip 485ca8a2-9738-408b-bbea-c6704c8538fb, 1 not in labels'
+'skip 485ca8a2-9738-408b-bbea-c6704c8538fb, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\5c1af0c8-56ef-495b-b137-15c7531270b9\input_with_hint_-1.txt
+Processing Kaggle 416122b4-c66e-40eb-a329-19a7799c5bda hint_level_2:  80%|████████  | 8/10 [03:07<00:41, 20.64s/it, average_cost=0, average_time=23.4, cost=0, time=2.18]
+Processing Kaggle 5c1af0c8-56ef-495b-b137-15c7531270b9 hint_level_-1:  80%|████████  | 8/10 [03:07<00:41, 20.64s/it, average_cost=0, average_time=23.4, cost=0, time=2.18]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\5c1af0c8-56ef-495b-b137-15c7531270b9\classes.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\5c1af0c8-56ef-495b-b137-15c7531270b9\readme_semantic-segmentation-of-aerial-imagery.md
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  1725
+results written to  pipeline/output\deepseek-flash\b-baseline10\Kaggle\5c1af0c8-56ef-495b-b137-15c7531270b9\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\5c1af0c8-56ef-495b-b137-15c7531270b9\input_with_hint_0.txt
+Processing Kaggle 5c1af0c8-56ef-495b-b137-15c7531270b9 hint_level_-1:  80%|████████  | 8/10 [03:18<00:41, 20.64s/it, average_cost=0, average_time=22, cost=0, time=11.4]  
+Processing Kaggle 5c1af0c8-56ef-495b-b137-15c7531270b9 hint_level_0:  80%|████████  | 8/10 [03:18<00:41, 20.64s/it, average_cost=0, average_time=22, cost=0, time=11.4] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\5c1af0c8-56ef-495b-b137-15c7531270b9\classes.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\5c1af0c8-56ef-495b-b137-15c7531270b9\readme_semantic-segmentation-of-aerial-imagery.md
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  1725

@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Missing column-name definitions in datacard.md",
+    "evidence": "## About Dataset\n\nWages are up to date as of 2022. Data was extracted from the game FM22. It contains data for 3900 players in the top 6 leagues. If anyone has a way of extracting data from FM24 without it being a tedious job, a huge dataset can be created.",
+    "description": "The datacard provides provenance and a row-count statement but no data dictionary or schema. It does not define the CSV columns shown in SalaryPrediction.csv: Wage, Age, Club, League, Nation, Position, Apps, and Caps. In particular, it does not specify Wage units/currency/period, Age units, whether Apps/Caps are career or season counts, or the meaning of the categorical fields. This directly matches the hint 'missing definitions for column names'."
+  },
+  {
+    "issue": "Undefined categorical encodings and inconsistent Position value in SalaryPrediction.csv",
+    "evidence": "CSV header: \"Wage, Age, Club, League, Nation, Position, Apps, Caps\"; example row: \"42,125,000, 30, PSG, Ligue 1 Uber Eats, BRA, Midfilder, 324, 119\".",
+    "description": "The CSV uses encoded values such as Nation codes (FRA, BRA, ARG, etc.) and Position labels, but the datacard does not define the code list, position taxonomy, or allowed values. The value 'Midfilder' appears in the Position column, which is not defined and appears misspelled compared with 'Midfielder'. This makes column meanings and category validity unclear, consistent with the hint about missing definitions for column names."
+  }
+]

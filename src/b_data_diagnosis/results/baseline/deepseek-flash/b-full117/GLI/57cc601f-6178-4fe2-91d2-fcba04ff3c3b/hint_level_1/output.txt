@@ -1,0 +1,5 @@
+{
+  "issue": "Missing required `num_classes` attribute in GraphClassification task JSON",
+  "evidence": "In `ogbg-molpcba_task.json`, the task is declared as `\"type\": \"GraphClassification\"`, with fields `\"feature\"`, `\"target\"`, `\"train_set\"`, `\"val_set\"`, and `\"test_set\"`, but the JSON contains no `num_classes` key. The `FORMAT.md` states for `GraphClassification`: `num_classes`: the number of classes. (required for `GraphClassification`, not for `GraphRegression`).",
+  "description": "The task file defines a GraphClassification task, so GLI format requires a `num_classes` attribute specifying the number of prediction classes. `ogbg-molpcba_task.json` omits this required classification attribute, making the task configuration incomplete and non-compliant with the GLI task format."
+}

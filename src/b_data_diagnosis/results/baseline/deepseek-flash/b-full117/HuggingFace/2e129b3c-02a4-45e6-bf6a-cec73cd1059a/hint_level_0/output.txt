@@ -1,0 +1,27 @@
+[
+  {
+    "issue": "Malformed multiple-choice options and target format in movie_recommendation.json",
+    "evidence": "\"Find a movie similar to Minority Report, Shrek, Catch Me If You Can, Aladdin:\\nOptions:\\n(A) Monsters\\n(B) Inc\\n(C) Children of the Night\\n(D) The Incredible Shrinking Man\\n(E) Town & Country\", \"target\": \"Monsters, Inc\"",
+    "description": "The movie title 'Monsters, Inc' is split across two options, '(A) Monsters' and '(B) Inc', producing five options instead of the expected four and making the target a raw movie title rather than an option letter. The target should be an option label such as '(A)' or the corresponding correct option should be preserved intact as one choice."
+  },
+  {
+    "issue": "Malformed options and nonstandard target format in ruin_names.json for 'earth, wind, & fire'",
+    "evidence": "\"Which of the following is a humorous edit of this artist or movie name: 'earth, wind, & fire'?\\nOptions:\\n(A) eareth\\n(B) wind\\n(C) & fire\\n(D) earth\\n(E) bind\\n(F) & fire\\n(G) earthm wind\\n(H) & fire\\n(I) dearth\\n(J) wind\\n(K) & fire\", \"target\": \"dearth, wind, & fire\"",
+    "description": "The artist name contains commas, causing the options to be incorrectly split into eleven choices. The target is also a raw phrase rather than a parenthesized option letter. The choices should remain intact as four candidate edits, and the target should be formatted consistently, e.g. '(I)' if '(I) dearth' is intended."
+  },
+  {
+    "issue": "Malformed options and nonstandard target format in ruin_names.json for 'rita, sue and bob too'",
+    "evidence": "\"Which of the following is a humorous edit of this artist or movie name: 'rita, sue and bob too'?\\nOptions:\\n(A) rita\\n(B) sue and bob too\\n(C) rita\\n(D) sue and bob poo\\n(E) rita\\n(F) sue and box too\\n(G) rita,y sue and bob too\", \"target\": \"rita, sue and bob poo\"",
+    "description": "Commas in the title split the options incorrectly into seven choices with duplicated fragments such as 'rita'. The target is again a raw phrase instead of a parenthesized letter. The intended answer appears to be '(D)' with the full edit 'rita, sue and bob poo' kept as one option."
+  },
+  {
+    "issue": "Missing option in ruin_names.json for 'new kids on the block'",
+    "evidence": "\"Which of the following is a humorous edit of this artist or movie name: 'new kids on the block'?\\nOptions:\\n(A) newgkids on the block\\n(B) new kid on the block\\n(C) new kids on the clock\", \"target\": \"(C)\"",
+    "description": "This example provides only three options '(A)' through '(C)', while other multiple-choice examples use four options. This is a format inconsistency and likely indicates a missing fourth choice or malformed option generation."
+  },
+  {
+    "issue": "README choice-count mismatch with movie_recommendation.json",
+    "evidence": "README: \"recommend a new, relevant movie to the user out of the four potential choices user might have.\" File example: \"Find a movie similar to Terminator 2 Judgment Day, The Fugitive, The Shawshank Redemption, Dead Man Walking:\\nOptions:\\n(A) Walk\\n(B) Don't Run\\n(C) Shaun the Sheep Movie\\n(D) Rocky IV\\n(E) Braveheart\", \"target\": \"(E)\"",
+    "description": "The README describes Movie Recommendation as having four potential choices, but the dataset contains examples with five options '(A)' through '(E)'. This is a format/documentation mismatch between the task description and the dataset examples."
+  }
+]

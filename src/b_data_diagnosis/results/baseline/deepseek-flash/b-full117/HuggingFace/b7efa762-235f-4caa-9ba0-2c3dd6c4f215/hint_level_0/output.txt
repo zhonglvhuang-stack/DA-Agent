@@ -1,0 +1,14 @@
+```json
+[
+  {
+    "issue": "License mismatch between README and Hugging Face metadata/tag",
+    "evidence": "README.md: `license: cc-by-nc-4.0` and `The dataset is available under the Creative Commons NonCommercial (CC BY-NC 4.0).`; tags.html: `\"license\":\"mit\"`, `license:mit`, and displayed `License: mit`.",
+    "description": "The dataset documentation states the license is CC BY-NC 4.0, but the Hugging Face dataset metadata/tag and displayed license field say MIT. This is a direct documentation-versus-settings mismatch and should be corrected so both sources state the same license."
+  },
+  {
+    "issue": "Unsupported task category in README metadata",
+    "evidence": "README.md: `task_categories:\n- text-generation\n- conversational\n- question-answering`; tags.html warning: `The task_categories \"conversational\" is not in the official list: ...`.",
+    "description": "The README metadata includes `conversational` as a `task_categories` value, but the platform reports it is not in the official allowed list. This creates a metadata/settings mismatch; remove it or replace it with an officially supported category."
+  }
+]
+```

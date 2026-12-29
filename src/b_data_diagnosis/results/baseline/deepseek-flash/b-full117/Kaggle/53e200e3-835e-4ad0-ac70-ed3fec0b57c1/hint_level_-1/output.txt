@@ -1,0 +1,96 @@
+## Dataset Review — `Israeli_Elections_1996-2019_Results.csv`
+
+Below are the potential data-quality issues I found after carefully inspecting the CSV content, headers, and record structure.
+
+---
+
+### Issue 1 — Truncated / Incomplete Final Record
+
+```json
+{
+  "issue": "Truncated last record in CSV",
+  "evidence": "באר שבע, 9000, 75, 729, 297, 4, 293, ",
+  "description": "The final line of the file terminates abruptly after the 'proper_votes' column with a trailing comma and no party-vote values. Expected column count is 32 (7 base columns + 25 party columns), but this row contains only 7 columns. Any parser/aggregator will either crash or silently drop this booth, so the file is incomplete and cannot be trusted for full aggregation."
+}
+```
+
+---
+
+### Issue 2 — Settlement Names Systematically Truncated at Parenthetical Suffixes
+
+```json
+{
+  "issue": "Settlement_name values truncated — unclosed parentheses",
+  "evidence": "אבו ג'ווייעד (שבט, 967, 1, 425, 66, 5, 61, ... | אבו קרינאת (יישוב, 1342, 1, ... | אשדות יעקב  (איחו, 199, 1, ... | אשדות יעקב  (מאוח, 188, 1, ...",
+  "description": "Multiple settlement names end with an opening parenthesis that is never closed (e.g. 'אבו ג'ווייעד (שבט' should be 'אבו ג'ווייעד (שבט)', 'אשדות יעקב (איחו' should be 'אשדות יעקב (איחוד)', 'אשדות יעקב (מאוח' should be 'אשדות יעקב (מאוחד)'). This systematic truncation strongly suggests a CSV-parsing / encoding bug where the closing ')' was dropped during file generation. It also causes 'אבו ג'ווייעד (שבט' to be a distinct, unclean label from the canonical name."
+}
+```
+
+---
+
+### Issue 3 — Filename Claims Multi-Year Coverage (`1996-2019`) but Data Is Single-Election
+
+```json
+{
+  "issue": "Filename misleading — no year/election column present",
+  "evidence": "Header: Settlement_name, Settlement_code, Booth_number, Registered_voters, votes, bad_votes, proper_votes, Zionist Union, United Torah Judaism, Joint List, Kalkala, Democratura, זץ, The Jewish Home, ... Kulanu, Yisrael Beiteinu, Likud, Meretz, ... Yesh Atid, ... Shas",
+  "description": "The filename 'Israeli_Elections_1996-2019_Results.csv' implies results spanning 1996–2019 (multiple Knesset elections), but the file has no year / election / Knesset-number column, and the party list matches a single election (parties like 'Kulanu' and 'Zionist Union' from ~2015, and 'Democratura' from later elections, would never co-exist on one ballot). The dataset therefore does not support any time-series / multi-election analysis, contradicting what the filename promises."
+}
+```
+
+---
+
+### Issue 4 — Anomalous Likud Value in Beer Sheva Booth 55 (likely column misalignment)
+
+```json
+{
+  "issue": "Impossible Likud vote count in record 'באר שבע, booth 55'",
+  "evidence": "באר שבע, 9000, 55, 620, 293, 3, 290, 11, 1, 1, 0, 0, 0, 13, 0, 0, 25, 69, 124, 2, 0, 0, 0, 0, 0, 9, 0, 0, 6, 11, 1, 17",
+  "description": "In this booth Likud = 2 (column 13) while virtually every other Beer Sheva booth shows Likud between ~88 and ~250 (e.g. booth 56 = 167, booth 57 = 202, booth 59 = 208). Simultaneously, Yisrael Beiteinu = 124 (column 12) and Kulanu = 69 are extremely high vs. their typical 3–20 and 0–32 ranges. Although the row sums correctly to 290 (proper_votes), the party-level figures are internally inconsistent with the distribution observed across comparable booths, indicating a probable column shift or data-entry error. Values like 124 plausibly belong in the Likud column."
+}
+```
+
+---
+
+### Issue 5 — Booth_number Contains Fractions (Schema / Type Violation)
+
+```json
+{
+  "issue": "Booth_number contains non-integer values",
+  "evidence": "אור יהודה, 2400, 37.1, 449, 344, 0, 344, ... ; אילת, 2600, 37.2, 337, 164, 0, 164, ... ; אילת, 2600, 9.1, ... ; אילת, 2600, 22.2, ... ; אור עקיבא, 1020, 950.1, ... ; אשקלון, 7100, 103.2, ...",
+  "description": "The 'Booth_number' column — which should be an integer identifier per the header and record schema — contains fractional values such as 37.1, 37.2, 9.1, 22.2, 65.1, 103.2, 950.1, 950.2. This will break any loader that casts Booth_number to int, and there is no documented convention in the file for the '.x' suffix (sub-booths). Without a sub-booth / split indicator field, the schema is inconsistent with the data."
+}
+```
+
+---
+
+### Issue 6 — Mixed-Language Header (Hebrew Among English Party Names)
+
+```json
+{
+  "issue": "Inconsistent language in party column headers",
+  "evidence": "..., Kalkala, Democratura, זץ, The Jewish Home, Haim Bekavod, ...",
+  "description": "All party columns are in English (with the exception of one), namely 'זץ' which remains in Hebrew. This suggests either a translation/encoding omission or that 'זץ' is a placeholder label, and it makes downstream consumers (e.g. crosswalk mapping to official party codes) unreliable. Column headers should be consistently language-tagged, ideally with a separate party-code column."
+}
+```
+
+---
+
+### Issue 7 — Inconsistent Whitespace / Formatting in Settlement Names
+
+```json
+{
+  "issue": "Double spaces and inconsistent formatting within Settlement_name",
+  "evidence": "אשדות יעקב  (איחו, 199, 1, 607, 449, ... | אשדות יעקב  (מאוח, 188, 1, 424, 296, ...",
+  "description": "The name 'אשדות יעקב  (איחו' contains two consecutive spaces before the parenthesis and a truncated suffix ('איחו' instead of 'איחוד'), while 'אשדות יעקב  (מאוח' shows the same double-space pattern (correct form: 'אשדות יעקב (מאוחד)'). This makes settlement joins/referential-integrity checks against an official settlement list fragile."
+}
+```
+
+---
+
+### Summary of Recommended Fixes
+- Re-export the file with proper CSV escaping so the last row and parenthetical names are preserved.
+- Add explicit `Year` / `Election_number` column (and align filename accordingly).
+- Convert `Booth_number` to `int` and introduce a `Sub_booth` field if needed.
+- Standardize language (all-English or all-Hebrew) and strip extra whitespace from `Settlement_name`.
+- Validate `party_votes` distributions per booth to catch Likud / Yisrael Beiteinu misalignment (issue 4) before publishing.

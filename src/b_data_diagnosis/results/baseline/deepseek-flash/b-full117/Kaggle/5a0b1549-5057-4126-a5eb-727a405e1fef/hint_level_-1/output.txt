@@ -1,0 +1,25 @@
+Reviewed `senate_county_candidate.csv`. No explicit `<hint>` was provided (`None`), so I checked for general dataset integrity issues.
+
+{
+  "issue": "Incomplete candidate coverage per county (missing major-party candidate)",
+  "evidence": "Georgia, Bibb County, David Perdue, REP, 26645\nGeorgia, Bibb County, Shane Hazel, LIB, 1414\nGeorgia, Appling County, Jon Ossoff, DEM, 1753\nGeorgia, Appling County, Shane Hazel, LIB, 128\nIdaho, Blaine County, Jim Risch, REP, 4225\nIdaho, Ada County, Paulette Jordan, DEM, 118718",
+  "description": "County blocks appear to omit one of the two major-party candidates. Bibb County lists David Perdue and Shane Hazel but no Jon Ossoff; Appling County lists Jon Ossoff and Shane Hazel but no David Perdue. Idaho shows the same pattern: Blaine County lists Jim Risch but no Paulette Jordan, while Ada County lists Paulette Jordan but no Jim Risch. This suggests the dataset systematically omits the county-level winner or one major-party candidate, making county and state totals incomplete."
+}
+
+{
+  "issue": "Non-county aggregate 'Cook Suburbs' used as a county",
+  "evidence": "Illinois, Cook County, Mark Curran, REP, 499034\nIllinois, Cook Suburbs, Mark Curran, REP, 347189",
+  "description": "The `county` column contains 'Cook Suburbs', which is not an Illinois county. Having both 'Cook County' and 'Cook Suburbs' as county-level records can cause double-counting or invalid geographic aggregation. It should be removed, relabeled, or placed in a separate reporting-unit field."
+}
+
+{
+  "issue": "Write-in candidate label contains leading whitespace",
+  "evidence": "Georgia, Atkinson County,  Write-ins, WRI, 0\nGeorgia, Barrow County,  Write-ins, WRI, 51",
+  "description": "The candidate value ' Write-ins' has a leading space in multiple rows. This inconsistency can break grouping, filtering, and joins by candidate name. It should be standardized to 'Write-ins' or represented with a dedicated write-in flag."
+}
+
+{
+  "issue": "Bill Cassidy missing from most Louisiana parish blocks",
+  "evidence": "Louisiana, Acadia Parish, Adrian Perkins, DEM, 2243\nLouisiana, Acadia Parish, Derrick Edwards, DEM, 1499\nLouisiana, Orleans Parish, Bill Cassidy, REP, 29745",
+  "description": "The Acadia Parish block lists many Louisiana Senate candidates but does not include Bill Cassidy, even though Bill Cassidy appears in the Orleans Parish block. If the file is intended to contain all candidate results, Louisiana candidate coverage is incomplete and parish/state totals are undercounted."
+}

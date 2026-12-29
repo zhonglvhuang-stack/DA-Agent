@@ -1,0 +1,257 @@
+{
+  "profile_version": "1.0",
+  "case_id": "3964ccf8-a1fa-4a66-bf1f-caf7d6f9e406",
+  "file": "metadata.json",
+  "generated_at": "2026-12-29T22:27:25+08:00",
+  "row_count": 2,
+  "column_count": 9,
+  "missing_cells": 3,
+  "columns": [
+    {
+      "name": "contentUrl",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "https://www.kaggle.com/api/v1/datasets/download/uciml/pima-i",
+        "diabetes.csv"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 107,
+      "top_values": [
+        {
+          "value": "https://www.kaggle.com/api/v1/datasets/d",
+          "count": 1
+        },
+        {
+          "value": "diabetes.csv",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "contentSize",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 1,
+      "null_rate": 0.5,
+      "unique_count": 1,
+      "example_values": [
+        "8.914 KB"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "8.914 KB",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "md5",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 1,
+      "null_rate": 0.5,
+      "unique_count": 1,
+      "example_values": [
+        "3ITTGisolHGlZUURVNnZWQ=="
+      ],
+      "text_len_min": 24,
+      "text_len_max": 24,
+      "top_values": [
+        {
+          "value": "3ITTGisolHGlZUURVNnZWQ==",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "encodingFormat",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "application/zip",
+        "text/csv"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 15,
+      "top_values": [
+        {
+          "value": "application/zip",
+          "count": 1
+        },
+        {
+          "value": "text/csv",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "@id",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "archive.zip",
+        "diabetes.csv_fileobject"
+      ],
+      "text_len_min": 11,
+      "text_len_max": 23,
+      "top_values": [
+        {
+          "value": "archive.zip",
+          "count": 1
+        },
+        {
+          "value": "diabetes.csv_fileobject",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "@type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "cr:FileObject",
+        "cr:FileObject"
+      ],
+      "text_len_min": 13,
+      "text_len_max": 13,
+      "top_values": [
+        {
+          "value": "cr:FileObject",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "archive.zip",
+        "diabetes.csv"
+      ],
+      "text_len_min": 11,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "archive.zip",
+          "count": 1
+        },
+        {
+          "value": "diabetes.csv",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "Archive containing all the contents of the Pima Indians Diab",
+        "The datasets consist of several medical predictor (independe"
+      ],
+      "text_len_min": 81,
+      "text_len_max": 242,
+      "top_values": [
+        {
+          "value": "Archive containing all the contents of t",
+          "count": 1
+        },
+        {
+          "value": "The datasets consist of several medical ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "containedIn.@id",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 1,
+      "null_rate": 0.5,
+      "unique_count": 1,
+      "example_values": [
+        "archive.zip"
+      ],
+      "text_len_min": 11,
+      "text_len_max": 11,
+      "top_values": [
+        {
+          "value": "archive.zip",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "contentSize": {
+      "null_count": 1,
+      "null_rate": 0.5,
+      "row_ids_sample": [
+        2
+      ]
+    },
+    "md5": {
+      "null_count": 1,
+      "null_rate": 0.5,
+      "row_ids_sample": [
+        2
+      ]
+    },
+    "containedIn.@id": {
+      "null_count": 1,
+      "null_rate": 0.5,
+      "row_ids_sample": [
+        1
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 11785,
+  "sha256": "60073deec24c39f1c3f603ae2fa78fd70dead4304b4fa0125d12d45484848664",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Please tag the dataset with \"USA\" instead of \"India\"",
+  "profile_scope": "full",
+  "source_row_count": 2,
+  "generated_by": "scripts/profile_all_cases.py",
+  "json_shape_adapter": "largest_record_list_field:distribution"
+}

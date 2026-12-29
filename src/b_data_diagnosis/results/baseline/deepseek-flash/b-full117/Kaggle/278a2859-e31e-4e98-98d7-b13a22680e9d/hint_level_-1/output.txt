@@ -1,0 +1,26 @@
+No hint-specific issue is identifiable because `<hint>` is `None`; below are general dataset issues found in the provided files.
+
+```json
+[
+  {
+    "issue": "Dataset lacks disease/symptom mapping required by the README classification task",
+    "evidence": "readme.md: 'Can you create a python symptom sorter, in bot style with these data ?' and 'what classification method gives the best results for making a decision tree'; sym_t.csv: 'syd, symptom\n1, Upper abdominal pain\n2, Lower abdominal pain'",
+    "description": "The uploaded data is only a symptom dictionary with symptom IDs and labels. It contains no disease labels, symptom-disease associations, question/answer structure, or target variable. Therefore the described symptom-sorter and decision-tree classification task cannot be trained or evaluated from these files alone."
+  },
+  {
+    "issue": "Many symptom records have blank symptom labels",
+    "evidence": "sym_t.csv: '34, \n44, \n60, \n84, \n117, \n119, \n122, \n125, \n127, \n130, \n133, \n134, \n135, \n137, \n138, \n144, \n151, \n154, \n175, \n182, \n201, \n210, \n215, \n223, \n224, \n245,'",
+    "description": "Several rows contain a valid 'syd' value but an empty 'symptom' value. These records are incomplete and cannot be used as reliable symptom labels; the file does not explain whether they are placeholders, deleted entries, or missing data."
+  },
+  {
+    "issue": "Overlapping or near-duplicate symptom concepts",
+    "evidence": "sym_t.csv: '32, Flank pain' and '54, Kidney pain (Flank pain)'; '41, Headache' and '145, Headache after trauma'; '114, General weakness', '115, Weakness (Muscle localized)', and '116, Tired'",
+    "description": "The dictionary contains symptom entries that overlap or are ambiguous. Duplicate/near-duplicate concepts may create duplicate classes or inconsistent mapping during classification and bot questioning."
+  },
+  {
+    "issue": "Unexplained gaps in symptom ID sequence",
+    "evidence": "sym_t.csv: '123, Weight loss, unexplained\n125, \n126, Tongue swelling' and '139, Itchy rash (Pruritic rash)\n144, \n145, Headache after trauma'",
+    "description": "The symptom IDs skip values such as 124 and 140-143 without explanation. This may indicate missing records, but the README does not document whether ID gaps are intentional."
+  }
+]
+```

@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Confusing/ambiguous category labels in _annotations.coco.json",
+    "evidence": "\"categories\": [ { \"id\": 0, \"name\": \"Tumor\", \"supercategory\": \"none\" }, { \"id\": 1, \"name\": \"0\", \"supercategory\": \"Tumor\" }, { \"id\": 2, \"name\": \"1\", \"supercategory\": \"Tumor\" } ] ... annotations include \"category_id\": 2 and \"category_id\": 1.",
+    "description": "The category labels are confusing and non-descriptive. Category id 1 is named \"0\" and category id 2 is named \"1\", so the label name does not match the category id and does not describe a meaningful class. Annotations use category_id 1/2, which map to names \"0\"/\"1\" rather than \"Tumor\". This creates a high risk of mislabeling or misinterpreting the tumor classes."
+  },
+  {
+    "issue": "Inconsistent/ambiguous category hierarchy for Tumor labels",
+    "evidence": "\"id\": 0, \"name\": \"Tumor\", \"supercategory\": \"none\" ... \"id\": 1, \"name\": \"0\", \"supercategory\": \"Tumor\" ... \"id\": 2, \"name\": \"1\", \"supercategory\": \"Tumor\"",
+    "description": "There is a parent category \"Tumor\" with no annotations, while all annotations use child categories named \"0\" and \"1\". It is unclear whether \"0\"/\"1\" mean tumor subtypes, binary status, or class identifiers. The hierarchy and naming are inconsistent and can confuse training/evaluation label mapping."
+  }
+]

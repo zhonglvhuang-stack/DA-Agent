@@ -1,0 +1,28 @@
+Hint is `None`, so I performed a general data-quality review of the provided `dem_candidates.csv` context. Potential issues:
+
+```json
+[
+  {
+    "issue": "Trailing space in CSV header column name",
+    "evidence": "\"... Biden Endorsed?, Warren Endorsed? , Sanders Endorsed?, Our Revolution Endorsed?, ...\"",
+    "description": "The header contains a trailing space in 'Warren Endorsed? ' while adjacent columns do not. This creates an inconsistent schema and can cause code that references the column by exact name to fail or silently misread the data."
+  },
+  {
+    "issue": "Inconsistent missing-value encoding",
+    "evidence": "\"Sue Bell Cobb, AL, Governor of Alabama, Governor, Regular, 6/5/18, Lost, None, None, -28.879999, 28.98, No, White, ...\" and \"Marge Doyle, CA, U.S. House California District 8, Representative, Regular, 6/5/18, Lost, None, , -17.33, 59.610001, , White, ...\"",
+    "description": "Missing values are represented inconsistently: some rows use the literal string 'None', while others leave fields empty. This can break filtering, aggregation, and validation rules unless normalized."
+  },
+  {
+    "issue": "Possible column shift in Oklahoma rows: 'On the Ballot' under Primary Runoff Status",
+    "evidence": "\"Amanda Douglas, OK, U.S. House Oklahoma District 1, Representative, Regular, 6/26/18, Advanced, On the Ballot, , -31.959999, 32.41, , , No, No, No, No, No, No, , , Yes, ...\"",
+    "description": "According to the header order, 'On the Ballot' should normally appear in General Status, not Primary Runoff Status. In this row it appears in Primary Runoff Status while General Status is blank. This suggests a column-shift/misclassification issue, especially because similar patterns appear in other Oklahoma rows."
+  },
+  {
+    "issue": "Missing key fields for an advanced candidate",
+    "evidence": "\"Amanda Douglas, OK, U.S. House Oklahoma District 1, Representative, Regular, 6/26/18, Advanced, On the Ballot, , -31.959999, 32.41, , , No, ...\"",
+    "description": "The row has Primary Status 'Advanced' and a Primary % value, but 'Won Primary' and 'Race' are blank. These are key fields for candidate/race analysis and should be populated or explicitly documented as unavailable."
+  }
+]
+```
+
+Note: `README.md` and `rep_candidates.csv` contents were not included in the provided context, so cross-file consistency could not be verified.

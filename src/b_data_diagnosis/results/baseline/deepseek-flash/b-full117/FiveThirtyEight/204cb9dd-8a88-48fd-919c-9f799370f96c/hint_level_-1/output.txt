@@ -1,0 +1,15 @@
+- **issue**: “Unquoted commas in free-text comment column break CSV structure” in `castle-solutions-2.csv`
+  **evidence**: `0, 3, 4, 14, 15, 5, 5, 5, 33, 16, I figure most people will use strategies that are either close to the winning submission, would outperform that submission head-to-head, follow your advice from the column after the last time this challenge was submitted, or follow a pretty similar strategy as they did last time.`
+  **description**: The header defines 11 columns, but the final “Why did you choose your troop deployment?” field contains commas without quoting/escaping. Standard CSV parsers will split this row into more than 11 fields and may fail or misalign columns.
+
+- **issue**: “Duplicate deployment records” in `castle-solutions-2.csv`
+  **evidence**: `7, 0, 0, 0, 0, 0, 0, 31, 31, 31, Win all my castles with troops.` and `7, 0, 0, 0, 0, 0, 0, 31, 31, 31, Win the fewest number of castles needed by loading them up with troops.`
+  **description**: The same 10-castle allocation appears multiple times with different comments. If rows are treated as independent observations, duplicate strategies can bias win rates and analysis; they should be deduplicated or flagged.
+
+- **issue**: “Potential PII/contact information in comments” in `castle-solutions-2.csv`
+  **evidence**: `2, 0, 2, 12, 2, 22, 3, 30, 6, 21, ryanmdraper@gmail.com`; `2, 3, 8, 10, 15, 8, 6, 36, 6, 6, jamesclowes@hotmail.co.uk`; `2, 2, 9, 2, 7, 6, 27, 19, 10, 16, geddylee1717@yahoo.com`
+  **description**: The comment field contains email addresses, and elsewhere names/locations such as `Avi Mahajan`, `Sam Holton`, `Scarborough, ME`, `San Jose`, and `St. Louis, MO`. This is a potential privacy/compliance issue and should be redacted or removed.
+
+- **issue**: “Encoding corruption/mojibake in comment field” in `castle-solutions-2.csv`
+  **evidence**: `3, 3, 14, 20, 20, 20, 0, 0, 10, 10, _™_àŠ—ŠÈä´Ù`; `4, 16, 4, 16, 16, 4, 16, 4, 4, 16, ... I donŠ—Èt think putting an even distribution of straight 10s is going to work because itŠ—Ès an easy strategy to counter.`
+  **description**: The comments contain garbled/non-UTF-8 characters, indicating inconsistent or corrupted text encoding. This can break parsing, display, and downstream text analysis.

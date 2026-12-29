@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Incorrect denominator used when computing `exact_str_match` if `max_examples` is provided",
+    "evidence": "`if max_examples:\n    trials = int(max_examples / 5)` ... `score_data.append(\n    task.ScoreData(\n        {\"exact_str_match\": score / self.num_trials},`",
+    "description": "The evaluation loop runs `trials` examples per digit, but the score is divided by `self.num_trials` instead of `trials`. If `max_examples` is specified, the reported `exact_str_match` is normalized against the default trial count rather than the actual number of evaluated examples, causing a scoring calculation error. It should divide by `trials` or the actual evaluated example count."
+  },
+  {
+    "issue": "Subtask `exact_str_match` scores exceed the declared `high_score`, indicating a scoring scale/calculation error",
+    "evidence": "`\"high_score\": 1.0,\n      \"low_score\": 0.0,\n      \"number_of_shots\": 0,\n      \"preferred_score\": \"exact_str_match\",\n      \"score_dict\": {\n        \"exact_str_match\": 1.78\n      },` ... `\"score_dict\": {\n        \"exact_str_match\": 1.28\n      },`",
+    "description": "The subtasks declare `high_score` as `1.0`, but recorded `exact_str_match` values include `1.78` and `1.28`, which are outside the declared 0–1 range. This suggests a percent/fraction scaling error or incorrect score calculation. The aggregate block also shows `\"exact_str_match\": 0.66` and `\"normalized_aggregate_score\": 66.0`, which appears to propagate the same scaling issue by averaging the listed subtask values and multiplying by 100."
+  }
+]

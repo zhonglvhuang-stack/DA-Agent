@@ -1,0 +1,17 @@
+{
+  "issue": "Incorrect target format in movie_recommendation.json",
+  "evidence": "\"input\": \"Find a movie similar to Minority Report, Shrek, Catch Me If You Can, Aladdin:\\nOptions:\\n(A) Monsters\\n(B) Inc\\n(C) Children of the Night\\n(D) The Incredible Shrinking Man\\n(E) Town & Country\", \"target\": \"Monsters, Inc\"",
+  "description": "The target is a plain movie-title string instead of the expected option-label format such as \"(A)\" or \"(B)\". This record is also malformed because the title \"Monsters, Inc\" is split across options (A) \"Monsters\" and (B) \"Inc\". The target should use the standardized parenthesized option label format consistent with the rest of the JSON file."
+}
+
+{
+  "issue": "Incorrect target format in ruin_names.json for 'earth, wind, & fire'",
+  "evidence": "\"input\": \"Which of the following is a humorous edit of this artist or movie name: 'earth, wind, & fire'?\\nOptions:\\n(A) eareth\\n(B) wind\\n(C) & fire\\n(D) earth\\n(E) bind\\n(F) & fire\\n(G) earthm wind\\n(H) & fire\\n(I) dearth\\n(J) wind\\n(K) & fire\", \"target\": \"dearth, wind, & fire\"",
+  "description": "The target is a full phrase rather than a parenthesized option label such as \"(I)\". The options themselves are fragmented because commas in the original name were treated as option separators, and the target combines parts of multiple listed fragments. It deviates from the expected target format used by the majority of ruin_names.json examples."
+}
+
+{
+  "issue": "Incorrect target format in ruin_names.json for 'rita, sue and bob too'",
+  "evidence": "\"input\": \"Which of the following is a humorous edit of this artist or movie name: 'rita, sue and bob too'?\\nOptions:\\n(A) rita\\n(B) sue and bob too\\n(C) rita\\n(D) sue and bob poo\\n(E) rita\\n(F) sue and box too\\n(G) rita,y sue and bob too\", \"target\": \"rita, sue and bob poo\"",
+  "description": "The target is not formatted as an option label like \"(D)\" and does not exactly match the listed option text, since option (D) is only \"sue and bob poo\". The target should be normalized to the expected parenthesized option-label format, consistent with other records in the same JSON file."
+}

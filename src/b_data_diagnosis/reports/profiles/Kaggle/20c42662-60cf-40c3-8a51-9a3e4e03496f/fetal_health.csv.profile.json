@@ -1,0 +1,717 @@
+{
+  "profile_version": "1.0",
+  "case_id": "20c42662-60cf-40c3-8a51-9a3e4e03496f",
+  "file": "fetal_health.csv",
+  "generated_at": "2026-12-29T22:27:34+08:00",
+  "row_count": 2126,
+  "column_count": 22,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "baseline value",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 48,
+      "example_values": [
+        120.0,
+        132.0,
+        133.0
+      ],
+      "min": 106.0,
+      "max": 160.0,
+      "mean": 133.303857,
+      "std": 9.840844
+    },
+    {
+      "name": "accelerations",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 20,
+      "example_values": [
+        0.0,
+        0.006,
+        0.003
+      ],
+      "min": 0.0,
+      "max": 0.019,
+      "mean": 0.003178,
+      "std": 0.003866
+    },
+    {
+      "name": "fetal_movement",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 102,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 0.481,
+      "mean": 0.009481,
+      "std": 0.046666
+    },
+    {
+      "name": "uterine_contractions",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 16,
+      "example_values": [
+        0.0,
+        0.006,
+        0.008
+      ],
+      "min": 0.0,
+      "max": 0.015,
+      "mean": 0.004366,
+      "std": 0.002946
+    },
+    {
+      "name": "light_decelerations",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 16,
+      "example_values": [
+        0.0,
+        0.003,
+        0.003
+      ],
+      "min": 0.0,
+      "max": 0.015,
+      "mean": 0.001889,
+      "std": 0.00296
+    },
+    {
+      "name": "severe_decelerations",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 0.001,
+      "mean": 3e-06,
+      "std": 5.7e-05
+    },
+    {
+      "name": "prolongued_decelerations",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 0.005,
+      "mean": 0.000159,
+      "std": 0.00059
+    },
+    {
+      "name": "abnormal_short_term_variability",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 75,
+      "example_values": [
+        73.0,
+        17.0,
+        16.0
+      ],
+      "min": 12.0,
+      "max": 87.0,
+      "mean": 46.990122,
+      "std": 17.192814
+    },
+    {
+      "name": "mean_value_of_short_term_variability",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 57,
+      "example_values": [
+        0.5,
+        2.1,
+        2.1
+      ],
+      "min": 0.2,
+      "max": 7.0,
+      "mean": 1.332785,
+      "std": 0.883241
+    },
+    {
+      "name": "percentage_of_time_with_abnormal_long_term_variability",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 87,
+      "example_values": [
+        43.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 91.0,
+      "mean": 9.84666,
+      "std": 18.39688
+    },
+    {
+      "name": "mean_value_of_long_term_variability",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 249,
+      "example_values": [
+        2.4,
+        10.4,
+        13.4
+      ],
+      "min": 0.0,
+      "max": 50.7,
+      "mean": 8.187629,
+      "std": 5.628247
+    },
+    {
+      "name": "histogram_width",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 154,
+      "example_values": [
+        64.0,
+        130.0,
+        130.0
+      ],
+      "min": 3.0,
+      "max": 180.0,
+      "mean": 70.445908,
+      "std": 38.955693
+    },
+    {
+      "name": "histogram_min",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 109,
+      "example_values": [
+        62.0,
+        68.0,
+        68.0
+      ],
+      "min": 50.0,
+      "max": 159.0,
+      "mean": 93.579492,
+      "std": 29.560212
+    },
+    {
+      "name": "histogram_max",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 86,
+      "example_values": [
+        126.0,
+        198.0,
+        198.0
+      ],
+      "min": 122.0,
+      "max": 238.0,
+      "mean": 164.0254,
+      "std": 17.944183
+    },
+    {
+      "name": "histogram_number_of_peaks",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 18,
+      "example_values": [
+        2.0,
+        6.0,
+        5.0
+      ],
+      "min": 0.0,
+      "max": 18.0,
+      "mean": 4.068203,
+      "std": 2.949386
+    },
+    {
+      "name": "histogram_number_of_zeroes",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9,
+      "example_values": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min": 0.0,
+      "max": 10.0,
+      "mean": 0.323612,
+      "std": 0.706059
+    },
+    {
+      "name": "histogram_mode",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 88,
+      "example_values": [
+        120.0,
+        141.0,
+        141.0
+      ],
+      "min": 60.0,
+      "max": 187.0,
+      "mean": 137.452023,
+      "std": 16.381289
+    },
+    {
+      "name": "histogram_mean",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 103,
+      "example_values": [
+        137.0,
+        136.0,
+        135.0
+      ],
+      "min": 73.0,
+      "max": 182.0,
+      "mean": 134.610536,
+      "std": 15.593596
+    },
+    {
+      "name": "histogram_median",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 95,
+      "example_values": [
+        121.0,
+        140.0,
+        138.0
+      ],
+      "min": 77.0,
+      "max": 186.0,
+      "mean": 138.09031,
+      "std": 14.466589
+    },
+    {
+      "name": "histogram_variance",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 133,
+      "example_values": [
+        73.0,
+        12.0,
+        13.0
+      ],
+      "min": 0.0,
+      "max": 269.0,
+      "mean": 18.80809,
+      "std": 28.977636
+    },
+    {
+      "name": "histogram_tendency",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "min": -1.0,
+      "max": 1.0,
+      "mean": 0.32032,
+      "std": 0.610829
+    },
+    {
+      "name": "fetal_health",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2126,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        2.0,
+        1.0,
+        1.0
+      ],
+      "min": 1.0,
+      "max": 3.0,
+      "mean": 1.304327,
+      "std": 0.614377
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 24,
+    "duplicate_groups": 11,
+    "row_ids": [
+      68,
+      69,
+      230,
+      234,
+      235,
+      305,
+      307,
+      324,
+      325,
+      327,
+      334,
+      788,
+      791,
+      792,
+      798,
+      799,
+      849,
+      850,
+      1113,
+      1114,
+      1115,
+      1116,
+      1458,
+      1459
+    ],
+    "groups": [
+      [
+        1113,
+        1114,
+        1115,
+        1116
+      ],
+      [
+        234,
+        235
+      ],
+      [
+        230,
+        788
+      ],
+      [
+        791,
+        792
+      ],
+      [
+        324,
+        325
+      ],
+      [
+        849,
+        850
+      ],
+      [
+        68,
+        69
+      ],
+      [
+        327,
+        334
+      ],
+      [
+        305,
+        307
+      ],
+      [
+        798,
+        799
+      ],
+      [
+        1458,
+        1459
+      ]
+    ]
+  },
+  "numeric_summary": {
+    "baseline value": {
+      "count": 2126,
+      "min": 106.0,
+      "q1": 126.0,
+      "median": 133.0,
+      "q3": 140.0,
+      "max": 160.0,
+      "mean": 133.303857,
+      "std": 9.840844
+    },
+    "accelerations": {
+      "count": 2126,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.002,
+      "q3": 0.006,
+      "max": 0.019,
+      "mean": 0.003178,
+      "std": 0.003866
+    },
+    "fetal_movement": {
+      "count": 2126,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.003,
+      "max": 0.481,
+      "mean": 0.009481,
+      "std": 0.046666
+    },
+    "uterine_contractions": {
+      "count": 2126,
+      "min": 0.0,
+      "q1": 0.002,
+      "median": 0.004,
+      "q3": 0.007,
+      "max": 0.015,
+      "mean": 0.004366,
+      "std": 0.002946
+    },
+    "light_decelerations": {
+      "count": 2126,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.003,
+      "max": 0.015,
+      "mean": 0.001889,
+      "std": 0.00296
+    },
+    "severe_decelerations": {
+      "count": 2126,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0.001,
+      "mean": 3e-06,
+      "std": 5.7e-05
+    },
+    "prolongued_decelerations": {
+      "count": 2126,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0.005,
+      "mean": 0.000159,
+      "std": 0.00059
+    },
+    "abnormal_short_term_variability": {
+      "count": 2126,
+      "min": 12.0,
+      "q1": 32.0,
+      "median": 49.0,
+      "q3": 61.0,
+      "max": 87.0,
+      "mean": 46.990122,
+      "std": 17.192814
+    },
+    "mean_value_of_short_term_variability": {
+      "count": 2126,
+      "min": 0.2,
+      "q1": 0.7,
+      "median": 1.2,
+      "q3": 1.7,
+      "max": 7.0,
+      "mean": 1.332785,
+      "std": 0.883241
+    },
+    "percentage_of_time_with_abnormal_long_term_variability": {
+      "count": 2126,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 11.0,
+      "max": 91.0,
+      "mean": 9.84666,
+      "std": 18.39688
+    },
+    "mean_value_of_long_term_variability": {
+      "count": 2126,
+      "min": 0.0,
+      "q1": 4.6,
+      "median": 7.4,
+      "q3": 10.8,
+      "max": 50.7,
+      "mean": 8.187629,
+      "std": 5.628247
+    },
+    "histogram_width": {
+      "count": 2126,
+      "min": 3.0,
+      "q1": 37.0,
+      "median": 67.5,
+      "q3": 100.0,
+      "max": 180.0,
+      "mean": 70.445908,
+      "std": 38.955693
+    },
+    "histogram_min": {
+      "count": 2126,
+      "min": 50.0,
+      "q1": 67.0,
+      "median": 93.0,
+      "q3": 120.0,
+      "max": 159.0,
+      "mean": 93.579492,
+      "std": 29.560212
+    },
+    "histogram_max": {
+      "count": 2126,
+      "min": 122.0,
+      "q1": 152.0,
+      "median": 162.0,
+      "q3": 174.0,
+      "max": 238.0,
+      "mean": 164.0254,
+      "std": 17.944183
+    },
+    "histogram_number_of_peaks": {
+      "count": 2126,
+      "min": 0.0,
+      "q1": 2.0,
+      "median": 3.0,
+      "q3": 6.0,
+      "max": 18.0,
+      "mean": 4.068203,
+      "std": 2.949386
+    },
+    "histogram_number_of_zeroes": {
+      "count": 2126,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 10.0,
+      "mean": 0.323612,
+      "std": 0.706059
+    },
+    "histogram_mode": {
+      "count": 2126,
+      "min": 60.0,
+      "q1": 129.0,
+      "median": 139.0,
+      "q3": 148.0,
+      "max": 187.0,
+      "mean": 137.452023,
+      "std": 16.381289
+    },
+    "histogram_mean": {
+      "count": 2126,
+      "min": 73.0,
+      "q1": 125.0,
+      "median": 136.0,
+      "q3": 145.0,
+      "max": 182.0,
+      "mean": 134.610536,
+      "std": 15.593596
+    },
+    "histogram_median": {
+      "count": 2126,
+      "min": 77.0,
+      "q1": 129.0,
+      "median": 139.0,
+      "q3": 148.0,
+      "max": 186.0,
+      "mean": 138.09031,
+      "std": 14.466589
+    },
+    "histogram_variance": {
+      "count": 2126,
+      "min": 0.0,
+      "q1": 2.0,
+      "median": 7.0,
+      "q3": 24.0,
+      "max": 269.0,
+      "mean": 18.80809,
+      "std": 28.977636
+    },
+    "histogram_tendency": {
+      "count": 2126,
+      "min": -1.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 1.0,
+      "mean": 0.32032,
+      "std": 0.610829
+    },
+    "fetal_health": {
+      "count": 2126,
+      "min": 1.0,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 3.0,
+      "mean": 1.304327,
+      "std": 0.614377
+    }
+  },
+  "size_bytes": 228715,
+  "sha256": "90bd62b95020ffa466f01a2942a79cf6b8b04cc5ac680144d705002d893f6622",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "8 continuous and 13 discrete",
+  "profile_scope": "full",
+  "source_row_count": 2126,
+  "generated_by": "scripts/profile_all_cases.py"
+}

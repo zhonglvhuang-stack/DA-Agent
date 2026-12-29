@@ -1,0 +1,15 @@
+{
+  "issue": "Incomplete/malformed row in train.csv",
+  "evidence": "train.csv ends with: `535, 1, 0.5, 1, 8, 1, 54, 0.5, 145, 8, 1`; train header contains 21 columns: `battery_power, blue, clock_speed, dual_sim, fc, four_g, int_memory, m_dep, mobile_wt, n_cores, pc, px_height, px_width, ram, sc_h, sc_w, talk_time, three_g, touch_screen, wifi, price_range`.",
+  "description": "The last row has only 11 values, not 21. It is missing 10 fields, including the target `price_range`. This is a row-length/value inconsistency that prevents reliable parsing and makes the row unusable."
+}
+{
+  "issue": "Zero screen width (`sc_w`) despite documented screen width in cm",
+  "evidence": "datacard.md states: `sc_w: Screen Width of mobile in cm`; test.csv row 2 contains: `2, 841, 1, 0.5, 1, 4, 1, 61, 0.8, 191, 5, 12, 746, 857, 3895, 6, 0, 7, 1, 0, 0` where `sc_w` is `0`.",
+  "description": "`sc_w` is documented as screen width in centimeters, but row 2 has a value of `0`. A mobile phone screen cannot have 0 cm width, so this is an implausible/inconsistent feature value, likely representing missing data or a data-entry error."
+}
+{
+  "issue": "Zero pixel height (`px_height`) despite documented pixel resolution height",
+  "evidence": "datacard.md states: `px_height: Pixel Resolution Height`; test.csv row 421 contains: `421, 986, 0, 2.8, 0, 0, 1, 26, 0.1, 80, 8, 9, 0, 1214, 1316, 7, 5, 8, 1, 0, 0` where `px_height` is `0`.",
+  "description": "`px_height` is documented as pixel resolution height, but row 421 has `px_height=0`. A display resolution height of 0 pixels is physically impossible and inconsistent with the documented feature meaning."
+}

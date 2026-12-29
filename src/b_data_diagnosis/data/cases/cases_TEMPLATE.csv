@@ -1,0 +1,2 @@
+case_id,case_name,platform,source_url,license,case_dir,files,available_modes,priority,status,notes
+DCA-XXX,（案例名，来自 task_meta.json）,kaggle,https://…,（许可原文）,DCA-XXX,data.csv;README.md,diagnose;completion;anomaly,main,selected,示例行：复制后按真实案例填写；不要保留本行

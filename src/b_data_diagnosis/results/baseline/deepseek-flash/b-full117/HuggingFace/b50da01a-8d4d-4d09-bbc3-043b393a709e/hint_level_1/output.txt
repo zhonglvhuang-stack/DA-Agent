@@ -1,0 +1,5 @@
+{
+  "issue": "Missing `id` field in JSONL records despite being documented in README",
+  "evidence": "README.md states: `\"id\": \"D2TC9GP_0\", // the id of the instruction in the source dataset`. The `sharegpt.jsonl` first record begins: `{\"source\":\"sharegpt\",\"instruction\":\"\\u201clist up\\u201d stage ...\",\"models\":[\"bard\",\"vicuna-33b\",\"wizardlm-70b\",\"wizardlm-7b\"],\"completions\":[...` — no `id` field appears after `source` and before `instruction`. The same absence is visible across the provided JSONL records.",
+  "description": "The README’s Dataset Format section explicitly documents a per-record `id` field for the instruction’s source ID. However, the `sharegpt.jsonl` records omit this field entirely. This deviates from the documented schema and may prevent consumers from tracing records back to their source dataset IDs."
+}

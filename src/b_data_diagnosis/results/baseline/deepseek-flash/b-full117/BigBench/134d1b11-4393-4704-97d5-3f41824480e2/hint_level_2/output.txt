@@ -1,0 +1,5 @@
+{
+  "issue": "Infinite loop due to a variable not updated in 'while' condition in task.json",
+  "evidence": "\"input\": \"```\\nx = 5\\ny = 2\\nwhile(x < 7):\\n\\ty += 2\\n```\\nWhat is the value of y at the end of this program?\", \"target\": \"6\"",
+  "description": "The while condition checks x < 7, but the loop body only updates y (`y += 2`). Since x remains 5, the condition stays true forever, so the program never ends and the requested value at the end of the program is undefined. The target value `6` is therefore invalid; this is an infinite loop caused by failing to update the variable used in the while condition."
+}

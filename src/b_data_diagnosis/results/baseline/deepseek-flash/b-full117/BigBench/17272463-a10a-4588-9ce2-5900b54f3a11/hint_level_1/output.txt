@@ -1,0 +1,11 @@
+{
+  "issue": "Sudoku prompt states the wrong top-left coordinate convention",
+  "evidence": "In `files/task.py`: `The top left corner has coordinates \"1 1\". For example ... bottom right corner is \"{n_digits} 1 ...\"`; but command parsing uses `x = int(x_) - 1` and `y = n_digits - int(y_)`. Also `files/test.py` uses `f\"{x+1} {n_digits-y}\"`.",
+  "description": "The prompt says the top-left is `1 1`, but the actual parser treats `y=1` as the bottom row because it computes `y = n_digits - int(y_)`. As a result, command `1 1` addresses the bottom-left, while the displayed top-left corresponds to `1 {n_digits}`. The bottom-right example `{n_digits} 1` is consistent with bottom-origin coordinates, making the top-left statement contradictory and likely to mislead models."
+}
+
+{
+  "issue": "Invalid-command feedback recommends an already-used example command",
+  "evidence": "In `files/task.py`: `example_command = f\"{pos_digit[0]+1} {n_digits-pos_digit[1]} ...\"`; the initial prompt shows `sudoku.show_array(puzzle_lesser) + f\"Action: {example_command}\\n\"`; later the invalid-command branch says `Invalid command \`{command}\`, try for example \`{example_command}\`.`",
+  "description": "The `example_command` is presented as an already completed action in the initial prompt: it fills the clue removed from `puzzle_lesser`, and the subsequent board state already contains that digit. If a model later emits an invalid command, the feedback tells it to try this same example command, which now targets an occupied cell and would produce an `already has a digit` error. The feedback should provide a valid current-turn syntax example or a generic format example instead."
+}

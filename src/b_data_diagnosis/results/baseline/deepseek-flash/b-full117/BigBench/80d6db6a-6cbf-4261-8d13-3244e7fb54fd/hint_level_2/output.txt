@@ -1,0 +1,15 @@
+{
+  "issue": "README story count does not match the supplied task.json content",
+  "evidence": "README.md states: “We collected 194 stories from 30 papers...” and “there are 100 'Yes' answers (52%) and 94 'No' answers (48%).” The supplied task.json contains 104 complete example objects with `target_scores`; the next object begins “Tom has a huge garden... Tom instructs A” and is truncated.",
+  "description": "The README reports 194 stories, but the task.json content provided contains only 104 complete examples before the excerpt terminates mid-example. Thus the stated total of 194 is not supported by the supplied JSON and is quantitatively inconsistent with it."
+}
+{
+  "issue": "README 'Yes' answer count does not match task.json",
+  "evidence": "README.md: “there are 100 'Yes' answers (52%)”. Counting the complete `target_scores` objects in the supplied task.json gives 55 examples with `\"Yes\": 1`.",
+  "description": "The README claims 100 Yes answers, while the supplied task.json contains 55 complete examples scored Yes. This is a substantial discrepancy; the Yes count cannot be reconciled with the README’s figure from the provided content."
+}
+{
+  "issue": "README 'No' answer count does not match task.json",
+  "evidence": "README.md: “94 'No' answers (48%)”. Counting the complete `target_scores` objects in the supplied task.json gives 49 examples with `\"No\": 1`.",
+  "description": "The README claims 94 No answers, while the supplied task.json contains 49 complete examples scored No. Together with the 55 Yes examples, this gives 104 complete examples rather than the documented 194/100/94 distribution."
+}

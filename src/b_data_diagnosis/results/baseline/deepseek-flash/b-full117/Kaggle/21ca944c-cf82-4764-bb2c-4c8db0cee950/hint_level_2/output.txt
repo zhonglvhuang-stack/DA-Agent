@@ -1,0 +1,41 @@
+# Dataset Review Findings
+
+## Issue 1: Rows with only 6 out of 111 columns populated (~94.6% missing)
+
+**Evidence:**
+```
+44477f75e8169d2, 13, negative, f, f, f, , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , ,
+```
+and
+```
+a46b4402a0e5696, 8, negative, f, f, f, , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , ,
+```
+
+**Description:** The CSV has 111 columns (patient_id through cto2_arterial_blood_gas_analysis), but many rows populate only the first 6 fields (`patient_id`, `patient_age_quantile`, `sars_cov_2_exam_result`, and the three ward-admission flags) while leaving all ~105 clinical/lab columns blank. Concretely, rows `44477f75e8169d2`, `a46b4402a0e5696`, `f7d619a94f97c45`, `75f16746216c4d1`, `2a2245e360808d7`, `509197ec73f1400`, `b62e45a8a3f683e`, `99da3c055438133`, `93b8a7ad37b1400`, `d153a96599e2d41`, `554ce78d5936fe8`, `a1bd3d591a72633`, etc., all show this pattern. With ~95% of cells empty, these records carry essentially no modeling signal and severely inflate missingness — consistent with the hint about "too many missing values in rows."
+
+---
+
+## Issue 2: Rows populated only in the viral-panel block, with all other clinical fields missing
+
+**Evidence:**
+```
+126e9dd13932f68, 17, negative, f, f, f, ... rhinovirus_enterovirus = detected ... (all other ~90 columns blank)
+```
+and
+```
+5f1ed301375586c, 17, negative, f, f, f, , , , , , , , , , , , , , , , not_detected, not_detected, ..., not_detected, , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , ,
+```
+
+**Description:** A large group of rows (e.g., `126e9dd13932f68`, `5f1ed301375586c`, `d9e41465789c2b5`, `0fbafd910aa8078`, `f9056545d1296ec`, `2e1cada13fa6439`, `6da0fb1799dbf57`, `4a8cdfbf4387bd9`, `e3a4c56c79b380f`, `b85f1bf1cc40e98`, `d2d249ae0ed3ce6`, `1050ba3c43742e3`, etc.) contains only the 6 identifier/admission fields plus a handful of respiratory-pathogen test results (`not_detected`/`detected`), while every hematology, chemistry, urinalysis, and blood-gas column is empty. This second missingness pattern (block-level completeness only for the 17 viral-panel columns) compounds the row-level sparsity issue flagged in the hint.
+
+---
+
+## Issue 3: Fully populated clinical rows are the exception, not the norm
+
+**Evidence:** Comparing a "rich" row such as:
+```
+8bb9d64f0215244, 1, negative, f, t, f, -1.57168221473694, -0.774212002754211, 1.42966747283936, ...
+```
+against the majority of rows (e.g., `b62e45a8a3f683e`, `99da3c055438133`, `b550f7806698097` which is populated only up to a point, and dozens of rows ending in a trailing comma run) shows that only a small minority of rows include lab measurements at all.
+
+**Description:** Most rows in `diagnosis-of-covid-19-and-its-clinical-spectrum.csv` fall into one of three missingness buckets: (a) ~6/111 fields (identification + admission only), (b) ~6 fields + viral panel (~23/111), or (c) sparse partial lab data. Fully or near-fully populated rows (e.g., `8bb9d64f0215244`, `ac357896cbf35fc`, `2e90e489408ca11`, `dde616ba4d00c83`, `ecaa8e290af8461`, `0f8e965c0800151`, `5cec97d33d17b8b`) are a small minority. This widespread row-level missingness means naive analysis (e.g., pasting IDs into ML, computing row means, or assuming a complete clinical record) will be biased and broken for the majority of rows — directly matching the hint's concern.

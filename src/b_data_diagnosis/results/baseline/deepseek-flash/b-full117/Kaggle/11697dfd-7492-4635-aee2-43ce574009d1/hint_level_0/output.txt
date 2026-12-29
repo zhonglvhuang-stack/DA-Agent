@@ -1,0 +1,5 @@
+{
+  "issue": "Duplicate data entries in survey_lung_cancer.csv",
+  "evidence": "In files\\survey_lung_cancer.csv, the exact row `M, 58, 2, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, YES` appears at least twice (e.g., data rows 76 and 101). Another exact duplicate is `M, 56, 2, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 2, YES` (data rows 78 and 100).",
+  "description": "The uploaded dataset contains repeated full records. Duplicate rows can overweight the same observation and bias model training/evaluation, so the dataset should be deduplicated or the duplicates documented. The provided test.py attempts to count duplicate lines via `v[line] += 1`, but it opens `.\\dca-bench\\benchmark\\added_platforms\\Kaggle\\files\\new\\survey_lung_cancer.csv` instead of the uploaded CSV, so it does not verify this duplicate issue."
+}

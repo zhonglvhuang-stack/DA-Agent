@@ -1,0 +1,27 @@
+[
+  {
+    "issue": "CSV header/row column count mismatch in Protein_Supply_Quantity_Data.csv",
+    "evidence": "Header: `..., Vegetable Oils, Vegetables, Miscellaneous, Obesity, Undernourished, Confirmed, Deaths, Recovered, Active, Population, Unit (all except Population)`; Afghanistan row: `Afghanistan, ..., 1.137, 0.0462, 4.5, 29.8, 0.142134196465269, 0.00618577887381833, 0.12337392108508, 0.0125744965063707, 38928000, %`",
+    "description": "The header declares 34 fields including `Vegetables` and `Miscellaneous`, but the Afghanistan data row has only 32 fields and transitions from `Vegetable Oils` value `0.0462` directly to `4.5` and `29.8`. This means data rows omit the `Vegetables` and `Miscellaneous` fields, shifting `Obesity`, `Undernourished`, and COVID columns when parsed by header name. This is a CSV data inconsistency."
+  },
+  {
+    "issue": "Unquoted commas in country names break CSV parsing",
+    "evidence": "`Korea, North, 0.0287, 10.0832, 0, 0, 23.907, 1.3872, 2.9561, 0.6218, 5.099, ...` and `Korea, South, 1.0359, 25.3298, 0.1804, 1.0719, ...`",
+    "description": "Country names containing commas are not quoted. A CSV parser will split `Korea, North` into two fields (`Korea` and ` North`) and `Korea, South` into two fields, adding an extra delimiter and misaligning the rest of the row. These should be quoted as `\"Korea, North\"` and `\"Korea, South\"`."
+  },
+  {
+    "issue": "Mixed missing and censored values in numeric columns",
+    "evidence": "Australia row contains `..., 30.4, <2.5, 0.112025316455696, 0.00352954880795216, ...`; Antigua and Barbuda row contains `..., 19.1, NA, 0.293877551020408, ...`",
+    "description": "Numeric percentage columns contain both `NA` and the non-numeric value `<2.5`. This is inconsistent data typing and is not documented. The README does not explain whether `<2.5` is a censored value below 2.5% or a missing-value code, making parsing and analysis ambiguous."
+  },
+  {
+    "issue": "README references a missing data dictionary file",
+    "evidence": "`To see the specific types of food included in each category from the FAO data, take a look at the last dataset `Supply_Food_Data_Description.csv`.`",
+    "description": "The referenced file `Supply_Food_Data_Description.csv` is not included among the uploaded files. Users therefore cannot verify the FAO category definitions for columns such as `Animal Products`, `Other`, `Miscellaneous`, etc."
+  },
+  {
+    "issue": "README lacks file-specific column documentation for the uploaded CSV",
+    "evidence": "`In each of the 4 datasets below, I have calculated fat quantity, energy intake (kcal), food supply quantity (kg), and protein for different categories of food (all calculated as percentage of total intake amount).`",
+    "description": "The README says there are four datasets but does not list them or provide a column-level data dictionary for `Protein_Supply_Quantity_Data.csv`, including units, `NA`, `<2.5`, and COVID fields. This missing information prevents users from validating the CSV column alignment and interpreting missing/censored values correctly."
+  }
+]

@@ -1,0 +1,21 @@
+Based on `readme_past.md`, potential documentation ambiguities are:
+
+```json
+[
+  {
+    "issue": "Ambiguous failure designation in Maintenance section",
+    "evidence": "A component breaks down and then the technician does an unscheduled maintenance to replace the component (Reactive Maintenance). This is considered as a failure and corresponding data is captured under Failures. Maintenance data has both 2014 and 2015 records.",
+    "description": "In readme_past.md, the pronoun “This” in “This is considered as a failure” is ambiguous. It could refer to reactive maintenance only, or to component replacement/maintenance generally. This creates confusion because the same section says maintenance covers both proactive and reactive replacements, while the Failures section says failure data is only a subset of maintenance data. The README should explicitly state that only unscheduled/reactive replacement due to breakdown is recorded as a failure."
+  },
+  {
+    "issue": "Error codes ambiguously listed under Maintenance history",
+    "evidence": "Maintenance history: The repair history of a machine, e.g. error codes, previous maintenance activities or component replacements.",
+    "description": "The README lists “error codes” as an example of maintenance history, but the Details section separately defines Errors in PdM_errors.csv and states that errors are not considered failures. This makes it unclear whether error-code records belong in PdM_maint.csv, PdM_errors.csv, or both. The documentation should clarify that error codes are captured in the errors file, not as maintenance records."
+  },
+  {
+    "issue": "Unclear temporal coverage for failure/error data",
+    "evidence": "Telemetry Time Series Data (PdM_telemetry.csv): It consists of hourly average of voltage, rotation, pressure, vibration collected from 100 machines for the year 2015. ... Maintenance data has both 2014 and 2015 records. ... Failures (PdM_failures.csv): Each record represents replacement of a component due to failure. This data is a subset of Maintenance data.",
+    "description": "The README specifies that telemetry covers 2015 and maintenance includes both 2014 and 2015, but it does not explicitly state the time coverage for PdM_failures.csv or PdM_errors.csv. Because failures are described as a subset of maintenance data, readers may reasonably expect failure records to include 2014 as well. The documentation should explicitly state the date range covered by each file."
+  }
+]
+```

@@ -1,0 +1,10 @@
+{
+    "issue": "CSV row with unquoted comma in the rationale field (castle-solutions-2.csv)",
+    "evidence": "0, 3, 4, 14, 15, 5, 5, 5, 33, 16, I figure most people will use strategies that are either close to the winning submission, would outperform that submission head-to-head, follow your advice from the column after the last time this challenge was submitted, or follow a pretty similar strategy as they did last time.",
+    "description": "The rationale field contains unquoted commas. In a CSV file, each comma is a delimiter, so this row will be parsed as having more than the expected 11 columns (10 castle columns + rationale). According to the README schema, each row should contain exactly the 10 castle deployment values and one rationale field. The rationale must be quoted or its commas escaped."
+}
+{
+    "issue": "CSV row with unquoted commas/quotes in the rationale field (castle-solutions-2.csv)",
+    "evidence": "1, 6, 9, 16, 5, 15, 9, 12, 15, 12, I chose it based on an intuition that a certain number of people would pick the winning strategy from last time, a certain number of people would pick a strategy which beats that one, a certain number would pick a strategy which beats THAT one, and so on and so forth. ... The remainder of my answer is a copy of the R code which I made to find this answer:library(foreign)setwd(\"~/Voting data\")previousanswers <- read.csv(\"castle-solutions.csv\")...previouswinner <- c(3,5,8,10,13,1,26,30,2,2)",
+    "description": "This row’s rationale contains unquoted commas and embedded quotation marks. A CSV parser will split the rationale into extra columns and may mis-handle the embedded quotes. This row does not conform to the README’s expected CSV structure; the rationale field should be properly quoted and internal quotes escaped."
+}

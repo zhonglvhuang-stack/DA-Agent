@@ -1,0 +1,627 @@
+{
+  "profile_version": "1.0",
+  "case_id": "6dddc0b7-82c1-4dbc-a154-fc2426b877bb",
+  "file": "SouthAfricaCrimeStats.csv",
+  "generated_at": "2026-12-29T22:27:59+08:00",
+  "row_count": 53627,
+  "column_count": 21,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "Nu",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 53627,
+      "example_values": [
+        47891,
+        50805,
+        17529
+      ],
+      "min": 471,
+      "max": 54097,
+      "mean": 27284.0,
+      "std": 15480.92578
+    },
+    {
+      "name": "Unique",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 53627,
+      "example_values": [
+        "Cape Town Central 17 Community Reported Crimes",
+        "Mitchells Plain 17 Community Reported Crimes",
+        "Jhb Central 17 Community Reported Crimes"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 76,
+      "top_values": [
+        {
+          "value": "Cape Town Central 17 Community Reported ",
+          "count": 1
+        },
+        {
+          "value": "Mitchells Plain 17 Community Reported Cr",
+          "count": 1
+        },
+        {
+          "value": "Jhb Central 17 Community Reported Crimes",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Province",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9,
+      "example_values": [
+        "Western Cape",
+        "Western Cape",
+        "Gauteng"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 13,
+      "top_values": [
+        {
+          "value": "Eastern Cape",
+          "count": 9212
+        },
+        {
+          "value": "Kwazulu/Natal",
+          "count": 8742
+        },
+        {
+          "value": "Western Cape",
+          "count": 7050
+        }
+      ]
+    },
+    {
+      "name": "Cluster",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 179,
+      "example_values": [
+        "Cape Town Central Cluster",
+        "Mitchells Plain Cluster",
+        "Jhb Central Cluster"
+      ],
+      "text_len_min": 13,
+      "text_len_max": 34,
+      "top_values": [
+        {
+          "value": "Port Shepstone Cluster",
+          "count": 705
+        },
+        {
+          "value": "Worcester Cluster",
+          "count": 611
+        },
+        {
+          "value": "Pietermaritzburg Cluster",
+          "count": 611
+        }
+      ]
+    },
+    {
+      "name": "Station",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1141,
+      "example_values": [
+        "Cape Town Central",
+        "Mitchells Plain",
+        "Jhb Central"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "Cape Town Central",
+          "count": 47
+        },
+        {
+          "value": "Mitchells Plain",
+          "count": 47
+        },
+        {
+          "value": "Jhb Central",
+          "count": 47
+        }
+      ]
+    },
+    {
+      "name": "Type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Station",
+        "Station",
+        "Station"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 7,
+      "top_values": [
+        {
+          "value": "Station",
+          "count": 53627
+        }
+      ]
+    },
+    {
+      "name": "Crime Category",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 47,
+      "example_values": [
+        "17 Community Reported Crimes",
+        "17 Community Reported Crimes",
+        "17 Community Reported Crimes"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 55,
+      "top_values": [
+        {
+          "value": "17 Community Reported Crimes",
+          "count": 1141
+        },
+        {
+          "value": "Abduction",
+          "count": 1141
+        },
+        {
+          "value": "All theft not mentioned elsewhere",
+          "count": 1141
+        }
+      ]
+    },
+    {
+      "name": "2005-2006",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1999,
+      "example_values": [
+        18312,
+        19929,
+        21219
+      ],
+      "min": -14,
+      "max": 21219,
+      "mean": 121.533556,
+      "std": 524.980422
+    },
+    {
+      "name": "2006-2007",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1953,
+      "example_values": [
+        17180,
+        21864,
+        19693
+      ],
+      "min": -17,
+      "max": 21864,
+      "mean": 118.922464,
+      "std": 509.624468
+    },
+    {
+      "name": "2007-2008",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1927,
+      "example_values": [
+        15606,
+        21901,
+        17913
+      ],
+      "min": -4,
+      "max": 21901,
+      "mean": 114.854924,
+      "std": 483.303377
+    },
+    {
+      "name": "2008-2009",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1950,
+      "example_values": [
+        14040,
+        21874,
+        18695
+      ],
+      "min": -1,
+      "max": 21874,
+      "mean": 117.39495,
+      "std": 487.591442
+    },
+    {
+      "name": "2009-2010",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1924,
+      "example_values": [
+        14667,
+        20700,
+        17176
+      ],
+      "min": 0,
+      "max": 20700,
+      "mean": 118.239059,
+      "std": 482.768104
+    },
+    {
+      "name": "2010-2011",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1914,
+      "example_values": [
+        14596,
+        19668,
+        15801
+      ],
+      "min": 0,
+      "max": 19668,
+      "mean": 114.837283,
+      "std": 462.645202
+    },
+    {
+      "name": "2011-2012",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1918,
+      "example_values": [
+        14759,
+        20967,
+        14251
+      ],
+      "min": 0,
+      "max": 20967,
+      "mean": 114.995525,
+      "std": 455.925567
+    },
+    {
+      "name": "2012-2013",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1931,
+      "example_values": [
+        15775,
+        20073,
+        12961
+      ],
+      "min": 0,
+      "max": 20073,
+      "mean": 116.812986,
+      "std": 454.937655
+    },
+    {
+      "name": "2013-2014",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1956,
+      "example_values": [
+        15575,
+        17664,
+        12842
+      ],
+      "min": -1,
+      "max": 17664,
+      "mean": 118.630671,
+      "std": 452.065056
+    },
+    {
+      "name": "2014-2015",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1953,
+      "example_values": [
+        15191,
+        14966,
+        13641
+      ],
+      "min": 0,
+      "max": 15191,
+      "mean": 118.572491,
+      "std": 445.579328
+    },
+    {
+      "name": "Position",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1141,
+      "example_values": [
+        1,
+        2,
+        3
+      ],
+      "min": 1,
+      "max": 1141,
+      "mean": 571.0,
+      "std": 329.381273
+    },
+    {
+      "name": "Position Type Crime Category",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 53627,
+      "example_values": [
+        "1 Station 17 Community Reported Crimes",
+        "2 Station 17 Community Reported Crimes",
+        "3 Station 17 Community Reported Crimes"
+      ],
+      "text_len_min": 14,
+      "text_len_max": 68,
+      "top_values": [
+        {
+          "value": "1 Station 17 Community Reported Crimes",
+          "count": 1
+        },
+        {
+          "value": "2 Station 17 Community Reported Crimes",
+          "count": 1
+        },
+        {
+          "value": "3 Station 17 Community Reported Crimes",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Province.1",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1141,
+      "example_values": [
+        "Cape Town Central",
+        "Mitchells Plain",
+        "Jhb Central"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "Cape Town Central",
+          "count": 47
+        },
+        {
+          "value": "Mitchells Plain",
+          "count": 47
+        },
+        {
+          "value": "Jhb Central",
+          "count": 47
+        }
+      ]
+    },
+    {
+      "name": "Station-Province",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 53627,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9,
+      "example_values": [
+        "Western Cape",
+        "Western Cape",
+        "Gauteng"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 13,
+      "top_values": [
+        {
+          "value": "Eastern Cape",
+          "count": 9212
+        },
+        {
+          "value": "Kwazulu/Natal",
+          "count": 8742
+        },
+        {
+          "value": "Western Cape",
+          "count": 7050
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "Nu": {
+      "count": 53627,
+      "min": 471,
+      "q1": 13877.5,
+      "median": 27284.0,
+      "q3": 40690.5,
+      "max": 54097,
+      "mean": 27284.0,
+      "std": 15480.92578
+    },
+    "2005-2006": {
+      "count": 53627,
+      "min": -14,
+      "q1": 0.0,
+      "median": 6.0,
+      "q3": 52.0,
+      "max": 21219,
+      "mean": 121.533556,
+      "std": 524.980422
+    },
+    "2006-2007": {
+      "count": 53627,
+      "min": -17,
+      "q1": 0.0,
+      "median": 6.0,
+      "q3": 52.0,
+      "max": 21864,
+      "mean": 118.922464,
+      "std": 509.624468
+    },
+    "2007-2008": {
+      "count": 53627,
+      "min": -4,
+      "q1": 0.0,
+      "median": 7.0,
+      "q3": 51.0,
+      "max": 21901,
+      "mean": 114.854924,
+      "std": 483.303377
+    },
+    "2008-2009": {
+      "count": 53627,
+      "min": -1,
+      "q1": 0.0,
+      "median": 7.0,
+      "q3": 55.0,
+      "max": 21874,
+      "mean": 117.39495,
+      "std": 487.591442
+    },
+    "2009-2010": {
+      "count": 53627,
+      "min": 0,
+      "q1": 0.0,
+      "median": 8.0,
+      "q3": 57.0,
+      "max": 20700,
+      "mean": 118.239059,
+      "std": 482.768104
+    },
+    "2010-2011": {
+      "count": 53627,
+      "min": 0,
+      "q1": 0.0,
+      "median": 8.0,
+      "q3": 55.0,
+      "max": 19668,
+      "mean": 114.837283,
+      "std": 462.645202
+    },
+    "2011-2012": {
+      "count": 53627,
+      "min": 0,
+      "q1": 0.0,
+      "median": 8.0,
+      "q3": 56.0,
+      "max": 20967,
+      "mean": 114.995525,
+      "std": 455.925567
+    },
+    "2012-2013": {
+      "count": 53627,
+      "min": 0,
+      "q1": 0.0,
+      "median": 8.0,
+      "q3": 58.0,
+      "max": 20073,
+      "mean": 116.812986,
+      "std": 454.937655
+    },
+    "2013-2014": {
+      "count": 53627,
+      "min": -1,
+      "q1": 0.0,
+      "median": 8.0,
+      "q3": 60.0,
+      "max": 17664,
+      "mean": 118.630671,
+      "std": 452.065056
+    },
+    "2014-2015": {
+      "count": 53627,
+      "min": 0,
+      "q1": 0.0,
+      "median": 9.0,
+      "q3": 60.0,
+      "max": 15191,
+      "mean": 118.572491,
+      "std": 445.579328
+    },
+    "Position": {
+      "count": 53627,
+      "min": 1,
+      "q1": 286.0,
+      "median": 571.0,
+      "q3": 856.0,
+      "max": 1141,
+      "mean": 571.0,
+      "std": 329.381273
+    }
+  },
+  "size_bytes": 11004688,
+  "sha256": "ec7bcc5f548fb62020cc777eb0d07dc164e217d1922d6f0b51b535e1d18cecbe",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Negative values in dataset",
+  "profile_scope": "full",
+  "source_row_count": 53627,
+  "generated_by": "scripts/profile_all_cases.py"
+}

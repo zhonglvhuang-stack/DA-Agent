@@ -1,0 +1,117 @@
+{
+  "profile_version": "1.0",
+  "case_id": "28a629fd-1152-498d-9d4a-6960d070c44d",
+  "file": "PdM_maint.csv",
+  "generated_at": "2026-12-29T22:27:32+08:00",
+  "row_count": 3286,
+  "column_count": 3,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "datetime",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 3286,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 374,
+      "example_values": [
+        "2014-06-01 06:00:00",
+        "2014-07-16 06:00:00",
+        "2014-07-31 06:00:00"
+      ],
+      "text_len_min": 19,
+      "text_len_max": 19,
+      "top_values": [
+        {
+          "value": "2014-11-28 06:00:00",
+          "count": 37
+        },
+        {
+          "value": "2014-06-01 06:00:00",
+          "count": 32
+        },
+        {
+          "value": "2014-07-16 06:00:00",
+          "count": 31
+        }
+      ]
+    },
+    {
+      "name": "machineID",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 3286,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 100,
+      "example_values": [
+        1,
+        1,
+        1
+      ],
+      "min": 1,
+      "max": 100,
+      "mean": 50.284236,
+      "std": 28.914478
+    },
+    {
+      "name": "comp",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 3286,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        "comp2",
+        "comp4",
+        "comp3"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "comp2",
+          "count": 863
+        },
+        {
+          "value": "comp4",
+          "count": 811
+        },
+        {
+          "value": "comp3",
+          "count": 808
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "machineID": {
+      "count": 3286,
+      "min": 1,
+      "q1": 25.25,
+      "median": 50.0,
+      "q3": 75.0,
+      "max": 100,
+      "mean": 50.284236,
+      "std": 28.914478
+    }
+  },
+  "size_bytes": 104903,
+  "sha256": "481ed4e155f609e6ca6130754d2c035453093902a507cce5b3f3e235995f1db6",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Information about failures not clear",
+  "profile_scope": "full",
+  "source_row_count": 3286,
+  "generated_by": "scripts/profile_all_cases.py"
+}

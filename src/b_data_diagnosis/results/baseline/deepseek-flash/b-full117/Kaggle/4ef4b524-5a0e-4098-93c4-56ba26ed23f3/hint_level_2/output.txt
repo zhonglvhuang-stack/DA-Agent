@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Missing athlete records in athletes.csv for athletes referenced in medallists.csv and teams.csv",
+    "evidence": "athletes.csv search results: `MORRIS Anna` -> 0 matching rows; `BARKER Elinor` -> 0 matching rows; `HAYTER Ethan` -> 0 matching rows. These names are referenced in both `medallists.csv` and `teams.csv` as stated in the issue hint.",
+    "description": "athletes.csv is the athlete reference file and should contain records for athletes referenced by related files. MORRIS Anna, BARKER Elinor, and HAYTER Ethan are absent from athletes.csv but are referenced in medallists.csv and teams.csv, creating a referential integrity gap and preventing joins from medallist/team records to athlete details. Add the missing athlete rows or correct the references."
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "issue": "Mismatched dataset size between README.md and linked academic paper",
+  "evidence": "README.md states:\n\n```yaml\ndataset_info:\n  ...\n  splits:\n  - name: train\n    num_bytes: 113850006\n    num_examples: 76256\n  - name: test\n    num_bytes: 7649255\n    num_examples: 5103\n```\n\nand links the paper as:\n\n```\nPaper: [Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback](https://arxiv.org/abs/2204.05862)\n```",
+  "description": "The README lists 76,256 training examples and 5,103 test examples, totaling 81,359 examples. However, the linked academic paper reports a much larger human-feedback comparison dataset (161k comparisons). The README describes the dataset as a split of hh-static used for reward-model training after supervised fine-tuning, but it does not clarify that this is only a subset of the paper’s reported dataset. This creates a dataset-size mismatch between the README.md and the linked paper. The README should either explicitly state that rm-static is an 81,359-example subset of the paper’s larger dataset or update the dataset size/source description to align with the paper."
+}

@@ -1,0 +1,1165 @@
+{
+  "profile_version": "1.0",
+  "case_id": "03065540-e9b9-4e6a-8ef6-9ca5c8465faa",
+  "file": "datasets_Info.json",
+  "generated_at": "2026-12-29T22:27:25+08:00",
+  "row_count": 1,
+  "column_count": 52,
+  "missing_cells": 10,
+  "columns": [
+    {
+      "name": "default.description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Acronym identification training and development sets for the"
+      ],
+      "text_len_min": 105,
+      "text_len_max": 105,
+      "top_values": [
+        {
+          "value": "Acronym identification training and deve",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.citation",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "@inproceedings{veyseh-et-al-2020-what,\n   title={{What Does "
+      ],
+      "text_len_min": 358,
+      "text_len_max": 358,
+      "top_values": [
+        {
+          "value": "@inproceedings{veyseh-et-al-2020-what,\n ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.homepage",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "https://github.com/amirveyseh/AAAI-21-SDU-shared-task-1-AI"
+      ],
+      "text_len_min": 58,
+      "text_len_max": 58,
+      "top_values": [
+        {
+          "value": "https://github.com/amirveyseh/AAAI-21-SD",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.license",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        ""
+      ],
+      "text_len_min": 0,
+      "text_len_max": 0,
+      "top_values": [
+        {
+          "value": "",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.features.id.dtype",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "string"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "string",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.features.id.id",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "default.features.id._type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Value"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "Value",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.features.tokens.feature.dtype",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "string"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "string",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.features.tokens.feature.id",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "default.features.tokens.feature._type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Value"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "Value",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.features.tokens.length",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        -1
+      ],
+      "min": -1,
+      "max": -1,
+      "mean": -1.0,
+      "std": null
+    },
+    {
+      "name": "default.features.tokens.id",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "default.features.tokens._type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Sequence"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "Sequence",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.features.labels.feature.num_classes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        5
+      ],
+      "min": 5,
+      "max": 5,
+      "mean": 5.0,
+      "std": null
+    },
+    {
+      "name": "default.features.labels.feature.names",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        [
+          "B-long",
+          "B-short",
+          "I-long",
+          "I-short",
+          "O"
+        ]
+      ],
+      "text_len_min": 47,
+      "text_len_max": 47,
+      "top_values": [
+        {
+          "value": "['B-long', 'B-short', 'I-long', 'I-short",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.features.labels.feature.names_file",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "default.features.labels.feature.id",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "default.features.labels.feature._type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ClassLabel"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "ClassLabel",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.features.labels.length",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        -1
+      ],
+      "min": -1,
+      "max": -1,
+      "mean": -1.0,
+      "std": null
+    },
+    {
+      "name": "default.features.labels.id",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "default.features.labels._type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Sequence"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "Sequence",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.post_processed",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "default.supervised_keys",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "default.builder_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "acronym_identification"
+      ],
+      "text_len_min": 22,
+      "text_len_max": 22,
+      "top_values": [
+        {
+          "value": "acronym_identification",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.config_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "default"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 7,
+      "top_values": [
+        {
+          "value": "default",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.version.version_str",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "1.0.0"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "1.0.0",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.version.description",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "default.version.major",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        1
+      ],
+      "min": 1,
+      "max": 1,
+      "mean": 1.0,
+      "std": null
+    },
+    {
+      "name": "default.version.minor",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        0
+      ],
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "std": null
+    },
+    {
+      "name": "default.version.patch",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        0
+      ],
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "std": null
+    },
+    {
+      "name": "default.splits.train.name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "train"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "train",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.splits.train.num_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        7792803
+      ],
+      "min": 7792803,
+      "max": 7792803,
+      "mean": 7792803.0,
+      "std": null
+    },
+    {
+      "name": "default.splits.train.num_examples",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        14006
+      ],
+      "min": 14006,
+      "max": 14006,
+      "mean": 14006.0,
+      "std": null
+    },
+    {
+      "name": "default.splits.train.dataset_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "acronym_identification"
+      ],
+      "text_len_min": 22,
+      "text_len_max": 22,
+      "top_values": [
+        {
+          "value": "acronym_identification",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.splits.validation.name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "validation"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "validation",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.splits.validation.num_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        952705
+      ],
+      "min": 952705,
+      "max": 952705,
+      "mean": 952705.0,
+      "std": null
+    },
+    {
+      "name": "default.splits.validation.num_examples",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        1717
+      ],
+      "min": 1717,
+      "max": 1717,
+      "mean": 1717.0,
+      "std": null
+    },
+    {
+      "name": "default.splits.validation.dataset_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "acronym_identification"
+      ],
+      "text_len_min": 22,
+      "text_len_max": 22,
+      "top_values": [
+        {
+          "value": "acronym_identification",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.splits.test.name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "test"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "test",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.splits.test.num_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        987728
+      ],
+      "min": 987728,
+      "max": 987728,
+      "mean": 987728.0,
+      "std": null
+    },
+    {
+      "name": "default.splits.test.num_examples",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        1750
+      ],
+      "min": 1750,
+      "max": 1750,
+      "mean": 1750.0,
+      "std": null
+    },
+    {
+      "name": "default.splits.test.dataset_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "acronym_identification"
+      ],
+      "text_len_min": 22,
+      "text_len_max": 22,
+      "top_values": [
+        {
+          "value": "acronym_identification",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.download_checksums.https://raw.githubusercontent.com/amirveyseh/AAAI-21-SDU-shared-task-1-AI/master/dataset/train.json.num_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        7134043
+      ],
+      "min": 7134043,
+      "max": 7134043,
+      "mean": 7134043.0,
+      "std": null
+    },
+    {
+      "name": "default.download_checksums.https://raw.githubusercontent.com/amirveyseh/AAAI-21-SDU-shared-task-1-AI/master/dataset/train.json.checksum",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "2a48182187235167e8cbfa71e13c5c9882c4cabdefd2148edace2a50ccd8"
+      ],
+      "text_len_min": 64,
+      "text_len_max": 64,
+      "top_values": [
+        {
+          "value": "2a48182187235167e8cbfa71e13c5c9882c4cabd",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.download_checksums.https://raw.githubusercontent.com/amirveyseh/AAAI-21-SDU-shared-task-1-AI/master/dataset/dev.json.num_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        873517
+      ],
+      "min": 873517,
+      "max": 873517,
+      "mean": 873517.0,
+      "std": null
+    },
+    {
+      "name": "default.download_checksums.https://raw.githubusercontent.com/amirveyseh/AAAI-21-SDU-shared-task-1-AI/master/dataset/dev.json.checksum",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "950000511ddab850170c85ae99c7ceb775e8bed6846482e06e47a8f99b16"
+      ],
+      "text_len_min": 64,
+      "text_len_max": 64,
+      "top_values": [
+        {
+          "value": "950000511ddab850170c85ae99c7ceb775e8bed6",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.download_checksums.https://raw.githubusercontent.com/amirveyseh/AAAI-21-SDU-shared-task-1-AI/master/dataset/test.json.num_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        548904
+      ],
+      "min": 548904,
+      "max": 548904,
+      "mean": 548904.0,
+      "std": null
+    },
+    {
+      "name": "default.download_checksums.https://raw.githubusercontent.com/amirveyseh/AAAI-21-SDU-shared-task-1-AI/master/dataset/test.json.checksum",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "5a37584eaa56ac23ffef23de7109d07bac6a19928eda96184348d89a01c8"
+      ],
+      "text_len_min": 64,
+      "text_len_max": 64,
+      "top_values": [
+        {
+          "value": "5a37584eaa56ac23ffef23de7109d07bac6a1992",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "default.download_size",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        8556464
+      ],
+      "min": 8556464,
+      "max": 8556464,
+      "mean": 8556464.0,
+      "std": null
+    },
+    {
+      "name": "default.post_processing_size",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "default.dataset_size",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        9733236
+      ],
+      "min": 9733236,
+      "max": 9733236,
+      "mean": 9733236.0,
+      "std": null
+    },
+    {
+      "name": "default.size_in_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        18289700
+      ],
+      "min": 18289700,
+      "max": 18289700,
+      "mean": 18289700.0,
+      "std": null
+    }
+  ],
+  "missing_summary": {
+    "default.features.id.id": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "default.features.tokens.feature.id": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "default.features.tokens.id": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "default.features.labels.feature.names_file": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "default.features.labels.feature.id": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "default.features.labels.id": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "default.post_processed": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "default.supervised_keys": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "default.version.description": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "default.post_processing_size": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "default.features.tokens.length": {
+      "count": 1,
+      "min": -1,
+      "q1": -1.0,
+      "median": -1.0,
+      "q3": -1.0,
+      "max": -1,
+      "mean": -1.0,
+      "std": null
+    },
+    "default.features.labels.feature.num_classes": {
+      "count": 1,
+      "min": 5,
+      "q1": 5.0,
+      "median": 5.0,
+      "q3": 5.0,
+      "max": 5,
+      "mean": 5.0,
+      "std": null
+    },
+    "default.features.labels.length": {
+      "count": 1,
+      "min": -1,
+      "q1": -1.0,
+      "median": -1.0,
+      "q3": -1.0,
+      "max": -1,
+      "mean": -1.0,
+      "std": null
+    },
+    "default.version.major": {
+      "count": 1,
+      "min": 1,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 1.0,
+      "std": null
+    },
+    "default.version.minor": {
+      "count": 1,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "std": null
+    },
+    "default.version.patch": {
+      "count": 1,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "std": null
+    },
+    "default.splits.train.num_bytes": {
+      "count": 1,
+      "min": 7792803,
+      "q1": 7792803.0,
+      "median": 7792803.0,
+      "q3": 7792803.0,
+      "max": 7792803,
+      "mean": 7792803.0,
+      "std": null
+    },
+    "default.splits.train.num_examples": {
+      "count": 1,
+      "min": 14006,
+      "q1": 14006.0,
+      "median": 14006.0,
+      "q3": 14006.0,
+      "max": 14006,
+      "mean": 14006.0,
+      "std": null
+    },
+    "default.splits.validation.num_bytes": {
+      "count": 1,
+      "min": 952705,
+      "q1": 952705.0,
+      "median": 952705.0,
+      "q3": 952705.0,
+      "max": 952705,
+      "mean": 952705.0,
+      "std": null
+    },
+    "default.splits.validation.num_examples": {
+      "count": 1,
+      "min": 1717,
+      "q1": 1717.0,
+      "median": 1717.0,
+      "q3": 1717.0,
+      "max": 1717,
+      "mean": 1717.0,
+      "std": null
+    },
+    "default.splits.test.num_bytes": {
+      "count": 1,
+      "min": 987728,
+      "q1": 987728.0,
+      "median": 987728.0,
+      "q3": 987728.0,
+      "max": 987728,
+      "mean": 987728.0,
+      "std": null
+    },
+    "default.splits.test.num_examples": {
+      "count": 1,
+      "min": 1750,
+      "q1": 1750.0,
+      "median": 1750.0,
+      "q3": 1750.0,
+      "max": 1750,
+      "mean": 1750.0,
+      "std": null
+    },
+    "default.download_checksums.https://raw.githubusercontent.com/amirveyseh/AAAI-21-SDU-shared-task-1-AI/master/dataset/train.json.num_bytes": {
+      "count": 1,
+      "min": 7134043,
+      "q1": 7134043.0,
+      "median": 7134043.0,
+      "q3": 7134043.0,
+      "max": 7134043,
+      "mean": 7134043.0,
+      "std": null
+    },
+    "default.download_checksums.https://raw.githubusercontent.com/amirveyseh/AAAI-21-SDU-shared-task-1-AI/master/dataset/dev.json.num_bytes": {
+      "count": 1,
+      "min": 873517,
+      "q1": 873517.0,
+      "median": 873517.0,
+      "q3": 873517.0,
+      "max": 873517,
+      "mean": 873517.0,
+      "std": null
+    },
+    "default.download_checksums.https://raw.githubusercontent.com/amirveyseh/AAAI-21-SDU-shared-task-1-AI/master/dataset/test.json.num_bytes": {
+      "count": 1,
+      "min": 548904,
+      "q1": 548904.0,
+      "median": 548904.0,
+      "q3": 548904.0,
+      "max": 548904,
+      "mean": 548904.0,
+      "std": null
+    },
+    "default.download_size": {
+      "count": 1,
+      "min": 8556464,
+      "q1": 8556464.0,
+      "median": 8556464.0,
+      "q3": 8556464.0,
+      "max": 8556464,
+      "mean": 8556464.0,
+      "std": null
+    },
+    "default.dataset_size": {
+      "count": 1,
+      "min": 9733236,
+      "q1": 9733236.0,
+      "median": 9733236.0,
+      "q3": 9733236.0,
+      "max": 9733236,
+      "mean": 9733236.0,
+      "std": null
+    },
+    "default.size_in_bytes": {
+      "count": 1,
+      "min": 18289700,
+      "q1": 18289700.0,
+      "median": 18289700.0,
+      "q3": 18289700.0,
+      "max": 18289700,
+      "mean": 18289700.0,
+      "std": null
+    }
+  },
+  "size_bytes": 2323,
+  "sha256": "3942de3da205706acc8d41b7065c04573cfbc19521dd2a4cb69c19f0818d6df9",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "HuggingFace",
+  "case_title": "Replace YAML keys from int to str",
+  "profile_scope": "full",
+  "source_row_count": 1,
+  "generated_by": "scripts/profile_all_cases.py",
+  "json_shape_adapter": "single_record_object"
+}

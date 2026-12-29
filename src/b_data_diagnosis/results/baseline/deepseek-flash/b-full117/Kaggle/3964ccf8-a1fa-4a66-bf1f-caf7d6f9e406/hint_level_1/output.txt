@@ -1,0 +1,12 @@
+I identified the following potential issues:
+
+{
+  "issue": "Incorrect geographical keyword in metadata.json",
+  "evidence": "\"geography and places > asia > india\"",
+  "description": "metadata.json assigns the dataset to Asia > India. This is incorrect for the Pima Indians Diabetes Database: 'Pima Indian' refers to the Pima people / Indigenous Americans, not to India. The dataset originates from the National Institute of Diabetes and Digestive and Kidney Diseases and concerns Pima Indian heritage patients, commonly associated with Arizona/USA. The geographic keyword should be removed or corrected to North America > United States rather than Asia > India."
+},
+{
+  "issue": "Misleading geographical term in datacard.md",
+  "evidence": "In particular, all patients here are females at least 21 years old of Pima Indian heritage.",
+  "description": "datacard.md uses the phrase 'Pima Indian heritage'. In this context, 'Indian' refers to Pima Indian/Native American heritage, not to the country India. Combined with the incorrect metadata keyword 'geography and places > asia > india', this can create a false geographic attribution. The datacard should clarify that this means Pima Indian/Native American heritage, not Indian nationality or geography."
+}

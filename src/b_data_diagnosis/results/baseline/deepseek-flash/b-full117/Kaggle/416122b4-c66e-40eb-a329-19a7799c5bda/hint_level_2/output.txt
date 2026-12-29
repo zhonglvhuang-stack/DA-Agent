@@ -1,0 +1,5 @@
+{
+    "issue": "Duplicate date entry in confirmed_acc.csv",
+    "evidence": "4/3/2020, 1986\n4/3/2020, 2092\n4/5/2020, 2273",
+    "description": "The date '4/3/2020' appears twice consecutively in confirmed_acc.csv, while '4/4/2020' is missing. The second '4/3/2020' entry should be corrected to the next sequential date, '4/4/2020', to maintain daily date order."
+}

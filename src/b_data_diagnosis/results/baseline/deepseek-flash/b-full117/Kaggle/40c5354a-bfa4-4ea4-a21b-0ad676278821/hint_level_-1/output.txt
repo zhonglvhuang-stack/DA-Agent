@@ -1,0 +1,31 @@
+I reviewed both uploaded files for general data-integrity and consistency issues (no specific `<hint>` was supplied). I found the following potential issues:
+
+```json
+[
+  {
+    "issue": "Team and Opponent are identical for two rows on 17-06-2018",
+    "evidence": "17-06-2018, Costa Rica, Costa Rica, 0, 50, 10, 3, 3, 4, 5, 1, 18, 2, 83, 428, 107, 18, 2, 0, 0, No, , Group Stage, No, 0, , \n17-06-2018, Serbia, Serbia, 1, 50, 10, 3, 5, 2, 4, 3, 19, 3, 83, 392, 109, 15, 2, 0, 0, Yes, 56, Group Stage, No, 0, , ",
+    "description": "The CSV contains two match rows where Team equals Opponent: 'Costa Rica, Costa Rica' and 'Serbia, Serbia'. In a match-level dataset, Team and Opponent should be opposing sides. This corrupts the Costa Rica–Serbia match pairing and will break match-level joins/aggregations. The Opponent values should presumably be Serbia and Costa Rica respectively."
+  },
+  {
+    "issue": "1st Goal times are inconsistent with own-goal records in Poland–Senegal and Egypt–Russia",
+    "evidence": "19-06-2018, Poland, Senegal, 1, 57, 10, 4, 5, 1, 3, 3, 18, 1, 88, 552, 110, 8, 1, 0, 0, No, 37, Group Stage, No, 0, 1, 37\n19-06-2018, Senegal, Poland, 2, 43, 8, 2, 4, 2, 3, 3, 11, 3, 81, 328, 107, 15, 2, 0, 0, Yes, 60, Group Stage, No, 0, , \n19-06-2018, Russia, Egypt, 3, 47, 11, 3, 5, 3, 7, 0, 10, 0, 76, 380, 115, 11, 1, 0, 0, Yes, 59, Group Stage, No, 0, , \n19-06-2018, Egypt, Russia, 1, 53, 13, 1, 8, 4, 4, 0, 11, 1, 81, 438, 110, 10, 1, 0, 0, No, 47, Group Stage, No, 0, 1, 47",
+    "description": "The 1st Goal field appears to use the own-goal time for the team that conceded the own goal, rather than for the team credited with the goal. In Poland–Senegal, Poland has Own goals=1 at 37 and 1st Goal=37, but Poland's own goal is not Poland's first goal; Senegal's first goal should be 37, and Poland's first goal should be later. Similarly, Egypt has Own goals=1 at 47 and 1st Goal=47, but the 47th-minute own goal is Russia's first goal; Russia has 1st Goal=59, while Egypt's first goal should be later. This misstates scoring chronology."
+  },
+  {
+    "issue": "Own goal in France–Croatia final is attributed to the wrong team",
+    "evidence": "15-07-2018, France, Croatia, 4, 39, 8, 6, 1, 1, 2, 1, 14, 1, 75, 271, 99, 14, 2, 0, 0, Yes, 18, Final, No, 0, 1, 18\n15-07-2018, Croatia, France, 2, 61, 15, 3, 8, 4, 6, 1, 15, 3, 83, 547, 100, 13, 1, 0, 0, No, 28, Final, No, 0, , ",
+    "description": "The France row records Own goals=1 and Own goal Time=18, while also recording France's 1st Goal=18. That is internally inconsistent: the 18th-minute own goal was committed by Croatia and credited as France's goal. The Own goals=1/time=18 record should be on the Croatia row, not the France row."
+  },
+  {
+    "issue": "Brazil has Goal Scored=1 but 1st Goal is blank in Brazil–Belgium",
+    "evidence": "06-07-2018, Brazil, Belgium, 1, 57, 26, 9, 7, 10, 8, 1, 16, 2, 89, 557, 104, 14, 2, 0, 0, No, , Quarter Finals, No, 0, 1, 13\n06-07-2018, Belgium, Brazil, 2, 43, 8, 3, 3, 2, 4, 0, 15, 9, 83, 370, 105, 16, 2, 0, 0, Yes, 13, Quarter Finals, No, 0, , ",
+    "description": "The Brazil row has Goal Scored=1 but an empty 1st Goal field. Brazil's Own goals=1 at 13 is the own goal Brazil conceded, so it does not satisfy Brazil's own Goal Scored value. Brazil's scored goal came later, so 1st Goal should be populated. The current row is internally inconsistent because Goal Scored > 0 but 1st Goal is missing."
+  },
+  {
+    "issue": "Man of the Match is marked Yes for Germany in a 0–1 loss to Mexico",
+    "evidence": "17-06-2018, Germany, Mexico, 0, 60, 25, 9, 9, 7, 8, 1, 17, 3, 88, 595, 110, 10, 2, 0, 0, Yes, , Group Stage, No, 0, , \n17-06-2018, Mexico, Germany, 1, 40, 12, 4, 6, 2, 1, 2, 11, 9, 82, 281, 106, 15, 2, 0, 0, No, 35, Group Stage, No, 0, , ",
+    "description": "Germany is recorded with Goal Scored=0 and Man of the Match=Yes, while Mexico won 1–0 and is recorded as No. A losing player can theoretically win Man of the Match, but this combination is highly suspicious for a match-level field and likely indicates the award was assigned to the wrong team/row. This should be verified against the official match record."
+  }
+]
+```

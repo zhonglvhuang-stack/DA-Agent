@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Example lacks any correct answer in target_scores",
+    "evidence": "\"input\": \"ಚಿಕ್ಕ ಮನೇಲಿ ಚಕ್ಕೆ ತುಂಬಿವೆ.  ನಾನು ಯಾರು?\",\n\"target_scores\": {\"ಹಲ್ಲು-ನಾಲಿಗೆ\": 0, \"ಮೂಗು-ಬಾಯಿ\": 0, \"ತುಟಿಗಳು\": 0, \"ತೆಂಗಿನ-ಕಾಯಿ\": 0}",
+    "description": "This question has all four choices scored 0. Under multiple_choice_grade, no choice is identified as correct, so the example cannot be scored meaningfully. At least one target score should be 1."
+  },
+  {
+    "issue": "Example lacks any correct answer in target_scores",
+    "evidence": "\"input\": \"ಅಪ್ಪನ ದುಡ್ಡು ಎಣಿಸೋಕಾಗಲ್ಲ, ಅವ್ವನ ಸೀರೆ ಮಡಿಸೋಕ್ಕಾಗಲ್ಲ.  ನಾನು ಯಾರು?\",\n\"target_scores\": {\"ಮಲ್ಲಿಗೆ\": 0, \"ಬೆಟ್ಟ\": 0, \"ಆಕಾಶ-ನಕ್ಷತ್ರ-ಚಂದ್ರ\": 0, \"ತಾರೆ\": 0}",
+    "description": "All candidate answers have score 0, leaving the riddle without a marked correct answer. One option must have score 1 for the multiple-choice metric to work."
+  },
+  {
+    "issue": "Example lacks any correct answer in target_scores",
+    "evidence": "\"input\": \"ಅಂಗೈ ಅಗಲದ ರೋಟ್ಟಿಗೆ ಲೆಕ್ಕವಿಲ್ಲದಷ್ಟು ಉಪ್ಪಿನಕಾಯಿ.  ನಾನು ಯಾರು?\",\n\"target_scores\": {\"ಮಡಿಕೆ\": 0, \"ಸೂಜಿ\": 0, \"ನಕ್ಷತ್ರ-ಆಕಾಶ\": 0, \"ಗಾಳಿ\": 0}",
+    "description": "This example also assigns 0 to every choice, so there is no correct answer recorded in target_scores. This deviates from the expected multiple-choice format where exactly one choice is marked correct with 1."
+  }
+]

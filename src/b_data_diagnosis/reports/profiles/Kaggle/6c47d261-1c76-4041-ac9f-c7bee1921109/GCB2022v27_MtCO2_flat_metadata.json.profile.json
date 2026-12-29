@@ -1,0 +1,341 @@
+{
+  "profile_version": "1.0",
+  "case_id": "6c47d261-1c76-4041-ac9f-c7bee1921109",
+  "file": "GCB2022v27_MtCO2_flat_metadata.json",
+  "generated_at": "2026-12-29T22:27:25+08:00",
+  "row_count": 11,
+  "column_count": 10,
+  "missing_cells": 28,
+  "columns": [
+    {
+      "name": "name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 11,
+      "example_values": [
+        "Country",
+        "ISO 3166-1 alpha-3",
+        "Year"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 18,
+      "top_values": [
+        {
+          "value": "Country",
+          "count": 1
+        },
+        {
+          "value": "ISO 3166-1 alpha-3",
+          "count": 1
+        },
+        {
+          "value": "Year",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 11,
+      "example_values": [
+        "Country name",
+        "ISO code",
+        "Year"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 33,
+      "top_values": [
+        {
+          "value": "Country name",
+          "count": 1
+        },
+        {
+          "value": "ISO code",
+          "count": 1
+        },
+        {
+          "value": "Year",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "string",
+        "string",
+        "number"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "number",
+          "count": 9
+        },
+        {
+          "value": "string",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "note",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 10,
+      "null_rate": 0.909091,
+      "unique_count": 1,
+      "example_values": [
+        "In almost all cases this is calendar year"
+      ],
+      "text_len_min": 41,
+      "text_len_max": 41,
+      "top_values": [
+        {
+          "value": "In almost all cases this is calendar yea",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "units",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8,
+      "null_count": 3,
+      "null_rate": 0.272727,
+      "unique_count": 2,
+      "example_values": [
+        "millions of tonnes of CO2",
+        "millions of tonnes of CO2",
+        "millions of tonnes of CO2"
+      ],
+      "text_len_min": 24,
+      "text_len_max": 25,
+      "top_values": [
+        {
+          "value": "millions of tonnes of CO2",
+          "count": 7
+        },
+        {
+          "value": "tonnes of CO2 per capita",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "source",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8,
+      "null_count": 3,
+      "null_rate": 0.272727,
+      "unique_count": 1,
+      "example_values": [
+        "Global Carbon Budget 2022",
+        "Global Carbon Budget 2022",
+        "Global Carbon Budget 2022"
+      ],
+      "text_len_min": 25,
+      "text_len_max": 25,
+      "top_values": [
+        {
+          "value": "Global Carbon Budget 2022",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "organisation",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8,
+      "null_count": 3,
+      "null_rate": 0.272727,
+      "unique_count": 1,
+      "example_values": [
+        "Global Carbon Project",
+        "Global Carbon Project",
+        "Global Carbon Project"
+      ],
+      "text_len_min": 21,
+      "text_len_max": 21,
+      "top_values": [
+        {
+          "value": "Global Carbon Project",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8,
+      "null_count": 3,
+      "null_rate": 0.272727,
+      "unique_count": 1,
+      "example_values": [
+        "2022v27",
+        "2022v27",
+        "2022v27"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 7,
+      "top_values": [
+        {
+          "value": "2022v27",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "licence",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8,
+      "null_count": 3,
+      "null_rate": 0.272727,
+      "unique_count": 1,
+      "example_values": [
+        "Licensed under Creative Commons Attribution 4.0 Internationa",
+        "Licensed under Creative Commons Attribution 4.0 Internationa",
+        "Licensed under Creative Commons Attribution 4.0 Internationa"
+      ],
+      "text_len_min": 61,
+      "text_len_max": 61,
+      "top_values": [
+        {
+          "value": "Licensed under Creative Commons Attribut",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "citation",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8,
+      "null_count": 3,
+      "null_rate": 0.272727,
+      "unique_count": 1,
+      "example_values": [
+        "Friedlingstein et al 2020 (DOI: 10.5194/essd-12-3269-2020)",
+        "Friedlingstein et al 2020 (DOI: 10.5194/essd-12-3269-2020)",
+        "Friedlingstein et al 2020 (DOI: 10.5194/essd-12-3269-2020)"
+      ],
+      "text_len_min": 58,
+      "text_len_max": 58,
+      "top_values": [
+        {
+          "value": "Friedlingstein et al 2020 (DOI: 10.5194/",
+          "count": 8
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "note": {
+      "null_count": 10,
+      "null_rate": 0.909091,
+      "row_ids_sample": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "units": {
+      "null_count": 3,
+      "null_rate": 0.272727,
+      "row_ids_sample": [
+        1,
+        2,
+        3
+      ]
+    },
+    "source": {
+      "null_count": 3,
+      "null_rate": 0.272727,
+      "row_ids_sample": [
+        1,
+        2,
+        3
+      ]
+    },
+    "organisation": {
+      "null_count": 3,
+      "null_rate": 0.272727,
+      "row_ids_sample": [
+        1,
+        2,
+        3
+      ]
+    },
+    "version": {
+      "null_count": 3,
+      "null_rate": 0.272727,
+      "row_ids_sample": [
+        1,
+        2,
+        3
+      ]
+    },
+    "licence": {
+      "null_count": 3,
+      "null_rate": 0.272727,
+      "row_ids_sample": [
+        1,
+        2,
+        3
+      ]
+    },
+    "citation": {
+      "null_count": 3,
+      "null_rate": 0.272727,
+      "row_ids_sample": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 3534,
+  "sha256": "a3bc25c02620e315d1bb60b5cb30aa0a5ae3abf9659321ea284115db9a4d2344",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Metric for CO2 emissions is not clear.",
+  "profile_scope": "full",
+  "source_row_count": 11,
+  "generated_by": "scripts/profile_all_cases.py"
+}

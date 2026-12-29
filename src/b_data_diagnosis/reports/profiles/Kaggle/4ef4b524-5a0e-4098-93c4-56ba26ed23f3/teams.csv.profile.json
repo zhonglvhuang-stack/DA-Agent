@@ -1,0 +1,607 @@
+{
+  "profile_version": "1.0",
+  "case_id": "4ef4b524-5a0e-4098-93c4-56ba26ed23f3",
+  "file": "teams.csv",
+  "generated_at": "2026-12-29T22:27:34+08:00",
+  "row_count": 1698,
+  "column_count": 15,
+  "missing_cells": 4686,
+  "columns": [
+    {
+      "name": "code",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1698,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1698,
+      "example_values": [
+        "ARCMTEAM3---CHN01",
+        "ARCMTEAM3---COL01",
+        "ARCMTEAM3---FRA01"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 17,
+      "top_values": [
+        {
+          "value": "ARCMTEAM3---CHN01",
+          "count": 1
+        },
+        {
+          "value": "ARCMTEAM3---COL01",
+          "count": 1
+        },
+        {
+          "value": "ARCMTEAM3---FRA01",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "team",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1698,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 494,
+      "example_values": [
+        "People's Republic of China",
+        "Colombia",
+        "France"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 72,
+      "top_values": [
+        {
+          "value": "United States of America",
+          "count": 150
+        },
+        {
+          "value": "Australia",
+          "count": 111
+        },
+        {
+          "value": "People's Republic of China",
+          "count": 85
+        }
+      ]
+    },
+    {
+      "name": "team_gender",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1698,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        "M",
+        "M",
+        "M"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "W",
+          "count": 665
+        },
+        {
+          "value": "M",
+          "count": 647
+        },
+        {
+          "value": "X",
+          "count": 325
+        }
+      ]
+    },
+    {
+      "name": "country_code",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1698,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 104,
+      "example_values": [
+        "CHN",
+        "COL",
+        "FRA"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "USA",
+          "count": 171
+        },
+        {
+          "value": "AUS",
+          "count": 129
+        },
+        {
+          "value": "CHN",
+          "count": 112
+        }
+      ]
+    },
+    {
+      "name": "country",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1698,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 104,
+      "example_values": [
+        "China",
+        "Colombia",
+        "France"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "United States",
+          "count": 171
+        },
+        {
+          "value": "Australia",
+          "count": 129
+        },
+        {
+          "value": "China",
+          "count": 112
+        }
+      ]
+    },
+    {
+      "name": "country_long",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1698,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 104,
+      "example_values": [
+        "People's Republic of China",
+        "Colombia",
+        "France"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 37,
+      "top_values": [
+        {
+          "value": "United States of America",
+          "count": 171
+        },
+        {
+          "value": "Australia",
+          "count": 129
+        },
+        {
+          "value": "People's Republic of China",
+          "count": 112
+        }
+      ]
+    },
+    {
+      "name": "discipline",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1698,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 28,
+      "example_values": [
+        "Archery",
+        "Archery",
+        "Archery"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 19,
+      "top_values": [
+        {
+          "value": "Swimming",
+          "count": 371
+        },
+        {
+          "value": "Rowing",
+          "count": 158
+        },
+        {
+          "value": "Athletics",
+          "count": 142
+        }
+      ]
+    },
+    {
+      "name": "disciplines_code",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1698,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 28,
+      "example_values": [
+        "ARC",
+        "ARC",
+        "ARC"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "SWM",
+          "count": 371
+        },
+        {
+          "value": "ROW",
+          "count": 158
+        },
+        {
+          "value": "ATH",
+          "count": 142
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1377,
+      "null_count": 321,
+      "null_rate": 0.189046,
+      "unique_count": 69,
+      "example_values": [
+        "Men's Team",
+        "Men's Team",
+        "Men's Team"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 35,
+      "top_values": [
+        {
+          "value": "Men",
+          "count": 120
+        },
+        {
+          "value": "Women",
+          "count": 114
+        },
+        {
+          "value": "Mixed Doubles",
+          "count": 51
+        }
+      ]
+    },
+    {
+      "name": "athletes",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1695,
+      "null_count": 3,
+      "null_rate": 0.001767,
+      "unique_count": 1603,
+      "example_values": [
+        "['KAO Wenchao', 'LI Zhongyuan', 'WANG Yan']",
+        "['ARCILA Santiago', 'ENRIQUEZ Jorge', 'HERNANDEZ VERA Andres",
+        "['ADDIS Baptiste', 'CHIRAULT Thomas', 'VALLADONT Jean-Charle"
+      ],
+      "text_len_min": 23,
+      "text_len_max": 465,
+      "top_values": [
+        {
+          "value": "['DAWSON Kathleen', 'PEATY Adam', 'GUY J",
+          "count": 6
+        },
+        {
+          "value": "['MURPHY Ryan', 'ANDREW Michael', 'DRESS",
+          "count": 5
+        },
+        {
+          "value": "['PHELPS Michael', 'le WEBER-GA Garrett'",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "name": "coaches",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 246,
+      "null_count": 1452,
+      "null_rate": 0.855124,
+      "unique_count": 239,
+      "example_values": [
+        "['GOORJIAN Brian', 'NIELSEN Matt']",
+        "['SPLITTER Tiago', 'PETROVIC Aleksandar']",
+        "['BJORKGREN Nate', 'FERNANDEZ Jordi']"
+      ],
+      "text_len_min": 17,
+      "text_len_max": 239,
+      "top_values": [
+        {
+          "value": "['GANTSEVICH Igor', 'GANTSEVICH Victor']",
+          "count": 3
+        },
+        {
+          "value": "['KLAMBURG ROQUE Paula', 'ONO Shoko']",
+          "count": 2
+        },
+        {
+          "value": "['FABRE Julie', 'OBRY Laure']",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "athletes_codes",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1695,
+      "null_count": 3,
+      "null_rate": 0.001767,
+      "unique_count": 1611,
+      "example_values": [
+        "['1913366', '1913367', '1913369']",
+        "['1935642', '1543412', '1935644']",
+        "['1541270', '1541272', '1541275']"
+      ],
+      "text_len_min": 22,
+      "text_len_max": 242,
+      "top_values": [
+        {
+          "value": "['1903545', '1956469', '1903552', '19035",
+          "count": 6
+        },
+        {
+          "value": "['1935957', 'A098121225180', '1935896', ",
+          "count": 5
+        },
+        {
+          "value": "['A058159120057', 'A038206120003', 'A159",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "name": "num_athletes",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 1695,
+      "null_count": 3,
+      "null_rate": 0.001767,
+      "unique_count": 21,
+      "example_values": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "min": 2.0,
+      "max": 22.0,
+      "mean": 4.60649,
+      "std": 3.891574
+    },
+    {
+      "name": "coaches_codes",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 246,
+      "null_count": 1452,
+      "null_rate": 0.855124,
+      "unique_count": 239,
+      "example_values": [
+        "['1940074', '1940088']",
+        "['1952532', '3430822']",
+        "['1974756', '1974760']"
+      ],
+      "text_len_min": 11,
+      "text_len_max": 132,
+      "top_values": [
+        {
+          "value": "['1973249', '1973253']",
+          "count": 3
+        },
+        {
+          "value": "['1955954', '1955958']",
+          "count": 2
+        },
+        {
+          "value": "['1903771', '1903772']",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "num_coaches",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 246,
+      "null_count": 1452,
+      "null_rate": 0.855124,
+      "unique_count": 12,
+      "example_values": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "min": 1.0,
+      "max": 12.0,
+      "mean": 4.365854,
+      "std": 2.263349
+    }
+  ],
+  "missing_summary": {
+    "events": {
+      "null_count": 321,
+      "null_rate": 0.189046,
+      "row_ids_sample": [
+        916,
+        1101,
+        1104,
+        1105,
+        1106,
+        1107,
+        1108,
+        1109,
+        1110,
+        1111,
+        1112,
+        1113,
+        1114,
+        1115,
+        1116,
+        1117,
+        1118,
+        1119,
+        1120,
+        1121
+      ]
+    },
+    "athletes": {
+      "null_count": 3,
+      "null_rate": 0.001767,
+      "row_ids_sample": [
+        916,
+        948,
+        1264
+      ]
+    },
+    "coaches": {
+      "null_count": 1452,
+      "null_rate": 0.855124,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "athletes_codes": {
+      "null_count": 3,
+      "null_rate": 0.001767,
+      "row_ids_sample": [
+        916,
+        948,
+        1264
+      ]
+    },
+    "num_athletes": {
+      "null_count": 3,
+      "null_rate": 0.001767,
+      "row_ids_sample": [
+        916,
+        948,
+        1264
+      ]
+    },
+    "coaches_codes": {
+      "null_count": 1452,
+      "null_rate": 0.855124,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "num_coaches": {
+      "null_count": 1452,
+      "null_rate": 0.855124,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "num_athletes": {
+      "count": 1695,
+      "min": 2.0,
+      "q1": 2.0,
+      "median": 4.0,
+      "q3": 4.0,
+      "max": 22.0,
+      "mean": 4.60649,
+      "std": 3.891574
+    },
+    "num_coaches": {
+      "count": 246,
+      "min": 1.0,
+      "q1": 2.25,
+      "median": 4.0,
+      "q3": 6.0,
+      "max": 12.0,
+      "mean": 4.365854,
+      "std": 2.263349
+    }
+  },
+  "size_bytes": 436130,
+  "sha256": "87eac1b16c9a55b7cf3e42e498e5055b7ccaba316decf0e5c2f73575485b79c8",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Missing Athletes",
+  "profile_scope": "full",
+  "source_row_count": 1698,
+  "generated_by": "scripts/profile_all_cases.py"
+}

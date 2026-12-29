@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Inconsistent class color mapping between classes.json and README",
+    "evidence": "classes.json: `\"title\": \"Water\", \"color\": \"#50E3C2\"`; `\"title\": \"Building\", \"color\": \"#D0021B\"`. README: `Water: #E2A929`; `Building: #3C1098`.",
+    "description": "The class color palette in classes.json conflicts with the README color definitions for most classes. For example, Water is #50E3C2 in classes.json but #E2A929 in README, and Building is #D0021B in classes.json but #3C1098 in README. Only Unlabeled (#9B9B9B) matches. This creates ambiguity for visualization, export, and training pipelines that rely on class colors."
+  },
+  {
+    "issue": "Missing imagery and annotation files referenced by README",
+    "evidence": "README: `The total volume of the dataset is 72 images grouped into 6 larger tiles.` Uploaded files contain only classes.json and the README.",
+    "description": "The README describes a dataset containing 72 aerial images with pixel-wise segmentation annotations, but the uploaded files include only metadata/documentation files. The actual image and mask files are absent, so the dataset cannot be used for semantic segmentation review or training as provided."
+  },
+  {
+    "issue": "Potential class-order/label-index ambiguity",
+    "evidence": "classes.json order: `Water`, `Land (unpaved area)`, `Road`, `Building`, `Vegetation`, `Unlabeled`. README order: `Building`, `Land (unpaved area)`, `Road`, `Vegetation`, `Water`, `Unlabeled`.",
+    "description": "The class order differs between classes.json and the README, and classes.json does not provide explicit numeric class IDs. If downstream tools infer label indices from file order, class IDs may be misassigned. The files should define an explicit, consistent label-id mapping."
+  }
+]

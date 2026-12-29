@@ -1,0 +1,5 @@
+{
+  "issue": "Incorrect license specification in README.md",
+  "evidence": "In the YAML front matter of README.md: `license: mit`",
+  "description": "The README.md metadata declares the dataset license as MIT. This is incorrect/incompatible for a derivative of UltraFeedback, which is distributed under CC BY-NC 4.0 terms. MIT permits commercial reuse and does not preserve the upstream non-commercial/attribution conditions. The README should specify the correct inherited license and any attribution/non-commercial restrictions rather than simply labeling the dataset as MIT."
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Referenced CSV data files are not present in the uploaded file set",
+    "evidence": "There are two CSV files uploaded,\n\n1. Raw-Data: This file contains all the possible labels of variables, this file is used to generate the cleaned data.\n2. Cleaned-Data: This file contains all possible combinations of data from Raw-Data.csv, can be used for analysis.",
+    "description": "The README states that two CSV files were uploaded, but the uploaded file list contains only readme.md. This is a lack-of-information/data-availability issue: Raw-Data.csv and Cleaned-Data.csv, or links/paths to them, are not provided, so the actual dataset cannot be inspected or used."
+  },
+  {
+    "issue": "Variable count in README is inconsistent and omits a variable",
+    "evidence": "The dataset contains seven major variables that will be having an impact on whether someone has coronavirus disease or not... Country... Age... Symptoms... Experience any other symptoms... Severity... Contact...",
+    "description": "The README says there are seven major variables, but only six are listed: Country, Age, Symptoms, Experience any other symptoms, Severity, and Contact. This lacks necessary information about the seventh variable and makes the documented schema incomplete."
+  },
+  {
+    "issue": "No explicit target/outcome variable is documented",
+    "evidence": "These data will help to identify whether any person is having a coronavirus disease or not based on some pre-defined standard symptoms... Application of the combined data:\n\n1. Chatbot\n2. Supervised Learning (Classification)\n3. Unsupervised Learning (Clustering)",
+    "description": "The README describes a disease-identification/classification use case but never names the target column, its allowed values, or its encoding. This is a lack-of-information issue because supervised classification cannot be reproduced without knowing the label variable."
+  }
+]

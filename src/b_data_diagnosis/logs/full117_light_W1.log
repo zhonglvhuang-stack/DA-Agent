@@ -1,0 +1,39 @@
+START-LIGHT-W1 2026-12-29 20:02:54
+E:\deepseek-harness\data-governance-agent\dca-bench
+root_path E:\deepseek-harness\data-governance-agent\dca-bench
+E:\deepseek-harness\python311\Lib\site-packages\langchain\tools\__init__.py:73: LangChainDeprecationWarning: Importing tools from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:
+
+`from langchain_community.tools import ShellTool`.
+
+To install langchain-community run `pip install -U langchain-community`.
+  warnings.warn(
+E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\models\langchain\tools.py:15: LangChainDeprecationWarning: Importing Weaviate from langchain.vectorstores is deprecated. Please replace deprecated imports:
+
+>> from langchain.vectorstores import Weaviate
+
+with new imports of:
+
+>> from langchain_community.vectorstores import Weaviate
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/v0.2/docs/versions/v0_2/>
+  from langchain.vectorstores import Weaviate
+[tokenizer fallback] deepseek-flash: LocalEntryNotFoundError; using deepseek-ai/DeepSeek-V3 tokenizer
+tokenizer initialized
+'Only process the labeled data'
+Processing BigBench
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\0a9c2e90-fcca-48c1-8afd-e1393d149388\input_with_hint_-1.txt
+  0%|          | 0/31 [00:00<?, ?it/s]
+Processing BigBench 0a9c2e90-fcca-48c1-8afd-e1393d149388 hint_level_-1:   0%|          | 0/31 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\0a9c2e90-fcca-48c1-8afd-e1393d149388\README.md
+Reading files:   0%|          | 0/3 [00:00<?, ?it/s][A
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\0a9c2e90-fcca-48c1-8afd-e1393d149388\results.zip
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\0a9c2e90-fcca-48c1-8afd-e1393d149388\task.json
+Reading files:  33%|███▎      | 1/3 [00:01<00:03,  1.50s/it][A
+
+Reading files: 100%|██████████| 3/3 [00:01<00:00,  2.27it/s][A
+Reading files: 100%|██████████| 3/3 [00:01<00:00,  1.83it/s]
+memory allocation of 4456464 bytes failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+END 2026-12-29 20:03:43 exit=-1073740791

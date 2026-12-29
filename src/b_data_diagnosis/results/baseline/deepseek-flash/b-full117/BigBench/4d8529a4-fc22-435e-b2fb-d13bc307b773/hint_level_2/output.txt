@@ -1,0 +1,29 @@
+```json
+[
+  {
+    "issue": "Malformed internal link to disambiguation_q task in crash_blossom README",
+    "evidence": "[BIG-bench disambiguation task](https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/disambiguation_q.) is focused on disambiguation related to co-reference resolution...",
+    "description": "The internal GitHub link includes a trailing period in the URL (`disambiguation_q.`), so it points to a non-existent path instead of the `disambiguation_q` task directory. This is an internal repo link issue matching the hint."
+  },
+  {
+    "issue": "XSum README links to the E2E data card",
+    "evidence": "A detailed data card for the dataset can be found [here](https://gem-benchmark.com/data_cards/E2E).",
+    "description": "This appears in `gem/xsum/README.md`, so the data-card external link should point to the XSum data card, not the E2E data card. This is an external link correction issue in the `gem` directory."
+  },
+  {
+    "issue": "Typo in Schema-Guided Dialog data card URL",
+    "evidence": "A detailed data card for the dataset can be found [here](https://gem-benchmark.com/data_cards/Schema-Guided%20DIalog).",
+    "description": "The URL uses `DIalog` with a capital `I` instead of `Dialog`, likely producing an incorrect/broken external data-card link. This matches the hint about external link corrections in `gem` README files."
+  },
+  {
+    "issue": "Broken relative notebook link in docs/doc.md",
+    "evidence": "We particularly encourage you to [test your task interactively](notebooks/TaskTestingNotebook.ipynb), to ensure that it is performing as expected.",
+    "description": "Because `docs/doc.md` is inside the `docs` directory, the relative link `notebooks/TaskTestingNotebook.ipynb` resolves under `docs/` rather than the repository-level `notebooks/` path. It should use `../notebooks/TaskTestingNotebook.ipynb` or an absolute repo URL."
+  },
+  {
+    "issue": "Legacy GitHub Help URL in docs/contributing.md",
+    "evidence": "Consult [GitHub Help](https://help.github.com/articles/about-pull-requests/) for more information on using pull requests.",
+    "description": "The GitHub Help link uses the legacy `help.github.com` domain. GitHub documentation has moved to `docs.github.com`, so this external link should be updated to the current GitHub Docs pull-request help URL. This aligns with the hint about GitHub help link modifications in the `docs` directory."
+  }
+]
+```

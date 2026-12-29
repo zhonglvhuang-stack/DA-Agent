@@ -1,0 +1,530 @@
+{
+  "profile_version": "1.0",
+  "case_id": "204cb9dd-8a88-48fd-919c-9f799370f96c",
+  "file": "castle-solutions-4.csv",
+  "generated_at": "2026-12-29T22:27:26+08:00",
+  "row_count": 940,
+  "column_count": 10,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "Castle 1",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 940,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 22,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 34.0,
+      "mean": 2.23734,
+      "std": 3.240101
+    },
+    {
+      "name": "Castle 2",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 940,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 20,
+      "example_values": [
+        0.0,
+        0.0,
+        12.0
+      ],
+      "min": 0.0,
+      "max": 33.0,
+      "mean": 2.766064,
+      "std": 3.266698
+    },
+    {
+      "name": "Castle 3",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 940,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 21,
+      "example_values": [
+        12.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 21.0,
+      "mean": 4.152234,
+      "std": 4.068506
+    },
+    {
+      "name": "Castle 4",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 940,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 25,
+      "example_values": [
+        1.0,
+        10.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 25.0,
+      "mean": 6.147979,
+      "std": 5.441335
+    },
+    {
+      "name": "Castle 5",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 940,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 28,
+      "example_values": [
+        1.0,
+        13.0,
+        20.0
+      ],
+      "min": 0.0,
+      "max": 30.0,
+      "mean": 8.291596,
+      "std": 6.697931
+    },
+    {
+      "name": "Castle 6",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 940,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 33,
+      "example_values": [
+        23.0,
+        15.0,
+        21.0
+      ],
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 11.783085,
+      "std": 8.860701
+    },
+    {
+      "name": "Castle 7",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 940,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 37,
+      "example_values": [
+        3.0,
+        18.0,
+        23.0
+      ],
+      "min": 0.0,
+      "max": 40.0,
+      "mean": 12.815,
+      "std": 9.361526
+    },
+    {
+      "name": "Castle 8",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 940,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 42,
+      "example_values": [
+        3.0,
+        20.0,
+        24.0
+      ],
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 15.512872,
+      "std": 11.029583
+    },
+    {
+      "name": "Castle 9",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 940,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 43,
+      "example_values": [
+        33.0,
+        24.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 41.0,
+      "mean": 18.082021,
+      "std": 11.453526
+    },
+    {
+      "name": "Castle 10",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 940,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 49,
+      "example_values": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 58.0,
+      "mean": 18.213936,
+      "std": 11.961127
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 105,
+    "duplicate_groups": 32,
+    "row_ids": [
+      1,
+      11,
+      20,
+      22,
+      45,
+      49,
+      50,
+      55,
+      59,
+      68,
+      78,
+      82,
+      87,
+      95,
+      101,
+      103,
+      114,
+      151,
+      152,
+      166,
+      168,
+      170,
+      176,
+      178,
+      196,
+      198,
+      211,
+      222,
+      227,
+      230,
+      233,
+      252,
+      255,
+      258,
+      263,
+      309,
+      311,
+      318,
+      328,
+      330,
+      343,
+      347,
+      358,
+      367,
+      388,
+      405,
+      410,
+      413,
+      421,
+      426
+    ],
+    "groups": [
+      [
+        170,
+        230
+      ],
+      [
+        11,
+        445,
+        496,
+        634,
+        687
+      ],
+      [
+        405,
+        429
+      ],
+      [
+        222,
+        233,
+        258,
+        330,
+        699,
+        720,
+        846
+      ],
+      [
+        87,
+        628
+      ],
+      [
+        20,
+        78
+      ],
+      [
+        49,
+        421
+      ],
+      [
+        311,
+        358
+      ],
+      [
+        673,
+        771
+      ],
+      [
+        101,
+        593,
+        717
+      ],
+      [
+        486,
+        491
+      ],
+      [
+        168,
+        388
+      ],
+      [
+        1,
+        410,
+        922
+      ],
+      [
+        495,
+        654
+      ],
+      [
+        22,
+        328
+      ],
+      [
+        667,
+        935
+      ],
+      [
+        647,
+        778
+      ],
+      [
+        59,
+        103,
+        367
+      ],
+      [
+        841,
+        842
+      ],
+      [
+        176,
+        503
+      ],
+      [
+        318,
+        563
+      ],
+      [
+        566,
+        568
+      ],
+      [
+        50,
+        95,
+        151,
+        166,
+        211,
+        426,
+        493,
+        614,
+        623,
+        762,
+        876
+      ],
+      [
+        196,
+        198,
+        252,
+        347,
+        635,
+        825,
+        870
+      ],
+      [
+        519,
+        792
+      ],
+      [
+        55,
+        255,
+        309,
+        797,
+        866,
+        907
+      ],
+      [
+        114,
+        413
+      ],
+      [
+        263,
+        577
+      ],
+      [
+        45,
+        227,
+        343,
+        475,
+        705,
+        783,
+        796
+      ],
+      [
+        82,
+        712
+      ],
+      [
+        68,
+        178,
+        428,
+        435,
+        524,
+        652,
+        656,
+        816,
+        877
+      ],
+      [
+        152,
+        591
+      ]
+    ]
+  },
+  "numeric_summary": {
+    "Castle 1": {
+      "count": 940,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 3.0,
+      "max": 34.0,
+      "mean": 2.23734,
+      "std": 3.240101
+    },
+    "Castle 2": {
+      "count": 940,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 2.0,
+      "q3": 4.25,
+      "max": 33.0,
+      "mean": 2.766064,
+      "std": 3.266698
+    },
+    "Castle 3": {
+      "count": 940,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 3.0,
+      "q3": 7.0,
+      "max": 21.0,
+      "mean": 4.152234,
+      "std": 4.068506
+    },
+    "Castle 4": {
+      "count": 940,
+      "min": 0.0,
+      "q1": 1.0,
+      "median": 6.0,
+      "q3": 10.0,
+      "max": 25.0,
+      "mean": 6.147979,
+      "std": 5.441335
+    },
+    "Castle 5": {
+      "count": 940,
+      "min": 0.0,
+      "q1": 1.0,
+      "median": 9.0,
+      "q3": 13.0,
+      "max": 30.0,
+      "mean": 8.291596,
+      "std": 6.697931
+    },
+    "Castle 6": {
+      "count": 940,
+      "min": 0.0,
+      "q1": 2.0,
+      "median": 13.0,
+      "q3": 19.0,
+      "max": 100.0,
+      "mean": 11.783085,
+      "std": 8.860701
+    },
+    "Castle 7": {
+      "count": 940,
+      "min": 0.0,
+      "q1": 2.0,
+      "median": 15.0,
+      "q3": 20.0,
+      "max": 40.0,
+      "mean": 12.815,
+      "std": 9.361526
+    },
+    "Castle 8": {
+      "count": 940,
+      "min": 0.0,
+      "q1": 3.0,
+      "median": 18.0,
+      "q3": 24.0,
+      "max": 100.0,
+      "mean": 15.512872,
+      "std": 11.029583
+    },
+    "Castle 9": {
+      "count": 940,
+      "min": 0.0,
+      "q1": 7.0,
+      "median": 19.5,
+      "q3": 28.0,
+      "max": 41.0,
+      "mean": 18.082021,
+      "std": 11.453526
+    },
+    "Castle 10": {
+      "count": 940,
+      "min": 0.0,
+      "q1": 7.0,
+      "median": 20.0,
+      "q3": 28.0,
+      "max": 58.0,
+      "mean": 18.213936,
+      "std": 11.961127
+    }
+  },
+  "size_bytes": 23087,
+  "sha256": "a771460f61e6aed21ca11a3f602ee2b0e4a8377e0e42fa7aef7565f9056bf9a4",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "FiveThirtyEight",
+  "case_title": "Corrupted data in Riddler Wars",
+  "profile_scope": "full",
+  "source_row_count": 940,
+  "generated_by": "scripts/profile_all_cases.py"
+}

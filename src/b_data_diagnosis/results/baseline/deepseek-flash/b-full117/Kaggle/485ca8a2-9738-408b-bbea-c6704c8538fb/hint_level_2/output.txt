@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Duplicated health-condition records in HeartDiseaseDataset.csv",
+    "evidence": "Header: `age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal, target`; repeated full row: `52, 1, 0, 125, 212, 0, 1, 168, 0, 1, 2, 2, 3, 0` appears multiple times; another repeated row: `44, 1, 0, 120, 169, 0, 1, 144, 1, 2.8, 0, 0, 1, 0` appears multiple times.",
+    "description": "The CSV contains many exact duplicate rows with identical clinical features and target values, consistent with the hint of 723 duplicated entries related to health conditions. These duplicates overweight the same patient profiles, can distort class/feature distributions, and should be removed or explicitly documented as legitimate repeated observations."
+  },
+  {
+    "issue": "Duplicate records create train/test leakage risk",
+    "evidence": "Repeated full rows such as `52, 1, 0, 125, 212, 0, 1, 168, 0, 1, 2, 2, 3, 0` include both clinical features and the `target` column.",
+    "description": "Because complete records including the target are duplicated, a random train/test split can place identical records in both sets. This may produce optimistic evaluation metrics and data leakage. The dataset should be deduplicated before splitting or duplicates should be grouped during splitting."
+  },
+  {
+    "issue": "No unique patient/record identifier or duplicate flag",
+    "evidence": "Header: `age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal, target`",
+    "description": "The file lacks a record ID or duplicate indicator. This makes it difficult to audit whether repeated clinical rows are accidental copies or legitimate repeat measurements, and it prevents reliable deduplication/grouping. Add a record identifier, duplicate flag, or documented deduplication rule."
+  }
+]

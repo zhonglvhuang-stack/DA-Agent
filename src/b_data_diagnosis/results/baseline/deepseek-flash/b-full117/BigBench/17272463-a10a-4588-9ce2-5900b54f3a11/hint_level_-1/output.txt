@@ -1,0 +1,36 @@
+```json
+[
+  {
+    "issue": "Instructions state the wrong origin for the y-coordinate (top-left \"1 1\" vs. the actual bottom-left convention)",
+    "evidence": "task.py:\ninstructions += f\"The top left corner has coordinates \\\"1 1\\\". For example the command to add the digit \\\"{example_digit}\\\" to the \"\ninstructions += f\"bottom right corner is \\\"{n_digits} 1 {example_digit}\\\".\\n\"\n...\nx = int(x_) - 1\ny = n_digits - int(y_)\n...\nexample_command = f\"{pos_digit[0]+1} {n_digits-pos_digit[1]} ...\"",
+    "description": "The task tells the model that the top-left corner is \"1 1\" and the bottom-right is \"{n_digits} 1\", but the code parses commands with `y = n_digits - int(y_)`, i.e. y=1 is the BOTTOM row (and `example_command`/`command_fmt` in test.py use `n_digits - y` for the same reason). Under the implemented convention the top-left cell is \"1 {n_digits}\", not \"1 1\"; the prompt is internally contradictory (y=1 cannot be both the top and the bottom). This will systematically cause models to emit vertically mirrored coordinates and lose rule score for reasons unrelated to Sudoku reasoning."
+  },
+  {
+    "issue": "Weight description of the 'combined' score does not match the implemented formula",
+    "evidence": "task.py:\n{\"syntax\": syntax_score,\n \"rules\": rule_score,\n \"solution\": solution_score,\n \"combined\": (syntax_score + 2*rule_score + solution_score)/4},\n...\n\"`combined`: weighted sum of other scores (1/8, 3/8 and 1/2).\\n\"",
+    "description": "The implemented weighting is syntax 1/4, rules 2/4 = 1/2, solution 1/4. The `subtask_description` claims weights of 1/8, 3/8 and 1/2, which sums to 1 but corresponds to a different (stale) formula. The reported per-subtask metadata is therefore misleading about how the preferred score is computed."
+  },
+  {
+    "issue": "ValidMoveModel in test.py never produces a valid move (str vs int comparison bug), and the assertion range hides it",
+    "evidence": "test.py (ValidMoveModel.generate_text):\narray = read_array(sudoku_regex(n_digits).findall(input)[-1][0])\n...\nfor x, y in self.rng.permutation(all_idx):\n    for d in self.rng.permutation(np.arange(n_digits)):\n        if board.valid_move_myopic(array, x, y, d):\n            return command_fmt(board.n_digits, x, y, d)\n# Give up, return invalid move\nreturn command_fmt(board.n_digits, 0, 0, 0)\n\nsudoku.py (valid_move_myopic):\nif array[y, x] != -1:\n    return False",
+    "description": "`read_array` returns an array of single-character strings (e.g. `'.'`), while `d` is a numpy integer. In `valid_move_myopic` the check `array[y, x] != -1` is always True for a string, so the function always returns False (and `array[sy, sx] == digit` also compares str to int and is always False). The \"valid move\" model therefore always falls through to the hardcoded fallback `command_fmt(n_digits, 0, 0, 0)` (= cell 1 1 / digit '1') and never plays the intended random legal move. The test `assert 1/4 <= ... <= 3/4` still passes because combined = (1 + 2*0)/4 = 0.25, so the test does not detect that the model it exercises is broken."
+  },
+  {
+    "issue": "Declared/estimated max_queries (4868) does not match the queries actually implied by the generator",
+    "evidence": "task.py:\nmax_queries=4868,  # for 60 trials\n\"`num_trials=60` yields 4868 queries to the language model.\"\n\nsudoku.py (generate):\ndrop_idx = rng.permutation(n_digits**2)[int(n_digits**2 * fraction + 1.):]",
+    "description": "The `+1` offset in `int(n_digits**2 * fraction + 1)` means one additional clue is retained per puzzle, so the number of empty cells (= number of queries/turns) for 60 trials is 4*(52 + 275 + 875) = 4808, not 4868. 4868 is exactly what you get without the `+1` term (4*(57 + 280 + 880) = 4868), so the constant in the metadata/docstring was computed with an older version of the generator and is now inaccurate."
+  },
+  {
+    "issue": "Test suite and task metadata are coupled to another task's test module",
+    "evidence": "test.py:\nfrom bigbench.benchmark_tasks.simple_arithmetic.test import BadModel\n...\nclass WrongSyntaxModel(BadModel):\n...\nresults_data = task.evaluate_model(BadModel(), max_examples=30)",
+    "description": "The sudoku tests depend on `BadModel` defined inside `simple_arithmetic/test.py`. This is a cross-task dependency: the sudoku task cannot be tested in isolation, and any removal/refactor of the simple_arithmetic task (or its test file) will break the sudoku tests even though the sudoku code itself is unaffected."
+  },
+  {
+    "issue": "Third-party attribution without bundled license text / inconsistent headers",
+    "evidence": "sudoku.py:\n# Copyright 2021 Adrià Garriga-Alonso\n# partially based on Peter Norvig's sudoku solver (http://norvig.com/sudoku.html)\n# licensed under the permissive license (http://www.norvig.com/license.html)\n\n(no Apache-2.0 header, unlike task.py/test.py:\n# Copyright 2021 Google LLC\n# Licensed under the Apache License, Version 2.0 ...)",
+    "description": "`sudoku.py` states it is derived from Peter Norvig's MIT-licensed solver but only references the license by URL rather than including the license text, and it omits the Apache-2.0 header present in the sibling files. For a distributable dataset/benchmark this leaves the licensing terms of that file ambiguous/unverifiable for downstream redistributors."
+  }
+]
+```
+
+Note on the two highest-impact findings: the coordinate-origin contradiction in the prompt text (issue 1) is the one most likely to corrupt measurements, and the `str` vs `int` comparison bug in `ValidMoveModel` (issue 3) is the reason `test_valid_move_score` cannot catch the intended behaviour.

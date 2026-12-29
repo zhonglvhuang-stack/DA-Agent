@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Inconsistent reported scale span in BIG-bench.tex",
+    "evidence": "Introduction: \"across six orders of magnitude of model scale.\" Section 2: \"sizes that span six\n    orders of magnitude.\" However, Figure 1 caption states: \"models ranging over five orders of magnitude in size.\" The abstract also describes sizes as \"spanning millions to hundreds of billions of parameters.\"",
+    "description": "The document inconsistently states both six and five orders of magnitude for the evaluated model-size range. Millions to hundreds of billions is approximately five orders of magnitude, matching the figure caption. The repeated use of 'six orders' should be corrected or clarified to avoid contradictory documentation."
+  },
+  {
+    "issue": "Conflicting description of the periodic_elements task format",
+    "evidence": "The breakthrough-analysis text says: \"Figure~\\ref{fig:breakthrough_log_prob} shows a multiple-choice version of the \\task{periodic\\_elements} task\". The figure caption says: \"For the \\task{periodic\\_elements} multiple choice task, the log probability of the correct target smoothly improves\". In contrast, Section 4.2 states: \"This task is not multiple-choice; the model generates text, from which we take the first word ...\"",
+    "description": "The documentation alternates between describing periodic_elements as a multiple-choice task and explicitly stating that it is not multiple-choice. It should consistently distinguish the original generative task from the separately constructed multiple-choice diagnostic version, including in the figure caption and task description."
+  },
+  {
+    "issue": "Missing row break in the BIG-bench Lite task table",
+    "evidence": "Table~\\ref{tab:BBL} contains the source sequence:\n\\task{logic\\_grid\\_puzzle}\n\t\t\\task{logical\\_deduction} \\\\\nOther adjacent task entries are separated with '\\\\' .",
+    "description": "The entries for logic_grid_puzzle and logical_deduction are not separated by a row break, unlike the other BIG-bench Lite tasks. In the rendered table the two task links may run together in one row, which conflicts with the caption's statement that the table lists 24 distinct BIG-bench Lite tasks. A '\\\\' should be inserted after logic_grid_puzzle."
+  }
+]

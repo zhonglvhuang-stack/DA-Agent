@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Undefined and inconsistent abbreviation 'MMLMs' in README",
+    "evidence": "\"While cross-lingual transfer in MMLMs has received much attention in the past (Conneau et al., 2018, 2020; Hu et al., 2020; Liang et al., 2020), research on commonsense reasoning in multiple languages remains limited.\" Earlier the README defines: \"massive multilingual language models (MLLMs)\".",
+    "description": "The README defines the abbreviation 'MLLMs' but later uses 'MMLMs' without definition. This is both an undefined abbreviation and inconsistent terminology; the abbreviation should be defined once and used consistently throughout the file."
+  },
+  {
+    "issue": "Inconsistent benchmark naming: 'BIG-bench' vs 'Big-Bench'",
+    "evidence": "Header link: \"google/BIG-bench/blob/main/notebooks/TaskTestingNotebook.ipynb\"; later text: \"We have submitted three versions of *Wino-X* to the Big-Bench project - for German, French, and Russian.\"",
+    "description": "The benchmark name appears as 'BIG-bench' in the header/canary context but as 'Big-Bench' in the limitations section. The official capitalization appears inconsistent, which can create terminology confusion."
+  },
+  {
+    "issue": "Undefined abbreviation 'mT5-base' in README",
+    "evidence": "\"we used the multilingual (*mT5-base*)[https://huggingface.co/google/mt5-base] (Xue et al., 2020) model.\"",
+    "description": "The abbreviation/model name 'mT5-base' is used without expanding 'mT5'. For clarity and consistency, the README should state what 'mT5' stands for or otherwise define the model name at first use."
+  }
+]

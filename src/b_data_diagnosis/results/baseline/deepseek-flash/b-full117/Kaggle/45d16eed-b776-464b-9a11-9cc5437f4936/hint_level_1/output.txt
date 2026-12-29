@@ -1,0 +1,29 @@
+{
+  "issues": [
+    {
+      "issue": "Missing Credit_History values in loan_test.csv and loan_train.csv",
+      "evidence": "loan_test.csv: \"Male, Yes, 2, Graduate, No, 234000, 254600, 10000000, 360, , Urban\". loan_train.csv: \"Male, No, 1, Not Graduate, No, 359600, 0, 10000000, 240, , Urban, Y\".",
+      "description": "Credit_History is a crucial creditworthiness field, but it is blank in multiple rows in both files. The empty field appears immediately before Area/Status, e.g. '..., 360, , Urban'. This absence prevents reliable credit-risk modeling and may require imputation or exclusion."
+    },
+    {
+      "issue": "Missing Term values in loan_test.csv and loan_train.csv",
+      "evidence": "loan_test.csv: \"Male, Yes, 0, Graduate, No, 426000, 390000, 18500000, , , Urban\". loan_train.csv: \"Male, Yes, 0, Graduate, , 260000, 350000, 11500000, , 1, Urban, Y\".",
+      "description": "Term is a crucial loan repayment field, but blank values appear in both files. In the quoted test row, both Term and Credit_History are empty before Area; in the train row, Term is empty before Credit_History/Status. Missing loan term limits repayment analysis and model features."
+    },
+    {
+      "issue": "loan_test.csv lacks the Status target column",
+      "evidence": "loan_test.csv header: \"Gender, Married, Dependents, Education, Self_Employed, Applicant_Income, Coapplicant_Income, Loan_Amount, Term, Credit_History, Area\". loan_train.csv header ends with: \"..., Credit_History, Area, Status\".",
+      "description": "The training file includes the loan approval status column, but the test file omits Status entirely. If loan_test.csv is intended for labeled evaluation/validation, this is crucial missing data; it can only be used for unlabeled prediction, not direct supervised scoring without separate labels."
+    },
+    {
+      "issue": "Missing Self_Employed values in loan_test.csv and loan_train.csv",
+      "evidence": "loan_test.csv: \"Male, Yes, 2, Graduate, , 1363300, 0, 28000000, 240, 1, Urban\". loan_train.csv: \"Male, Yes, 2, Graduate, , 250000, 184000, 10900000, 360, 1, Urban, Y\".",
+      "description": "Self_Employed is blank in rows in both files. Employment status is relevant to income stability and repayment capacity; missing values reduce data completeness and may bias modeling if not handled."
+    },
+    {
+      "issue": "Loan_Amount contains zero values that likely represent missing/placeholder loan data",
+      "evidence": "loan_test.csv: \"Male, Yes, 1, Graduate, No, 341300, 405300, 0, 360, 1, Semiurban\"; \"Female, Yes, 0, Graduate, No, 226200, 0, 0, 480, 0, Semiurban\". loan_train.csv: \"Male, Yes, 0, Graduate, No, 227500, 206700, 0, 360, 1, Urban, Y\".",
+      "description": "Loan_Amount is a crucial field, but several rows contain 0. For loan applications, a zero loan amount is likely a missing-value placeholder rather than a valid amount, so these rows need validation or treatment before modeling."
+    }
+  ]
+}

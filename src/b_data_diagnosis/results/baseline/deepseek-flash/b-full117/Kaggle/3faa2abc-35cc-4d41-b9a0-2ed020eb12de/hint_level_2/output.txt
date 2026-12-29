@@ -1,0 +1,9 @@
+```json
+[
+  {
+    "issue": "Missing medal_code in medals.csv",
+    "evidence": "Bronze Medal, , 2024-08-04, Gregoria Mariska TUNJUNG, W, Badminton, Women's Singles, HATH, /en/paris-2024/results/badminton/women-s-singles/sfnl000100--, 1926315, INA, Indonesia, Indonesia",
+    "description": "The medal_code field is empty for Gregoria Mariska TUNJUNG's Bronze Medal row in medals.csv. The row has 'Bronze Medal, ,' meaning the second column (medal_code) is missing. Other Bronze Medal rows use medal_code '3', so this entry should likely have medal_code '3' to be consistent with the dataset schema and the medal_type value."
+  }
+]
+```

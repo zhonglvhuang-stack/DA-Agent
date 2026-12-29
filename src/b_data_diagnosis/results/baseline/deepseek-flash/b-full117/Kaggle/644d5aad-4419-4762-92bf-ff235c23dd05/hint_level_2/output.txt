@@ -1,0 +1,5 @@
+{
+  "issue": "Unparseable face_detection.json blocks verification of HTTP error status codes",
+  "evidence": "Error reading E:\\deepseek-harness\\data-governance-agent\\dca-bench\\benchmark\\platforms\\Kaggle\\files\\644d5aad-4419-4762-92bf-ff235c23dd05\\face_detection.json: Extra data: line 2 column 1 (char 527)",
+  "description": "The file cannot be parsed as a single valid JSON document because the parser reports 'Extra data' at line 2, column 1 (char 527). This means the file likely contains multiple top-level JSON values or appended/non-JSON content. As a result, the hinted issue—HTTP error status codes when accessing some files in face_detection.json—cannot be reliably verified. The contributor should provide valid JSON (or explicitly delimit JSONL) and ensure any file-access HTTP error status codes are represented correctly."
+}

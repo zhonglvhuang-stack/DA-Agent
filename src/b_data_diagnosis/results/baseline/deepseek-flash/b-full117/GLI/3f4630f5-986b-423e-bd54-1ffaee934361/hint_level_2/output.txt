@@ -1,0 +1,5 @@
+{
+  "issue": "Incorrect graph-level attribute value for `is_heterogeneous` in `metadata.json`",
+  "evidence": "`metadata.json` contains `\"is_heterogeneous\": true`. However, `README.md` states: \"The ogbl-collab dataset is an undirected graph, representing a subset of the collaboration network between authors indexed by MAG[1]. Each node represents an author and edges indicate the collaboration between authors. All nodes come with 128-dimensional features...\"",
+  "description": "The dataset is homogeneous: it has one node type (authors) and one edge type (author collaborations). Therefore the graph-level attribute `is_heterogeneous` in `metadata.json` is incorrectly set to `true`; it should be `false`."
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "issue": "Correct kinematic formula scored 0 in cart stopping-distance example",
+    "evidence": "task.json: \"A cart is initially moving at 0.5 m/s along a track. The cart comes to rest after traveling 1 m... How far does the cart travel before coming to rest?\"; \"target_scores\": {\"v = dx / dt\": 1, \"v ^ 2 = v_0 ^ 2 + 2 * a * d\": 0}",
+    "description": "For constant deceleration on the same track, stopping distance scales with initial speed squared. The relevant formula is `v ^ 2 = v_0 ^ 2 + 2 * a * d`, which is marked 0, while the generic speed definition `v = dx / dt` is marked 1. This is an incorrect target score."
+  },
+  {
+    "issue": "Point-charge formulas marked correct for parallel-plate problems",
+    "evidence": "task.json: \"An electron passing between parallel plates 0.025 m apart... What is the potential difference between the plates?\"; target scores include `\"V = k * q / r\": 1` in one example and `\"E = k * q / r ^ 2\": 1` in another identical example.",
+    "description": "Parallel plates produce a uniform field, so the useful relation is `V = E * d` (with `E = F / q`), not the point-charge Coulomb formulas `V = k * q / r` or `E = k * q / r ^ 2`. These incorrect answers are marked as correct."
+  },
+  {
+    "issue": "Correct formula marked 0 and no answer marked correct for constant-speed travel time",
+    "evidence": "task.json: \"How long will it take a car traveling at a constant speed of 45m/s to cover a distance of 2.5km?\"; \"target_scores\": {\"dt = dx / v\": 0, \"W = F * d\": 0, \"F = m * a\": 0}",
+    "description": "The required relation is `dt = dx / v`, but it is marked 0. All target scores are 0, so the example has no correct answer marked."
+  },
+  {
+    "issue": "Identical input has inconsistent target scores; work formula marked wrong in one copy",
+    "evidence": "task.json: identical input \"A student holds a 15 kg bowling ball 1.5 m above the ground for 15 s. How much work is done on the ball?\" appears with `\"W = dE\": 1` in one example and with `\"U = m * g * h\": 1, \"W = dE\": 0` in another.",
+    "description": "The same formula, `W = dE`, receives different scores for identical input. Also, holding the stationary ball at constant height gives zero displacement and therefore zero work; `U = m * g * h` gives potential energy, not work done during this interval."
+  },
+  {
+    "issue": "Rocket displacement example has all target scores 0",
+    "evidence": "task.json: \"A rocket traveling at 88 m/s is accelerated to 132 m/s over a 15 second interval. What is its displacement in this time?\"; \"target_scores\": {\"d = x_0 + v_0 * t + 1/2 * a * t ^ 2\": 0, \"E = k * q / r ^ 2\": 0, \"dt = dx / v\": 0}",
+    "description": "The displacement can be found from constant-acceleration kinematics, e.g. `d = x_0 + v_0 * t + 1/2 * a * t ^ 2` after obtaining acceleration, or from average velocity. The listed kinematics formula is marked 0 and no option is marked 1."
+  }
+]

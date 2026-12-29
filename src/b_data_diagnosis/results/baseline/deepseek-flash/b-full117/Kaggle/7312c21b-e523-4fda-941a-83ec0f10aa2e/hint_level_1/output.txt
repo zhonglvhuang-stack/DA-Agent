@@ -1,0 +1,24 @@
+Potential issues found in `datacard.md`:
+
+[
+  {
+    "issue": "Missing sales-unit clarification in datacard.md",
+    "evidence": "\"Alongside the fields: Name, Platform, Year_of_Release, Genre, Publisher, NA_Sales, EU_Sales, JP_Sales, Other_Sales, Global_Sales, we have:-\"",
+    "description": "The datacard lists regional and global sales fields but never states their unit or scale, e.g. millions of units, currency, or percentage. Values such as 82.53 cannot be interpreted reliably without a documented unit and rounding convention."
+  },
+  {
+    "issue": "Missing score-scale clarification in datacard.md",
+    "evidence": "\"Critic_score - Aggregate score compiled by Metacritic staff\" and \"User_score - Score by Metacritic's subscribers\"",
+    "description": "The datacard does not document the possible ranges or scales for Critic_score and User_score. It is unclear whether they are 0–100, 0–10, decimal, or otherwise normalized, which is needed for correct interpretation and modeling."
+  },
+  {
+    "issue": "Missing special/missing-value clarification in datacard.md",
+    "evidence": "\"Unfortunately, there are missing observations as Metacritic only covers a subset of the platforms. Also, a game may not have all the observations of the additional variables discussed below. Complete cases are ~ 6,900\"",
+    "description": "The datacard mentions missing observations but does not define how missing values are encoded. The CSV contains blanks, N/A, and values such as tbd, but the documentation does not clarify whether these are equivalent, whether tbd should be treated as missing, or how missingness should be handled."
+  },
+  {
+    "issue": "Ambiguous complete-case definition in datacard.md",
+    "evidence": "\"Complete cases are ~ 6,900\"",
+    "description": "The datacard states an approximate number of complete cases but does not define which columns must be non-missing for a row to count as complete. It also does not clarify why the count is approximate, making the reported sample size difficult to reproduce or verify."
+  }
+]

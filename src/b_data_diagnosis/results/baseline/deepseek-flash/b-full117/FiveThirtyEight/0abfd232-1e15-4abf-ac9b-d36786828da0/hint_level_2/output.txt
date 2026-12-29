@@ -1,0 +1,14 @@
+```json
+[
+  {
+    "issue": "Contradictory race_known='Unknown' with subject_race='White'",
+    "evidence": "README: `race_known` | Indicates whether the subject’s race was discernible based on background of self, parent, or grandparent. CSV row: `10 Rillington Place, http://www.imdb.com/title/tt0066730/, UK, 1971, -, Richard Fleischer, 1, John Christie, Criminal, Unknown, White, 0, Male, Richard Attenborough`",
+    "description": "The README defines `race_known` as whether the subject's race is discernible. This row sets `race_known` to `Unknown` but still assigns `subject_race` as `White`. That is an internal inconsistency/correlation issue: if race is unknown, `subject_race` should not be a definite value such as `White`; it should be missing/Unknown or otherwise flagged."
+  },
+  {
+    "issue": "Systematic White default when race_known='Unknown'",
+    "evidence": "CSV rows: `127 Hours, http://www.imdb.com/title/tt1542344/, US/UK, 2010, $18.3M, Danny Boyle, 1, Aron Ralston, Athlete, Unknown, White, 0, Male, James Franco`; `8 Seconds, http://www.imdb.com/title/tt0109021/, US, 1994, $19.6M, John G. Avildsen, 1, Lane Frost, Athlete, Unknown, White, 0, Male, Luke Perry`; `84 Charing Cross Road, http://www.imdb.com/title/tt0090570/, US/UK, 1987, $1.08M, David Hugh Jones, 1, Frank Doel, Author, Unknown, White, 0, Male, Anthony Hopkins`; `84 Charing Cross Road, http://www.imdb.com/title/tt0090570/, US/UK, 1987, $1.08M, David Hugh Jones, 1, Helene Hanff, Author, Unknown, White, 0, Female, Anne Bancroft`",
+    "description": "The `Unknown`/`White` pairing repeats across many unrelated subjects, so `race_known` and `subject_race` are not logically correlated: `race_known=Unknown` does not prevent `subject_race` from being populated as `White`. This suggests `subject_race` was mechanically defaulted to `White` when `race_known` was `Unknown`, creating unsupported race values and weakening the consistency expected between the two columns."
+  }
+]
+```

@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Missing `pace_impact` field in `latest_RAPTOR_by_team.csv`",
+    "evidence": "README.md documents `pace_impact` as a team-file column. The header of `latest_RAPTOR_by_team.csv` includes the team/RAPTOR/WAR/predator fields but does not contain `pace_impact`; it stops at `predator_total`.",
+    "description": "According to the README.md schema for RAPTOR team files, `latest_RAPTOR_by_team.csv` should include the `pace_impact` field alongside `raptor_*`, `war_*`, and `predator_*` columns. The uploaded latest team file omits this documented field, making its schema incomplete and breaking downstream analyses or joins that expect `pace_impact`."
+  }
+]

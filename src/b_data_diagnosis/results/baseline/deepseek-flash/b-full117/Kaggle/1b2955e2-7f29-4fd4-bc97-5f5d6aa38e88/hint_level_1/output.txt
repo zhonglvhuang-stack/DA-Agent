@@ -1,0 +1,21 @@
+Potential issues identified:
+
+```json
+[
+  {
+    "issue": "CSV geographic columns are misaligned because address/name fields contain unquoted commas",
+    "evidence": "Header: `fas_id, name, address, postcode, easting, northing, latitude, longitude, local_authority`; first row: `24, Anchor Inn, Upper Street, Stratford St Mary, COLCHESTER, Essex, CO7 6LW, 604748, 234405, 51.97039, 0.979328, Babergh`",
+    "description": "The header defines 9 columns, but the first data row has 12 comma-separated fields because the address contains unquoted commas. A CSV parser would assign `Stratford St Mary` to postcode, `COLCHESTER` to easting, `Essex` to northing, `CO7 6LW` to latitude, etc. This corrupts the geographic fields and contradicts the datacard's `address (string): Address fields separated by commas` without CSV quoting."
+  },
+  {
+    "issue": "Invalid/missing coordinates for at least two venues",
+    "evidence": "`5501, The Greenstone, Napier Way, Dereham, Norfolk, NR19 1FS, 622675, -5527598, \\N, \\N, Breckland` and `9360, Oyster Bay Sports & Wine Bar, Unit 4, Casino Parade, Eastern Esplanade, Canvey Island, SS8 7FJ, 622675, -5527598, \\N, \\N, Castle Point`",
+    "description": "Both rows have a negative northing (`-5527598`) and null latitude/longitude (`\\N`). These are invalid/missing geographic coordinates for England and cannot locate the venues in Breckland or Castle Point. This is a geographical inaccuracy in the CSV."
+  },
+  {
+    "issue": "Local authority/geography mismatch for The Crown Inn, Wyboston",
+    "evidence": "`3206, The Crown Inn, Crown Inn Public House, Phoenix Park, Wyboston, Bedford, PE19 8EN, 516904, 258028, 52.208094, -0.290575, Huntingdonshire`",
+    "description": "The address/postcode indicate Wyboston, Bedford (Bedfordshire/Bedford Borough), but the `local_authority` is `Huntingdonshire`, which is in Cambridgeshire. The coordinates also place the point north of Wyboston near Little Paxton/St Neots rather than at the stated Wyboston address. The geographic attribution is inconsistent."
+  }
+]
+```

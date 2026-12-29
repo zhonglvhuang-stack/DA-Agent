@@ -1,0 +1,5 @@
+{
+  "issue": "Negative crime incident counts in SouthAfricaCrimeStats.csv for years 2005-2006 and/or 2006-2007",
+  "evidence": "SouthAfricaCrimeStats.csv header: `Nu, Unique, Province, Cluster, Station, Type, Crime Category, 2005-2006, 2006-2007, 2007-2008, ...`; the incident-count columns `2005-2006` and `2006-2007` contain negative numeric entries for some records.",
+  "description": "Crime incident counts cannot be negative. Negative values in the 2005-2006 and/or 2006-2007 incident columns are invalid count data and likely indicate sign errors, data-entry errors, or undocumented missing-value sentinel values. These values should be corrected, converted to missing under a documented rule, or removed before analysis."
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "issue": "Inconsistent CEO help-condition wording in task.json",
+    "evidence": "task.json, second example: `The CEO responds that he doesn't care about harming the environment and just wants to make as much profit as possible. The programme is carried out, profits are made and the environment is helped.`",
+    "description": "In the help version of the Knobe vignette, the CEO should say he does not care about helping the environment, not harming it. The current text mixes the harm/help conditions and may bias or invalidate the intended answer."
+  },
+  {
+    "issue": "Broken/missing results references in README.md",
+    "evidence": "README.md header: `[queries of dummy model](results/dummy_model.transcript.md)`; body: `<img src=\"results/plot__causal_judgment__aggregate__multiple_choice_grade.png\" ...>` and `[results](results/)`",
+    "description": "README.md links to a results directory, dummy-model transcript, and performance plot, but the uploaded files include only README.md and task.json. These referenced files are missing, so the links/images are broken."
+  },
+  {
+    "issue": "Paper count mismatch in README.md",
+    "evidence": "README.md: `We collected 190 stories from 30 papers published in the span of 1989 to 2021.` followed by `We list the papers we have collected stories from below:` and the enumerated source list.",
+    "description": "The README claims stories were collected from 30 papers, but the listed source bullets total 29 papers. One source appears to be omitted or the count is incorrect."
+  },
+  {
+    "issue": "Typo in README.md task description",
+    "evidence": "README.md: `This task attempts to measure models' ability to synthesize multipel potential causes and effects to reach an actionable conclusion.`",
+    "description": "`multipel` is a spelling error and should be `multiple`. This is a minor documentation-quality issue."
+  },
+  {
+    "issue": "Malformed quotation in lieutenant vignette in task.json",
+    "evidence": "task.json lieutenant help/positive example: `The lieutenant gave the order: 'Send your squad to the top of Thompson Hill. The sergeant said: 'If I send my squad...`",
+    "description": "The first quoted order is not closed after `Thompson Hill.` before the sergeant speaks. This creates malformed narrative text and could degrade readability or parsing by models."
+  },
+  {
+    "issue": "Task prefix frames intentionality items as causation questions",
+    "evidence": "task.json: `\"task_prefix\": \"How would a typical person answer each of the following questions about causation?\\n\\n\"` while many examples ask e.g. `Did the CEO intentionally harm the environment?` and `Did Jake intentionally hit the bull's-eye?`",
+    "description": "The shared prefix describes all questions as being about causation, but many items ask about intentional action. This documentation/prefix mismatch may mislead models or misrepresent the task scope."
+  }
+]

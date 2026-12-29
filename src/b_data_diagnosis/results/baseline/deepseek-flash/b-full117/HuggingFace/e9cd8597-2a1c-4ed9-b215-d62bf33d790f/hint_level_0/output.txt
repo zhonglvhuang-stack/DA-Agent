@@ -1,0 +1,5 @@
+{
+  "issue": "Incorrect license specification in README frontmatter",
+  "evidence": "The README YAML frontmatter states:\n\n```yaml\nlicense: mit\n```\n\nThe README also states:\n\n```\nIf you find this dataset is useful in your work, please cite the original UltraFeedback dataset: https://huggingface.co/datasets/openbmb/UltraFeedback\n```",
+  "description": "The README declares the dataset as MIT-licensed, but this dataset is described as a cleaned/binarized derivative of `openbmb/UltraFeedback`, whose upstream terms are non-commercial (CC BY-NC 4.0). Declaring MIT may incorrectly imply permissive commercial reuse and is inconsistent with the derivative nature and citation requirement for UltraFeedback. The license field should reflect upstream-compatible terms or explicitly document any separate permission."
+}

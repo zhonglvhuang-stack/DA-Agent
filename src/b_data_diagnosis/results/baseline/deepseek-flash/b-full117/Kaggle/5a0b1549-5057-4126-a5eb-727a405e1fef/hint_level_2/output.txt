@@ -1,0 +1,5 @@
+{
+  "issue": "Missing senate race entry for Adrian Perkins in Louisiana Orleans Parish",
+  "evidence": "Louisiana, Orleans Parish, Derrick Edwards, DEM, 33660\nLouisiana, Orleans Parish, Bill Cassidy, REP, 29745\nLouisiana, Orleans Parish, Antoine Pierce, DEM, 11720\nLouisiana, Orleans Parish, Drew Knight, DEM, 5024\nLouisiana, Orleans Parish, Peter Wenstrup, DEM, 2673",
+  "description": "The Orleans Parish block lists multiple Louisiana Senate candidates but omits Adrian Perkins, who appears in other Louisiana parish entries. This is a missing county-level senate race entry for a specific location."
+}

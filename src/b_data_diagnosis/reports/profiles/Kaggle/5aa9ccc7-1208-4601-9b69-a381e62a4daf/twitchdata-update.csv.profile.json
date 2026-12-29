@@ -1,0 +1,313 @@
+{
+  "profile_version": "1.0",
+  "case_id": "5aa9ccc7-1208-4601-9b69-a381e62a4daf",
+  "file": "twitchdata-update.csv",
+  "generated_at": "2026-12-29T22:27:32+08:00",
+  "row_count": 1000,
+  "column_count": 11,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "Channel",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1000,
+      "example_values": [
+        "xQcOW",
+        "summit1g",
+        "Gaules"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 25,
+      "top_values": [
+        {
+          "value": "xQcOW",
+          "count": 1
+        },
+        {
+          "value": "summit1g",
+          "count": 1
+        },
+        {
+          "value": "Gaules",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Watch time(Minutes)",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1000,
+      "example_values": [
+        6196161750,
+        6091677300,
+        5644590915
+      ],
+      "min": 122192850,
+      "max": 6196161750,
+      "mean": 418427930.13,
+      "std": 549635514.083304
+    },
+    {
+      "name": "Stream time(minutes)",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 962,
+      "example_values": [
+        215250,
+        211845,
+        515280
+      ],
+      "min": 3465,
+      "max": 521445,
+      "mean": 120515.16,
+      "std": 85376.201364
+    },
+    {
+      "name": "Peak viewers",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 990,
+      "example_values": [
+        222720,
+        310998,
+        387315
+      ],
+      "min": 496,
+      "max": 639375,
+      "mean": 37065.051,
+      "std": 60314.307686
+    },
+    {
+      "name": "Average viewers",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 926,
+      "example_values": [
+        27716,
+        25610,
+        10976
+      ],
+      "min": 235,
+      "max": 147643,
+      "mean": 4781.04,
+      "std": 8453.684965
+    },
+    {
+      "name": "Followers",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1000,
+      "example_values": [
+        3246298,
+        5310163,
+        1767635
+      ],
+      "min": 3660,
+      "max": 8938903,
+      "mean": 570054.068,
+      "std": 804413.367653
+    },
+    {
+      "name": "Followers gained",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 998,
+      "example_values": [
+        1734810,
+        1370184,
+        1023779
+      ],
+      "min": -15772,
+      "max": 3966525,
+      "mean": 205518.534,
+      "std": 339913.712958
+    },
+    {
+      "name": "Views gained",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1000,
+      "example_values": [
+        93036735,
+        89705964,
+        102611607
+      ],
+      "min": 175788,
+      "max": 670137548,
+      "mean": 11668165.613,
+      "std": 24905722.446601
+    },
+    {
+      "name": "Partnered",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 1000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Mature",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 1000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "Language",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 21,
+      "example_values": [
+        "English",
+        "English",
+        "Portuguese"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "English",
+          "count": 485
+        },
+        {
+          "value": "Korean",
+          "count": 77
+        },
+        {
+          "value": "Russian",
+          "count": 74
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "Watch time(Minutes)": {
+      "count": 1000,
+      "min": 122192850,
+      "q1": 163189893.75,
+      "median": 234990787.5,
+      "q3": 433739917.5,
+      "max": 6196161750,
+      "mean": 418427930.13,
+      "std": 549635514.083304
+    },
+    "Stream time(minutes)": {
+      "count": 1000,
+      "min": 3465,
+      "q1": 73758.75,
+      "median": 108240.0,
+      "q3": 141843.75,
+      "max": 521445,
+      "mean": 120515.16,
+      "std": 85376.201364
+    },
+    "Peak viewers": {
+      "count": 1000,
+      "min": 496,
+      "q1": 9113.75,
+      "median": 16676.0,
+      "q3": 37569.75,
+      "max": 639375,
+      "mean": 37065.051,
+      "std": 60314.307686
+    },
+    "Average viewers": {
+      "count": 1000,
+      "min": 235,
+      "q1": 1457.75,
+      "median": 2425.0,
+      "q3": 4786.25,
+      "max": 147643,
+      "mean": 4781.04,
+      "std": 8453.684965
+    },
+    "Followers": {
+      "count": 1000,
+      "min": 3660,
+      "q1": 170546.25,
+      "median": 318063.0,
+      "q3": 624332.25,
+      "max": 8938903,
+      "mean": 570054.068,
+      "std": 804413.367653
+    },
+    "Followers gained": {
+      "count": 1000,
+      "min": -15772,
+      "q1": 43758.25,
+      "median": 98352.0,
+      "q3": 236130.75,
+      "max": 3966525,
+      "mean": 205518.534,
+      "std": 339913.712958
+    },
+    "Views gained": {
+      "count": 1000,
+      "min": 175788,
+      "q1": 3880602.5,
+      "median": 6456323.5,
+      "q3": 12196762.0,
+      "max": 670137548,
+      "mean": 11668165.613,
+      "std": 24905722.446601
+    }
+  },
+  "size_bytes": 78962,
+  "sha256": "38d641143b5d22caacafa66400aef9143afc2ac0851a110d31bd7c55592181b4",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Doubts with some columns",
+  "profile_scope": "full",
+  "source_row_count": 1000,
+  "generated_by": "scripts/profile_all_cases.py"
+}

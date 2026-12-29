@@ -1,0 +1,22 @@
+[
+  {
+    "issue": "Missing 'Account Status' column in CSV",
+    "evidence": "datacard.md states: 'Account Status (whether the account is active or not).' The CSV header is: 'User ID, Subscription Type, Monthly Revenue, Join Date, Last Payment Date, Country, Age, Gender, Device, Plan Duration'.",
+    "description": "The datacard documents an Account Status field, but the CSV header does not include an Account Status column. The documented account activity information is therefore absent from the dataset."
+  },
+  {
+    "issue": "Missing 'Total Watch Time' column in CSV",
+    "evidence": "datacard.md states: 'Total Watch Time is also included.' The CSV header is: 'User ID, Subscription Type, Monthly Revenue, Join Date, Last Payment Date, Country, Age, Gender, Device, Plan Duration'.",
+    "description": "The datacard says Total Watch Time is included, but the CSV has no Total Watch Time column. This is a direct discrepancy between documentation and the dataset schema."
+  },
+  {
+    "issue": "Device field documentation and CSV values are inconsistent",
+    "evidence": "datacard.md states: 'Device Type (e.g., Smart TV, Mobile, Desktop, Tablet)'. The CSV header uses 'Device', and row 1 contains 'Smartphone' while row 4 contains 'Laptop'.",
+    "description": "The datacard names the field 'Device Type' and lists values such as 'Mobile' and 'Desktop', while the CSV column is named 'Device' and contains 'Smartphone' and 'Laptop'. The field name and value categories do not match the documentation."
+  },
+  {
+    "issue": "CSV contains undocumented 'Plan Duration' column",
+    "evidence": "The CSV header includes 'Plan Duration': '..., Device, Plan Duration'. The datacard does not mention Plan Duration among the documented columns.",
+    "description": "The CSV includes a Plan Duration field, but the datacard documentation omits it. This creates a documentation discrepancy because the dataset contains a column not described in the datacard."
+  }
+]

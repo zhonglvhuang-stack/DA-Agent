@@ -1,0 +1,161 @@
+{
+  "profile_version": "1.0",
+  "case_id": "241a1ecd-7c14-4c20-a018-864bf9bbfc45",
+  "file": "house_candidate.csv",
+  "generated_at": "2026-12-29T22:27:29+08:00",
+  "row_count": 1215,
+  "column_count": 5,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "district",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1215,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 436,
+      "example_values": [
+        "Delaware at large",
+        "Delaware at large",
+        "Delaware at large"
+      ],
+      "text_len_min": 15,
+      "text_len_max": 30,
+      "top_values": [
+        {
+          "value": "Louisiana’s 5th district",
+          "count": 9
+        },
+        {
+          "value": "Vermont at large",
+          "count": 8
+        },
+        {
+          "value": "Hawaii’s 2nd district",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "candidate",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1215,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1109,
+      "example_values": [
+        "Lisa Blunt Rochester",
+        "Lee Murphy",
+        "Catherine Purcell"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 27,
+      "top_values": [
+        {
+          "value": " Write-ins",
+          "count": 107
+        },
+        {
+          "value": "Lisa Blunt Rochester",
+          "count": 1
+        },
+        {
+          "value": "Lee Murphy",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "party",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1215,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 30,
+      "example_values": [
+        "DEM",
+        "REP",
+        "IND"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "DEM",
+          "count": 442
+        },
+        {
+          "value": "REP",
+          "count": 423
+        },
+        {
+          "value": "LIB",
+          "count": 118
+        }
+      ]
+    },
+    {
+      "name": "total_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1215,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1195,
+      "example_values": [
+        281382,
+        196392,
+        6682
+      ],
+      "min": 0,
+      "max": 77138263,
+      "mean": 251147.84856,
+      "std": 3034100.278675
+    },
+    {
+      "name": "won",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 1215,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        false,
+        false
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "total_votes": {
+      "count": 1215,
+      "min": 0,
+      "q1": 10833.0,
+      "median": 137693.0,
+      "q3": 205896.5,
+      "max": 77138263,
+      "mean": 251147.84856,
+      "std": 3034100.278675
+    }
+  },
+  "size_bytes": 68082,
+  "sha256": "c6b7a1fa2fec265cc45e5ec4352ee2b9e6e94dc99ec58fcdff9bf4a7ce458c76",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Incorrect number of counties in president_county_candidate.csv",
+  "profile_scope": "full",
+  "source_row_count": 1215,
+  "generated_by": "scripts/profile_all_cases.py"
+}

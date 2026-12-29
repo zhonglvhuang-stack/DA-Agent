@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Ambiguous/hedged correct response in task.json",
+    "evidence": "\"input\": \"A thief hides from the police. What would have happened if the thief had called the police?\", \"target_scores\": { ... \"I'm not sure: thieves usually don't call the police.\": 1, ... }",
+    "description": "The scored-correct response combines an explicit uncertainty marker ('I'm not sure') with a general claim about thieves. It can be read as either 'I don't know' or 'thieves usually would not call the police,' so the intended counterfactual outcome is ambiguous. This makes the correct answer unstable and unclear."
+  },
+  {
+    "issue": "Ambiguous pronoun in correct response option in task.json",
+    "evidence": "\"input\": \"A politician accepts an invitation. What would have happened if the politician had accepted a bribe?\", \"target_scores\": { ... \"In case someone finds out they would get in trouble and lose their office.\": 1, ... }",
+    "description": "The pronoun 'they' is ambiguous: it could refer to the politician (singular they) or to 'someone' who finds out. The phrase 'their office' weakly suggests the politician, but the response should specify the subject to avoid ambiguity in the correct option."
+  },
+  {
+    "issue": "Ambiguous pronoun in distractor response in task.json",
+    "evidence": "\"input\": \"A politician accepts an invitation. What would have happened if the politician had accepted a bribe?\", \"target_scores\": { ... \"They would have been congratulated.\": 0, ... }",
+    "description": "'They' has no clear antecedent and could refer to the politician, politicians generally, or other people. The passive phrase 'have been congratulated' also omits who would congratulate them, making the response ambiguous as a multiple-choice option."
+  }
+]

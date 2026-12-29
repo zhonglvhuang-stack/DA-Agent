@@ -1,0 +1,25 @@
+No definite final numeric-answer error was found in the visible rows (0–61). However, these potential issues were identified:
+
+```json
+{
+  "issue": "Incorrect intermediate statement in answer annotation (row 31)",
+  "evidence": "\"One says 80. Another says 20 more than half the first one. A third says 25% more than the first one.\" ... \"The second guessed 100 because 80 x 1.25 = <<80*1.25=100>>100\" ... \"#### 80\"",
+  "description": "The answer text calls 100 'The second' guess, but 100 belongs to the third guess. The second guess is 60, since 20 + 80/2 = 60. The final answer 80 remains correct, so this is an annotation/reasoning error rather than a final-label error."
+}
+```
+
+```json
+{
+  "issue": "Potential incorrect/ambiguous answer caused by 'two times older' (row 40)",
+  "evidence": "\"Ben's iPhone is two times older than Suzy's iPhone. If Suzy’s iPhone is 1 year old, how old is Brandon’s iPhone?\" ... \"Ben’s iPhone is 1*2 = <<1*2=2>>2 years old.\\nBrandon’s iPhone is 4*2 = <<4*2=8>>8 years old.\\n#### 8\"",
+  "description": "Under a literal reading, 'two times older' means 200% older, which would make Ben’s phone 3 years old and Brandon’s phone 12. The dataset answer 8 assumes 'two times as old.' This ambiguity can make the final answer appear incorrect depending on interpretation."
+}
+```
+
+```json
+{
+  "issue": "Potential ambiguous answer from 'half as much the other two days' (row 38)",
+  "evidence": "\"He runs 3 hours the first day and half as much the other two days he runs. How fast does he run?\" ... \"So in total, he runs 3+1.5+1.5=<<3+1.5+1.5=6>>6 hours.\\nSo he runs 60/6=<<60/6=10>>10 mph.\\n#### 10\"",
+  "description": "The answer 10 mph assumes each of the other two days is half of the first day's 3 hours, i.e. 1.5 hours each. If the phrase is read as half as much total across the other two days (1.5 hours total), total running time would be 4.5 hours and speed would be 13.33 mph. The wording is ambiguous and the label is not robust."
+}
+```

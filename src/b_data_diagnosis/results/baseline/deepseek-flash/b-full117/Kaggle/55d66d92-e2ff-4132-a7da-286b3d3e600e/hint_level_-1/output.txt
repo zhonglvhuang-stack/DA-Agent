@@ -1,0 +1,24 @@
+```json
+[
+  {
+    "issue": "Unquoted comma in location field causes CSV column misalignment",
+    "evidence": "Header: \"..., effective_literacy_rate_female, location, total_graduates, male_graduates, female_graduates\" and first row: \"..., 79.86, 85.49, 73.59, 30.1452928,74.1993043, 16287, 8612, 7675\"",
+    "description": "The header defines a single `location` column, but data rows contain latitude and longitude as two comma-delimited values without quotes. This creates an extra field per row and shifts `total_graduates`, `male_graduates`, and `female_graduates` into the wrong columns. The location should be quoted as a single value or split into `latitude,longitude` columns."
+  },
+  {
+    "issue": "Inconsistent trailing whitespace in city and state names",
+    "evidence": "\"Abohar , 3, PUNJAB, 9, 145238...\" and \"Imphal , 14, MANIPUR , 99, 264986...\"",
+    "description": "Several `name_of_city` and `state_name` values contain trailing spaces before the comma. This can break exact-match joins, grouping, and filtering by city/state name. Values should be trimmed consistently."
+  },
+  {
+    "issue": "Potential duplicate/overlapping place records with identical coordinates",
+    "evidence": "\"Bally , 19, WEST BENGAL, 15, 291972\" with location \"22.6500518,88.3423199\" and \"Bally City, 19, WEST BENGAL, 15, 115715\" with location \"22.6500518,88.3423199\"; also \"Kanpur\" and \"Kanpur City\" both show location \"26.449923,80.3318736\"",
+    "description": "`Bally` and `Bally City` share the same state/district and identical coordinates but have different populations. `Kanpur` and `Kanpur City` also share identical coordinates and district. These may be duplicate, overlapping, or ambiguous census units; the dataset should clarify or deduplicate them."
+  },
+  {
+    "issue": "Potentially outdated state assignment for Telangana-area cities",
+    "evidence": "\"Greater Hyderabad , 28, ANDHRA PRADESH, 99, 6809970\" and \"Warangal , 28, ANDHRA PRADESH, 9, 620116\"",
+    "description": "If the dataset is intended to reflect current administrative boundaries, cities such as Greater Hyderabad and Warangal should be associated with Telangana rather than Andhra Pradesh. If this is Census 2011 historical data, the historical state basis should be documented to avoid misinterpretation."
+  }
+]
+```

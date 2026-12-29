@@ -1,0 +1,78 @@
+{
+  "profile_version": "1.0",
+  "case_id": "a1bce3e8-05cc-4d06-abb1-cfb247a6f375",
+  "file": "task.json",
+  "generated_at": "2026-12-29T22:27:24+08:00",
+  "row_count": 2,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "object",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "Node",
+        "Edge"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "Node",
+          "count": 1
+        },
+        {
+          "value": "Edge",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "attribute",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "NodeFeature",
+        "EdgeFeature"
+      ],
+      "text_len_min": 11,
+      "text_len_max": 11,
+      "top_values": [
+        {
+          "value": "NodeFeature",
+          "count": 1
+        },
+        {
+          "value": "EdgeFeature",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 1004,
+  "sha256": "4dd69f79d0ac932efb03a31f2d2968289d5474f44b91c2cf29c5804293f4c441",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "GLI",
+  "case_title": "Task should be GraphClassification.",
+  "profile_scope": "full",
+  "source_row_count": 2,
+  "generated_by": "scripts/profile_all_cases.py"
+}

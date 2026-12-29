@@ -1,0 +1,22 @@
+[
+  {
+    "issue": "Incorrect opponent names for the Costa Rica/Serbia match",
+    "evidence": "17-06-2018, Costa Rica, Costa Rica, 0, 50, 10, 3, 3, 4, 5, 1, 18, 2, 83, 428, 107, 18, 2, 0, 0, No, , Group Stage, No, 0, ,\n17-06-2018, Serbia, Serbia, 1, 50, 10, 3, 5, 2, 4, 3, 19, 3, 83, 392, 109, 15, 2, 0, 0, Yes, 56, Group Stage, No, 0, ,",
+    "description": "For the 17-06-2018 Group Stage match, both rows list the same team as both Team and Opponent: 'Costa Rica, Costa Rica' and 'Serbia, Serbia'. This is a typographical/data-entry error in the Team/Opponent fields. The opponents should be Serbia and Costa Rica respectively."
+  },
+  {
+    "issue": "Missing word in the Saves description in datacard.md",
+    "evidence": "Saves: Number saves by the goal keeper",
+    "description": "The datacard description contains 'Number saves', which is missing the word 'of'. It should read 'Number of saves by the goalkeeper'. This is a typographical/grammar error in the dataset documentation."
+  },
+  {
+    "issue": "Incorrect singular wording in the Yellow & Red description",
+    "evidence": "Yellow & Red: Number of Yellow & Red warning received",
+    "description": "'warning' should be pluralized to 'warnings' in the datacard description. The field describes a count of warnings received, so the expected phrasing is 'Number of Yellow & Red warnings received'."
+  },
+  {
+    "issue": "Extra space in the Round value 'Semi- Finals'",
+    "evidence": "10-07-2018, France, Belgium, 1, 40, 19, 5, 8, 6, 4, 1, 17, 3, 86, 342, 102, 6, 2, 0, 0, Yes, 51, Semi- Finals, No, 0, ,",
+    "description": "The Round field contains 'Semi- Finals' with an extra space after the hyphen. This is a typographical inconsistency; the standard value should be 'Semi-Finals'."
+  }
+]

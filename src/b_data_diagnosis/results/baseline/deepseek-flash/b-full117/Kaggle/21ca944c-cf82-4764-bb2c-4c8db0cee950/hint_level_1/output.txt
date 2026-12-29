@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Severe row-level missingness in CSV clinical/laboratory fields",
+    "evidence": "CSV row begins: \"44477f75e8169d2, 13, negative, f, f, f, , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , \"",
+    "description": "This record contains only patient_id, age quantile, exam result, and admission flags; nearly every subsequent hematology, viral, blood-gas, urine, and biochemistry field is empty. The CSV uses consecutive commas to represent missing values, and this row has a long run of empty fields, indicating excessive missingness for a clinical dataset."
+  },
+  {
+    "issue": "Many column groups are largely empty across records",
+    "evidence": "Header includes columns such as \"pco2_venous_blood_gas_analysis, hb_saturation_venous_blood_gas_analysis, base_excess_venous_blood_gas_analysis, po2_venous_blood_gas_analysis, fio2_venous_blood_gas_analysis, total_co2_venous_blood_gas_analysis, ph_venous_blood_gas_analysis, hco3_venous_blood_gas_analysis\"; rows such as \"a46b4402a0e5696, 8, negative, f, f, f, , , , , , , ...\" and \"f7d619a94f97c45, 5, negative, f, f, f, , , , , , , ...\" show these fields as blank.",
+    "description": "Several advanced laboratory, blood-gas, urine, and viral-panel column groups appear empty or nearly empty across many rows. This is too much missing data for reliable column-level analysis and may make those variables unusable without imputation or exclusion."
+  }
+]

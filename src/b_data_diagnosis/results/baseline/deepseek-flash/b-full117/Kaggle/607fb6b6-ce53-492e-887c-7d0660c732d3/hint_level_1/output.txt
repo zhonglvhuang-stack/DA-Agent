@@ -1,0 +1,26 @@
+I compared `dailyActivity_merged.csv` `TotalSteps` with the sum of `hourlySteps_merged.csv` `StepTotal` for matching `Id` and date. The following date-level mismatches exist.
+
+```json
+[
+  {
+    "issue": "Data inconsistency of steps between dailyActivity_merged.csv and hourlySteps_merged.csv for Id 1503960366 on 3/31/2016",
+    "evidence": "dailyActivity_merged.csv quote: '1503960366, 3/31/2016, 12256, 7.8600001335144, 7.8600001335144, 0, 2.28999996185303, 0.490000009536743, 5.03999996185303, 0, 33, 12, 239, 820, 1889'. hourlySteps_merged.csv for Id=1503960366, ActivityHour=3/31/2016, StepTotal values in hour order: 154, 0, 129, 0, 0, 0, 0, 34, 164, 1539, 314, 119, 358, 460, 796, 988, 135, 145, 198, 231, 1497, 1011, 307, 3617; sum = 12196.",
+    "description": "The daily file reports TotalSteps=12256 for Id 1503960366 on 3/31/2016, but the 24 hourly StepTotal values for the same Id/date sum to 12196. The expected sum of hourly steps should equal the daily TotalSteps; here the daily total is 60 steps higher, indicating a data inconsistency between the two CSV files."
+  },
+  {
+    "issue": "Data inconsistency of steps between dailyActivity_merged.csv and hourlySteps_merged.csv for Id 1503960366 on 4/1/2016",
+    "evidence": "dailyActivity_merged.csv quote: '1503960366, 4/1/2016, 12262, 7.86999988555908, 7.86999988555908, 0, 3.3199999332428, 0.829999983310699, 3.64000010490417, 0, 47, 21, 200, 866, 1868'. hourlySteps_merged.csv for Id=1503960366, ActivityHour=4/1/2016, StepTotal values in hour order: 82, 7, 41, 106, 0, 0, 0, 43, 251, 194, 104, 30, 33, 33, 176, 152, 343, 20, 109, 17, 2534, 2861, 3804, 1268; sum = 12208.",
+    "description": "The daily file reports TotalSteps=12262 for Id 1503960366 on 4/1/2016, while the hourly file StepTotal values sum to 12208 for the same Id/date. The daily total exceeds the hourly sum by 54 steps, so the two files are inconsistent."
+  },
+  {
+    "issue": "Data inconsistency of steps between dailyActivity_merged.csv and hourlySteps_merged.csv for Id 1624580081 on 3/25/2016",
+    "evidence": "dailyActivity_merged.csv quote: '1624580081, 3/25/2016, 1810, 1.17999994754791, 1.17999994754791, 0, 0, 0, 1.12999999523163, 0.00999999977648258, 0, 0, 121, 1319, 1373'. hourlySteps_merged.csv for Id=1624580081, ActivityHour=3/25/2016, StepTotal values in hour order: 47, 7, 0, 0, 0, 0, 0, 0, 0, 24, 0, 252, 0, 0, 0, 0, 12, 9, 399, 248, 328, 152, 0, 272; sum = 1750.",
+    "description": "The daily file reports TotalSteps=1810 for Id 1624580081 on 3/25/2016, but the hourly StepTotal values sum to 1750. The daily total is 60 steps higher than the sum of the hourly rows, violating the expected consistency between daily and hourly step data."
+  },
+  {
+    "issue": "Data inconsistency of steps between dailyActivity_merged.csv and hourlySteps_merged.csv for Id 1624580081 on 4/8/2016",
+    "evidence": "dailyActivity_merged.csv quote: '1624580081, 4/8/2016, 6344, 4.11999988555908, 4.11999988555908, 0, 0, 0, 4.09999990463257, 0, 0, 0, 143, 1297, 1409'. hourlySteps_merged.csv for Id=1624580081, ActivityHour=4/8/2016, StepTotal values in hour order: 194, 0, 35, 0, 0, 0, 0, 0, 0, 0, 0, 28, 4871, 102, 0, 0, 6, 79, 60, 457, 39, 12, 50, 376; sum = 6309.",
+    "description": "The daily file reports TotalSteps=6344 for Id 1624580081 on 4/8/2016, while the hourly file StepTotal values sum to 6309 for the same Id/date. The daily total is 35 steps higher than the hourly sum, demonstrating another step-count inconsistency between the two files."
+  }
+]
+```

@@ -1,0 +1,10 @@
+{
+    "issue": "Parenthetical nickname included in an author name in author_list.txt",
+    "evidence": "\"Shyamolima (Shammie) Debnath,\"",
+    "description": "The author-list entry includes a parenthetical nickname inside the legal/display name. Author names in a plain-text author list should be consistently formatted without embedded aliases; the nickname should be removed or stored separately. This deviates from standard author-name formatting."
+},
+{
+    "issue": "Incomplete/ambiguous author name formatting in author_list.txt",
+    "evidence": "\"Mukund Varma T,\"",
+    "description": "The name ends with a standalone single-letter initial 'T' without punctuation or a full surname, which is ambiguous in a comma-separated author list and may be incorrectly parsed. It should be normalized to a standard complete name or initial format, e.g., 'Mukund Varma T.' or the full surname if known."
+}

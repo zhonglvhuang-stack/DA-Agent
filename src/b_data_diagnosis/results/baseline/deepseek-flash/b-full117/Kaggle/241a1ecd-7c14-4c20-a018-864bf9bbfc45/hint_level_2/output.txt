@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Massachusetts county representation uses combined label 'Dukes and Nantucket' in president_county_candidate.csv",
+    "evidence": "In president_county_candidate.csv, Massachusetts candidate rows contain the county value `Dukes and Nantucket` (e.g., rows beginning `Massachusetts, Dukes and Nantucket, ...`). This is a combined reporting label rather than a single Massachusetts county.",
+    "description": "The `county` field for Massachusetts in president_county_candidate.csv represents Dukes and Nantucket as one combined county (`Dukes and Nantucket`). Massachusetts county-level data should represent Dukes County and Nantucket County separately, or at minimum use a consistent county key matching the other county-level files. This combined label creates a mismatch with standard county keys and prevents reliable joins/aggregation against president_county.csv or other county-level datasets, while also losing county-level granularity."
+  }
+]

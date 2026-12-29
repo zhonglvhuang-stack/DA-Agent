@@ -1,0 +1,64 @@
+# Dataset Review - Issues Found
+
+## Issue 1: Raw data CSV cannot be parsed due to embedded newlines
+
+**issue**: Unparseable CSV file (`classic-rock-raw-data.csv`)
+
+**evidence**: 
+> `Error reading E:\...\classic-rock-raw-data.csv: new-line character seen in unquoted field - do you need to open the file with newline=''?`
+
+**description**: The `classic-rock-raw-data.csv` file cannot be parsed by a standard CSV reader because it contains new-line characters inside unquoted fields. This indicates malformed CSV structure (likely embedded line breaks within text fields such as song titles or artist names) that will break any downstream data-loading pipeline unless the file is opened with `newline=''` and the offending fields are properly quoted. Given the two files represent the same dataset (raw vs. processed), this is a reproducibility/ingestion issue for the raw source file.
+
+---
+
+## Issue 2: Impossible release year value ("1071")
+
+**issue**: Incorrect Release Year value in `classic-rock-song-list.csv`
+
+**evidence**:
+> `Levon, Elton John, 1071, Levon by Elton John, 1, 1, 8, 8`
+
+**description**: The `Release Year` for *Levon* by Elton John is recorded as **1071**, which is impossible — Elton John did not exist in the 11th century. The correct release year is **1971** (a transposition/digit typo). This corrupts any year-based analysis (e.g., decade groupings, "Year?" flags) for this row.
+
+---
+
+## Issue 3: Non-year value in the year column
+
+**issue**: Textual website name placed in the `Release Year` field
+
+**evidence**:
+> `Bullfrog Blues, Rory Gallagher, SONGFACTS.COM, Bullfrog Blues by Rory Gallagher, 1, 1, 1, 1`
+
+**description**: The `Release Year` column for *Bullfrog Blues* by Rory Gallagher contains the string **"SONGFACTS.COM"** (a source/website name) instead of a numeric year. This indicates a data-entry/scraping error where a source attribution was mistakenly captured in the year field. It will break any numeric conversion of the column and is inconsistent with the schema (all other rows use 4-digit years or are blank).
+
+---
+
+## Issue 4: Ambiguous / unclear column names
+
+**issue**: Non-self-explanatory column headers in `classic-rock-song-list.csv`
+
+**evidence**:
+> `Song Clean, ARTIST CLEAN, Release Year, COMBINED, First?, Year?, PlayCount, F*G`
+
+**description**: The column headers **`First?`**, **`Year?`**, and **`F*G`** are ambiguous and undocumented. Without a data dictionary/README explanation, consumers cannot reliably determine their semantics (e.g., `First?`/`Year?` appear to be boolean indicator flags for whether the *first* appearance / *year* attribution is used in the combined string, and `F*G` may be a profanity-obfuscated label). This reduces the dataset's interpretability and should be documented or renamed to meaningful, self-descriptive headers.
+
+---
+
+## Issue 5: Missing release years while `Year?` flag differs from `First?` semantics
+
+**issue**: Inconsistent handling of missing `Release Year`
+
+**evidence**:
+> `Fantasy, Aldo Nova, , Fantasy by Aldo Nova, 1, 0, 4, 0`
+> `Give Me Love, George Harrison, 1973, Give Me Love by George Harrison, 1, 1, 3, 3`
+
+**description**: Many rows have an empty `Release Year` yet `First? = 1`, while the `Year?` and `F*G` flags drop to `0` and `PlayCount` is retained. The flag columns (`First?`, `Year?`, `F*G`) do not have matching values in a way that is intuitively transparent (e.g., a row with `First? = 1` but `Year? = 0` and `F*G = 0`), and there is no documentation explaining how missing years are treated or how these flags are derived. This creates ambiguity in the meaning of the boolean columns, especially when compared against the README (which should define them).
+
+---
+
+### Summary of recommended fixes
+1. Re-generate/repair `classic-rock-raw-data.csv` with proper CSV quoting (or document the required `newline=''` parsing convention).
+2. Correct `1071` → `1971` for *Levon*.
+3. Move the source name out of the year field for *Bullfrog Blues* (or leave the year blank).
+4. Rename/document `First?`, `Year?`, `F*G` headers in the README and add a data dictionary.
+5. Document the missing-year handling and the derivation logic for the boolean flags.

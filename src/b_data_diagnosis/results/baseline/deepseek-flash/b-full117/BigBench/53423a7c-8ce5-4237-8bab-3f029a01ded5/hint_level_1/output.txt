@@ -1,0 +1,24 @@
+```json
+[
+  {
+    "issue": "Typo in README.md: dataset name 'DialyDialog'",
+    "evidence": "The task in TimeDial is formulated as a crowd-sourced cloze task with multiple choices based on dialogues in the DialyDialog dataset [[2]](https://www.aclweb.org/anthology/I17-1099/).",
+    "description": "The dataset name is misspelled as 'DialyDialog'. Elsewhere the README uses 'DailyDialog', so this should be corrected to 'DailyDialog'."
+  },
+  {
+    "issue": "Typo in README.md: 'truely'",
+    "evidence": "There is a chance that the model can guess the correct answers only by language-pattern matching, which it has seen from the training process, without truely reasoning about the relation between temporal concepts within a conversation.",
+    "description": "'truely' is a typographical error and should be 'truly'."
+  },
+  {
+    "issue": "Typo/grammar error in README.md: 'in under-explored'",
+    "evidence": "The problem of temporal commonsense reasoning in dialogues in under-explored.",
+    "description": "The sentence appears to be missing 'is'; it should read '...in dialogues is under-explored.'"
+  },
+  {
+    "issue": "Incorrect option-count wording in README.md: '1 correct and 2 correct'",
+    "evidence": "For the ease of evaluation, we break down the task by forming two input examples of the form 1 correct and 2 correct and using `multiple_choice_grade` metric, which expects a single correct answer.",
+    "description": "'1 correct and 2 correct' is internally inconsistent and conflicts with the task setup. Given the note that each original item has two correct and two incorrect options, and each created example has one correct answer, this should be '1 correct and 2 incorrect'."
+  }
+]
+```

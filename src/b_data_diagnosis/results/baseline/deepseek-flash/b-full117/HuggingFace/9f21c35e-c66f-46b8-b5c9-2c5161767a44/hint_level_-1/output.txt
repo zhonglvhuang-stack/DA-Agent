@@ -1,0 +1,125 @@
+# Dataset Review Findings
+
+I've reviewed the three files (`README.md`, `dataset_infos.json`, `qa4mre.py`) and identified several issues:
+
+---
+
+## Issue 1: Incomplete `language` metadata in README
+
+**Evidence:**
+```yaml
+language:
+- ar
+- bg
+- en
+- es
+- ro
+```
+Found in `README.md` (YAML front matter). Meanwhile, `dataset_infos.json` contains configs `2011.main.DE`, `2011.main.IT`, `2012.main.DE`, and `2012.main.IT` (i.e. **German** and **Italian** are shipped), and `qa4mre.py` explicitly registers them in `BUILDER_CONFIGS`:
+```python
+Qa4mreConfig(year="2011", track="main", language="DE"),
+Qa4mreConfig(year="2011", track="main", language="IT"),
+Qa4mreConfig(year="2012", track="main", language="DE"),
+Qa4mreConfig(year="2012", track="main", language="IT"),
+```
+
+**Description:** The README's declared `language` list omits `de` and `it`, even though the dataset actually provides German and Italian splits. This is a metadata correctness issue — it will cause Hugging Face Dataset Viewer/filters and language-based tagging to misrepresent the dataset's contents.
+
+---
+
+## Issue 2: README "Data Splits" (and "Data Instances") tables are incomplete
+
+**Evidence (README.md, "Data Splits"):**
+```
+|    name    |train|
+|------------|----:|
+|2011.main.DE|  120|
+|2011.main.EN|  120|
+|2011.main.ES|  120|
+|2011.main.IT|  120|
+|2011.main.RO|  120|
+```
+
+**Description:** The `Data Splits` table only reports the five `2011.*` configurations (5 rows), but `dataset_infos.json` defines **20 configurations** total (5 for 2011, 7 main + 1 alzheimers for 2012, 5 main + 1 alzheimers + 1 entrance_exam for 2013). The `Data Instances` sections similarly list only the 2011 configurations. This under-documents the actual dataset and misleads users about available splits and per-config example counts (e.g. `2012.main.EN` has 160, `2013.main.EN` has 284, `2013.entrance_exam.EN` has 46).
+
+---
+
+## Issue 3: All "example" code blocks in README are empty
+
+**Evidence (README.md, repeated for each of: 2011.main.DE, 2011.main.EN, 2011.main.ES, 2011.main.IT, 2011.main.RO):**
+```
+An example of 'train' looks as follows.
+```
+
+```
+
+```
+```
+
+**Description:** Every "An example of 'train' looks as follows." section contains an empty fenced code block. No actual example instance is provided anywhere in the README, even though the dataset has a clear feature schema (`topic_id`, `document_str`, `answer_options`, etc.). Users cannot inspect a representative record from documentation alone.
+
+---
+
+## Issue 4: Homepage URL mismatch between README and code/dataset_infos.json
+
+**Evidence (README.md, "Dataset Description"):**
+```
+- **Homepage:** http://nlp.uned.es/clef-qa/repository/qa4mre.php
+```
+
+**Evidence (qa4mre.py):**
+```python
+homepage="http://nlp.uned.es/clef-qa/repository/pastCampaigns.php",
+```
+
+**Evidence (dataset_infos.json):**
+```json
+"homepage": "http://nlp.uned.es/clef-qa/repository/pastCampaigns.php"
+```
+
+**Description:** The README advertises a different homepage URL (`.../qa4mre.php`) than the one actually embedded in the dataset's `DatasetInfo` (`.../pastCampaigns.php`). One of them is stale; the metadata should be consistent across the card and the builder.
+
+---
+
+## Issue 5: Typo / mangled author names in the dataset citation string (qa4mre.py)
+
+**Evidence (qa4mre.py):**
+```python
+_CITATION = r"""
+@InProceedings{10.1007/978-3-642-40802-1_29,
+    author={Pe{\~{n}}as, Anselmoband Hovy, Eduardband Forner, Pamela and Rodrigo, {\'A}lvaro and Sutcliffe, Richard
+    and Morante, Roser},
+```
+
+**Description:** The author list is corrupted: `Anselmoband` and `Eduardband` are missing a space before "and", so the names "Anselmo" and "Eduard" are joined to the following word. Compare with the correct citation in the README (`Anselmo\nand Hovy, Eduard`). This malformed BibTeX will break citation parsing/tooling consuming `_CITATION`.
+
+---
+
+## Issue 6 (minor, code quality): `_TRACKS` for 2011 is not a tuple
+
+**Evidence (qa4mre.py):**
+```python
+"2011": {
+    "_TRACKS": ("main"),
+    ...
+},
+"2012": {
+    "_TRACKS": ("main", "alzheimers"),
+    ...
+},
+```
+
+**Description:** `("main")` evaluates to the string `"main"` (not a one-element tuple, which would be `("main",)`). The config validator then does `if track.lower() not in PATHS[year]["_TRACKS"]`, which performs a **substring** check on a string rather than tuple membership. It happens to work for the currently-defined value, but it silently accepts any substring of `"main"` (e.g. `"ma"`, `""`), and it is inconsistent with the 2012/2013 definitions. The trailing-comma should be restored for consistency and correctness.
+
+---
+
+### Summary of priority
+
+| # | Issue | Severity |
+|---|-------|----------|
+| 1 | `language` metadata missing `de`, `it` | High (metadata accuracy) |
+| 2 | Data Splits table missing 15 of 20 configs | High (documentation completeness) |
+| 3 | Empty example blocks | Medium |
+| 4 | Homepage URL mismatch | Medium |
+| 5 | Citation author typo in code | Medium |
+| 6 | `_TRACKS` tuple bug (2011) | Low |

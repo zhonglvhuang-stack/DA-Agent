@@ -1,0 +1,5 @@
+{
+  "issue": "Invalid JSON prevents dataset access",
+  "evidence": "Error reading E:\\deepseek-harness\\data-governance-agent\\dca-bench\\benchmark\\platforms\\Kaggle\\files\\644d5aad-4419-4762-92bf-ff235c23dd05\\face_detection.json: Extra data: line 2 column 1 (char 527)",
+  "description": "The JSON file cannot be parsed as a single valid JSON document. The parser reports extra data at line 2, column 1, character 527, meaning there is additional content after the first JSON value. This blocks access to the dataset. The file should be corrected by ensuring it contains one valid JSON object/array, or by using a JSON Lines format and an appropriate parser if multiple records are intended."
+}

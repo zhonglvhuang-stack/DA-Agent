@@ -1,0 +1,617 @@
+{
+  "profile_version": "1.0",
+  "case_id": "3ba7445d-e4bf-48a3-9bf4-cd5538532f48",
+  "file": "train.csv",
+  "generated_at": "2026-12-29T22:27:32+08:00",
+  "row_count": 2000,
+  "column_count": 21,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "battery_power",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1094,
+      "example_values": [
+        842,
+        1021,
+        563
+      ],
+      "min": 501,
+      "max": 1998,
+      "mean": 1238.5185,
+      "std": 439.418206
+    },
+    {
+      "name": "blue",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0,
+        1,
+        1
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.495,
+      "std": 0.5001
+    },
+    {
+      "name": "clock_speed",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 26,
+      "example_values": [
+        2.2,
+        0.5,
+        0.5
+      ],
+      "min": 0.5,
+      "max": 3.0,
+      "mean": 1.52225,
+      "std": 0.816004
+    },
+    {
+      "name": "dual_sim",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0,
+        1,
+        1
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.5095,
+      "std": 0.500035
+    },
+    {
+      "name": "fc",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 20,
+      "example_values": [
+        1,
+        0,
+        2
+      ],
+      "min": 0,
+      "max": 19,
+      "mean": 4.3095,
+      "std": 4.341444
+    },
+    {
+      "name": "four_g",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0,
+        1,
+        1
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.5215,
+      "std": 0.499662
+    },
+    {
+      "name": "int_memory",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 63,
+      "example_values": [
+        7,
+        53,
+        41
+      ],
+      "min": 2,
+      "max": 64,
+      "mean": 32.0465,
+      "std": 18.145715
+    },
+    {
+      "name": "m_dep",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 10,
+      "example_values": [
+        0.6,
+        0.7,
+        0.9
+      ],
+      "min": 0.1,
+      "max": 1.0,
+      "mean": 0.50175,
+      "std": 0.288416
+    },
+    {
+      "name": "mobile_wt",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 121,
+      "example_values": [
+        188,
+        136,
+        145
+      ],
+      "min": 80,
+      "max": 200,
+      "mean": 140.249,
+      "std": 35.399655
+    },
+    {
+      "name": "n_cores",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 8,
+      "example_values": [
+        2,
+        3,
+        5
+      ],
+      "min": 1,
+      "max": 8,
+      "mean": 4.5205,
+      "std": 2.287837
+    },
+    {
+      "name": "pc",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 21,
+      "example_values": [
+        2,
+        6,
+        6
+      ],
+      "min": 0,
+      "max": 20,
+      "mean": 9.9165,
+      "std": 6.064315
+    },
+    {
+      "name": "px_height",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1137,
+      "example_values": [
+        20,
+        905,
+        1263
+      ],
+      "min": 0,
+      "max": 1960,
+      "mean": 645.108,
+      "std": 443.780811
+    },
+    {
+      "name": "px_width",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1109,
+      "example_values": [
+        756,
+        1988,
+        1716
+      ],
+      "min": 500,
+      "max": 1998,
+      "mean": 1251.5155,
+      "std": 432.199447
+    },
+    {
+      "name": "ram",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1562,
+      "example_values": [
+        2549,
+        2631,
+        2603
+      ],
+      "min": 256,
+      "max": 3998,
+      "mean": 2124.213,
+      "std": 1084.732044
+    },
+    {
+      "name": "sc_h",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 15,
+      "example_values": [
+        9,
+        17,
+        11
+      ],
+      "min": 5,
+      "max": 19,
+      "mean": 12.3065,
+      "std": 4.213245
+    },
+    {
+      "name": "sc_w",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 19,
+      "example_values": [
+        7,
+        3,
+        2
+      ],
+      "min": 0,
+      "max": 18,
+      "mean": 5.767,
+      "std": 4.356398
+    },
+    {
+      "name": "talk_time",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 19,
+      "example_values": [
+        19,
+        7,
+        9
+      ],
+      "min": 2,
+      "max": 20,
+      "mean": 11.011,
+      "std": 5.463955
+    },
+    {
+      "name": "three_g",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0,
+        1,
+        1
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.7615,
+      "std": 0.426273
+    },
+    {
+      "name": "touch_screen",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0,
+        1,
+        1
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.503,
+      "std": 0.500116
+    },
+    {
+      "name": "wifi",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        1,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.507,
+      "std": 0.500076
+    },
+    {
+      "name": "price_range",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        1,
+        2,
+        2
+      ],
+      "min": 0,
+      "max": 3,
+      "mean": 1.5,
+      "std": 1.118314
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "battery_power": {
+      "count": 2000,
+      "min": 501,
+      "q1": 851.75,
+      "median": 1226.0,
+      "q3": 1615.25,
+      "max": 1998,
+      "mean": 1238.5185,
+      "std": 439.418206
+    },
+    "blue": {
+      "count": 2000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 0.495,
+      "std": 0.5001
+    },
+    "clock_speed": {
+      "count": 2000,
+      "min": 0.5,
+      "q1": 0.7,
+      "median": 1.5,
+      "q3": 2.2,
+      "max": 3.0,
+      "mean": 1.52225,
+      "std": 0.816004
+    },
+    "dual_sim": {
+      "count": 2000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 0.5095,
+      "std": 0.500035
+    },
+    "fc": {
+      "count": 2000,
+      "min": 0,
+      "q1": 1.0,
+      "median": 3.0,
+      "q3": 7.0,
+      "max": 19,
+      "mean": 4.3095,
+      "std": 4.341444
+    },
+    "four_g": {
+      "count": 2000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 0.5215,
+      "std": 0.499662
+    },
+    "int_memory": {
+      "count": 2000,
+      "min": 2,
+      "q1": 16.0,
+      "median": 32.0,
+      "q3": 48.0,
+      "max": 64,
+      "mean": 32.0465,
+      "std": 18.145715
+    },
+    "m_dep": {
+      "count": 2000,
+      "min": 0.1,
+      "q1": 0.2,
+      "median": 0.5,
+      "q3": 0.8,
+      "max": 1.0,
+      "mean": 0.50175,
+      "std": 0.288416
+    },
+    "mobile_wt": {
+      "count": 2000,
+      "min": 80,
+      "q1": 109.0,
+      "median": 141.0,
+      "q3": 170.0,
+      "max": 200,
+      "mean": 140.249,
+      "std": 35.399655
+    },
+    "n_cores": {
+      "count": 2000,
+      "min": 1,
+      "q1": 3.0,
+      "median": 4.0,
+      "q3": 7.0,
+      "max": 8,
+      "mean": 4.5205,
+      "std": 2.287837
+    },
+    "pc": {
+      "count": 2000,
+      "min": 0,
+      "q1": 5.0,
+      "median": 10.0,
+      "q3": 15.0,
+      "max": 20,
+      "mean": 9.9165,
+      "std": 6.064315
+    },
+    "px_height": {
+      "count": 2000,
+      "min": 0,
+      "q1": 282.75,
+      "median": 564.0,
+      "q3": 947.25,
+      "max": 1960,
+      "mean": 645.108,
+      "std": 443.780811
+    },
+    "px_width": {
+      "count": 2000,
+      "min": 500,
+      "q1": 874.75,
+      "median": 1247.0,
+      "q3": 1633.0,
+      "max": 1998,
+      "mean": 1251.5155,
+      "std": 432.199447
+    },
+    "ram": {
+      "count": 2000,
+      "min": 256,
+      "q1": 1207.5,
+      "median": 2146.5,
+      "q3": 3064.5,
+      "max": 3998,
+      "mean": 2124.213,
+      "std": 1084.732044
+    },
+    "sc_h": {
+      "count": 2000,
+      "min": 5,
+      "q1": 9.0,
+      "median": 12.0,
+      "q3": 16.0,
+      "max": 19,
+      "mean": 12.3065,
+      "std": 4.213245
+    },
+    "sc_w": {
+      "count": 2000,
+      "min": 0,
+      "q1": 2.0,
+      "median": 5.0,
+      "q3": 9.0,
+      "max": 18,
+      "mean": 5.767,
+      "std": 4.356398
+    },
+    "talk_time": {
+      "count": 2000,
+      "min": 2,
+      "q1": 6.0,
+      "median": 11.0,
+      "q3": 16.0,
+      "max": 20,
+      "mean": 11.011,
+      "std": 5.463955
+    },
+    "three_g": {
+      "count": 2000,
+      "min": 0,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 0.7615,
+      "std": 0.426273
+    },
+    "touch_screen": {
+      "count": 2000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 0.503,
+      "std": 0.500116
+    },
+    "wifi": {
+      "count": 2000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 0.507,
+      "std": 0.500076
+    },
+    "price_range": {
+      "count": 2000,
+      "min": 0,
+      "q1": 0.75,
+      "median": 1.5,
+      "q3": 2.25,
+      "max": 3,
+      "mean": 1.5,
+      "std": 1.118314
+    }
+  },
+  "size_bytes": 122403,
+  "sha256": "f9e8cd3154b8684a1be0ff401b1fba7750710af6bd076a399c6ce7ceb979c624",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "21 phones in the very high price range with no camera?",
+  "profile_scope": "full",
+  "source_row_count": 2000,
+  "generated_by": "scripts/profile_all_cases.py"
+}

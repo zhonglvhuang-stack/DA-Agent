@@ -1,0 +1,576 @@
+{
+  "profile_version": "1.0",
+  "case_id": "6c47d261-1c76-4041-ac9f-c7bee1921109",
+  "file": "GCB2022v27_MtCO2_flat.csv",
+  "generated_at": "2026-12-29T22:27:57+08:00",
+  "row_count": 63104,
+  "column_count": 11,
+  "missing_cells": 315523,
+  "columns": [
+    {
+      "name": "Country",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 63104,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 232,
+      "example_values": [
+        "Afghanistan",
+        "Afghanistan",
+        "Afghanistan"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 33,
+      "top_values": [
+        {
+          "value": "Afghanistan",
+          "count": 272
+        },
+        {
+          "value": "Albania",
+          "count": 272
+        },
+        {
+          "value": "Algeria",
+          "count": 272
+        }
+      ]
+    },
+    {
+      "name": "ISO 3166-1 alpha-3",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 61472,
+      "null_count": 1632,
+      "null_rate": 0.025862,
+      "unique_count": 225,
+      "example_values": [
+        "AFG",
+        "AFG",
+        "AFG"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "KNA",
+          "count": 544
+        },
+        {
+          "value": "AFG",
+          "count": 272
+        },
+        {
+          "value": "ALB",
+          "count": 272
+        }
+      ]
+    },
+    {
+      "name": "Year",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 63104,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 272,
+      "example_values": [
+        1750,
+        1751,
+        1752
+      ],
+      "min": 1750,
+      "max": 2021,
+      "mean": 1885.5,
+      "std": 78.519728
+    },
+    {
+      "name": "Total",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 62904,
+      "null_count": 200,
+      "null_rate": 0.003169,
+      "unique_count": 16193,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 37123.850352,
+      "mean": 55.224788,
+      "std": 824.845435
+    },
+    {
+      "name": "Coal",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 21744,
+      "null_count": 41360,
+      "null_rate": 0.655426,
+      "unique_count": 10833,
+      "example_values": [
+        0.014656,
+        0.021068,
+        0.025648
+      ],
+      "min": 0.0,
+      "max": 15051.51277,
+      "mean": 73.968916,
+      "std": 598.986992
+    },
+    {
+      "name": "Oil",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 21717,
+      "null_count": 41387,
+      "null_rate": 0.655854,
+      "unique_count": 11734,
+      "example_values": [
+        0.0,
+        0.063204,
+        0.065952
+      ],
+      "min": 0.0,
+      "max": 12345.653374,
+      "mean": 55.760624,
+      "std": 519.034563
+    },
+    {
+      "name": "Gas",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 21618,
+      "null_count": 41486,
+      "null_rate": 0.657423,
+      "unique_count": 6443,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 7921.829472,
+      "mean": 23.504285,
+      "std": 247.674772
+    },
+    {
+      "name": "Cement",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 20814,
+      "null_count": 42290,
+      "null_rate": 0.670164,
+      "unique_count": 9119,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 1672.592372,
+      "mean": 4.330443,
+      "std": 50.30577
+    },
+    {
+      "name": "Flaring",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 21550,
+      "null_count": 41554,
+      "null_rate": 0.6585,
+      "unique_count": 3578,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 439.253991,
+      "mean": 1.712695,
+      "std": 16.727067
+    },
+    {
+      "name": "Other",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 1620,
+      "null_count": 61484,
+      "null_rate": 0.974328,
+      "unique_count": 1519,
+      "example_values": [
+        2.242063,
+        2.229622,
+        2.359551
+      ],
+      "min": 0.0,
+      "max": 306.638573,
+      "mean": 10.951389,
+      "std": 39.034073
+    },
+    {
+      "name": "Per Capita",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 18974,
+      "null_count": 44130,
+      "null_rate": 0.699322,
+      "unique_count": 17111,
+      "example_values": [
+        0.011266,
+        0.012098,
+        0.011946
+      ],
+      "min": 0.0,
+      "max": 834.192642,
+      "mean": 4.413363,
+      "std": 17.432815
+    }
+  ],
+  "missing_summary": {
+    "ISO 3166-1 alpha-3": {
+      "null_count": 1632,
+      "null_rate": 0.025862,
+      "row_ids_sample": [
+        19313,
+        19314,
+        19315,
+        19316,
+        19317,
+        19318,
+        19319,
+        19320,
+        19321,
+        19322,
+        19323,
+        19324,
+        19325,
+        19326,
+        19327,
+        19328,
+        19329,
+        19330,
+        19331,
+        19332
+      ]
+    },
+    "Total": {
+      "null_count": 200,
+      "null_rate": 0.003169,
+      "row_ids_sample": [
+        62561,
+        62562,
+        62563,
+        62564,
+        62565,
+        62566,
+        62567,
+        62568,
+        62569,
+        62570,
+        62571,
+        62572,
+        62573,
+        62574,
+        62575,
+        62576,
+        62577,
+        62578,
+        62579,
+        62580
+      ]
+    },
+    "Coal": {
+      "null_count": 41360,
+      "null_rate": 0.655426,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Oil": {
+      "null_count": 41387,
+      "null_rate": 0.655854,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Gas": {
+      "null_count": 41486,
+      "null_rate": 0.657423,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Cement": {
+      "null_count": 42290,
+      "null_rate": 0.670164,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Flaring": {
+      "null_count": 41554,
+      "null_rate": 0.6585,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Other": {
+      "null_count": 61484,
+      "null_rate": 0.974328,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Per Capita": {
+      "null_count": 44130,
+      "null_rate": 0.699322,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "Year": {
+      "count": 63104,
+      "min": 1750,
+      "q1": 1817.75,
+      "median": 1885.5,
+      "q3": 1953.25,
+      "max": 2021,
+      "mean": 1885.5,
+      "std": 78.519728
+    },
+    "Total": {
+      "count": 62904,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.549342,
+      "max": 37123.850352,
+      "mean": 55.224788,
+      "std": 824.845435
+    },
+    "Coal": {
+      "count": 21744,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.271852,
+      "q3": 6.736411,
+      "max": 15051.51277,
+      "mean": 73.968916,
+      "std": 598.986992
+    },
+    "Oil": {
+      "count": 21717,
+      "min": 0.0,
+      "q1": 0.0916,
+      "median": 1.04424,
+      "q3": 8.339752,
+      "max": 12345.653374,
+      "mean": 55.760624,
+      "std": 519.034563
+    },
+    "Gas": {
+      "count": 21618,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.581628,
+      "max": 7921.829472,
+      "mean": 23.504285,
+      "std": 247.674772
+    },
+    "Cement": {
+      "count": 20814,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.022756,
+      "q3": 0.568502,
+      "max": 1672.592372,
+      "mean": 4.330443,
+      "std": 50.30577
+    },
+    "Flaring": {
+      "count": 21550,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 439.253991,
+      "mean": 1.712695,
+      "std": 16.727067
+    },
+    "Other": {
+      "count": 1620,
+      "min": 0.0,
+      "q1": 0.520885,
+      "median": 1.255329,
+      "q3": 4.385471,
+      "max": 306.638573,
+      "mean": 10.951389,
+      "std": 39.034073
+    },
+    "Per Capita": {
+      "count": 18974,
+      "min": 0.0,
+      "q1": 0.197866,
+      "median": 1.303949,
+      "q3": 5.077994,
+      "max": 834.192642,
+      "mean": 4.413363,
+      "std": 17.432815
+    }
+  },
+  "size_bytes": 2894156,
+  "sha256": "be02ede7419ecd4b7fee3ea12fae144156f41eb4f574239abf5db1ef2e1f92c9",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Metric for CO2 emissions is not clear.",
+  "profile_scope": "full",
+  "source_row_count": 63104,
+  "generated_by": "scripts/profile_all_cases.py"
+}

@@ -1,0 +1,790 @@
+{
+  "profile_version": "1.0",
+  "case_id": "2ac15229-d08d-439c-a4b7-2fc1ae4332e4",
+  "file": "fake.csv",
+  "generated_at": "2026-12-29T22:28:03+08:00",
+  "row_count": 5000,
+  "column_count": 20,
+  "missing_cells": 4390,
+  "columns": [
+    {
+      "name": "uuid",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5000,
+      "example_values": [
+        "0c802e3fcd2072f921def28763ea716a3f3870ca",
+        "f5768f480698fccc07128de371e558aec00b82b5",
+        "3986479972d25bd9989ce4e6615d1283dd4ca6bc"
+      ],
+      "text_len_min": 40,
+      "text_len_max": 40,
+      "top_values": [
+        {
+          "value": "0c802e3fcd2072f921def28763ea716a3f3870ca",
+          "count": 1
+        },
+        {
+          "value": "f5768f480698fccc07128de371e558aec00b82b5",
+          "count": 1
+        },
+        {
+          "value": "3986479972d25bd9989ce4e6615d1283dd4ca6bc",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "ord_in_thread",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 67,
+      "example_values": [
+        0,
+        3,
+        0
+      ],
+      "min": 0,
+      "max": 100,
+      "mean": 0.871,
+      "std": 6.587795
+    },
+    {
+      "name": "author",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4064,
+      "null_count": 936,
+      "null_rate": 0.1872,
+      "unique_count": 1208,
+      "example_values": [
+        "Todd - Prepper Website",
+        "Expressionist",
+        "Anonymous Coward (UID 46844538)"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 157,
+      "top_values": [
+        {
+          "value": "admin",
+          "count": 102
+        },
+        {
+          "value": "Alex Ansary",
+          "count": 44
+        },
+        {
+          "value": "Starkman",
+          "count": 42
+        }
+      ]
+    },
+    {
+      "name": "published",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4720,
+      "example_values": [
+        "2016-11-14T10:19:32.020+02:00",
+        "2016-10-28T03:00:00.000+03:00",
+        "2016-10-26T21:53:21.082+03:00"
+      ],
+      "text_len_min": 29,
+      "text_len_max": 29,
+      "top_values": [
+        {
+          "value": "2016-10-27T03:00:00.000+03:00",
+          "count": 20
+        },
+        {
+          "value": "2016-10-26T03:00:00.000+03:00",
+          "count": 17
+        },
+        {
+          "value": "2016-10-28T03:00:00.000+03:00",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4759,
+      "null_count": 241,
+      "null_rate": 0.0482,
+      "unique_count": 4641,
+      "example_values": [
+        "Alt. News Hub – Cause the Mainstream Media Sucks! – 11/13/16",
+        "Even if you hate Hillary you have to give her props for maki",
+        "Mike Pence Campaign Plane Slides Off Runway After Landing At"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 396,
+      "top_values": [
+        {
+          "value": "Will Barack Obama Delay Or Suspend The E",
+          "count": 4
+        },
+        {
+          "value": "WWN’s Horoscopes",
+          "count": 3
+        },
+        {
+          "value": "NYT Admits Key Al Qaeda Role in Aleppo",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4979,
+      "null_count": 21,
+      "null_rate": 0.0042,
+      "unique_count": 4833,
+      "example_values": [
+        "11/13/2016 The Most Important News The Far Left Is Planning ",
+        "blob.jpg 640x352 66.1 KB",
+        "Report Copyright Violation Even if you hate Hillary you have"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 115372,
+      "top_values": [
+        {
+          "value": " ",
+          "count": 48
+        },
+        {
+          "value": "Click Here To Learn More About Alexandra",
+          "count": 14
+        },
+        {
+          "value": "Leave a Reply Click here to get more inf",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "name": "language",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 12,
+      "example_values": [
+        "english",
+        "english",
+        "english"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "english",
+          "count": 4775
+        },
+        {
+          "value": "russian",
+          "count": 78
+        },
+        {
+          "value": "spanish",
+          "count": 65
+        }
+      ]
+    },
+    {
+      "name": "crawled",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5000,
+      "example_values": [
+        "2016-11-14T10:19:32.020+02:00",
+        "2016-10-29T21:07:24.175+03:00",
+        "2016-10-26T21:53:21.082+03:00"
+      ],
+      "text_len_min": 29,
+      "text_len_max": 29,
+      "top_values": [
+        {
+          "value": "2016-11-14T10:19:32.020+02:00",
+          "count": 1
+        },
+        {
+          "value": "2016-10-29T21:07:24.175+03:00",
+          "count": 1
+        },
+        {
+          "value": "2016-10-26T21:53:21.082+03:00",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "site_url",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 221,
+      "example_values": [
+        "prepperwebsite.com",
+        "dailystormer.com",
+        "godlikeproductions.com"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 30,
+      "top_values": [
+        {
+          "value": "pravdareport.com",
+          "count": 55
+        },
+        {
+          "value": "govtslaves.info",
+          "count": 49
+        },
+        {
+          "value": "disclose.tv",
+          "count": 48
+        }
+      ]
+    },
+    {
+      "name": "country",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4928,
+      "null_count": 72,
+      "null_rate": 0.0144,
+      "unique_count": 19,
+      "example_values": [
+        "US",
+        "US",
+        "DE"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 2,
+      "top_values": [
+        {
+          "value": "US",
+          "count": 3968
+        },
+        {
+          "value": "GB",
+          "count": 328
+        },
+        {
+          "value": "RU",
+          "count": 141
+        }
+      ]
+    },
+    {
+      "name": "domain_rank",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 3341,
+      "null_count": 1659,
+      "null_rate": 0.3318,
+      "unique_count": 125,
+      "example_values": [
+        36674.0,
+        12387.0,
+        4617.0
+      ],
+      "min": 486.0,
+      "max": 98679.0,
+      "mean": 38488.85663,
+      "std": 26823.957868
+    },
+    {
+      "name": "thread_title",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4995,
+      "null_count": 5,
+      "null_rate": 0.001,
+      "unique_count": 4711,
+      "example_values": [
+        "Alt. News Hub – Cause the Mainstream Media Sucks! – 11/13/16",
+        "Welp, That’s It – Show’s Over: Belgian Court Rules Syrians C",
+        "Even if you hate Hillary you have to give her props for maki"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 456,
+      "top_values": [
+        {
+          "value": "Caught On Tape: ISIS Destroys Abrams Tan",
+          "count": 20
+        },
+        {
+          "value": "WH Press Secretary Says Obama's Denial A",
+          "count": 18
+        },
+        {
+          "value": "Duterte: Philippines Will Not Be a 'Dog ",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "name": "spam_score",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 269,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.024592,
+      "std": 0.117159
+    },
+    {
+      "name": "main_img_url",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 3544,
+      "null_count": 1456,
+      "null_rate": 0.2912,
+      "unique_count": 3011,
+      "example_values": [
+        "http://www.prepperwebsite.com/wp-content/uploads/2014/07/Pre",
+        "http://www.dailystormer.com/wp-content/uploads/2016/10/12030",
+        "http://ahtribune.com/images/media/lethbridge_d3229.jpg"
+      ],
+      "text_len_min": 29,
+      "text_len_max": 290,
+      "top_values": [
+        {
+          "value": "http://www.amren.com/wp-content/uploads/",
+          "count": 46
+        },
+        {
+          "value": "https://www.lewrockwell.com//wp-content/",
+          "count": 45
+        },
+        {
+          "value": "https://s0.wp.com/i/blank.jpg",
+          "count": 39
+        }
+      ]
+    },
+    {
+      "name": "replies_count",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 33,
+      "example_values": [
+        0,
+        4,
+        0
+      ],
+      "min": 0,
+      "max": 309,
+      "mean": 1.392,
+      "std": 10.513156
+    },
+    {
+      "name": "participants_count",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 29,
+      "example_values": [
+        1,
+        4,
+        1
+      ],
+      "min": 0,
+      "max": 240,
+      "mean": 1.7312,
+      "std": 7.563755
+    },
+    {
+      "name": "likes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 150,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 988,
+      "mean": 11.183,
+      "std": 82.692744
+    },
+    {
+      "name": "comments",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 13,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 65,
+      "mean": 0.044,
+      "std": 1.093391
+    },
+    {
+      "name": "shares",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 150,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 988,
+      "mean": 11.183,
+      "std": 82.692744
+    },
+    {
+      "name": "type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 8,
+      "example_values": [
+        "bs",
+        "bs",
+        "bs"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "bs",
+          "count": 4426
+        },
+        {
+          "value": "bias",
+          "count": 164
+        },
+        {
+          "value": "conspiracy",
+          "count": 162
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "author": {
+      "null_count": 936,
+      "null_rate": 0.1872,
+      "row_ids_sample": [
+        20,
+        33,
+        35,
+        42,
+        47,
+        50,
+        53,
+        59,
+        67,
+        78,
+        82,
+        91,
+        94,
+        98,
+        102,
+        108,
+        116,
+        132,
+        137,
+        140
+      ]
+    },
+    "title": {
+      "null_count": 241,
+      "null_rate": 0.0482,
+      "row_ids_sample": [
+        2,
+        4,
+        19,
+        41,
+        68,
+        104,
+        130,
+        147,
+        168,
+        179,
+        186,
+        194,
+        198,
+        220,
+        239,
+        243,
+        266,
+        271,
+        272,
+        285
+      ]
+    },
+    "text": {
+      "null_count": 21,
+      "null_rate": 0.0042,
+      "row_ids_sample": [
+        204,
+        260,
+        269,
+        605,
+        838,
+        864,
+        977,
+        1008,
+        1506,
+        1849,
+        1853,
+        1947,
+        1952,
+        2035,
+        2764,
+        2981,
+        2995,
+        3195,
+        3927,
+        4333
+      ]
+    },
+    "country": {
+      "null_count": 72,
+      "null_rate": 0.0144,
+      "row_ids_sample": [
+        1,
+        137,
+        142,
+        183,
+        247,
+        321,
+        324,
+        347,
+        362,
+        423,
+        629,
+        719,
+        770,
+        1063,
+        1093,
+        1249,
+        1295,
+        1367,
+        1421,
+        1437
+      ]
+    },
+    "domain_rank": {
+      "null_count": 1659,
+      "null_rate": 0.3318,
+      "row_ids_sample": [
+        1,
+        4,
+        7,
+        8,
+        11,
+        12,
+        15,
+        16,
+        22,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        34,
+        36,
+        37,
+        38
+      ]
+    },
+    "thread_title": {
+      "null_count": 5,
+      "null_rate": 0.001,
+      "row_ids_sample": [
+        737,
+        1646,
+        2422,
+        3681,
+        4883
+      ]
+    },
+    "main_img_url": {
+      "null_count": 1456,
+      "null_rate": 0.2912,
+      "row_ids_sample": [
+        3,
+        7,
+        8,
+        9,
+        11,
+        12,
+        17,
+        19,
+        23,
+        28,
+        31,
+        37,
+        38,
+        54,
+        61,
+        62,
+        63,
+        66,
+        68,
+        69
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "ord_in_thread": {
+      "count": 5000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 100,
+      "mean": 0.871,
+      "std": 6.587795
+    },
+    "domain_rank": {
+      "count": 3341,
+      "min": 486.0,
+      "q1": 17592.0,
+      "median": 34478.0,
+      "q3": 61423.0,
+      "max": 98679.0,
+      "mean": 38488.85663,
+      "std": 26823.957868
+    },
+    "spam_score": {
+      "count": 5000,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 1.0,
+      "mean": 0.024592,
+      "std": 0.117159
+    },
+    "replies_count": {
+      "count": 5000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 309,
+      "mean": 1.392,
+      "std": 10.513156
+    },
+    "participants_count": {
+      "count": 5000,
+      "min": 0,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 240,
+      "mean": 1.7312,
+      "std": 7.563755
+    },
+    "likes": {
+      "count": 5000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 988,
+      "mean": 11.183,
+      "std": 82.692744
+    },
+    "comments": {
+      "count": 5000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 65,
+      "mean": 0.044,
+      "std": 1.093391
+    },
+    "shares": {
+      "count": 5000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 988,
+      "mean": 11.183,
+      "std": 82.692744
+    }
+  },
+  "size_bytes": 56680002,
+  "sha256": "55460d33fe1ba852b031b48e2c2b7de253991e30e9782685b0530d4a9735f2b0",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Broken link to label descriptions",
+  "profile_scope": "sample",
+  "source_row_count": 12999,
+  "generated_by": "scripts/profile_all_cases.py",
+  "sample": {
+    "strategy": "reservoir_rows_uniform_over_chunks",
+    "sampled_rows": 5000,
+    "source_rows": 12999,
+    "source_rows_exact": true,
+    "row_id_scope": "sample_local",
+    "seed": 20261229,
+    "note": "文件超过 full_max_bytes，统计基于全文件均匀随机抽样，不是全量精确值；row_id 为样本内编号"
+  }
+}

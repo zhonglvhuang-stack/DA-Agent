@@ -1,0 +1,36 @@
+I found these potential “lack of clarifying information” issues:
+
+```json
+[
+  {
+    "issue": "Sales fields lack units and definitions",
+    "evidence": "datacard.md: \"Alongside the fields: Name, Platform, Year_of_Release, Genre, Publisher, NA_Sales, EU_Sales, JP_Sales, Other_Sales, Global_Sales, we have:-\"",
+    "description": "The datacard names the sales columns but does not specify units/scale (e.g., millions of copies or currency), define Other_Sales, or state whether Global_Sales is a sum of regional sales. Users cannot correctly interpret or compare sales values."
+  },
+  {
+    "issue": "Critic_Score and User_Score scales are not documented",
+    "evidence": "datacard.md: \"Critic_score - Aggregate score compiled by Metacritic staff\" and \"User_score - Score by Metacritic's subscribers\"",
+    "description": "The datacard does not state the score ranges/scales. The CSV shows Critic_Score values like 76 and User_Score values like 8, but there is no clarification that Critic_Score is 0-100 and User_Score is 0-10, nor how 'tbd' should be treated."
+  },
+  {
+    "issue": "Missing value encodings are not clarified",
+    "evidence": "datacard.md: \"Unfortunately, there are missing observations as Metacritic only covers a subset of the platforms.\" CSV row: \"Zumba Fitness, Wii, 2010, Sports, 505 Games, 3.45, 2.59, 0, 0.66, 6.71, , , tbd, , Pipeworks Software, Inc., E\"",
+    "description": "The dataset uses blank fields, 'N/A', and 'tbd' without a codebook explaining whether each means unknown, not applicable, not collected, or not yet available. This makes missingness handling ambiguous."
+  },
+  {
+    "issue": "Platform, genre, and rating abbreviations lack a codebook",
+    "evidence": "CSV rows include: \"Mario Kart 8, WiiU, 2014, Racing, Nintendo...\" and \"Call of Duty: Black Ops 3, XOne, 2015, Shooter...\" plus ratings such as \"E10+\", \"K-A\", and \"AO\".",
+    "description": "The datacard lists Platform, Genre, and Rating as fields but provides no mapping for abbreviations such as WiiU, XOne, 3DS, GEN, DC, SAT, PSV, or for ESRB rating codes. Users must guess the meanings."
+  },
+  {
+    "issue": "Multi-valued Developer field is undocumented and appears unquoted",
+    "evidence": "CSV row: \"Call of Duty: Modern Warfare 3, X360, 2011, Shooter, Activision, 9.04, 4.24, 0.13, 1.32, 14.73, 88, 81, 3.4, 8713, Infinity Ward, Sledgehammer Games, M\"",
+    "description": "The Developer value contains multiple names separated by a comma, but the datacard does not clarify whether Developer is multi-valued or how to escape/delimit multiple developers. With a single Developer header, this can shift columns or make parsing ambiguous."
+  },
+  {
+    "issue": "Missingness and scrape provenance are not fully clarified",
+    "evidence": "datacard.md: \"Complete cases are ~ 6,900\" and \"another web scrape from Metacritic\"",
+    "description": "The datacard gives only an approximate complete-case count and does not provide per-field missingness rates, total row count, exact Metacritic scrape date/version, or VGChartz snapshot date. This limits assessment of data coverage and temporal validity."
+  }
+]
+```

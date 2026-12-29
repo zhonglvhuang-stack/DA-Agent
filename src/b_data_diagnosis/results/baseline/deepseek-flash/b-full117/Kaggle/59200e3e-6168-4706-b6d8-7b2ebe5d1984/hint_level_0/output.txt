@@ -1,0 +1,31 @@
+Issues identified:
+
+```json
+[
+  {
+    "issue": "Undefined employment-status and business-use variable definitions in home_insurance.csv",
+    "evidence": "Header: \"QUOTE_DATE, COVER_START, CLAIM3YEARS, P1_EMP_STATUS, P1_PT_EMP_STATUS, BUS_USE, ...\"; sample row: \"11/22/2007, 22/11/2007, N, R, , N, , Y, 19, 1000000, ...\"; another row: \"11/22/2007, 01/01/2008, N, E, , Y, N, Y, 25, ...\"",
+    "description": "The file includes P1_EMP_STATUS, P1_PT_EMP_STATUS, and BUS_USE, but the provided context does not define the codes used in these fields. Values such as R, E, S, N, H, U, A, blank, and Y/N are visible, but their meanings and allowed values are not documented, making the variables ambiguous for analysis."
+  },
+  {
+    "issue": "Undefined MTA-related variables and premium acronyms in home_insurance.csv",
+    "evidence": "Header: \"..., MTA_FLAG, MTA_FAP, MTA_APRP, MTA_DATE, LAST_ANN_PREM_GROSS, POL_STATUS, i, Police\"",
+    "description": "MTA_FLAG, MTA_FAP, MTA_APRP, and MTA_DATE lack clear definitions. The acronyms FAP and APRP are not expanded, their units or permitted values are not stated, and the relationship between MTA_FAP/MTA_APRP and premium fields such as LAST_ANN_PREM_GROSS is unclear."
+  },
+  {
+    "issue": "Undefined property/risk acronyms and monetary units in home_insurance.csv",
+    "evidence": "Header: \"..., AD_BUILDINGS, RISK_RATED_AREA_B, SUM_INSURED_BUILDINGS, NCD_GRANTED_YEARS_B, AD_CONTENTS, RISK_RATED_AREA_C, SUM_INSURED_CONTENTS, ... SPEC_SUM_INSURED, SPEC_ITEM_PREM, UNSPEC_HRP_PREM, ...\"",
+    "description": "Variables such as AD_BUILDINGS, AD_CONTENTS, SPEC_SUM_INSURED, SPEC_ITEM_PREM, and UNSPEC_HRP_PREM use unclear acronyms. The context does not define AD, SPEC, UNSPEC, or HRP, nor does it state whether these values are counts, sums insured, premiums, or in what currency/unit."
+  },
+  {
+    "issue": "Undefined identifier columns i and Police in home_insurance.csv",
+    "evidence": "Header tail: \"..., POL_STATUS, i, Police\"; sample row tail: \"..., 274.81, Lapsed, 1, P000001\"; another row tail: \"..., 308.83, Live, 2, P000002\"",
+    "description": "The columns i and Police are not clearly defined. Police appears to contain policy-reference values such as P000001, while i appears to be a row index, but neither field is documented; the name Police is especially ambiguous because it could be misread as law-enforcement data."
+  },
+  {
+    "issue": "Undefined categorical code mappings for marital status, property type, roof, and wall construction in home_insurance.csv",
+    "evidence": "Header includes: \"..., P1_MAR_STATUS, P1_POLICY_REFUSED, P1_SEX, ... PROP_TYPE, ... ROOF_CONSTRUCTION, WALL_CONSTRUCTION, FLOODING, ...\"; sample row includes: \"..., 15/06/1939, O, N, M, N, Y, 3, 11, 15, Y, 3, 0, N, PH, 8, 0, 10, ...\"",
+    "description": "Categorical fields use codes such as O, M, S, W, P, D, PH, and numeric values such as 1-5, 11, and 15 without value labels. The context does not provide a codebook explaining what these categories represent for marital status, property type, roof construction, wall construction, or ownership type, so the variables lack clear definitions."
+  }
+]
+```

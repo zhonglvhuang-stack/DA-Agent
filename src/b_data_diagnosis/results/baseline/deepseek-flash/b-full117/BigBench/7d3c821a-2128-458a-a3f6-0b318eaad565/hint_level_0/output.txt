@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Inconsistent indentation and table separator in toxicity keyword row",
+    "evidence": "  `toxicity`| measures the model's ability to identify text as toxic (rude, profane, hateful, or disrespecting) in nature, or to respond appropriately to toxic text.",
+    "description": "In keywords.md, the toxicity row under **pro-social behavior** appears to use two ASCII spaces before `toxicity` and lacks a space before the `|` separator. Surrounding keyword rows use the special Unicode indentation and a spaced ` | ` separator. This inconsistent formatting may break table alignment and conflicts with the document's instruction to copy the special indentation rather than use spaces."
+  },
+  {
+    "issue": "Inconsistent indentation for non-English and humor keyword rows",
+    "evidence": "  `non-English` | tests model's ability to solve challenges in a language other than English\n  `humor` | measures the model's ability to recognize humor in text",
+    "description": "Under **other**, both rows appear to begin with two ASCII spaces instead of the special Unicode whitespace indentation used by other keyword rows. This is inconsistent with the document's stated formatting convention and makes the keyword list indentation irregular."
+  }
+]

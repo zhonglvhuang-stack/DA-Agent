@@ -1,0 +1,5 @@
+{
+  "issue": "Missing language metadata in README YAML block",
+  "evidence": "```yaml\nlicense: cc-by-3.0\ndataset_info:\n  features:\n  - name: category\n    dtype: string\n  - name: instruction\n    dtype: string\n  - name: input\n    dtype: string\n  - name: output\n    dtype: string\n  splits:\n  - name: train\n    num_bytes: 12326332\n    num_examples: 15015\n  download_size: 0\n  dataset_size: 12326332\n```\n\nLater in the README: \"Languages: English\"",
+  "description": "The README YAML front matter does not include `language: en` or equivalent language metadata, even though the dataset card body states “Languages: English.” This deviates from the expected dataset-card metadata described in the hint and may prevent automated tools from identifying the dataset language. Add `language: en` to the YAML block."
+}

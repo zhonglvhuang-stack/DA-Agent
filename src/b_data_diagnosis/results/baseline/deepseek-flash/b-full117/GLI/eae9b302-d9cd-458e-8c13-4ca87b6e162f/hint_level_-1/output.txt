@@ -1,0 +1,27 @@
+[
+  {
+    "issue": "Dataset statistics in notebook contradict README/metadata",
+    "evidence": "README.md, Statistics section: \"- Nodes: 14530\\n- Edges: 310116\"; FB15K237.ipynb final output cell: \"40943 93003\" from `print(num_nodes, num_edges)`.",
+    "description": "The preprocessing notebook reports 40,943 nodes and 93,003 edges, while README describes FB15K237 as having 14,530 nodes and 310,116 edges. These notebook counts match WN18RR-style statistics, not FB15K237. This indicates the wrong raw data was likely processed or the saved dataset will not match the README/metadata."
+  },
+  {
+    "issue": "Preprocessing notebook fails to save the dataset",
+    "evidence": "FB15K237.ipynb traceback: \"TypeError: Unsupported format <class 'numpy.int32'>.\" at `save_data(\"FB15K237.npz\", **data)`; source cell shows `save_data(\"FB15K237\", **data)`.",
+    "description": "The shown notebook execution errors before writing the NPZ, so the referenced `FB15K237.npz` cannot be reproduced as provided. The source/traceback filename mismatch also indicates stale or inconsistent notebook execution."
+  },
+  {
+    "issue": "Referenced dataset file is missing from uploaded files",
+    "evidence": "metadata.json and task files reference `\"file\": \"FB15K237.npz\"` (e.g., `task_kg_entity_prediction_1.json`), but the uploaded file list contains no `FB15K237.npz`; `urls.json` only provides `https://www.dropbox.com/s/jemi2m6wju0a38g/FB15K237.npz`.",
+    "description": "The actual NPZ artifact required by metadata and all task configs is not included. Providing only a Dropbox URL is insufficient for a self-contained, verifiable dataset review and may not be a direct download."
+  },
+  {
+    "issue": "Empty LICENSE file / missing license information",
+    "evidence": "LICENSE file is empty; README.md states `LICENSE: missing` for the current version and previous version.",
+    "description": "No license terms are provided, so redistribution and reuse rights are unclear. This is a data-governance issue that should be resolved before distribution."
+  },
+  {
+    "issue": "Notebook execution output is inconsistent with source",
+    "evidence": "FB15K237.ipynb source has `save_data(\"FB15K237\", **data)`, while traceback shows `save_data(\"FB15K237.npz\", **data)`. The data dict has `# \"num_relations\": np.int32(num_rels)` commented out, yet the error reports `numpy.int32`.",
+    "description": "The saved execution result does not correspond to the current notebook source. This makes the preprocessing steps unreliable and suggests the error/output is stale or the notebook was edited after execution."
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Missing column description for Z_CostContact in datacard.md",
+    "evidence": "CSV header contains: \"... Complain\\tZ_CostContact\\tZ_Revenue\\tResponse\". The datacard Attributes section describes \"Complain: 1 if the customer complained in the last 2 years, 0 otherwise\" and \"Response: 1 if customer accepted the offer in the last campaign, 0 otherwise\", but contains no \"Z_CostContact\" entry or description.",
+    "description": "Z_CostContact is present in marketing_campaign.csv but is not documented in the datacard's Attributes section. This violates expected column-description coverage and leaves users without the column's meaning, units, or expected values. In the CSV it appears as the constant value 3, but that is not explained."
+  },
+  {
+    "issue": "Missing column description for Z_Revenue in datacard.md",
+    "evidence": "CSV header contains: \"... Complain\\tZ_CostContact\\tZ_Revenue\\tResponse\". The datacard Attributes section contains no \"Z_Revenue\" entry or description; nearby documented fields include \"Complain: 1 if the customer complained in the last 2 years, 0 otherwise\" and \"Response: 1 if customer accepted the offer in the last campaign, 0 otherwise\".",
+    "description": "Z_Revenue is present in marketing_campaign.csv but is not described in the datacard. Users cannot determine what the column represents or its expected values. In the CSV it appears as the constant value 11, but this is undocumented."
+  }
+]

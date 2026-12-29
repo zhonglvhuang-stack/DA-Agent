@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Missing task_prefix field in task.json",
+    "evidence": "README.md states: \"Task_prefix contains the fruit example above. Each example in the battery then asks for the similarity between two given objects.\" In task.json, the top-level object goes from \"preferred_score\": \"multiple_choice_grade\" directly to \"examples\": [ ... ] with no \"task_prefix\" key.",
+    "description": "The README describes that the task_prefix should contain the fruit example, but task.json omits the task_prefix field entirely. This is a missing element in the task description/configuration, so the intended prompt prefix/example is not supplied to the model and the task configuration does not match the README design."
+  },
+  {
+    "issue": "Fruit example referenced by README is absent from task.json examples",
+    "evidence": "README.md states: \"Presented with the classic example pairing an orange with a banana, the expected response would be 'fruit' or some variation thereof.\" and \"Task_prefix contains the fruit example above.\" However, the first example in task.json begins with: \"input\": \"Tell me how a wristwatch and a digital thermometer are alike.\" No orange/banana example appears in the examples list or as a task_prefix.",
+    "description": "The README says the classic orange-and-banana similarities example is included via task_prefix, but task.json contains neither a task_prefix nor an orange/banana example. This missing example is an important part of the intended task description because it demonstrates the expected abstract-response format."
+  }
+]

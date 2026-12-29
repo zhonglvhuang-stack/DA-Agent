@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Unwanted system metadata file found in the project directory",
+    "evidence": "5130db91-144c-472d-8650-f5b96d695c17/.DS_Store",
+    "description": "The uploaded project directory contains a `.DS_Store` file, which is a macOS Finder metadata file rather than dataset content. This file is unwanted in the project directory and should be removed before submission."
+  }
+]

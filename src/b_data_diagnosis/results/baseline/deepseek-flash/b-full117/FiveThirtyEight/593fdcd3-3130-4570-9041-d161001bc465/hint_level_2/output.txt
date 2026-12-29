@@ -1,0 +1,5 @@
+{
+  "issue": "Duplicate song entry in 'classic-rock-song-list.csv'",
+  "evidence": "Load Out/Stay, Jackson Browne, 1977, Load Out/Stay by Jackson Browne, 1, 1, 2, 2\nThe Load-out/stay, Jackson Browne, 1977, The Load-out/stay by Jackson Browne, 1, 1, 21, 21",
+  "description": "The same Jackson Browne song is listed twice under slightly different title formatting: 'Load Out/Stay' and 'The Load-out/stay'. Both rows have the same artist and release year, but different PlayCount values (2 vs. 21). This creates a duplicated song entry and can split or distort song-level counts; the entries should be standardized and deduplicated."
+}

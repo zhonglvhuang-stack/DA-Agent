@@ -1,0 +1,106 @@
+CASE-START be07e3fb attempt=1 22:24:53
+E:\deepseek-harness\data-governance-agent\dca-bench
+root_path E:\deepseek-harness\data-governance-agent\dca-bench
+E:\deepseek-harness\python311\Lib\site-packages\langchain\tools\__init__.py:73: LangChainDeprecationWarning: Importing tools from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:
+
+`from langchain_community.tools import ShellTool`.
+
+To install langchain-community run `pip install -U langchain-community`.
+  warnings.warn(
+E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\models\langchain\tools.py:15: LangChainDeprecationWarning: Importing Weaviate from langchain.vectorstores is deprecated. Please replace deprecated imports:
+
+>> from langchain.vectorstores import Weaviate
+
+with new imports of:
+
+>> from langchain_community.vectorstores import Weaviate
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/v0.2/docs/versions/v0_2/>
+  from langchain.vectorstores import Weaviate
+[tokenizer fallback] deepseek-flash: LocalEntryNotFoundError; using deepseek-ai/DeepSeek-V3 tokenizer
+tokenizer initialized
+'Only process the labeled data'
+Processing BigBench
+'Number of processed ids: 31'
+'Number of inputs_id: 0'
+[]
+
+0it [00:00, ?it/s]
+0it [00:00, ?it/s]
+Processing FiveThirtyEight
+'Number of processed ids: 7'
+'Number of inputs_id: 0'
+[]
+
+0it [00:00, ?it/s]
+0it [00:00, ?it/s]
+Processing GLI
+'Number of processed ids: 5'
+'Number of inputs_id: 0'
+[]
+
+0it [00:00, ?it/s]
+0it [00:00, ?it/s]
+Processing HuggingFace
+'Number of processed ids: 19'
+'Number of inputs_id: 1'
+['be07e3fb-f0af-42b2-b712-3c81cc7da2c7']
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\be07e3fb-f0af-42b2-b712-3c81cc7da2c7\input_with_hint_-1.txt
+  0%|          | 0/1 [00:00<?, ?it/s]
+Processing HuggingFace be07e3fb-f0af-42b2-b712-3c81cc7da2c7 hint_level_-1:   0%|          | 0/1 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\be07e3fb-f0af-42b2-b712-3c81cc7da2c7\glaive-function-calling-v2.json
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 1/1 [00:03<00:00,  3.14s/it][A
+Reading files: 100%|██████████| 1/1 [00:03<00:00,  3.14s/it]
+Finished tokenizing file context, length:  128000
+
+Processing HuggingFace be07e3fb-f0af-42b2-b712-3c81cc7da2c7 hint_level_-1:   0%|          | 0/1 [00:33<?, ?it/s, average_cost=0, average_time=33.2, cost=0, time=33.2]
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\be07e3fb-f0af-42b2-b712-3c81cc7da2c7\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\be07e3fb-f0af-42b2-b712-3c81cc7da2c7\input_with_hint_0.txt
+Processing HuggingFace be07e3fb-f0af-42b2-b712-3c81cc7da2c7 hint_level_0:   0%|          | 0/1 [00:33<?, ?it/s, average_cost=0, average_time=33.2, cost=0, time=33.2] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\be07e3fb-f0af-42b2-b712-3c81cc7da2c7\glaive-function-calling-v2.json
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 1/1 [00:02<00:00,  2.15s/it][A
+Reading files: 100%|██████████| 1/1 [00:02<00:00,  2.15s/it]
+Finished tokenizing file context, length:  128000
+
+Processing HuggingFace be07e3fb-f0af-42b2-b712-3c81cc7da2c7 hint_level_0:   0%|          | 0/1 [01:03<?, ?it/s, average_cost=0, average_time=31.6, cost=0, time=30.1]
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\be07e3fb-f0af-42b2-b712-3c81cc7da2c7\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\be07e3fb-f0af-42b2-b712-3c81cc7da2c7\input_with_hint_1.txt
+Processing HuggingFace be07e3fb-f0af-42b2-b712-3c81cc7da2c7 hint_level_1:   0%|          | 0/1 [01:03<?, ?it/s, average_cost=0, average_time=31.6, cost=0, time=30.1]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\be07e3fb-f0af-42b2-b712-3c81cc7da2c7\glaive-function-calling-v2.json
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 1/1 [00:02<00:00,  2.11s/it][A
+Reading files: 100%|██████████| 1/1 [00:02<00:00,  2.11s/it]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\be07e3fb-f0af-42b2-b712-3c81cc7da2c7\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\be07e3fb-f0af-42b2-b712-3c81cc7da2c7\input_with_hint_2.txt
+Processing HuggingFace be07e3fb-f0af-42b2-b712-3c81cc7da2c7 hint_level_1:   0%|          | 0/1 [01:20<?, ?it/s, average_cost=0, average_time=26.9, cost=0, time=17.4]
+Processing HuggingFace be07e3fb-f0af-42b2-b712-3c81cc7da2c7 hint_level_2:   0%|          | 0/1 [01:20<?, ?it/s, average_cost=0, average_time=26.9, cost=0, time=17.4]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\be07e3fb-f0af-42b2-b712-3c81cc7da2c7\glaive-function-calling-v2.json
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 1/1 [00:02<00:00,  2.14s/it][A
+Reading files: 100%|██████████| 1/1 [00:02<00:00,  2.14s/it]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\be07e3fb-f0af-42b2-b712-3c81cc7da2c7\hint_level_2
+
+Processing HuggingFace be07e3fb-f0af-42b2-b712-3c81cc7da2c7 hint_level_2:   0%|          | 0/1 [01:34<?, ?it/s, average_cost=0, average_time=23.7, cost=0, time=14.1]
+Processing HuggingFace be07e3fb-f0af-42b2-b712-3c81cc7da2c7 hint_level_2: 100%|██████████| 1/1 [01:34<00:00, 94.81s/it, average_cost=0, average_time=23.7, cost=0, time=14.1]
+Processing Kaggle
+Processing HuggingFace be07e3fb-f0af-42b2-b712-3c81cc7da2c7 hint_level_2: 100%|██████████| 1/1 [01:34<00:00, 94.81s/it, average_cost=0, average_time=23.7, cost=0, time=14.1]
+'Number of processed ids: 54'
+'Number of inputs_id: 0'
+[]
+
+0it [00:00, ?it/s]
+0it [00:00, ?it/s]
+CASE-END be07e3fb attempt=1 exit=0 22:26:44

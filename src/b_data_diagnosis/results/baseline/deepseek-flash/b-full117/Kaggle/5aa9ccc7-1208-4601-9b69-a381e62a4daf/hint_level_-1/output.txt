@@ -1,0 +1,27 @@
+I found the following potential dataset-review issues. No explicit `<hint>` was provided, so these are general data-quality and README-consistency concerns.
+
+```json
+[
+  {
+    "issue": "README scope mismatch: dataset includes non-streamer organizations/channels",
+    "evidence": "README: \"So i put together Top 1000 Streamers from past one year who were streaming on twitch.\" CSV examples: \"ESL_CSGO, 3970318140, 517740, 300575, 7714, 3944850, 703986, 106546942, True, False, English\"; \"Riot Games (riotgames), 2674646715, 80820, 639375, 20960, 4487489, 497678, 56855694, True, False, English\"; \"LCS, 1461310140, 31125, 214124, 46459, 1162746, 526244, 28313058, True, False, English\"; \"GamesDoneQuick, 1619144100, 87450, 234826, 6734, 1724316, 113469, 43345080, True, False, English\"",
+    "description": "The README describes the dataset as 'Top 1000 Streamers', but the CSV contains esports leagues, game publishers, events, and organizational channels such as ESL_CSGO, Riot Games, LCS, and GamesDoneQuick. This makes the stated scope inaccurate unless the README explicitly says the dataset includes channels/organizations as well as individual streamers."
+  },
+  {
+    "issue": "Negative values in 'Followers gained' conflict with the column name",
+    "evidence": "CSV rows: \"Amaz, 235255500, 84525, 12652, 2764, 915023, -5405, 4237993, True, False, English\"; \"TSM_TheOddOne, 181908120, 188445, 4363, 913, 864087, -15772, 6370949, True, False, English\"; \"마스카 (newmasca), 122452320, 217410, 6431, 567, 109068, -4942, 3417970, True, False, Korean\"",
+    "description": "The field is named 'Followers gained', which normally implies a non-negative count over the measurement period. Several rows contain negative values. If the metric is actually net follower change, the column should be renamed or documented; otherwise these values are data-quality anomalies."
+  },
+  {
+    "issue": "Temporal coverage is not defined or verifiable",
+    "evidence": "README: \"Top 1000 Streamers from past one year who were streaming on twitch.\" CSV header: \"Channel, Watch time(Minutes), Stream time(minutes), Peak viewers, Average viewers, Followers, Followers gained, Views gained, Partnered, Mature, Language\"",
+    "description": "The README claims the data covers 'past one year', but the CSV has no date, period-start, period-end, or snapshot-date column. The exact time window cannot be verified from the uploaded dataset."
+  },
+  {
+    "issue": "Inconsistent column-name formatting",
+    "evidence": "CSV header: \"Watch time(Minutes), Stream time(minutes)\"",
+    "description": "The two time columns use inconsistent capitalization and spacing: 'Watch time(Minutes)' uses uppercase 'Minutes' and no space before the parenthesis, while 'Stream time(minutes)' uses lowercase 'minutes'. This is a minor data-governance issue because inconsistent naming can cause parsing or documentation errors."
+  }
+]
+```
+

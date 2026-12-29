@@ -1,0 +1,141 @@
+{
+  "profile_version": "1.0",
+  "case_id": "6dfee3bf-3591-4acd-ac13-7f5e256f5f5c",
+  "file": "task.json",
+  "generated_at": "2026-12-29T22:27:29+08:00",
+  "row_count": 286,
+  "column_count": 3,
+  "missing_cells": 283,
+  "columns": [
+    {
+      "name": "input",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 286,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 286,
+      "example_values": [
+        "She had applied for the job. Change tense to PRESENT PERFECT",
+        "I had received his reply. Change tense to PRESENT PERFECT: ",
+        "They had invited their friends to their party. Change tense "
+      ],
+      "text_len_min": 23,
+      "text_len_max": 141,
+      "top_values": [
+        {
+          "value": "She had applied for the job. Change tens",
+          "count": 1
+        },
+        {
+          "value": "I had received his reply. Change tense t",
+          "count": 1
+        },
+        {
+          "value": "They had invited their friends to their ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "target",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 286,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 284,
+      "example_values": [
+        "She has applied for the job.",
+        "I have received his reply.",
+        "They have invited their friends to their party."
+      ],
+      "text_len_min": 11,
+      "text_len_max": 115,
+      "top_values": [
+        {
+          "value": "She stayed up all night because she had ",
+          "count": 2
+        },
+        {
+          "value": "She had met him before the party.",
+          "count": 2
+        },
+        {
+          "value": "She has applied for the job.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "task_prefix",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 3,
+      "null_count": 283,
+      "null_rate": 0.98951,
+      "unique_count": 2,
+      "example_values": [
+        "FUTURE CONTINUOUS",
+        "FUTURE PERFECT",
+        "FUTURE CONTINUOUS"
+      ],
+      "text_len_min": 14,
+      "text_len_max": 17,
+      "top_values": [
+        {
+          "value": "FUTURE CONTINUOUS",
+          "count": 2
+        },
+        {
+          "value": "FUTURE PERFECT",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "task_prefix": {
+      "null_count": 283,
+      "null_rate": 0.98951,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 56131,
+  "sha256": "0c8b36af0b85429e84c0b9e98853cec25c92256faba02346c4ca0ae5c1ba078a",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "BigBench",
+  "case_title": "Fix corresponding email address",
+  "profile_scope": "full",
+  "source_row_count": 286,
+  "generated_by": "scripts/profile_all_cases.py"
+}

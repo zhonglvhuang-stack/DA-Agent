@@ -1,0 +1,18 @@
+Found 2 potential broken-link issues in `datacard.md`:
+
+```json
+[
+  {
+    "issue": "Legacy/non-canonical Forbes link in datacard.md",
+    "evidence": "-   [Does Facebook Generate Over Half of its Revenue from Fake News? (Forbes)](http://www.forbes.com/forbes/welcome/?toURL=http://www.forbes.com/sites/petercohan/2016/11/25/does-facebook-generate-over-half-its-revenue-from-fake-news)",
+    "description": "The Forbes citation uses a legacy `/forbes/welcome/?toURL=...` redirect/interstitial URL instead of a direct article URL. This wrapper is unstable and likely to break or redirect incorrectly. It should point to the canonical Forbes article URL, e.g. `https://www.forbes.com/sites/petercohan/2016/11/25/does-facebook-generate-over-half-its-revenue-from-fake-news/`."
+  },
+  {
+    "issue": "Potentially dead Webhose API link in datacard.md",
+    "evidence": "The data was pulled using the [webhose.io](https://webhose.io/api) API; because it's coming from their crawler, not all websites identified by the BS Detector are present in this dataset.",
+    "description": "The datacard links to a bare Webhose API endpoint. If the Webhose service/domain is retired or the endpoint no longer resolves, this reference is a broken link. It should be updated to an accessible API documentation or archived reference URL, or removed."
+  }
+]
+```
+
+Note: `fake.csv` could not be fully inspected because the CSV reader hit `field larger than field limit (131072)`, so the broken-link findings above are limited to `datacard.md`.

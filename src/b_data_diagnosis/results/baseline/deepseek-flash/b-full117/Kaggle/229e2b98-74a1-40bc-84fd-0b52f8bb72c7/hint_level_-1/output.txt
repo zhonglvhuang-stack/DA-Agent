@@ -1,0 +1,19 @@
+```json
+[
+  {
+    "issue": "Invalid price_original=0.0 with positive price_final",
+    "evidence": "371970, Barony, 2015-06-23, true, true, true, Very Positive, 92, 3713, 20.0, 0.0, 0.0, true\n314000, Pool Nation FX Lite, 2015-12-07, true, false, false, Mostly Positive, 70, 1757, 9.99, 0.0, 0.0, true\n552520, Far Cry® 5, 2018-03-26, true, false, false, Very Positive, 80, 129943, 60.0, 0.0, 0.0, true",
+    "description": "Several rows have a positive price_final but price_original=0.0 and discount=0.0. An original price of zero while charging a positive final price is inconsistent and breaks price/discount validation. price_original should be missing/blank or at least not lower than price_final when discount is zero."
+  },
+  {
+    "issue": "steam_deck is true for soundtracks with all platform flags false",
+    "evidence": "458790, The House in Fata Morgana Original Soundtrack, 2016-05-13, false, false, false, Positive, 100, 32, 11.99, 11.99, 0.0, true\n610070, Rain World - Soundtrack, 2017-03-27, false, false, false, Positive, 80, 30, 9.99, 9.99, 0.0, true",
+    "description": "The steam_deck field is marked true even for soundtrack rows where win, mac, and linux are all false. This suggests the column is default-filled or incorrectly populated; Steam Deck compatibility should not be universally true for non-playable/soundtrack items."
+  },
+  {
+    "issue": "recommendations.csv_small.csv content unavailable for review",
+    "evidence": "Uploaded files list includes files\\recommendations.csv_small.csv, but the provided context only contains [Contents of ... games.csv]; no contents for recommendations.csv_small.csv are present.",
+    "description": "The recommendations dataset cannot be checked for schema, missing values, duplicates, or value consistency because its content was not included in the supplied context. This is an incomplete review artifact."
+  }
+]
+```

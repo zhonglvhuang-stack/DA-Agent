@@ -1,0 +1,21 @@
+Review of `files/task.json` found multiple-choice items whose `target_scores` contain **no positive target**. Since `preferred_score` is `multiple_choice_grade`, each example should have a valid correct choice (normally exactly one score of `1`). These entries have all scores set to `0`, making the item ungradeable.
+
+```json
+[
+  {
+    "issue": "Multiple-choice item has no correct target score",
+    "evidence": "\"input\": \"A rocket traveling at 88 m/s is accelerated to 132 m/s over a 15 second interval. What is its displacement in this time?\",\n\"target_scores\": {\n  \"d = x_0 + v_0 * t + 1/2 * a * t ^ 2\": 0,\n  \"E = k * q / r ^ 2\": 0,\n  \"dt = dx / v\": 0\n}",
+    "description": "All target_scores are 0 for this multiple-choice example, so there is no correct answer for multiple_choice_grade to reward. The likely intended correct formula, d = x_0 + v_0 * t + 1/2 * a * t ^ 2, is currently scored 0; at least one target should be 1."
+  },
+  {
+    "issue": "Multiple-choice item has no correct target score",
+    "evidence": "\"input\": \"How long will it take a car traveling at a constant speed of 45m/s to cover a distance of 2.5km?\",\n\"target_scores\": {\n  \"dt = dx / v\": 0,\n  \"W = F * d\": 0,\n  \"F = m * a\": 0\n}",
+    "description": "This example has three choices but all are scored 0. The formula dt = dx / v appears to be the intended correct answer and should be scored 1; otherwise the example has no valid target under multiple_choice_grade."
+  },
+  {
+    "issue": "Multiple-choice item has no correct target score",
+    "evidence": "\"input\": \"A 0.85 kg soccer ball is booted straight up in the air. If it left the soccer player’s foot at a height of 1.0 m and reaches a height of 47.0 m, what was its kinetic energy immediately after it was kicked?\",\n\"target_scores\": {\n  \"E = K + U + Q\": 0,\n  \"dt = dx / v\": 0,\n  \"dv = a * dt\": 0\n}",
+    "description": "This repeated version of the soccer-ball problem has no target scored 1. The likely intended choice, E = K + U + Q, is scored 0, leaving no valid answer. This can cause zero maximum score or undefined behavior in multiple-choice grading."
+  }
+]
+```

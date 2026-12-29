@@ -1,0 +1,259 @@
+START 2026-12-29 16:04:36
+E:\deepseek-harness\data-governance-agent\dca-bench
+root_path E:\deepseek-harness\data-governance-agent\dca-bench
+E:\deepseek-harness\python311\Lib\site-packages\langchain\tools\__init__.py:73: LangChainDeprecationWarning: Importing tools from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:
+
+`from langchain_community.tools import ShellTool`.
+
+To install langchain-community run `pip install -U langchain-community`.
+  warnings.warn(
+E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\models\langchain\tools.py:15: LangChainDeprecationWarning: Importing Weaviate from langchain.vectorstores is deprecated. Please replace deprecated imports:
+
+>> from langchain.vectorstores import Weaviate
+
+with new imports of:
+
+>> from langchain_community.vectorstores import Weaviate
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/v0.2/docs/versions/v0_2/>
+  from langchain.vectorstores import Weaviate
+'[WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。' thrown while requesting HEAD https://huggingface.co/deepseek-flash/resolve/main/tokenizer.json
+Retrying in 1s [Retry 1/5].
+'[WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。' thrown while requesting HEAD https://huggingface.co/deepseek-flash/resolve/main/tokenizer.json
+Retrying in 2s [Retry 2/5].
+'[WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。' thrown while requesting HEAD https://huggingface.co/deepseek-flash/resolve/main/tokenizer.json
+Retrying in 4s [Retry 3/5].
+'[WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。' thrown while requesting HEAD https://huggingface.co/deepseek-flash/resolve/main/tokenizer.json
+Retrying in 8s [Retry 4/5].
+'[WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。' thrown while requesting HEAD https://huggingface.co/deepseek-flash/resolve/main/tokenizer.json
+Retrying in 8s [Retry 5/5].
+'[WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。' thrown while requesting HEAD https://huggingface.co/deepseek-flash/resolve/main/tokenizer.json
+[tokenizer fallback] deepseek-flash: LocalEntryNotFoundError; using deepseek-ai/DeepSeek-V3 tokenizer
+tokenizer initialized
+'Only process the labeled data'
+Processing Kaggle
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\11697dfd-7492-4635-aee2-43ce574009d1\input_with_hint_-1.txt
+  0%|          | 0/10 [00:00<?, ?it/s]
+Processing Kaggle 11697dfd-7492-4635-aee2-43ce574009d1 hint_level_-1:   0%|          | 0/10 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\11697dfd-7492-4635-aee2-43ce574009d1\survey_lung_cancer.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\11697dfd-7492-4635-aee2-43ce574009d1\test.py
+Reading files:  50%|█████     | 1/2 [00:00<00:00,  3.16it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00,  6.32it/s]
+Finished tokenizing file context, length:  16283
+results written to  pipeline/output\deepseek-flash\b-subset10\Kaggle\11697dfd-7492-4635-aee2-43ce574009d1\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\11697dfd-7492-4635-aee2-43ce574009d1\input_with_hint_0.txt
+Processing Kaggle 11697dfd-7492-4635-aee2-43ce574009d1 hint_level_-1:   0%|          | 0/10 [00:13<?, ?it/s, average_cost=0, average_time=13.9, cost=0, time=13.9]
+Processing Kaggle 11697dfd-7492-4635-aee2-43ce574009d1 hint_level_0:   0%|          | 0/10 [00:13<?, ?it/s, average_cost=0, average_time=13.9, cost=0, time=13.9] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\11697dfd-7492-4635-aee2-43ce574009d1\survey_lung_cancer.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\11697dfd-7492-4635-aee2-43ce574009d1\test.py
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  16283
+
+results written to  pipeline/output\deepseek-flash\b-subset10\Kaggle\11697dfd-7492-4635-aee2-43ce574009d1\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\11697dfd-7492-4635-aee2-43ce574009d1\input_with_hint_1.txt
+Processing Kaggle 11697dfd-7492-4635-aee2-43ce574009d1 hint_level_0:   0%|          | 0/10 [00:47<?, ?it/s, average_cost=0, average_time=23.6, cost=0, time=33.3]
+Processing Kaggle 11697dfd-7492-4635-aee2-43ce574009d1 hint_level_1:   0%|          | 0/10 [00:47<?, ?it/s, average_cost=0, average_time=23.6, cost=0, time=33.3]
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\11697dfd-7492-4635-aee2-43ce574009d1\survey_lung_cancer.csv
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\11697dfd-7492-4635-aee2-43ce574009d1\test.py
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 406.27it/s]
+Finished tokenizing file context, length:  16283
+
+Processing Kaggle 11697dfd-7492-4635-aee2-43ce574009d1 hint_level_1:   0%|          | 0/10 [02:23<?, ?it/s, average_cost=0, average_time=47.7, cost=0, time=95.9]
+results written to  pipeline/output\deepseek-flash\b-subset10\Kaggle\11697dfd-7492-4635-aee2-43ce574009d1\hint_level_1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\11697dfd-7492-4635-aee2-43ce574009d1\input_with_hint_2.txt
+Processing Kaggle 11697dfd-7492-4635-aee2-43ce574009d1 hint_level_2:   0%|          | 0/10 [02:23<?, ?it/s, average_cost=0, average_time=47.7, cost=0, time=95.9]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\11697dfd-7492-4635-aee2-43ce574009d1\survey_lung_cancer.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\11697dfd-7492-4635-aee2-43ce574009d1\test.py
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 440.32it/s]
+Finished tokenizing file context, length:  16283
+results written to  pipeline/output\deepseek-flash\b-subset10\Kaggle\11697dfd-7492-4635-aee2-43ce574009d1\hint_level_2
+
+Processing Kaggle 11697dfd-7492-4635-aee2-43ce574009d1 hint_level_2:   0%|          | 0/10 [02:35<?, ?it/s, average_cost=0, average_time=38.8, cost=0, time=12.1]
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\21ca944c-cf82-4764-bb2c-4c8db0cee950\input_with_hint_-1.txt
+Processing Kaggle 11697dfd-7492-4635-aee2-43ce574009d1 hint_level_2:  10%|█         | 1/10 [02:35<23:17, 155.29s/it, average_cost=0, average_time=38.8, cost=0, time=12.1]
+Processing Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_-1:  10%|█         | 1/10 [02:35<23:17, 155.29s/it, average_cost=0, average_time=38.8, cost=0, time=12.1]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\21ca944c-cf82-4764-bb2c-4c8db0cee950\diagnosis-of-covid-19-and-its-clinical-spectrum.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 29.99it/s]
+Finished tokenizing file context, length:  128000
+
+Processing Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_-1:  10%|█         | 1/10 [06:12<23:17, 155.29s/it, average_cost=0, average_time=74.5, cost=0, time=217] 
+results written to  pipeline/output\deepseek-flash\b-subset10\Kaggle\21ca944c-cf82-4764-bb2c-4c8db0cee950\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\21ca944c-cf82-4764-bb2c-4c8db0cee950\input_with_hint_0.txt
+Processing Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_0:  10%|█         | 1/10 [06:12<23:17, 155.29s/it, average_cost=0, average_time=74.5, cost=0, time=217] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\21ca944c-cf82-4764-bb2c-4c8db0cee950\diagnosis-of-covid-19-and-its-clinical-spectrum.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 22.96it/s]
+Finished tokenizing file context, length:  128000
+
+Processing Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_0:  10%|█         | 1/10 [06:26<57:56, 386.24s/it, average_cost=0, average_time=74.5, cost=0, time=217]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\run_inference.py", line 307, in <module>
+    main()
+  File "E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\run_inference.py", line 267, in main
+    f.write(output)
+UnicodeEncodeError: 'gbk' codec can't encode character '\xe3' in position 1838: illegal multibyte sequence
+END 2026-12-29 16:14:11 exit=1
+RESUME 2026-12-29 16:15:10
+E:\deepseek-harness\data-governance-agent\dca-bench
+root_path E:\deepseek-harness\data-governance-agent\dca-bench
+E:\deepseek-harness\python311\Lib\site-packages\langchain\tools\__init__.py:73: LangChainDeprecationWarning: Importing tools from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:
+
+`from langchain_community.tools import ShellTool`.
+
+To install langchain-community run `pip install -U langchain-community`.
+  warnings.warn(
+E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\models\langchain\tools.py:15: LangChainDeprecationWarning: Importing Weaviate from langchain.vectorstores is deprecated. Please replace deprecated imports:
+
+>> from langchain.vectorstores import Weaviate
+
+with new imports of:
+
+>> from langchain_community.vectorstores import Weaviate
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/v0.2/docs/versions/v0_2/>
+  from langchain.vectorstores import Weaviate
+'[WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。' thrown while requesting HEAD https://huggingface.co/deepseek-flash/resolve/main/tokenizer.json
+Retrying in 1s [Retry 1/5].
+'[WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。' thrown while requesting HEAD https://huggingface.co/deepseek-flash/resolve/main/tokenizer.json
+Retrying in 2s [Retry 2/5].
+'[WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。' thrown while requesting HEAD https://huggingface.co/deepseek-flash/resolve/main/tokenizer.json
+Retrying in 4s [Retry 3/5].
+'[WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。' thrown while requesting HEAD https://huggingface.co/deepseek-flash/resolve/main/tokenizer.json
+Retrying in 8s [Retry 4/5].
+'[WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。' thrown while requesting HEAD https://huggingface.co/deepseek-flash/resolve/main/tokenizer.json
+Retrying in 8s [Retry 5/5].
+'[WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。' thrown while requesting HEAD https://huggingface.co/deepseek-flash/resolve/main/tokenizer.json
+[tokenizer fallback] deepseek-flash: LocalEntryNotFoundError; using deepseek-ai/DeepSeek-V3 tokenizer
+tokenizer initialized
+'Only process the labeled data'
+Processing Kaggle
+'Number of processed ids: 1'
+'Number of inputs_id: 9'
+['21ca944c-cf82-4764-bb2c-4c8db0cee950', '2219cd0b-4260-4c14-8739-f1cf09ff9cb7', '242d31e3-417d-485e-873c-7cd99ff9b3d3', '278a2859-e31e-4e98-98d7-b13a22680e9d', '3ba7445d-e4bf-48a3-9bf4-cd5538532f48']
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\21ca944c-cf82-4764-bb2c-4c8db0cee950\input_with_hint_-1.txt
+  0%|          | 0/9 [00:00<?, ?it/s]
+Processing Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_-1:   0%|          | 0/9 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\21ca944c-cf82-4764-bb2c-4c8db0cee950\diagnosis-of-covid-19-and-its-clinical-spectrum.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  2.74it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  2.74it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-subset10\Kaggle\21ca944c-cf82-4764-bb2c-4c8db0cee950\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\21ca944c-cf82-4764-bb2c-4c8db0cee950\input_with_hint_0.txt
+Processing Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_-1:   0%|          | 0/9 [00:48<?, ?it/s, average_cost=0, average_time=48, cost=0, time=48]
+Processing Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_0:   0%|          | 0/9 [00:48<?, ?it/s, average_cost=0, average_time=48, cost=0, time=48] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\21ca944c-cf82-4764-bb2c-4c8db0cee950\diagnosis-of-covid-19-and-its-clinical-spectrum.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 34.07it/s]
+Finished tokenizing file context, length:  128000
+Error in Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_0
+Traceback (most recent call last):
+  File "E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\run_inference.py", line 241, in main
+    res = model.run(input=input, file_paths=files)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\models\langchain\langchain_agent.py", line 353, in run
+    output = chain.invoke({
+             ^^^^^^^^^^^^^^
+  File "E:\deepseek-harness\python311\Lib\site-packages\langchain_core\runnables\base.py", line 2879, in invoke
+    input = context.run(step.invoke, input, config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\deepseek-harness\python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 277, in invoke
+    self.generate_prompt(
+  File "E:\deepseek-harness\python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 777, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\deepseek-harness\python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 634, in generate
+    raise e
+  File "E:\deepseek-harness\python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 624, in generate
+    self._generate_with_cache(
+  File "E:\deepseek-harness\python311\Lib\site-packages\langchain_core\language_models\chat_models.py", line 846, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "E:\deepseek-harness\python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 687, in _generate
+    return self._create_chat_result(response, generation_info)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\deepseek-harness\python311\Lib\site-packages\langchain_openai\chat_models\base.py", line 713, in _create_chat_result
+    response if isinstance(response, dict) else response.model_dump()
+                                                ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'model_dump'
+
+Processing Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_0:   0%|          | 0/9 [02:20<?, ?it/s, average_cost=0, average_time=48, cost=0, time=48]
+END 2026-12-29 16:20:39 exit=0
+RESUME-RETRY 2026-12-29 16:33:13
+E:\deepseek-harness\data-governance-agent\dca-bench
+root_path E:\deepseek-harness\data-governance-agent\dca-bench
+E:\deepseek-harness\python311\Lib\site-packages\langchain\tools\__init__.py:73: LangChainDeprecationWarning: Importing tools from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:
+
+`from langchain_community.tools import ShellTool`.
+
+To install langchain-community run `pip install -U langchain-community`.
+  warnings.warn(
+E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\models\langchain\tools.py:15: LangChainDeprecationWarning: Importing Weaviate from langchain.vectorstores is deprecated. Please replace deprecated imports:
+
+>> from langchain.vectorstores import Weaviate
+
+with new imports of:
+
+>> from langchain_community.vectorstores import Weaviate
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/v0.2/docs/versions/v0_2/>
+  from langchain.vectorstores import Weaviate
+[tokenizer fallback] deepseek-flash: LocalEntryNotFoundError; using deepseek-ai/DeepSeek-V3 tokenizer
+tokenizer initialized
+'Only process the labeled data'
+Processing Kaggle
+'Number of processed ids: 1'
+'Number of inputs_id: 9'
+['21ca944c-cf82-4764-bb2c-4c8db0cee950', '2219cd0b-4260-4c14-8739-f1cf09ff9cb7', '242d31e3-417d-485e-873c-7cd99ff9b3d3', '278a2859-e31e-4e98-98d7-b13a22680e9d', '3ba7445d-e4bf-48a3-9bf4-cd5538532f48']
+
+'skip Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_-1'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\21ca944c-cf82-4764-bb2c-4c8db0cee950\input_with_hint_0.txt
+  0%|          | 0/9 [00:00<?, ?it/s]
+Processing Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_0:   0%|          | 0/9 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\21ca944c-cf82-4764-bb2c-4c8db0cee950\diagnosis-of-covid-19-and-its-clinical-spectrum.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  3.76it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  3.76it/s]
+Finished tokenizing file context, length:  128000
+[retry] model call failed attempt 1/3: ValueError: empty model output (finish_reason='length')
+[retry] model call failed attempt 2/3: ValueError: empty model output (finish_reason='length')
+results written to  pipeline/output\deepseek-flash\b-subset10\Kaggle\21ca944c-cf82-4764-bb2c-4c8db0cee950\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\21ca944c-cf82-4764-bb2c-4c8db0cee950\input_with_hint_1.txt
+Processing Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_0:   0%|          | 0/9 [06:16<?, ?it/s, average_cost=0, average_time=376, cost=0, time=376]
+Processing Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_1:   0%|          | 0/9 [06:16<?, ?it/s, average_cost=0, average_time=376, cost=0, time=376]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\21ca944c-cf82-4764-bb2c-4c8db0cee950\diagnosis-of-covid-19-and-its-clinical-spectrum.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 31.08it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-subset10\Kaggle\21ca944c-cf82-4764-bb2c-4c8db0cee950\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\21ca944c-cf82-4764-bb2c-4c8db0cee950\input_with_hint_2.txt
+Processing Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_1:   0%|          | 0/9 [06:31<?, ?it/s, average_cost=0, average_time=196, cost=0, time=15.6]
+Processing Kaggle 21ca944c-cf82-4764-bb2c-4c8db0cee950 hint_level_2:   0%|          | 0/9 [06:31<?, ?it/s, average_cost=0, average_time=196, cost=0, time=15.6]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\21ca944c-cf82-4764-bb2c-4c8db0cee950\diagnosis-of-covid-19-and-its-clinical-spectrum.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 48.05it/s]
+Finished tokenizing file context, length:  128000

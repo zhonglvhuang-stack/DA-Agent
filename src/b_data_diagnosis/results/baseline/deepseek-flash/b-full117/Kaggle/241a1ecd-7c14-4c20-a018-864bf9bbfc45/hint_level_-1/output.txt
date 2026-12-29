@@ -1,0 +1,21 @@
+Based on the visible file contents, I found the following potential issues:
+
+```json
+[
+  {
+    "issue": "Impossible vote totals in governors_county.csv: current_votes exceeds total_votes",
+    "evidence": "Indiana, Decatur County, 12260, 12235, 95\nNorth Carolina, Alleghany County, 6084, 6076, 100\nVermont, Fairfax, 2977, 2694, 95\nNew Hampshire, Jackson, 785, 760, 95",
+    "description": "Several rows have current_votes greater than total_votes, which is impossible if total_votes is the vote denominator. The percent values are also inconsistent/incomplete for some of these rows. This likely indicates data entry or aggregation errors in governors_county.csv."
+  },
+  {
+    "issue": "Mixed geographic granularity in the county column for New Hampshire",
+    "evidence": "New Hampshire, Alton, 3886, 3903, 100\nNew Hampshire, Barnstead, 2904, 2922, 100\nNew Hampshire, Belmont, 4009, 4052, 100\nNew Hampshire, Alton, Chris Sununu, REP, 3093, True",
+    "description": "The New Hampshire rows in the county field use municipalities/towns such as Alton, Barnstead, and Belmont rather than counties. Other states use county names. This inconsistent geographic granularity breaks county-level aggregation and joins across the dataset."
+  },
+  {
+    "issue": "Leading whitespace in candidate name for Write-ins rows",
+    "evidence": "New Hampshire, Alton,  Write-ins, WRI, 0, False\nNew Hampshire, Barnstead,  Write-ins, WRI, 0, False",
+    "description": "The candidate value for Write-ins has a leading space, making the name inconsistent with normal candidate labels and potentially causing grouping/join issues. The candidate name should be standardized, e.g. 'Write-ins' without leading whitespace."
+  }
+]
+```

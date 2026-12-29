@@ -70,3 +70,32 @@ dca-bench/benchmark/platforms/
 
 DCA-Bench 仓库为 Apache-2.0；各案例数据来自不同平台（Kaggle / HuggingFace / BigBench …），许可见 `task_meta.json` 的
 `plarform_license` / `dataset_license` 字段。请勿把数据再分发到公开仓库。
+
+## 基线推理与数据画像结果（2026-12-29）
+
+### 基线推理（B 岗，live API，原始输出）
+
+- 范围：**117 个有文件 case × 4 档 hint = 468 次推理**全部成功，`finish_reason=stop`
+- 模型：`deepseek-flash`（`--provider langchain` → `ChatOpenAI`，temperature=0，`max_tokens=32768`），真实调用 DeepSeek API；无 Evaluator 评分
+- 运行记录：`benchmark/baseline/baseline_run_record.md`
+- 校验清单：`benchmark/baseline/baseline117_manifest.csv`（468 行：路径、SHA-256、token 用量、完成时间、来源）
+- 原始输出归档：`results/baseline/deepseek-flash/b-full117/<Platform>/<case_id>/hint_level_{-1,0,1,2}/{output.txt,info.txt}`
+- 历史阶段：`b-baseline10`（10 个 Kaggle 候选 case，其 40 份输出已并入 `b-full117`），清单见 `benchmark/baseline/baseline10_manifest.csv`
+- 运行日志：`logs/full117_*.log`（中间废弃尝试日志也保留，仅作审计）
+
+### 数据画像（`profile_dataframe()` 字段统计，不做规则检查）
+
+- 范围：117 个 case 全部覆盖；258 个本地文件
+- 结果：**142 个表格文件生成画像 JSON**（132 个全量精确 + 10 个超大文件均匀抽样并显式标记 `profile_scope=sample`）；**116 个非表格文件**逐文件在汇总表记录跳过原因；**0 失败**
+- 逐文件画像：`reports/profiles/<Platform>/<case_id>/<file>.profile.json`
+- 汇总报告：`reports/profiles/summary.md`
+- 汇总表：`reports/profiles/summary_cases.csv`（117 行）、`reports/profiles/summary_files.csv`（258 行）、`reports/profiles/summary.json`
+- 口径：只调用 `tools/profiler.py::profile_dataframe()` 输出字段统计（行列数、类型、缺失率、重复、数值分布等），**不调用 `run_rule_checks()`**，不是问题清单/得分
+- 复现：安装 `requirements-b.txt`（含 Parquet 所需的 `pyarrow`），在 `src/b_data_diagnosis/` 下运行
+  `python scripts/profile_all_cases.py --resume`（要求 `/dca-bench` 在仓库根目录按上面步骤克隆好）
+
+### 代码与测试
+
+- 代码：`tools/`（loader / profiler / rule_checks / cli）、`scripts/profile_all_cases.py`、`scripts/prepare_baseline_inputs.py`
+- 测试：`python -m unittest discover -s tests`（21 个通过，含 JSON 嵌套 list/dict/ndarray、重复列名等画像健壮性用例）
+- API 密钥、`.env`、DCA-Bench 原始数据文件、虚拟环境均**未提交**

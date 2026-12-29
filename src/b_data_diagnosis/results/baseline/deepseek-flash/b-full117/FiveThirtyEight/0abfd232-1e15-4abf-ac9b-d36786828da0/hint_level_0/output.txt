@@ -1,0 +1,31 @@
+Potential issues identified:
+
+```json
+[
+  {
+    "issue": "CSV header/README field-name mismatch",
+    "evidence": "CSV header: `..., year_release, box_office, ...`; README variable table: `year_released` | Year of release.",
+    "description": "The CSV uses `year_release`, while the README documents `year_released`. This inconsistent field name can break schema validation, joins, or code that relies on the README."
+  },
+  {
+    "issue": "Unquoted commas in director values shift CSV columns",
+    "evidence": "`Above and Beyond, http://www.imdb.com/title/tt0044324/, US, 1952, -, Melvin Frank, Norman Panama, 1, Paul Tibbets, Military, Unknown, White, 0, Male, Robert Taylor`; also `American Splendor, http://www.imdb.com/title/tt0305206/, US, 2003, $6M, Shari Springer Berman, Robert Pulcini, 1, Harvey Pekar, Comedian, Known, White, 0, Male, Paul Giamatti`",
+    "description": "Director fields containing two names are not quoted. These rows have extra commas, so the second director can be parsed as `number_of_subjects`, `1` as `subject`, and subsequent fields are shifted. This creates inconsistent column alignment across rows."
+  },
+  {
+    "issue": "Incorrect subject_sex value in Grace of Monaco row",
+    "evidence": "`Grace of Monaco, http://www.imdb.com/title/tt2095649/, US, 2014, -, Olivier Dahan, 1, Grace Kelly, Actress, Known, White, 0, Male, Nicole Kidman`",
+    "description": "The subject is Grace Kelly and the lead actor/actress is Nicole Kidman, but `subject_sex` is recorded as `Male`. It should be `Female`, matching the subject and similar rows."
+  },
+  {
+    "issue": "Inconsistent encoding/spelling of same director name",
+    "evidence": "`Dallas Buyers Club, http://www.imdb.com/title/tt0790636/, US, 2013, $27.3M, Jean-Marc VallÃ©e, 1, Ron Woodroof , Activist, Unknown, White, 0, Male, Matthew McConaughey`; `Wild, http://www.imdb.com/title/tt2305051/, US, 2014, $37.9M, Jean-Marc Vallée, 1, Cheryl Strayed, Other, Unknown, White, 0, Female, Reese Witherspoon`",
+    "description": "The same director appears as mojibake `Jean-Marc VallÃ©e` in one row and correctly as `Jean-Marc Vallée` in another. This inconsistent encoding makes grouping and joins unreliable."
+  },
+  {
+    "issue": "lead_actor_actress contains cast-list fragments in some rows",
+    "evidence": "`Glory Road, http://www.imdb.com/title/tt0385726/, US, 2006, $42.6M, James Gartner, 1, Don Haskins, Athlete, Unknown, White, 0, Male, With: Josh Lucas, Derek Luke, Austin Nichols`; `The Krays, http://www.imdb.com/title/tt0099951/, UK, 1990, $2.06M, Peter Medak, 2, Ronald Kray, Criminal, Known, Multi racial, 0, Male, With: Gary Kemp, Martin Kemp, Billie Whitelaw`",
+    "description": "Some `lead_actor_actress` values are prefixed with `With:` and list multiple actors, unlike other rows that contain a single actor/actress. This is inconsistent and also introduces additional unquoted commas."
+  }
+]
+```

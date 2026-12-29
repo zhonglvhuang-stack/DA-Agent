@@ -1,0 +1,738 @@
+{
+  "profile_version": "1.0",
+  "case_id": "4ef4b524-5a0e-4098-93c4-56ba26ed23f3",
+  "file": "medallists.csv",
+  "generated_at": "2026-12-29T22:27:34+08:00",
+  "row_count": 2315,
+  "column_count": 18,
+  "missing_cells": 2325,
+  "columns": [
+    {
+      "name": "medal_date",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2315,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 16,
+      "example_values": [
+        "2024-07-27",
+        "2024-07-27",
+        "2024-07-27"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "2024-08-10",
+          "count": 371
+        },
+        {
+          "value": "2024-08-09",
+          "count": 276
+        },
+        {
+          "value": "2024-08-03",
+          "count": 244
+        }
+      ]
+    },
+    {
+      "name": "medal_type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2315,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        "Gold Medal",
+        "Silver Medal",
+        "Bronze Medal"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "Bronze Medal",
+          "count": 807
+        },
+        {
+          "value": "Silver Medal",
+          "count": 756
+        },
+        {
+          "value": "Gold Medal",
+          "count": 752
+        }
+      ]
+    },
+    {
+      "name": "medal_code",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2314,
+      "null_count": 1,
+      "null_rate": 0.000432,
+      "unique_count": 3,
+      "example_values": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "min": 1.0,
+      "max": 3.0,
+      "mean": 2.023336,
+      "std": 0.82039
+    },
+    {
+      "name": "name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2312,
+      "null_count": 3,
+      "null_rate": 0.001296,
+      "unique_count": 2050,
+      "example_values": [
+        "EVENEPOEL Remco",
+        "GANNA Filippo",
+        "van AERT Wout"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 35,
+      "top_values": [
+        {
+          "value": "ZHANG Yufei",
+          "count": 6
+        },
+        {
+          "value": "MARCHAND Leon",
+          "count": 5
+        },
+        {
+          "value": "HUSKE Torri",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "name": "gender",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2312,
+      "null_count": 3,
+      "null_rate": 0.001296,
+      "unique_count": 2,
+      "example_values": [
+        "Male",
+        "Male",
+        "Male"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Female",
+          "count": 1162
+        },
+        {
+          "value": "Male",
+          "count": 1150
+        }
+      ]
+    },
+    {
+      "name": "country_code",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2312,
+      "null_count": 3,
+      "null_rate": 0.001296,
+      "unique_count": 92,
+      "example_values": [
+        "BEL",
+        "ITA",
+        "BEL"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "USA",
+          "count": 330
+        },
+        {
+          "value": "FRA",
+          "count": 186
+        },
+        {
+          "value": "CHN",
+          "count": 168
+        }
+      ]
+    },
+    {
+      "name": "country",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2312,
+      "null_count": 3,
+      "null_rate": 0.001296,
+      "unique_count": 92,
+      "example_values": [
+        "Belgium",
+        "Italy",
+        "Belgium"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 19,
+      "top_values": [
+        {
+          "value": "United States",
+          "count": 330
+        },
+        {
+          "value": "France",
+          "count": 186
+        },
+        {
+          "value": "China",
+          "count": 168
+        }
+      ]
+    },
+    {
+      "name": "country_long",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2312,
+      "null_count": 3,
+      "null_rate": 0.001296,
+      "unique_count": 92,
+      "example_values": [
+        "Belgium",
+        "Italy",
+        "Belgium"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 37,
+      "top_values": [
+        {
+          "value": "United States of America",
+          "count": 330
+        },
+        {
+          "value": "France",
+          "count": 186
+        },
+        {
+          "value": "People's Republic of China",
+          "count": 168
+        }
+      ]
+    },
+    {
+      "name": "nationality",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2310,
+      "null_count": 5,
+      "null_rate": 0.00216,
+      "unique_count": 92,
+      "example_values": [
+        "Belgium",
+        "Italy",
+        "Belgium"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 19,
+      "top_values": [
+        {
+          "value": "United States",
+          "count": 332
+        },
+        {
+          "value": "France",
+          "count": 186
+        },
+        {
+          "value": "China",
+          "count": 168
+        }
+      ]
+    },
+    {
+      "name": "team",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1555,
+      "null_count": 760,
+      "null_rate": 0.328294,
+      "unique_count": 101,
+      "example_values": [
+        "People's Republic of China",
+        "People's Republic of China",
+        "United States of America"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 47,
+      "top_values": [
+        {
+          "value": "United States of America",
+          "count": 230
+        },
+        {
+          "value": "France",
+          "count": 138
+        },
+        {
+          "value": "Great Britain",
+          "count": 125
+        }
+      ]
+    },
+    {
+      "name": "team_gender",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1555,
+      "null_count": 760,
+      "null_rate": 0.328294,
+      "unique_count": 4,
+      "example_values": [
+        "W",
+        "W",
+        "W"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "W",
+          "count": 678
+        },
+        {
+          "value": "M",
+          "count": 650
+        },
+        {
+          "value": "X",
+          "count": 164
+        }
+      ]
+    },
+    {
+      "name": "discipline",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2315,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 45,
+      "example_values": [
+        "Cycling Road",
+        "Cycling Road",
+        "Cycling Road"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 21,
+      "top_values": [
+        {
+          "value": "Athletics",
+          "count": 231
+        },
+        {
+          "value": "Swimming",
+          "count": 219
+        },
+        {
+          "value": "Rowing",
+          "count": 144
+        }
+      ]
+    },
+    {
+      "name": "event",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2315,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 288,
+      "example_values": [
+        "Men's Individual Time Trial",
+        "Men's Individual Time Trial",
+        "Men's Individual Time Trial"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 35,
+      "top_values": [
+        {
+          "value": "Men",
+          "count": 342
+        },
+        {
+          "value": "Women",
+          "count": 338
+        },
+        {
+          "value": "Mixed Team",
+          "count": 55
+        }
+      ]
+    },
+    {
+      "name": "event_type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2315,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        "ATH",
+        "ATH",
+        "ATH"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "HTEAM",
+          "count": 843
+        },
+        {
+          "value": "TEAM",
+          "count": 638
+        },
+        {
+          "value": "ATH",
+          "count": 494
+        }
+      ]
+    },
+    {
+      "name": "url_event",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2294,
+      "null_count": 21,
+      "null_rate": 0.009071,
+      "unique_count": 489,
+      "example_values": [
+        "/en/paris-2024/results/cycling-road/men-s-individual-time-tr",
+        "/en/paris-2024/results/cycling-road/men-s-individual-time-tr",
+        "/en/paris-2024/results/cycling-road/men-s-individual-time-tr"
+      ],
+      "text_len_min": 46,
+      "text_len_max": 79,
+      "top_values": [
+        {
+          "value": "/en/paris-2024/results/football/men/fnl-",
+          "count": 43
+        },
+        {
+          "value": "/en/paris-2024/results/football/women/fn",
+          "count": 42
+        },
+        {
+          "value": "/en/paris-2024/results/hockey/men/fnl-00",
+          "count": 36
+        }
+      ]
+    },
+    {
+      "name": "birth_date",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2312,
+      "null_count": 3,
+      "null_rate": 0.001296,
+      "unique_count": 1745,
+      "example_values": [
+        "2000-01-25",
+        "1996-07-25",
+        "1994-09-15"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "1998-04-19",
+          "count": 8
+        },
+        {
+          "value": "1997-03-14",
+          "count": 8
+        },
+        {
+          "value": "2001-07-12",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "name": "code_athlete",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2315,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2054,
+      "example_values": [
+        1903136,
+        1923520,
+        1903147
+      ],
+      "min": 1532872,
+      "max": 4980004,
+      "mean": 1893320.809071,
+      "std": 262827.59206
+    },
+    {
+      "name": "code_team",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1555,
+      "null_count": 760,
+      "null_rate": 0.328294,
+      "unique_count": 284,
+      "example_values": [
+        "DIVW3MTEAM2-CHN01",
+        "DIVW3MTEAM2-CHN01",
+        "DIVW3MTEAM2-USA01"
+      ],
+      "text_len_min": 17,
+      "text_len_max": 17,
+      "top_values": [
+        {
+          "value": "FBLMTEAM11--ESP01",
+          "count": 22
+        },
+        {
+          "value": "FBLWTEAM11--BRA01",
+          "count": 22
+        },
+        {
+          "value": "FBLMTEAM11--FRA01",
+          "count": 21
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "medal_code": {
+      "null_count": 1,
+      "null_rate": 0.000432,
+      "row_ids_sample": [
+        325
+      ]
+    },
+    "name": {
+      "null_count": 3,
+      "null_rate": 0.001296,
+      "row_ids_sample": [
+        1129,
+        1192,
+        1905
+      ]
+    },
+    "gender": {
+      "null_count": 3,
+      "null_rate": 0.001296,
+      "row_ids_sample": [
+        1129,
+        1192,
+        1905
+      ]
+    },
+    "country_code": {
+      "null_count": 3,
+      "null_rate": 0.001296,
+      "row_ids_sample": [
+        1129,
+        1192,
+        1905
+      ]
+    },
+    "country": {
+      "null_count": 3,
+      "null_rate": 0.001296,
+      "row_ids_sample": [
+        1129,
+        1192,
+        1905
+      ]
+    },
+    "country_long": {
+      "null_count": 3,
+      "null_rate": 0.001296,
+      "row_ids_sample": [
+        1129,
+        1192,
+        1905
+      ]
+    },
+    "nationality": {
+      "null_count": 5,
+      "null_rate": 0.00216,
+      "row_ids_sample": [
+        663,
+        1129,
+        1192,
+        1844,
+        1905
+      ]
+    },
+    "team": {
+      "null_count": 760,
+      "null_rate": 0.328294,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "team_gender": {
+      "null_count": 760,
+      "null_rate": 0.328294,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "url_event": {
+      "null_count": 21,
+      "null_rate": 0.009071,
+      "row_ids_sample": [
+        755,
+        756,
+        757,
+        758,
+        759,
+        760,
+        2301,
+        2302,
+        2303,
+        2304,
+        2305,
+        2306,
+        2307,
+        2308,
+        2309,
+        2310,
+        2311,
+        2312,
+        2313,
+        2314
+      ]
+    },
+    "birth_date": {
+      "null_count": 3,
+      "null_rate": 0.001296,
+      "row_ids_sample": [
+        1129,
+        1192,
+        1905
+      ]
+    },
+    "code_team": {
+      "null_count": 760,
+      "null_rate": 0.328294,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "medal_code": {
+      "count": 2314,
+      "min": 1.0,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 3.0,
+      "max": 3.0,
+      "mean": 2.023336,
+      "std": 0.82039
+    },
+    "code_athlete": {
+      "count": 2315,
+      "min": 1532872,
+      "q1": 1896552.0,
+      "median": 1924464.0,
+      "q3": 1950498.5,
+      "max": 4980004,
+      "mean": 1893320.809071,
+      "std": 262827.59206
+    }
+  },
+  "size_bytes": 501597,
+  "sha256": "1baf340f9488ed7b13362036ccca4669f6de0e7ceb9bc2b61c50b13780b32341",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Missing Athletes",
+  "profile_scope": "full",
+  "source_row_count": 2315,
+  "generated_by": "scripts/profile_all_cases.py"
+}

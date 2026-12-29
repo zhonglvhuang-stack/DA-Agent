@@ -1,0 +1,88 @@
+{
+  "profile_version": "1.0",
+  "case_id": "134d1b11-4393-4704-97d5-3f41824480e2",
+  "file": "task.json",
+  "generated_at": "2026-12-29T22:27:25+08:00",
+  "row_count": 34,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "input",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 34,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 34,
+      "example_values": [
+        "```\nfor i in range(10):\n\tpass\n```\nWhat is the value of i the",
+        "```\nx = 5\ny = 3\nz = 7\nx = y + x\n```\nWhat is the value of x a",
+        "```\nx = 5\nif x > 3:\n\ty = 'hello'\n```\nWhat is the value of y "
+      ],
+      "text_len_min": 61,
+      "text_len_max": 290,
+      "top_values": [
+        {
+          "value": "```\nfor i in range(10):\n\tpass\n```\nWhat i",
+          "count": 1
+        },
+        {
+          "value": "```\nx = 5\ny = 3\nz = 7\nx = y + x\n```\nWhat",
+          "count": 1
+        },
+        {
+          "value": "```\nx = 5\nif x > 3:\n\ty = 'hello'\n```\nWha",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "target",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 34,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 30,
+      "example_values": [
+        "2",
+        "5",
+        "hello"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 126,
+      "top_values": [
+        {
+          "value": "5",
+          "count": 4
+        },
+        {
+          "value": "None",
+          "count": 2
+        },
+        {
+          "value": "2",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 6655,
+  "sha256": "70cd1ca76acc7497b8eaf87d36f287eaab5f3bffd86433c8333101e32423e926",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "BigBench",
+  "case_title": "Incorrect answer in auto_debugging task",
+  "profile_scope": "full",
+  "source_row_count": 34,
+  "generated_by": "scripts/profile_all_cases.py"
+}

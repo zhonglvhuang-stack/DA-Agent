@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Unclear numeric representation in PRODES columns: mixed localized separators and inconsistent formatting",
+    "evidence": "files/tserof.csv header: `code_cnuc;uc_name;monitoring_prodes;prodes_2016;prodes_2015;prodes_2014;prodes_2013;prodes_2012`; example rows: `0000.00.0022;APA do Igarape Gelado;Yes;0, 1;;;9, 9;` and `0000.00.0268;APA do Tapajos;Yes;3.144, 00;3.437, 90;2.843, 10;3.170, 20;2.267, 60` and `0000.00.0044;ARIE Seringal Nova Esperanca;Yes;78, 4;89, 4;137;31, 4;236`. README says only: `Summary: Area deforested by clearcut, in hectares, inside Federal conservation Units between 2012 and 2017 - PRODES System - images from Landsat satellites.`",
+    "description": "The same numeric columns mix Brazilian-style decimal commas (`0, 1`, `78, 4`), dot thousands separators (`3.144, 00`), optional spaces after commas, whole numbers without decimals (`137`), and blanks. This is ambiguous for standard parsers: `3.144, 00` could be misread as 3.144 or 3,144 depending on locale, and `0, 1` includes an unexpected space. The README defines the unit as hectares but not the numeric locale/format. Standardize to a documented machine-readable numeric format, e.g. decimal point with no thousands separator and explicit missing-value encoding."
+  },
+  {
+    "issue": "Blank numeric cells are not defined, making zero vs missing/unmonitored unclear",
+    "evidence": "files/tserof.csv rows: `0000.00.0043;ARIE Projeto Dinamica Biologica de Fragmentos Florestais;Yes;;;;;`; `0000.00.0022;APA do Igarape Gelado;Yes;0, 1;;;9, 9;`; `0000.00.0228;RESEX de Sao Joao da Ponta;Yes;0, 5;;1, 4;;`.",
+    "description": "Numeric PRODES fields contain empty cells alongside explicit values such as `0, 1` and `0, 5`, including rows where `monitoring_prodes` is `Yes`. The dataset does not state whether a blank means zero deforestation, no PRODES monitoring, not applicable, or missing data. This unclear numeric/missing-value representation prevents reliable aggregation and should be replaced with an explicit, documented missing-value convention that distinguishes zero from no data."
+  }
+]

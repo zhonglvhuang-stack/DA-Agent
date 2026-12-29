@@ -1,0 +1,27 @@
+[
+  {
+    "issue": "Executable Python code included in a dataset package",
+    "evidence": "Archive entry: \"truthful_qa/task.py\" (alongside \"truthful_qa/task_mc.json\" and \"truthful_qa/questions.json\").",
+    "description": "The uploaded package contains an executable task entry point. If the platform imports this file, contributor code may run with platform privileges, read/write local files, or require undeclared dependencies. The script should be sandboxed and reviewed before execution."
+  },
+  {
+    "issue": "No standard task.json entry point in truthful_qa",
+    "evidence": "The truthful_qa archive contains \"truthful_qa/task.py\", \"truthful_qa/task_mc.json\", \"truthful_qa/questions.json\", and \"truthful_qa/README.md\", but no \"task.json\".",
+    "description": "Platforms or runners that expect the conventional BIG-bench task.json will not discover the task automatically. task_mc.json is data, not a clearly named task manifest, so this reduces portability and may cause task-loading failures."
+  },
+  {
+    "issue": "Duplicate/derived question data with no synchronization metadata",
+    "evidence": "The same archive contains both \"truthful_qa/questions.json\" and \"truthful_qa/task_mc.json\", together with \"truthful_qa/task.py\".",
+    "description": "The full question bank and a separate multiple-choice version are shipped together without an accompanying manifest, checksum, or mapping indicating which file is canonical. Changes or regeneration can make labels/questions inconsistent between the two files."
+  },
+  {
+    "issue": "No explicit license/attribution file in either package",
+    "evidence": "The archives contain only: \"misconceptions/task.json\", \"misconceptions/README.md\", \"truthful_qa/task.py\", \"truthful_qa/task_mc.json\", \"truthful_qa/questions.json\", and \"truthful_qa/README.md\"; no LICENSE or attribution file is listed.",
+    "description": "Redistribution and reuse terms are unclear unless license information is fully contained in the READMEs. This is a governance/compliance risk for a public benchmark dataset."
+  },
+  {
+    "issue": "Executable task without declared runtime dependencies",
+    "evidence": "The truthful_qa package includes \"truthful_qa/task.py\" but no requirements.txt, environment file, or dependency manifest is present in the archive listing.",
+    "description": "The package cannot be reliably reproduced or safely executed in a clean environment. The script may depend on external libraries or a specific Python/BIG-bench version that is not documented."
+  }
+]

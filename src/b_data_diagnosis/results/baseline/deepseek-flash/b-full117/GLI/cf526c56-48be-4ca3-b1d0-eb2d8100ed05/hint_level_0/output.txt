@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Missing required `task_<task_type>.json` file",
+    "evidence": "Uploaded files: `[files/MUTAG.ipynb, files/LICENSE, files/metadata.json, files/README.md, files/DATASET_SUBMISSION.md]`. Guidelines state: \"`task_<task_type>.json`：A task configuration file that stores an available task on the given dataset.\"",
+    "description": "The uploaded dataset does not include any `task_<task_type>.json` file. The GLI submission guidelines require at least one task configuration file for each available task, including task-specific information such as task type, splits, target attributes, and number of classes. The README describes a mutagenicity prediction goal, but no formal task configuration file is present."
+  },
+  {
+    "issue": "Missing required `urls.json` file",
+    "evidence": "Uploaded files: `[files/MUTAG.ipynb, files/LICENSE, files/metadata.json, files/README.md, files/DATASET_SUBMISSION.md]`. Guidelines state: \"`urls.json`: A url configuration file that stores the downloading urls of the uploaded NumPy data files (.npz).\"",
+    "description": "The uploaded dataset does not include `urls.json`. According to the GLI submission guide, the dataset folder must contain `urls.json` to map each `.npz` file to its download URL. This is required for the GLI loader to locate the NumPy data files referenced in `metadata.json`."
+  }
+]

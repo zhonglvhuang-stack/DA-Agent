@@ -1,0 +1,57 @@
+I found the following potential issues:
+
+```json
+{
+  "issue": "Encoding corruption in channel names and titles",
+  "evidence": "GlobalYouTubeStatistics.csv, row 56: \"56, Vocï¿½ï¿½ï¿½, 44700000, 7828610828, Entertainment, Vocï¿½ï¿½ï¿½, 1558, Brazil, BR, Entertainment...\"",
+  "description": "Several channel names/titles contain mojibake/replacement characters (e.g., 'Vocï¿½ï¿½ï¿½', 'BETER Bï¿½ï¿½', 'Beyoncï¿', 'Kurzgesagt ï¿½ï¿½ï¿½ï¿½ï¿½ï¿'). This indicates text encoding/decoding corruption and makes entity names unreadable and unreliable for analysis or joins."
+}
+```
+
+```json
+{
+  "issue": "Impossible YouTube channel creation year",
+  "evidence": "GlobalYouTubeStatistics.csv, row 102: \"102, YouTube, 36300000, 3010784935, News & Politics, YouTube, 744, United States, US, Entertainment, 2860, 32, 5, 21103000, 5300, 84400, 63300, 1000000, 300000, 1970, Jan, 1...\"",
+  "description": "The 'YouTube' channel is recorded with created_year=1970, which predates YouTube's launch. This is an invalid creation date and likely a data-entry or placeholder error."
+}
+```
+
+```json
+{
+  "issue": "Last-30-day video views exceed all-time video views",
+  "evidence": "GlobalYouTubeStatistics.csv, row 287: \"287, Happy Lives, 23200000, 2634, Science & Technology, Happy Lives, 1, United States, US, Entertainment, 4053372, 84, 79, 6589000000...\"; row 456: \"456, Dan-Sa / Daniel Saboya, 18500000, 2908120896, Music, Dan-Sa / Daniel Saboya, 1329, Brazil, BR, Music, 45213, 24, 102, 6148000000...\"",
+  "description": "Rows 287 and 456 report video_views_for_the_last_30_days values larger than the channel's total video views. For example, row 287 shows total views of 2,634 but last-30-day views of 6,589,000,000. This is internally inconsistent and impossible."
+}
+```
+
+```json
+{
+  "issue": "Wrong title for One Direction row",
+  "evidence": "GlobalYouTubeStatistics.csv, row 88: \"88, One Direction, 38200000, 13598903820, Music, 21 Savage, 11, United States, US, Music...\"",
+  "description": "The row for 'One Direction' has Title='21 Savage'. The title does not match the Youtuber name and appears to be a copy/paste or record-matching error."
+}
+```
+
+```json
+{
+  "issue": "Duplicate/conflicting Like Nastya records",
+  "evidence": "GlobalYouTubeStatistics.csv, row 9: \"9, Like Nastya, 106000000, 90479060027, People & Blogs, Like Nastya Vlog, 493, Russia, RU, People, 630, 5, 25, 48947000... 2016, Jan, 14...\"; row 459: \"459, Like Nastya Vlog, 18500000, 8147575884, People & Blogs, Like Nastya Vlog, 493, Russia, RU, People, 630, 5, 25, 48947000... 2016, Jan, 14...\"",
+  "description": "Rows 9 and 459 appear to represent the same channel: same title, uploads, country, ranks, subscriber-growth value, and creation date. However, subscriber counts and total video views differ substantially. This suggests duplicate or conflicting records."
+}
+```
+
+```json
+{
+  "issue": "Missing values and placeholder-like rows",
+  "evidence": "GlobalYouTubeStatistics.csv, row 6: \"6, Music, 119000000, 0, nan, Music, 0, nan, nan, Music, 4057944, nan, nan, nan, 0, 0, 0, 0, nan...\"",
+  "description": "Many rows contain literal 'nan' values for Country, Abbreviation, category, channel_type, subscriber growth, and other fields. Some generic rows such as 'Music' and 'Gaming' also have zero views/uploads and missing geography, making them look like placeholders rather than valid channel records. This conflicts with the datacard's claim of comprehensive details."
+}
+```
+
+```json
+{
+  "issue": "Inconsistent channel_type/category assignments",
+  "evidence": "GlobalYouTubeStatistics.csv, row 2: \"2, YouTube Movies, 170000000, 0, Film & Animation, youtubemovies, 1, United States, US, Games...\"",
+  "description": "The channel category is 'Film & Animation' but channel_type is 'Games'. Similar mismatches appear in other rows, suggesting channel_type/category fields are not consistently derived or validated."
+}
+```

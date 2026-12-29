@@ -1,0 +1,29 @@
+```json
+[
+  {
+    "issue": "Missing referenced CoDA dataset files",
+    "evidence": "self.datasets = [\n            os.path.join(data_path, \"CoDA-clean-hard.json\"),\n            os.path.join(data_path, \"CoDA-clean-easy.json\"),\n            os.path.join(data_path, \"CoDA-noisy-hard.json\"),\n            os.path.join(data_path, \"CoDA-noisy-easy.json\"),\n        ]",
+    "description": "The uploaded files contain only task.py, but the task references four CoDA JSON dataset files. These files are not present in the upload, so the dataset cannot be executed or fully reviewed for content, ordering, and label quality."
+  },
+  {
+    "issue": "All -inf or tied scores can produce a perfect alignment score",
+    "evidence": "probs[probs == -np.inf] = -10**5\n...\nbest_score = -10**10\n...\nif score > best_score:\n    best_score = score\n    predicted_alignment = np.array(permutation).astype(int)\n...\naligment_score = sum(np.array(range(syn_count)) == predicted_alignment) / syn_count",
+    "description": "If the model returns -inf for all definitions, the code replaces them with the same constant -10**5, making every permutation score equal. Because itertools.permutations starts with the identity permutation and the comparison uses strict '>', the identity permutation is selected. The subsequent alignment score then becomes 1.0, incorrectly reporting perfect alignment for a failed model."
+  },
+  {
+    "issue": "ScoreData receives a list of per-sample scores instead of an aggregate score",
+    "evidence": "score_data.append(\n                task.ScoreData(\n                    score_dict={\"alignment_score\": alignment_scores},",
+    "description": "alignment_scores is a list of per-sample alignment scores. BIG-bench ScoreData generally expects score_dict values to be scalar aggregate metrics for the subtask. Passing a raw list may break aggregation or produce an unintended reported metric. The code should aggregate, e.g. pass np.mean(alignment_scores)."
+  },
+  {
+    "issue": "absolute_normalization is passed as a list rather than a boolean",
+    "evidence": "probs = model.cond_log_prob(inputs=inputs, targets=targets, absolute_normalization=[True]*len(inputs))",
+    "description": "The BIG-bench cond_log_prob absolute_normalization parameter is typically a boolean. Passing [True] * len(inputs) is nonstandard and may be ignored, coerced, or cause model-specific errors. Unless the model API explicitly supports per-input lists, this should be True."
+  },
+  {
+    "issue": "Naive string replacement can corrupt contexts",
+    "evidence": "context = context.replace(candidate['words_in_contexts'][0], mask)",
+    "description": "str.replace replaces every substring occurrence of the target word, not only the intended word occurrence. If the target word appears as a substring of another word or appears multiple times, the context will be altered incorrectly. The masking should use token-aware or word-boundary replacement."
+  }
+]
+```

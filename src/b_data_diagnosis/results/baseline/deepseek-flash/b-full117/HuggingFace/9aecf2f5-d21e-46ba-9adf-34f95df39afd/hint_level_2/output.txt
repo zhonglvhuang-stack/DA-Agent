@@ -1,0 +1,14 @@
+```json
+[
+  {
+    "issue": "License metadata is set to 'unknown' in datacard.md",
+    "evidence": "license:\n- unknown",
+    "description": "The dataset card's license field does not specify an actual license; it only states 'unknown'. This prevents users from determining the permitted use, modification, or redistribution of the dataset, which is a missing license-information issue."
+  },
+  {
+    "issue": "Licensing Information section contains only a placeholder in datacard.md",
+    "evidence": "### Licensing Information\n\n[More Information Needed](https://github.com/huggingface/datasets/blob/master/CONTRIBUTING.md#how-to-contribute-to-the-dataset-cards)",
+    "description": "The Licensing Information section does not provide license details and instead uses a '[More Information Needed]' placeholder. This directly confirms that the datacard lacks the required licensing information."
+  }
+]
+```

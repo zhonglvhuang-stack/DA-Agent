@@ -1,0 +1,18 @@
+{
+  "issue": "CSV emissions columns do not declare metric units",
+  "evidence": "Header: `Country, ISO 3166-1 alpha-3, Year, Total, Coal, Oil, Gas, Cement, Flaring, Other, Per Capita`\nSample row: `Afghanistan, AFG, 2021, 11.874211, 4.203536, 7.419570, 0.238847, 0.012259, 0, , 0.296119`",
+  "description": "The CSV headers `Total`, `Coal`, `Oil`, `Gas`, `Cement`, `Flaring`, and `Other` do not state their metric units. A reader can only infer `MtCO2` from the filename `GCB2022v27_MtCO2_flat.csv`, not from the column schema. This is ambiguous because values could otherwise be interpreted as MtC, kt, tonnes, or another emissions unit."
+},
+{
+  "issue": "CSV `Per Capita` column lacks unit and denominator definition",
+  "evidence": "Header includes `Per Capita`; sample row ends with `..., 0.296119` for Afghanistan 2021.",
+  "description": "The `Per Capita` column does not specify whether the value is tonnes CO2 per person per year, MtCO2 per capita, or another unit, nor does it state the population denominator/year basis. This makes the metric unclear and prevents reliable comparison or conversion."
+},
+{
+  "issue": "CSV `Other` column has no unit and is blank in the sample row",
+  "evidence": "Header includes `Other`; sample row contains `..., 0, , 0.296119`, showing an empty `Other` value between `Flaring` and `Per Capita`.",
+  "description": "The `Other` column is present but has no stated unit, and the sampled row is blank. Without a unit definition or metadata explanation, users cannot tell what `Other` represents or how it should be interpreted numerically."
+}
+}
+
+Note: The supplied context includes only the CSV excerpt; the JSON metadata and PDF contents were not included, so I cannot quote direct evidence from those files. They should also be checked for explicit unit fields/labels.

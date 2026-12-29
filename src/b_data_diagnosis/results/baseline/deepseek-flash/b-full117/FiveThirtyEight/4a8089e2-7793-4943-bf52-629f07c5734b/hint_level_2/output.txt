@@ -1,0 +1,26 @@
+I found the hinted issue in `recent-grads.csv`: the `Men`, `Women`, and `ShareWomen` columns are misaligned with `Total` in multiple row groups. In valid rows, `Men + Women` should equal `Total`, and `ShareWomen` should equal `Women / Total`.
+
+```json
+[
+  {
+    "issue": "Gender columns misaligned with Total in recent-grads.csv (Actuarial Science / Astronomy rows)",
+    "evidence": "Header: Rank, Major_code, Major, Major_category, Total, Sample_size, Men, Women, ShareWomen, ...\n7, 6202, ACTUARIAL SCIENCE, Business, 3777, 51, 832, 960, 0.535714286, ...\n8, 5001, ASTRONOMY AND ASTROPHYSICS, Physical Sciences, 1792, 10, 2110, 1667, 0.441355573, ...",
+    "description": "Row 7 ACTUARIAL SCIENCE has Total=3777, but Men+Women=832+960=1792, and ShareWomen=960/1792=0.535714286. Row 8 ASTRONOMY AND ASTROPHYSICS has Total=1792, but Men+Women=2110+1667=3777, and ShareWomen=1667/3777=0.441355573. The gender columns are swapped/misaligned relative to Total."
+  },
+  {
+    "issue": "Gender columns misaligned with Total in recent-grads.csv (Engineering rows 9-13)",
+    "evidence": "9, 2414, MECHANICAL ENGINEERING, Engineering, 91227, 1029, 12953, 2105, 0.139792801, ...\n10, 2408, ELECTRICAL ENGINEERING, Engineering, 81527, 631, 8407, 6548, 0.437846874, ...\n12, 2401, AEROSPACE ENGINEERING, Engineering, 15058, 147, 65511, 16016, 0.196450256, ...\n13, 2404, BIOMEDICAL ENGINEERING, Engineering, 14955, 79, 80320, 10907, 0.119558903, ...",
+    "description": "Row 9 MECHANICAL ENGINEERING has Total=91227 but Men+Women=15058, matching the AEROSPACE ENGINEERING Total. Row 12 AEROSPACE has Total=15058 but Men+Women=81527, matching ELECTRICAL ENGINEERING. Row 10 ELECTRICAL has Total=81527 but Men+Women=14955, matching BIOMEDICAL ENGINEERING. Row 13 BIOMEDICAL has Total=14955 but Men+Women=91227, matching MECHANICAL ENGINEERING. This confirms a cyclic misalignment of gender columns."
+  },
+  {
+    "issue": "Gender columns misaligned with Total in recent-grads.csv (Computer Science / Food Science rows)",
+    "evidence": "21, 2102, COMPUTER SCIENCE, Computers & Mathematics, 128319, 1196, 1837, 2524, 0.578766338, ...\n22, 1104, FOOD SCIENCE, Agriculture & Natural Resources, 4361, 36, 99743, 28576, 0.222695002, ...",
+    "description": "Row 21 COMPUTER SCIENCE has Total=128319 but Men+Women=1837+2524=4361, matching FOOD SCIENCE Total. Row 22 FOOD SCIENCE has Total=4361 but Men+Women=99743+28576=128319, matching COMPUTER SCIENCE Total. ShareWomen values also match the swapped gender totals rather than the row's Total."
+  },
+  {
+    "issue": "Gender columns misaligned with Total in recent-grads.csv (Accounting / Computer and Information Systems / Pharmacology rows)",
+    "evidence": "41, 6201, ACCOUNTING, Business, 198633, 2042, 27392, 9306, 0.253583302, ...\n43, 2100, COMPUTER AND INFORMATION SYSTEMS, Computers & Mathematics, 36698, 425, 515, 1247, 0.707718502, ...\n49, 3607, PHARMACOLOGY, Biology & Life Science, 1762, 3, 94519, 104114, 0.524152583, ...",
+    "description": "Row 41 ACCOUNTING has Total=198633 but Men+Women=27392+9306=36698, matching COMPUTER AND INFORMATION SYSTEMS Total. Row 43 has Total=36698 but Men+Women=515+1247=1762, matching PHARMACOLOGY Total. Row 49 PHARMACOLOGY has Total=1762 but Men+Women=94519+104114=198633, matching ACCOUNTING Total. This is another cyclic gender-column misalignment."
+  }
+]
+```

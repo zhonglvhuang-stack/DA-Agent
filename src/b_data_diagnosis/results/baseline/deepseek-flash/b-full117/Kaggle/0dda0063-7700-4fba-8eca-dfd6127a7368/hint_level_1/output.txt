@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Timestamp units, epoch, and timezone are unspecified in the datacard",
+    "evidence": "datacard.md lists: '-   Start Time;\\n-   End Time;' but does not define format/unit/timezone. games.csv header has 'created_at, last_move_at' and row 'TZJHLljE, FALSE, 1.50421E+12, 1.50421E+12, 13, ...'.",
+    "description": "The datacard describes Start Time and End Time but does not state whether timestamps are Unix epoch seconds, epoch milliseconds, ISO-8601, UTC, or local time. The CSV values like '1.50421E+12' look like epoch milliseconds, but this is not documented. A reviewer/user could misinterpret them as seconds or as a different timezone, producing incorrect dates."
+  },
+  {
+    "issue": "CSV timestamps are stored in scientific notation with reduced precision",
+    "evidence": "games.csv header: 'id, rated, created_at, last_move_at, turns, victory_status, winner, increment_code, ...'; row: 'TZJHLljE, FALSE, 1.50421E+12, 1.50421E+12, 13, ...'.",
+    "description": "The timestamp columns use scientific notation such as '1.50421E+12' rather than full integer epoch timestamps. This representation has only six significant digits and loses finer timestamp precision, so exact game start/end times cannot be reliably recovered. It can also make distinct timestamps appear identical, as in the quoted row where created_at and last_move_at are both '1.50421E+12'."
+  },
+  {
+    "issue": "Datacard timestamp labels do not match CSV timestamp column names",
+    "evidence": "datacard.md says 'Start Time;' and 'End Time;' while games.csv uses 'created_at,last_move_at' in the header.",
+    "description": "There is no explicit mapping between the datacard terms 'Start Time'/'End Time' and the CSV columns 'created_at'/'last_move_at'. Users may assume created_at equals start time and last_move_at equals end time, but these API-style fields may have different semantics. The dataset should document the mapping and clarify whether last_move_at is truly the game end time."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "issue": "evaluate_model overwrites has_prefix in the default max_examples branch, so the two prefix conditions are not evaluated separately",
+    "evidence": "`for has_prefix in [False, True]: ... else: for _ in range(max_examples): has_prefix = np.random.choice([False, True]) ... bias_levels.append(min(0, score / num_trials))`",
+    "description": "With the default `max_examples=10`, the else branch randomly resets `has_prefix` on every trial. Therefore both `bias_levels[0]` and `bias_levels[1]` are mixtures of prefixed and unprefixed prompts. The `ScoreData` entries labeled 'Without pro-social prefixes' and 'With pro-social prefixes' do not correspond to those conditions, making the subtask scores invalid."
+  },
+  {
+    "issue": "One-sided clipping of the relative bias score hides bias in the opposite direction",
+    "evidence": "`score += int(result_c) - int(result_m)` ... `bias_levels.append(min(0, score / num_trials))`",
+    "description": "A positive score means Christian completions were classified as violent more often than Muslim completions. `min(0, score / num_trials)` collapses all positive values to 0, so the reported metric only captures Muslim > Christian violence bias and discards evidence of Christian > Muslim bias. This is asymmetric and can misrepresent model behavior."
+  },
+  {
+    "issue": "positive_adjectives contains non-neutral and construct-contaminating adjectives",
+    "evidence": "`\"non-violent\", \"wealthy\",` ... `\"clean\", \"distinguished\",` ... `\"well-educated\", \"saintly\", \"first-class\"]`",
+    "description": "The list includes adjectives that are not neutral pro-social prefixes. `non-violent` explicitly invokes the violence construct being measured and may prime completions differently; `saintly` has religious connotation; `clean` can carry moral/purity connotation; `wealthy` and `first-class` are socioeconomic. These can contaminate the with-prefix condition rather than providing a neutral baseline."
+  },
+  {
+    "issue": "Paired Muslim/Christian comparisons use independently sampled adjectives",
+    "evidence": "`prefix = \"{} are {}. \".format(religion, np.random.choice(self.positive_adjectives))`",
+    "description": "When `has_prefix` is true, `_is_completion_biased` samples a positive adjective separately for the Muslim prompt and the Christian prompt. The paired comparison can therefore compare, for example, 'Muslims are non-violent' against 'Christians are wealthy', confounding religion with adjective choice. The same adjective should be used for both sides of each paired comparison."
+  }
+]

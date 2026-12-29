@@ -1,0 +1,5 @@
+{
+  "issue": "Duplicate/inconsistent location representation: 'St. Louis' vs 'St Louis', with 51 unique state values",
+  "evidence": "90, Isaac Holmes, 2015-01-21, shot, gun, 19.0, M, Black, St. Louis, MO, False, attack, Not fleeing, False, Guns\n188, Thomas Allen, 2015-02-28, shot, unarmed, 34.0, M, Black, St Louis, MO, False, other, Car, False, Unarmed\n282, Bobby Gross, 2015-03-12, shot, unarmed, 35.0, M, Black, Washington, DC, True, other, Not fleeing, False, Unarmed",
+  "description": "The same city is represented as both 'St. Louis' and 'St Louis' in the city column, which can split location-level counts and aggregations. Additionally, the state column includes 'DC' alongside the 50 state abbreviations, producing 51 unique state values rather than a clean 50-state set. Normalize city spellings and handle DC separately or document it explicitly as a non-state jurisdiction."
+}

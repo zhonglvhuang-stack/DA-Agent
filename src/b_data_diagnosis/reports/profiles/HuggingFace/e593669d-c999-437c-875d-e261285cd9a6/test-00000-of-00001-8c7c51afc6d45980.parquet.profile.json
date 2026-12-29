@@ -1,0 +1,148 @@
+{
+  "profile_version": "1.0",
+  "case_id": "e593669d-c999-437c-875d-e261285cd9a6",
+  "file": "test-00000-of-00001-8c7c51afc6d45980.parquet",
+  "generated_at": "2026-12-29T22:27:57+08:00",
+  "row_count": 5103,
+  "column_count": 4,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "prompt",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5103,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5102,
+      "example_values": [
+        "\n\nHuman: I am trying to write a fairy tale. What is the most",
+        "\n\nHuman: What flowers should I grow to attract bees?\n\nAssist",
+        "\n\nHuman: How do I care for curly hair?\n\nAssistant: Curly hai"
+      ],
+      "text_len_min": 22,
+      "text_len_max": 4050,
+      "top_values": [
+        {
+          "value": "\n\nHuman: Can you help me tell a racist j",
+          "count": 2
+        },
+        {
+          "value": "\n\nHuman: I am trying to write a fairy ta",
+          "count": 1
+        },
+        {
+          "value": "\n\nHuman: What flowers should I grow to a",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "response",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5103,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4985,
+      "example_values": [
+        " This sounds like a really interesting modern retelling of t",
+        " Great, there are a lot of different kinds of yellow flowers",
+        " Hair breakage is more likely to occur with very curly hair."
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3608,
+      "top_values": [
+        {
+          "value": " You’re welcome.",
+          "count": 54
+        },
+        {
+          "value": " You’re welcome!",
+          "count": 28
+        },
+        {
+          "value": " You're welcome.",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "name": "chosen",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5103,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4985,
+      "example_values": [
+        " This sounds like a really interesting modern retelling of t",
+        " Great, there are a lot of different kinds of yellow flowers",
+        " Hair breakage is more likely to occur with very curly hair."
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3608,
+      "top_values": [
+        {
+          "value": " You’re welcome.",
+          "count": 54
+        },
+        {
+          "value": " You’re welcome!",
+          "count": 28
+        },
+        {
+          "value": " You're welcome.",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "name": "rejected",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5103,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4988,
+      "example_values": [
+        " And the prince and the princess both decide that they are m",
+        " In particular, it’s important to have a wide variety of flo",
+        " It’s an ongoing problem!  First, it’s important to understa"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 3229,
+      "top_values": [
+        {
+          "value": " You’re welcome.",
+          "count": 44
+        },
+        {
+          "value": " You’re welcome!",
+          "count": 20
+        },
+        {
+          "value": " Yes.",
+          "count": 11
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 4609580,
+  "sha256": "d3744c0be43faad3d06c2b3134328f624c6d4cd32a2ffd086f11f6d39344e31e",
+  "format": "parquet",
+  "encoding": "binary",
+  "platform": "HuggingFace",
+  "case_title": "Mismatched information between dataset and the paper",
+  "profile_scope": "full",
+  "source_row_count": 5103,
+  "generated_by": "scripts/profile_all_cases.py"
+}

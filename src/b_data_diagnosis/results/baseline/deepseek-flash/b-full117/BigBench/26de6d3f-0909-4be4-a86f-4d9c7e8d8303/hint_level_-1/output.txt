@@ -1,0 +1,47 @@
+[
+  {
+    "issue": "Mislabeled target proverb: 'God helps those who help themselves'",
+    "evidence": "\"He knew that having taken tins from the foodbank ... But he reasoned that the food was there and it had been donated so it was not as though he was stealing it. He almost believed this.\" ... \"God helps those who help themselves\": 1",
+    "description": "The narrative is about self-serving rationalization for taking donated food, not about initiative or self-reliance. The target label does not match the story and likely corrupts the benchmark signal."
+  },
+  {
+    "issue": "Mislabeled target proverb: 'Little things please little minds'",
+    "evidence": "\"It doesn't satisfy me just to get bonus for the work I do. But when they engage me more in helping people and achieve bigger goals ... I find more mental peace.\" ... \"Little things please little minds\": 1",
+    "description": "The narrator explicitly rejects shallow rewards and values larger goals and helping people. Labeling this as 'Little things please little minds' is contradictory; 'Virtue is its own reward' appears in the choices and would be more plausible."
+  },
+  {
+    "issue": "Mislabeled target proverb: 'Absolute power corrupts absolutely'",
+    "evidence": "\"She left a note in the box for it to be fixed. Days later she saw that the box was replaced ... She delivered mail to the house along with a note that the picket fence needed paint.\" ... \"Absolute power corrupts absolutely\": 1",
+    "description": "The narrative concerns a mail carrier requesting repairs and follow-up maintenance. There is no exercise of absolute power or corruption, so the target label is unrelated."
+  },
+  {
+    "issue": "Mislabeled target proverb: 'A man who is his own lawyer has a fool for his client'",
+    "evidence": "\"Instead, Walter got angrier, swore at his boss, and called him vile, insulting names. Instead of getting a raise, Walter got fired.\" ... \"A man who is his own lawyer has a fool for his client\": 1",
+    "description": "The story is about anger management and workplace consequences, with no legal representation or courtroom element. The selected proverb does not fit."
+  },
+  {
+    "issue": "Mislabeled target proverb: 'Dead men tell no tales'",
+    "evidence": "\"Chester planted a few of the stolen clothes in Phil's locker and told the principal. Phil was expelled and Chester worried no longer.\" ... \"Dead men tell no tales\": 1",
+    "description": "The narrative is about framing someone and avoiding consequences, not about secrets dying with a dead person. The label is semantically unrelated."
+  },
+  {
+    "issue": "Mislabeled target proverb: 'Success has many fathers, while failure is an orphan'",
+    "evidence": "\"Her goal was to run a marathon. She tried to stick to a daily running schedule, but that soon fell apart. The next year ... Her fellow runners encouraged her to show up and reach her goals.\" ... \"Success has many fathers, while failure is an orphan\": 1",
+    "description": "The narrative emphasizes persistence and social support, not credit-sharing for success or blame for failure. The target label is questionable and likely incorrect."
+  },
+  {
+    "issue": "Corrupted proverb text with scraped artifact",
+    "evidence": "\"Build a better mousetrap and the world will beat a path to your doorLink to proverb\": 0",
+    "description": "The proverb choice includes the concatenated artifact 'Link to proverb'. This appears in multiple examples and should be cleaned to a consistent proverb string."
+  },
+  {
+    "issue": "File content appears truncated / invalid JSON",
+    "evidence": "Final example begins: \"A man owned a restaurant ... He sold the restaurant at auction for $1 m",
+    "description": "The visible task.json content ends mid-sentence and does not show the closing target_scores, choices, or JSON structure. If this is the complete uploaded content, the JSON is invalid and the final example is incomplete."
+  },
+  {
+    "issue": "Spelling and grammar errors in narrative inputs",
+    "evidence": "\"with him not pocking up a single bit of it.\" ... \"even patience that has been written off were resuscitated\"",
+    "description": "Several inputs contain typographical/grammatical errors such as 'pocking' and 'patience' for 'patients'. These reduce clarity and consistency, though they may not invalidate the task by themselves."
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "profile_version": "1.0",
+  "case_id": "2e129b3c-02a4-45e6-bf6a-cec73cd1059a",
+  "file": "movie_recommendation.json",
+  "generated_at": "2026-12-29T22:27:29+08:00",
+  "row_count": 250,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "input",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 250,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 250,
+      "example_values": [
+        "Find a movie similar to Batman, The Mask, The Fugitive, Pret",
+        "Find a movie similar to The Sixth Sense, The Matrix, Forrest",
+        "Find a movie similar to Schindler's List, Braveheart, The Si"
+      ],
+      "text_len_min": 139,
+      "text_len_max": 316,
+      "top_values": [
+        {
+          "value": "Find a movie similar to Batman, The Mask",
+          "count": 1
+        },
+        {
+          "value": "Find a movie similar to The Sixth Sense,",
+          "count": 1
+        },
+        {
+          "value": "Find a movie similar to Schindler's List",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "target",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 250,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        "(C)",
+        "(D)",
+        "(C)"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 13,
+      "top_values": [
+        {
+          "value": "(C)",
+          "count": 69
+        },
+        {
+          "value": "(D)",
+          "count": 63
+        },
+        {
+          "value": "(A)",
+          "count": 56
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 63195,
+  "sha256": "5c397acbb6e8131f7568d536604f4b271e1f9b15a7e8c65f4245ca0923b4a885",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "HuggingFace",
+  "case_title": "Errors in some subsets",
+  "profile_scope": "full",
+  "source_row_count": 250,
+  "generated_by": "scripts/profile_all_cases.py"
+}

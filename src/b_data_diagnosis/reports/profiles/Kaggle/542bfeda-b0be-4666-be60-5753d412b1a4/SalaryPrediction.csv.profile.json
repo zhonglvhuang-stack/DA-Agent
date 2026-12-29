@@ -1,0 +1,529 @@
+{
+  "profile_version": "1.0",
+  "case_id": "542bfeda-b0be-4666-be60-5753d412b1a4",
+  "file": "SalaryPrediction.csv",
+  "generated_at": "2026-12-29T22:27:33+08:00",
+  "row_count": 3907,
+  "column_count": 8,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "Wage",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 3907,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1055,
+      "example_values": [
+        "46,427,000",
+        "42,125,000",
+        "34,821,000"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "29,000",
+          "count": 94
+        },
+        {
+          "value": "13,000",
+          "count": 89
+        },
+        {
+          "value": "52,000",
+          "count": 62
+        }
+      ]
+    },
+    {
+      "name": "Age",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 3907,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 24,
+      "example_values": [
+        23,
+        30,
+        35
+      ],
+      "min": 18,
+      "max": 41,
+      "mean": 24.120553,
+      "std": 4.935638
+    },
+    {
+      "name": "Club",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 3907,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 116,
+      "example_values": [
+        "PSG",
+        "PSG",
+        "PSG"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 19,
+      "top_values": [
+        {
+          "value": "MRT",
+          "count": 64
+        },
+        {
+          "value": "BRG",
+          "count": 61
+        },
+        {
+          "value": "VIZ",
+          "count": 57
+        }
+      ]
+    },
+    {
+      "name": "League",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 3907,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        "Ligue 1 Uber Eats",
+        "Ligue 1 Uber Eats",
+        "Ligue 1 Uber Eats"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 17,
+      "top_values": [
+        {
+          "value": "Premier League",
+          "count": 875
+        },
+        {
+          "value": "Primiera Liga",
+          "count": 747
+        },
+        {
+          "value": "Serie A",
+          "count": 670
+        }
+      ]
+    },
+    {
+      "name": "Nation",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 3907,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 114,
+      "example_values": [
+        "FRA",
+        "BRA",
+        "ARG"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "ESP",
+          "count": 452
+        },
+        {
+          "value": "POR",
+          "count": 428
+        },
+        {
+          "value": "ENG",
+          "count": 410
+        }
+      ]
+    },
+    {
+      "name": "Position",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 3907,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        "Forward",
+        "Midfilder",
+        "Forward"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "Defender",
+          "count": 1490
+        },
+        {
+          "value": "Midfilder",
+          "count": 1160
+        },
+        {
+          "value": "Forward",
+          "count": 827
+        }
+      ]
+    },
+    {
+      "name": "Apps",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 3907,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 505,
+      "example_values": [
+        190,
+        324,
+        585
+      ],
+      "min": 0,
+      "max": 715,
+      "mean": 140.057077,
+      "std": 131.694425
+    },
+    {
+      "name": "Caps",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 3907,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 123,
+      "example_values": [
+        57,
+        119,
+        162
+      ],
+      "min": 0,
+      "max": 180,
+      "mean": 8.926542,
+      "std": 20.518234
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 116,
+    "duplicate_groups": 50,
+    "row_ids": [
+      1484,
+      1489,
+      2371,
+      2373,
+      2433,
+      2434,
+      2464,
+      2477,
+      2583,
+      2585,
+      2891,
+      2892,
+      2971,
+      2972,
+      3056,
+      3057,
+      3064,
+      3088,
+      3092,
+      3099,
+      3102,
+      3151,
+      3153,
+      3178,
+      3184,
+      3303,
+      3304,
+      3332,
+      3346,
+      3350,
+      3351,
+      3355,
+      3357,
+      3397,
+      3398,
+      3402,
+      3405,
+      3407,
+      3408,
+      3416,
+      3418,
+      3419,
+      3420,
+      3434,
+      3435,
+      3436,
+      3438,
+      3446,
+      3447,
+      3452
+    ],
+    "groups": [
+      [
+        3820,
+        3880
+      ],
+      [
+        3867,
+        3870
+      ],
+      [
+        3814,
+        3845
+      ],
+      [
+        3868,
+        3869
+      ],
+      [
+        3798,
+        3799,
+        3844,
+        3856
+      ],
+      [
+        3803,
+        3804
+      ],
+      [
+        3818,
+        3842
+      ],
+      [
+        3797,
+        3812,
+        3823
+      ],
+      [
+        3826,
+        3862,
+        3863
+      ],
+      [
+        3807,
+        3808,
+        3809
+      ],
+      [
+        3875,
+        3876
+      ],
+      [
+        3805,
+        3841,
+        3879
+      ],
+      [
+        3792,
+        3794,
+        3861
+      ],
+      [
+        3836,
+        3859
+      ],
+      [
+        2583,
+        2585
+      ],
+      [
+        2464,
+        2477
+      ],
+      [
+        3711,
+        3720,
+        3723
+      ],
+      [
+        3722,
+        3724
+      ],
+      [
+        2433,
+        2434
+      ],
+      [
+        2371,
+        2373
+      ],
+      [
+        3625,
+        3634
+      ],
+      [
+        3636,
+        3637
+      ],
+      [
+        3585,
+        3586
+      ],
+      [
+        3567,
+        3568
+      ],
+      [
+        3511,
+        3532
+      ],
+      [
+        3537,
+        3538,
+        3539
+      ],
+      [
+        3512,
+        3513
+      ],
+      [
+        3486,
+        3487
+      ],
+      [
+        3416,
+        3420
+      ],
+      [
+        3436,
+        3455
+      ],
+      [
+        3397,
+        3405
+      ],
+      [
+        3472,
+        3478,
+        3481
+      ],
+      [
+        3418,
+        3419
+      ],
+      [
+        3398,
+        3438
+      ],
+      [
+        3408,
+        3434
+      ],
+      [
+        3452,
+        3454,
+        3457,
+        3458
+      ],
+      [
+        3402,
+        3446,
+        3447
+      ],
+      [
+        3462,
+        3463
+      ],
+      [
+        3407,
+        3435
+      ],
+      [
+        3332,
+        3357
+      ],
+      [
+        3351,
+        3355
+      ],
+      [
+        3346,
+        3350
+      ],
+      [
+        3303,
+        3304
+      ],
+      [
+        3178,
+        3184
+      ],
+      [
+        3151,
+        3153
+      ],
+      [
+        3092,
+        3102
+      ],
+      [
+        3088,
+        3099
+      ],
+      [
+        3056,
+        3057,
+        3064
+      ],
+      [
+        2971,
+        2972
+      ],
+      [
+        2891,
+        2892
+      ]
+    ]
+  },
+  "numeric_summary": {
+    "Age": {
+      "count": 3907,
+      "min": 18,
+      "q1": 20.0,
+      "median": 24.0,
+      "q3": 28.0,
+      "max": 41,
+      "mean": 24.120553,
+      "std": 4.935638
+    },
+    "Apps": {
+      "count": 3907,
+      "min": 0,
+      "q1": 15.0,
+      "median": 115.0,
+      "q3": 224.5,
+      "max": 715,
+      "mean": 140.057077,
+      "std": 131.694425
+    },
+    "Caps": {
+      "count": 3907,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 6.0,
+      "max": 180,
+      "mean": 8.926542,
+      "std": 20.518234
+    }
+  },
+  "size_bytes": 214796,
+  "sha256": "3bf588a774ab05a118bbcd840b300310fedbdff219454d7c77b0fc4700168f9d",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "what is \"apps\"? caps?",
+  "profile_scope": "full",
+  "source_row_count": 3907,
+  "generated_by": "scripts/profile_all_cases.py"
+}

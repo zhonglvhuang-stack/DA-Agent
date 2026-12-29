@@ -1,0 +1,88 @@
+{
+  "profile_version": "1.0",
+  "case_id": "38d3fd72-c2b1-47e2-b64e-b579dc66887c",
+  "file": "images.csv",
+  "generated_at": "2026-12-29T22:27:58+08:00",
+  "row_count": 44446,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "filename",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 44446,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 44446,
+      "example_values": [
+        "15970.jpg",
+        "39386.jpg",
+        "59263.jpg"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "15970.jpg",
+          "count": 1
+        },
+        {
+          "value": "39386.jpg",
+          "count": 1
+        },
+        {
+          "value": "59263.jpg",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 44446,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 44440,
+      "example_values": [
+        "http://assets.myntassets.com/v1/images/style/properties/7a5b",
+        "http://assets.myntassets.com/v1/images/style/properties/4850",
+        "http://assets.myntassets.com/v1/images/style/properties/Tita"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 200,
+      "top_values": [
+        {
+          "value": "undefined",
+          "count": 5
+        },
+        {
+          "value": "http://assets.myntassets.com/v1/images/s",
+          "count": 2
+        },
+        {
+          "value": "http://assets.myntassets.com/v1/images/s",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 5229098,
+  "sha256": "64dfd2449f22e39120e2ab4b0230a4521f27a3b3513e5eee5cc000ad865df831",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "License is missing",
+  "profile_scope": "full",
+  "source_row_count": 44446,
+  "generated_by": "scripts/profile_all_cases.py"
+}

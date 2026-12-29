@@ -1,0 +1,22 @@
+[
+  {
+    "issue": "Unquoted commas in CSV fields cause header/row column misalignment",
+    "evidence": "Header snippet: \"..., Eggs, Fish, Seafood, Fruits - Excluding Wine, ...\"; row snippets: \"Korea, North, 0.0287, 10.0832, 0, 0, 23.907, ...\" and \"Korea, South, 1.0359, 25.3298, ...\"",
+    "description": "The file is comma-delimited, but fields containing commas are not quoted. `Fish, Seafood` is split into two columns (`Fish` and ` Seafood`), and `Korea, North` / `Korea, South` are split into `Korea` plus ` North` / ` South`, shifting subsequent values. This makes the CSV structurally misaligned."
+  },
+  {
+    "issue": "Declared header columns do not match data-row column count",
+    "evidence": "Header includes \"..., Vegetables, Miscellaneous, Obesity, Undernourished, Confirmed, ...\"; Afghanistan row segment is \"..., 1.137, 0.0462, 4.5, 29.8, 0.142134196465269, 0.00618577887381833, ...\"",
+    "description": "The header declares more columns than the data rows contain, including `Miscellaneous` and separate `Fish`/`Seafood` fields. The Afghanistan row appears to omit at least one declared column before `Obesity`/`Undernourished`, so values after the missing column are misaligned and cannot be interpreted reliably."
+  },
+  {
+    "issue": "Mixed missing and censored values in numeric percentage columns",
+    "evidence": "Australia row: \"..., 30.4, <2.5, 0.112025316455696, ...\"; French Polynesia row: \"..., NA, 4.2, NA, NA, NA, NA, 280000, %\"",
+    "description": "Numeric percentage columns contain both `NA` and `<2.5` (a censored threshold string) in otherwise numeric fields. This mixes missing values with censored values, prevents clean numeric type inference, and requires special handling before analysis."
+  },
+  {
+    "issue": "README references four datasets but only one CSV is provided",
+    "evidence": "\"In each of the 4 datasets below, I have calculated fat quantity, energy intake (kcal), food supply quantity (kg), and protein for different categories of food...\"",
+    "description": "The README describes four datasets, but the uploaded files contain only `Protein_Supply_Quantity_Data.csv` and `readme.md`. The other three datasets referenced by the README are missing, so the package is incomplete and the README claim cannot be verified."
+  }
+]

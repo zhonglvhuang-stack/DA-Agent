@@ -1,0 +1,27 @@
+[
+  {
+    "issue": "Non-standard CSV quoting causes delimiter/row parsing failures",
+    "evidence": "type, posts\nINFJ, 'http://www.youtube.com/watch?v=qsXHcwe3krw|||...|||Prozac, wellbrutin, at least thirty minutes of moving your legs ...",
+    "description": "The posts field is wrapped in single quotes, but CSV quoting requires double quotes. The posts text also contains commas (e.g., 'Prozac, wellbrutin') and apostrophes (e.g., 'I'm', 'don't'), so a standard CSV parser will split post text on commas and/or break on apostrophes. The file should use standard double-quoted fields with internal double quotes escaped."
+  },
+  {
+    "issue": "Header column name contains a leading space",
+    "evidence": "type, posts",
+    "description": "The second column header is ' posts' with a leading space, not 'posts'. Downstream code expecting a column named 'posts' may fail or require trimming column names."
+  },
+  {
+    "issue": "Dataset contains potentially identifying usernames and external profile links",
+    "evidence": "cheshirewolf.tumblr.com  So is I :D\n...\nAlexxxandra97 - DeviantArt",
+    "description": "The posts include usernames, social-media links, and external profile URLs. These may identify contributors and create privacy/data-governance risks. The dataset should be scrubbed, redacted, or documented as containing public user content."
+  },
+  {
+    "issue": "Sensitive/harmful content is present without visible content warnings or filtering",
+    "evidence": "The last thing my INFJ friend posted on his facebook before committing suicide the next day. Rest in peace~   http://vimeo.com/22842206",
+    "description": "The dataset contains references to suicide, self-harm, sexual content, profanity, and mental-health topics. Downstream use should include content warnings, filtering, or documented handling procedures."
+  },
+  {
+    "issue": "Last visible record appears truncated/incomplete",
+    "evidence": "You know these ideas of yours are so riddled with fallacy a",
+    "description": "The final visible post ends abruptly mid-sentence. This may indicate a truncated file, an unclosed quoted field, or an incomplete record. The file should be validated for final-row integrity and balanced quoting."
+  }
+]

@@ -1,0 +1,647 @@
+{
+  "profile_version": "1.0",
+  "case_id": "ee1b1772-9ad5-4af9-8467-8ef2dafb22c3",
+  "file": "latest_RAPTOR_by_team.csv",
+  "generated_at": "2026-12-29T22:27:33+08:00",
+  "row_count": 826,
+  "column_count": 22,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "player_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 541,
+      "example_values": [
+        "Precious Achiuwa",
+        "Steven Adams",
+        "Bam Adebayo"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 24,
+      "top_values": [
+        {
+          "value": "Nickeil Alexander-Walker",
+          "count": 3
+        },
+        {
+          "value": "Mo Bamba",
+          "count": 3
+        },
+        {
+          "value": "Malik Beasley",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "player_id",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 541,
+      "example_values": [
+        "achiupr01",
+        "adamsst01",
+        "adebaba01"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "alexani01",
+          "count": 3
+        },
+        {
+          "value": "bambamo01",
+          "count": 3
+        },
+        {
+          "value": "beaslma01",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "season",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        2023,
+        2023,
+        2023
+      ],
+      "min": 2023,
+      "max": 2023,
+      "mean": 2023.0,
+      "std": 0.0
+    },
+    {
+      "name": "season_type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "RS",
+        "RS",
+        "PO"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 2,
+      "top_values": [
+        {
+          "value": "RS",
+          "count": 609
+        },
+        {
+          "value": "PO",
+          "count": 217
+        }
+      ]
+    },
+    {
+      "name": "poss",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 689,
+      "example_values": [
+        2328,
+        2391,
+        1681
+      ],
+      "min": 1,
+      "max": 6026,
+      "mean": 1613.684019,
+      "std": 1636.953006
+    },
+    {
+      "name": "mp",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 616,
+      "example_values": [
+        1140,
+        1133,
+        850
+      ],
+      "min": 0,
+      "max": 2842,
+      "mean": 769.199758,
+      "std": 782.580975
+    },
+    {
+      "name": "raptor_box_offense",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 825,
+      "example_values": [
+        -2.442459,
+        -0.539149,
+        -2.042952
+      ],
+      "min": -74.35922,
+      "max": 29.980748,
+      "mean": -1.232587,
+      "std": 5.511909
+    },
+    {
+      "name": "raptor_box_defense",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 826,
+      "example_values": [
+        0.605968,
+        4.174473,
+        1.343185
+      ],
+      "min": -64.933861,
+      "max": 58.195329,
+      "mean": -0.265964,
+      "std": 5.644426
+    },
+    {
+      "name": "raptor_box_total",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 826,
+      "example_values": [
+        -1.836491,
+        3.635324,
+        -0.699767
+      ],
+      "min": -71.012853,
+      "max": 57.253239,
+      "mean": -1.498551,
+      "std": 8.080948
+    },
+    {
+      "name": "raptor_onoff_offense",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 823,
+      "example_values": [
+        1.583854,
+        4.196019,
+        0.576725
+      ],
+      "min": -74.277126,
+      "max": 30.687169,
+      "mean": -2.149929,
+      "std": 9.597225
+    },
+    {
+      "name": "raptor_onoff_defense",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 825,
+      "example_values": [
+        -3.756532,
+        0.186159,
+        3.955526
+      ],
+      "min": -35.36697,
+      "max": 61.557315,
+      "mean": 0.945157,
+      "std": 6.990852
+    },
+    {
+      "name": "raptor_onoff_total",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 825,
+      "example_values": [
+        -2.172678,
+        4.382178,
+        4.532251
+      ],
+      "min": -70.845934,
+      "max": 55.533363,
+      "mean": -1.204772,
+      "std": 10.653763
+    },
+    {
+      "name": "raptor_offense",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 825,
+      "example_values": [
+        -1.77118,
+        0.416279,
+        -1.66775
+      ],
+      "min": -78.659427,
+      "max": 31.083234,
+      "mean": -1.497868,
+      "std": 5.990461
+    },
+    {
+      "name": "raptor_defense",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 826,
+      "example_values": [
+        -0.283673,
+        3.550985,
+        1.93316
+      ],
+      "min": -54.51523,
+      "max": 50.48614,
+      "mean": -0.028621,
+      "std": 5.317025
+    },
+    {
+      "name": "raptor_total",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 826,
+      "example_values": [
+        -2.054852,
+        3.967264,
+        0.265409
+      ],
+      "min": -75.38561,
+      "max": 59.363461,
+      "mean": -1.526489,
+      "std": 8.067727
+    },
+    {
+      "name": "war_total",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 826,
+      "example_values": [
+        0.400488,
+        3.892111,
+        1.342984
+      ],
+      "min": -3.045436,
+      "max": 20.310952,
+      "mean": 1.126431,
+      "std": 2.303181
+    },
+    {
+      "name": "war_reg_season",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 610,
+      "example_values": [
+        0.400488,
+        3.892111,
+        0.0
+      ],
+      "min": -3.045436,
+      "max": 20.310952,
+      "mean": 1.016177,
+      "std": 2.301489
+    },
+    {
+      "name": "war_playoffs",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 217,
+      "example_values": [
+        0.0,
+        0.0,
+        1.342984
+      ],
+      "min": -0.54717,
+      "max": 5.556234,
+      "mean": 0.110254,
+      "std": 0.481804
+    },
+    {
+      "name": "predator_offense",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 825,
+      "example_values": [
+        -1.867986,
+        0.025097,
+        -0.347436
+      ],
+      "min": -75.354256,
+      "max": 21.382141,
+      "mean": -1.375391,
+      "std": 5.269645
+    },
+    {
+      "name": "predator_defense",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 826,
+      "example_values": [
+        -0.182806,
+        3.570024,
+        2.167669
+      ],
+      "min": -59.165453,
+      "max": 47.35832,
+      "mean": -0.613072,
+      "std": 5.211631
+    },
+    {
+      "name": "predator_total",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 826,
+      "example_values": [
+        -2.050792,
+        3.59512,
+        1.820232
+      ],
+      "min": -79.698981,
+      "max": 68.740461,
+      "mean": -1.988463,
+      "std": 8.106104
+    },
+    {
+      "name": "pace_impact",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 826,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 825,
+      "example_values": [
+        -0.956065,
+        0.237905,
+        -0.41582
+      ],
+      "min": -4.220434,
+      "max": 9.876947,
+      "mean": 0.130569,
+      "std": 1.221475
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "season": {
+      "count": 826,
+      "min": 2023,
+      "q1": 2023.0,
+      "median": 2023.0,
+      "q3": 2023.0,
+      "max": 2023,
+      "mean": 2023.0,
+      "std": 0.0
+    },
+    "poss": {
+      "count": 826,
+      "min": 1,
+      "q1": 249.25,
+      "median": 962.5,
+      "q3": 2737.0,
+      "max": 6026,
+      "mean": 1613.684019,
+      "std": 1636.953006
+    },
+    "mp": {
+      "count": 826,
+      "min": 0,
+      "q1": 118.0,
+      "median": 459.0,
+      "q3": 1278.25,
+      "max": 2842,
+      "mean": 769.199758,
+      "std": 782.580975
+    },
+    "raptor_box_offense": {
+      "count": 826,
+      "min": -74.35922,
+      "q1": -2.601496,
+      "median": -1.03992,
+      "q3": 0.94224,
+      "max": 29.980748,
+      "mean": -1.232587,
+      "std": 5.511909
+    },
+    "raptor_box_defense": {
+      "count": 826,
+      "min": -64.933861,
+      "q1": -1.963951,
+      "median": -0.237402,
+      "q3": 1.367241,
+      "max": 58.195329,
+      "mean": -0.265964,
+      "std": 5.644426
+    },
+    "raptor_box_total": {
+      "count": 826,
+      "min": -71.012853,
+      "q1": -3.822264,
+      "median": -0.97402,
+      "q3": 1.472506,
+      "max": 57.253239,
+      "mean": -1.498551,
+      "std": 8.080948
+    },
+    "raptor_onoff_offense": {
+      "count": 826,
+      "min": -74.277126,
+      "q1": -4.191947,
+      "median": -1.030933,
+      "q3": 1.644804,
+      "max": 30.687169,
+      "mean": -2.149929,
+      "std": 9.597225
+    },
+    "raptor_onoff_defense": {
+      "count": 826,
+      "min": -35.36697,
+      "q1": -2.20702,
+      "median": 0.104449,
+      "q3": 2.789355,
+      "max": 61.557315,
+      "mean": 0.945157,
+      "std": 6.990852
+    },
+    "raptor_onoff_total": {
+      "count": 826,
+      "min": -70.845934,
+      "q1": -4.678641,
+      "median": -0.736064,
+      "q3": 2.99878,
+      "max": 55.533363,
+      "mean": -1.204772,
+      "std": 10.653763
+    },
+    "raptor_offense": {
+      "count": 826,
+      "min": -78.659427,
+      "q1": -2.997662,
+      "median": -0.969355,
+      "q3": 0.981602,
+      "max": 31.083234,
+      "mean": -1.497868,
+      "std": 5.990461
+    },
+    "raptor_defense": {
+      "count": 826,
+      "min": -54.51523,
+      "q1": -1.855767,
+      "median": -0.144062,
+      "q3": 1.613217,
+      "max": 50.48614,
+      "mean": -0.028621,
+      "std": 5.317025
+    },
+    "raptor_total": {
+      "count": 826,
+      "min": -75.38561,
+      "q1": -3.810309,
+      "median": -0.986194,
+      "q3": 1.577875,
+      "max": 59.363461,
+      "mean": -1.526489,
+      "std": 8.067727
+    },
+    "war_total": {
+      "count": 826,
+      "min": -3.045436,
+      "q1": -0.055486,
+      "median": 0.234817,
+      "q3": 1.524143,
+      "max": 20.310952,
+      "mean": 1.126431,
+      "std": 2.303181
+    },
+    "war_reg_season": {
+      "count": 826,
+      "min": -3.045436,
+      "q1": 0.0,
+      "median": 0.007369,
+      "q3": 1.297288,
+      "max": 20.310952,
+      "mean": 1.016177,
+      "std": 2.301489
+    },
+    "war_playoffs": {
+      "count": 826,
+      "min": -0.54717,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 5.556234,
+      "mean": 0.110254,
+      "std": 0.481804
+    },
+    "predator_offense": {
+      "count": 826,
+      "min": -75.354256,
+      "q1": -2.976436,
+      "median": -1.171339,
+      "q3": 0.851118,
+      "max": 21.382141,
+      "mean": -1.375391,
+      "std": 5.269645
+    },
+    "predator_defense": {
+      "count": 826,
+      "min": -59.165453,
+      "q1": -2.138523,
+      "median": -0.387268,
+      "q3": 1.292142,
+      "max": 47.35832,
+      "mean": -0.613072,
+      "std": 5.211631
+    },
+    "predator_total": {
+      "count": 826,
+      "min": -79.698981,
+      "q1": -4.447815,
+      "median": -1.349334,
+      "q3": 1.464437,
+      "max": 68.740461,
+      "mean": -1.988463,
+      "std": 8.106104
+    },
+    "pace_impact": {
+      "count": 826,
+      "min": -4.220434,
+      "q1": -0.467297,
+      "median": 0.017906,
+      "q3": 0.551239,
+      "max": 9.876947,
+      "mean": 0.130569,
+      "std": 1.221475
+    }
+  },
+  "size_bytes": 189373,
+  "sha256": "deab2f50c45e9bcd9535b61fc7e1c8e8927c7d7eb45bfa884dcb1f17e0450629",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "FiveThirtyEight",
+  "case_title": "Missing Field From RAPTOR Data",
+  "profile_scope": "full",
+  "source_row_count": 826,
+  "generated_by": "scripts/profile_all_cases.py"
+}

@@ -1,0 +1,31 @@
+Hint was `None`, so the issues below are general dataset-quality findings from the provided CSV extract.
+
+```json
+[
+  {
+    "issue": "Inconsistent missing-value encoding",
+    "evidence": "P.S. 042 BENJAMIN ALTMAN row: \"0.785, NA, 27%, 93%\"; ORCHARD COLLEGIATE ACADEMY row: \"0.832, N/A, 14%, 12%\"; many other rows use \"N/A\".",
+    "description": "Missing values are represented inconsistently as both \"NA\" and \"N/A\" within the same dataset. This can cause parsers or analyses to treat only one form as missing and misinterpret the other as a valid category/string."
+  },
+  {
+    "issue": "School Income Estimate is stored as formatted text rather than numeric",
+    "evidence": "P.S. 015 row: \"0.919, $31,141.72 , 9%\"; P.S. 019 row: \"0.641, $56,462.88 , 5%\".",
+    "description": "The School Income Estimate column contains dollar signs, commas, and trailing spaces. It is not a clean numeric field, which can break aggregation, sorting, or statistical analysis unless explicitly cleaned."
+  },
+  {
+    "issue": "Entirely empty columns in the provided extract",
+    "evidence": "Header includes \"Adjusted Grade, New?, Other Location Code in LCGMS\"; many rows begin with \", , , P.S. 015 ROBERTO CLEMENTE\" and \", , , THE PECK SLIP SCHOOL\".",
+    "description": "The Adjusted Grade and Other Location Code in LCGMS columns appear unpopulated across the provided rows. If these fields are expected to be used, this is a data completeness issue."
+  },
+  {
+    "issue": "Ambiguous boolean encoding in New? column",
+    "evidence": "THE PECK SLIP SCHOOL row contains \"..., x, , THE PECK SLIP SCHOOL, ...\"; P.S. 015 row contains \"..., , , P.S. 015 ROBERTO CLEMENTE, ...\".",
+    "description": "The New? column uses \"x\" for some records and blank for others, with no explicit \"Yes\"/\"No\" values. This makes the field ambiguous and harder to validate as a boolean indicator."
+  },
+  {
+    "issue": "Grade range fields do not reflect SE value in Grades column",
+    "evidence": "ISAAC NEWTON MIDDLE SCHOOL FOR MATH & SCIENCE row: \"06,07,08,SE, 06, 08\"; CENTRAL PARK EAST II row: \"0K,01,02,03,04,05,06,07,08,SE, 0K, 08\".",
+    "description": "The Grades column includes \"SE\", but Grade Low and Grade High show only numeric/K grade ranges. If \"SE\" is a valid grade/service code, the low/high range fields omit it and may be inconsistent with the Grades field."
+  }
+]
+```

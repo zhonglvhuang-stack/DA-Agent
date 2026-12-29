@@ -1,0 +1,5 @@
+{
+  "issue": "Missing language tags in README metadata",
+  "evidence": "README.md front matter contains:\n\n```yaml\nlanguage:\n- ar\n- bg\n- en\n- es\n- ro\n```",
+  "description": "The README language tags omit German (`de`) and Italian (`it`). These languages are present in the uploaded dataset: `qa4mre.py` defines configurations such as `2011.main.DE`, `2011.main.IT`, `2012.main.DE`, and `2012.main.IT`, and `dataset_infos.json` includes corresponding configurations. The markdown language metadata is therefore incomplete and inconsistent with the dataset contents."
+}

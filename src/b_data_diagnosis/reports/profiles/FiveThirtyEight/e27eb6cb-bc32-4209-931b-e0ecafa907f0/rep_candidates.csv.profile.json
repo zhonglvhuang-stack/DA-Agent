@@ -1,0 +1,1129 @@
+{
+  "profile_version": "1.0",
+  "case_id": "e27eb6cb-bc32-4209-931b-e0ecafa907f0",
+  "file": "rep_candidates.csv",
+  "generated_at": "2026-12-29T22:27:32+08:00",
+  "row_count": 774,
+  "column_count": 25,
+  "missing_cells": 10752,
+  "columns": [
+    {
+      "name": "Candidate",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 774,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 756,
+      "example_values": [
+        "Mike Dunleavy",
+        "Michael Sheldon",
+        "Mead Treadwell"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 30,
+      "top_values": [
+        {
+          "value": "Roque De La Fuente",
+          "count": 8
+        },
+        {
+          "value": "Jeff Smith",
+          "count": 2
+        },
+        {
+          "value": "Troy Balderson",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "State",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 774,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 46,
+      "example_values": [
+        "AK",
+        "AK",
+        "AK"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 2,
+      "top_values": [
+        {
+          "value": "CA",
+          "count": 82
+        },
+        {
+          "value": "TX",
+          "count": 67
+        },
+        {
+          "value": "FL",
+          "count": 44
+        }
+      ]
+    },
+    {
+      "name": "District",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 774,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 247,
+      "example_values": [
+        "Governor of Alaska",
+        "Governor of Alaska",
+        "Governor of Alaska"
+      ],
+      "text_len_min": 16,
+      "text_len_max": 41,
+      "top_values": [
+        {
+          "value": "U.S. House Ohio District 12",
+          "count": 19
+        },
+        {
+          "value": "U.S. House Texas District 21",
+          "count": 18
+        },
+        {
+          "value": "U.S. House South Carolina District 4",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "name": "Office Type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 774,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        "Governor",
+        "Governor",
+        "Governor"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 14,
+      "top_values": [
+        {
+          "value": "Representative",
+          "count": 545
+        },
+        {
+          "value": "Senator",
+          "count": 121
+        },
+        {
+          "value": "Governor",
+          "count": 108
+        }
+      ]
+    },
+    {
+      "name": "Race Type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 774,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        "Regular",
+        "Regular",
+        "Regular"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 7,
+      "top_values": [
+        {
+          "value": "Regular",
+          "count": 749
+        },
+        {
+          "value": "Special",
+          "count": 24
+        },
+        {
+          "value": " ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Race Primary Election Date",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 774,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 20,
+      "example_values": [
+        "8/21/18",
+        "8/21/18",
+        "8/21/18"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 7,
+      "top_values": [
+        {
+          "value": "6/5/18",
+          "count": 125
+        },
+        {
+          "value": "5/8/18",
+          "count": 82
+        },
+        {
+          "value": "6/26/18",
+          "count": 69
+        }
+      ]
+    },
+    {
+      "name": "Primary Status",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 774,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        "Advanced",
+        "Lost",
+        "Lost"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 13,
+      "top_values": [
+        {
+          "value": "Lost",
+          "count": 516
+        },
+        {
+          "value": "Advanced",
+          "count": 256
+        },
+        {
+          "value": "On the Ballot",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "Primary Runoff Status",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 22,
+      "null_count": 752,
+      "null_rate": 0.971576,
+      "unique_count": 2,
+      "example_values": [
+        "Advanced",
+        "Lost",
+        "Lost"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "Advanced",
+          "count": 11
+        },
+        {
+          "value": "Lost",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "name": "General Status",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 245,
+      "null_count": 529,
+      "null_rate": 0.683463,
+      "unique_count": 1,
+      "example_values": [
+        "On the Ballot",
+        "On the Ballot",
+        "On the Ballot"
+      ],
+      "text_len_min": 13,
+      "text_len_max": 13,
+      "top_values": [
+        {
+          "value": "On the Ballot",
+          "count": 245
+        }
+      ]
+    },
+    {
+      "name": "Primary %",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 773,
+      "null_count": 1,
+      "null_rate": 0.001292,
+      "unique_count": 586,
+      "example_values": [
+        61.8,
+        2.2,
+        31.9
+      ],
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 32.176067,
+      "std": 32.280339
+    },
+    {
+      "name": "Won Primary",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 774,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "No",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 529
+        },
+        {
+          "value": "Yes",
+          "count": 245
+        }
+      ]
+    },
+    {
+      "name": "Rep Party Support?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 138,
+      "null_count": 636,
+      "null_rate": 0.821705,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "Yes",
+        "Yes"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 75
+        },
+        {
+          "value": "Yes",
+          "count": 63
+        }
+      ]
+    },
+    {
+      "name": "Trump Endorsed?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 71,
+      "null_count": 703,
+      "null_rate": 0.908269,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "No",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 54
+        },
+        {
+          "value": "Yes",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "name": "Bannon Endorsed?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 43,
+      "null_count": 731,
+      "null_rate": 0.944444,
+      "unique_count": 2,
+      "example_values": [
+        "No",
+        "Yes",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 35
+        },
+        {
+          "value": "Yes",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "Great America Endorsed?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 36,
+      "null_count": 738,
+      "null_rate": 0.953488,
+      "unique_count": 2,
+      "example_values": [
+        "No",
+        "Yes",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 29
+        },
+        {
+          "value": "Yes",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "name": "NRA Endorsed?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 69,
+      "null_count": 705,
+      "null_rate": 0.910853,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "No",
+        "Yes"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 55
+        },
+        {
+          "value": "Yes",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "name": "Right to Life Endorsed?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 301,
+      "null_count": 473,
+      "null_rate": 0.611111,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "No",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 227
+        },
+        {
+          "value": "Yes",
+          "count": 74
+        }
+      ]
+    },
+    {
+      "name": "Susan B. Anthony Endorsed?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 130,
+      "null_count": 644,
+      "null_rate": 0.832041,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "No",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 107
+        },
+        {
+          "value": "Yes",
+          "count": 23
+        }
+      ]
+    },
+    {
+      "name": "Club for Growth Endorsed?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 125,
+      "null_count": 649,
+      "null_rate": 0.838501,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "No",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 104
+        },
+        {
+          "value": "Yes",
+          "count": 21
+        }
+      ]
+    },
+    {
+      "name": "Koch Support?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 111,
+      "null_count": 663,
+      "null_rate": 0.856589,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "No",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 90
+        },
+        {
+          "value": "Yes",
+          "count": 21
+        }
+      ]
+    },
+    {
+      "name": "House Freedom Support?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 93,
+      "null_count": 681,
+      "null_rate": 0.879845,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "No",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 79
+        },
+        {
+          "value": "Yes",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "name": "Tea Party Endorsed?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 100,
+      "null_count": 674,
+      "null_rate": 0.870801,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "No",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 84
+        },
+        {
+          "value": "Yes",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "name": "Main Street Endorsed?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 98,
+      "null_count": 676,
+      "null_rate": 0.873385,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "No",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 81
+        },
+        {
+          "value": "Yes",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "name": "Chamber Endorsed?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 27,
+      "null_count": 747,
+      "null_rate": 0.965116,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "No",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 19
+        },
+        {
+          "value": "Yes",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "No Labels Support?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 24,
+      "null_count": 750,
+      "null_rate": 0.968992,
+      "unique_count": 2,
+      "example_values": [
+        "No",
+        "No",
+        "Yes"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 22
+        },
+        {
+          "value": "Yes",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "Primary Runoff Status": {
+      "null_count": 752,
+      "null_rate": 0.971576,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "General Status": {
+      "null_count": 529,
+      "null_rate": 0.683463,
+      "row_ids_sample": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    "Primary %": {
+      "null_count": 1,
+      "null_rate": 0.001292,
+      "row_ids_sample": [
+        158
+      ]
+    },
+    "Rep Party Support?": {
+      "null_count": 636,
+      "null_rate": 0.821705,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    "Trump Endorsed?": {
+      "null_count": 703,
+      "null_rate": 0.908269,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Bannon Endorsed?": {
+      "null_count": 731,
+      "null_rate": 0.944444,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Great America Endorsed?": {
+      "null_count": 738,
+      "null_rate": 0.953488,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "NRA Endorsed?": {
+      "null_count": 705,
+      "null_rate": 0.910853,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Right to Life Endorsed?": {
+      "null_count": 473,
+      "null_rate": 0.611111,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Susan B. Anthony Endorsed?": {
+      "null_count": 644,
+      "null_rate": 0.832041,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        30,
+        31,
+        32
+      ]
+    },
+    "Club for Growth Endorsed?": {
+      "null_count": 649,
+      "null_rate": 0.838501,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "Koch Support?": {
+      "null_count": 663,
+      "null_rate": 0.856589,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        15,
+        16,
+        17,
+        30,
+        31,
+        32,
+        36,
+        37,
+        38,
+        39
+      ]
+    },
+    "House Freedom Support?": {
+      "null_count": 681,
+      "null_rate": 0.879845,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        30,
+        31,
+        32
+      ]
+    },
+    "Tea Party Endorsed?": {
+      "null_count": 674,
+      "null_rate": 0.870801,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "Main Street Endorsed?": {
+      "null_count": 676,
+      "null_rate": 0.873385,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Chamber Endorsed?": {
+      "null_count": 747,
+      "null_rate": 0.965116,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "No Labels Support?": {
+      "null_count": 750,
+      "null_rate": 0.968992,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "Primary %": {
+      "count": 773,
+      "min": 0.0,
+      "q1": 5.61,
+      "median": 21.5,
+      "q3": 46.81,
+      "max": 100.0,
+      "mean": 32.176067,
+      "std": 32.280339
+    }
+  },
+  "size_bytes": 93126,
+  "sha256": "470712b1ef163e91ae0d700b1db82dccc87aa8a541dae616d6ea1b88f71ded32",
+  "format": "csv",
+  "encoding": "gb18030",
+  "platform": "FiveThirtyEight",
+  "case_title": "Democratic Primary Candidate Data Missing Column",
+  "profile_scope": "full",
+  "source_row_count": 774,
+  "generated_by": "scripts/profile_all_cases.py"
+}

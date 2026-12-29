@@ -1,0 +1,31 @@
+Potential issues found in the visible CSV content:
+
+```json
+[
+  {
+    "issue": "Inconsistent missing-value representation for zero-emission component data",
+    "evidence": "Afghanistan, AFG, 1750, 0, , , , , , , \nAndorra, AND, 1750, 0, , , , 0, , , \nAndorra, AND, 1950, 0, , , , 0, , , 0",
+    "description": "Rows with Total=0 use blank component fields in some cases (Afghanistan 1750) but explicit 0 for Cement in others (Andorra 1750/1950). It is unclear whether blanks mean missing data or zero emissions, which can cause inconsistent parsing and aggregation."
+  },
+  {
+    "issue": "Inconsistent Per Capita missing-versus-zero handling for zero-total rows",
+    "evidence": "Andorra, AND, 1949, 0, , , , 0, , , \nAndorra, AND, 1950, 0, , , , 0, , , 0",
+    "description": "Per Capita is blank for Andorra 1949 but explicit 0 for Andorra 1950, even though Total is 0 in both rows. This inconsistency can affect filters, counts, and per-capita calculations."
+  },
+  {
+    "issue": "Per Capita column lacks an explicit unit in the CSV header",
+    "evidence": "Country, ISO 3166-1 alpha-3, Year, Total, Coal, Oil, Gas, Cement, Flaring, Other, Per Capita",
+    "description": "The header does not state the unit for Per Capita. The total and component columns are identified by the filename as MtCO2, but the per-capita unit is ambiguous without metadata and may be misinterpreted."
+  },
+  {
+    "issue": "Blank Cement values in historical rows that otherwise contain numeric emission data",
+    "evidence": "Algeria, DZA, 1916, 0.003664, 0, 0.003664, 0, , 0, , \nArgentina, ARG, 1887, 1.084544, 1.084544, 0, 0, , 0, ,",
+    "description": "Cement is blank while other component columns contain numeric values or explicit zeros. If blank means missing rather than zero, component-sum validation is not possible; if it means zero, the dataset should use a consistent convention."
+  },
+  {
+    "issue": "Other emission component column appears unused/blank in the visible rows",
+    "evidence": "Afghanistan, AFG, 1950, 0.084272, 0.021068, 0.063204, 0, 0, 0, , 0.011266",
+    "description": "The header declares an Other component column, but the visible rows leave it blank. This may indicate omitted data or an unused column and should be clarified in metadata."
+  }
+]
+```

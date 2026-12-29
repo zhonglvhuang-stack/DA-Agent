@@ -1,0 +1,169 @@
+{
+  "file": "demo_quality_issues.csv",
+  "issues": [
+    {
+      "issue_id": "ISS-0001",
+      "issue_type": "missing_values",
+      "severity": "medium",
+      "description": "字段「amount」有 1 个缺失值（缺失率 10.00%）",
+      "evidence": {
+        "file": "demo_quality_issues.csv",
+        "column": "amount",
+        "row_ids": [
+          3
+        ],
+        "observed_value": null
+      },
+      "confidence": 1.0,
+      "recommended_action": "先核对缺失原因与业务含义；补全前确认该缺失是否可观测，不要把缺失当 0 处理",
+      "missing_count": 1,
+      "missing_rate": 0.1
+    },
+    {
+      "issue_id": "ISS-0002",
+      "issue_type": "duplicate_rows",
+      "severity": "medium",
+      "description": "发现 1 组整行重复，涉及 2 条记录（多出的重复行 1 条）",
+      "evidence": {
+        "file": "demo_quality_issues.csv",
+        "column": "(整行)",
+        "row_ids": [
+          4,
+          5
+        ],
+        "observed_value": {
+          "groups": [
+            [
+              4,
+              5
+            ]
+          ],
+          "duplicate_rows": 2
+        }
+      },
+      "confidence": 1.0,
+      "recommended_action": "核对是否为重复录入；保留原始 row_id 与原始文件，仅在实验副本去重",
+      "duplicate_groups": 1
+    },
+    {
+      "issue_id": "ISS-0003",
+      "issue_type": "type_or_format_error",
+      "severity": "medium",
+      "description": "日期字段「order_date」有 1 个值无法解析为合法日期（例：2024-13-40）",
+      "evidence": {
+        "file": "demo_quality_issues.csv",
+        "column": "order_date",
+        "row_ids": [
+          8
+        ],
+        "observed_value": [
+          "2024-13-40"
+        ]
+      },
+      "confidence": 0.9,
+      "recommended_action": "核对原始日期或格式（如 2024-13-40 不存在），人工确认后修正副本"
+    },
+    {
+      "issue_id": "ISS-0004",
+      "issue_type": "type_or_format_error",
+      "severity": "low",
+      "description": "字段「city」有 1 个值带首尾空格（例： 杭州 ）；分组统计时会被当成不同类别",
+      "evidence": {
+        "file": "demo_quality_issues.csv",
+        "column": "city",
+        "row_ids": [
+          6
+        ],
+        "observed_value": [
+          " 杭州 "
+        ]
+      },
+      "confidence": 0.8,
+      "recommended_action": "确认是否应去除首尾空白并统一大小写（在副本上处理）"
+    },
+    {
+      "issue_id": "ISS-0005",
+      "issue_type": "type_or_format_error",
+      "severity": "medium",
+      "description": "字段「amount」看起来是数值列，但有 1 个值无法转成数值（例：abc）",
+      "evidence": {
+        "file": "demo_quality_issues.csv",
+        "column": "amount",
+        "row_ids": [
+          7
+        ],
+        "observed_value": [
+          "abc"
+        ]
+      },
+      "confidence": 0.9,
+      "recommended_action": "确认这些值是否录入错误或单位混写；人工确认后再决定改正还是排除"
+    },
+    {
+      "issue_id": "ISS-0006",
+      "issue_type": "numeric_outlier",
+      "severity": "high",
+      "description": "字段「amount」按 IQR 规则有 1 个可疑离群值（q1=66, q3=75.38, 上界=89.44）",
+      "evidence": {
+        "file": "demo_quality_issues.csv",
+        "column": "amount",
+        "row_ids": [
+          10
+        ],
+        "observed_value": [
+          9999.0
+        ]
+      },
+      "confidence": 0.75,
+      "recommended_action": "仅标记为可疑记录，转人工复核；不要直接删除或截断。需核对单位/录入是否出错",
+      "stats": {
+        "q1": 66.0,
+        "q3": 75.375,
+        "iqr": 9.375,
+        "lower": 51.9375,
+        "upper": 89.4375,
+        "outlier_count": 1
+      }
+    },
+    {
+      "issue_id": "ISS-0007",
+      "issue_type": "numeric_outlier",
+      "severity": "high",
+      "description": "字段「delivery_minutes」按 IQR 规则有 1 个可疑离群值（q1=36.5, q3=41.75, 上界=49.62）",
+      "evidence": {
+        "file": "demo_quality_issues.csv",
+        "column": "delivery_minutes",
+        "row_ids": [
+          9
+        ],
+        "observed_value": [
+          300.0
+        ]
+      },
+      "confidence": 0.75,
+      "recommended_action": "仅标记为可疑记录，转人工复核；不要直接删除或截断。需核对单位/录入是否出错",
+      "stats": {
+        "q1": 36.5,
+        "q3": 41.75,
+        "iqr": 5.25,
+        "lower": 28.625,
+        "upper": 49.625,
+        "outlier_count": 1
+      }
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "by_type": {
+      "missing_values": 1,
+      "duplicate_rows": 1,
+      "type_or_format_error": 3,
+      "numeric_outlier": 2
+    },
+    "by_severity": {
+      "high": 2,
+      "medium": 4,
+      "low": 1
+    }
+  }
+}

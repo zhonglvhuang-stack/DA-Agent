@@ -1,0 +1,27 @@
+[
+  {
+    "issue": "Natural language precedes function call in calculate_loan_payment example",
+    "evidence": "ASSISTANT: Of course, I can help you with that. Let me calculate it for you. <|endoftext|>\n\n\nASSISTANT: <functioncall> {\"name\": \"calculate_loan_payment\", \"arguments\": '{\"principal\": 50000, \"interest_rate\": 5, \"loan_term\": 10}'}",
+    "description": "The assistant emits natural-language text and an end-of-text marker before issuing the function call. According to the hint, function calls should preempt natural language in assistant responses; the function call should appear first, or the pre-call natural language should be removed."
+  },
+  {
+    "issue": "Natural language precedes function call in calculate_tip example",
+    "evidence": "ASSISTANT: Sure, let me calculate that for you. <|endoftext|>\n\n\nASSISTANT: <functioncall> {\"name\": \"calculate_tip\", \"arguments\": '{\"bill_amount\": 50, \"tip_percentage\": 20}'}",
+    "description": "A natural-language assistant message occurs before the function call. This violates the expected ordering that function calls preempt natural language in assistant responses."
+  },
+  {
+    "issue": "Natural language precedes function call in calculate_distance example",
+    "evidence": "ASSISTANT: Sure, I can help with that. Let me calculate the distance for you. <|endoftext|>\n\n\nASSISTANT: <functioncall> {\"name\": \"calculate_distance\", \"arguments\": '{\"lat1\": 40.7128, \"lon1\": -74.0060, \"lat2\": 34.0522, \"lon2\": -118.2437}'}",
+    "description": "The assistant first responds with natural language, then separately emits the function call. Per the hint, the function call should take precedence and come before any natural-language content."
+  },
+  {
+    "issue": "Natural language precedes function call in get_movie_details example",
+    "evidence": "ASSISTANT: Sure, let me fetch the details for you. <|endoftext|>\n\n\nASSISTANT: <functioncall> {\"name\": \"get_movie_details\", \"arguments\": '{\"title\": \"Inception\", \"year\": 2010}'}",
+    "description": "The assistant provides a natural-language acknowledgement before the function call. This conflicts with the requirement that function calls preempt natural language in assistant responses."
+  },
+  {
+    "issue": "Natural language precedes function call in search_news example",
+    "evidence": "ASSISTANT: Of course, I can help with that. Let me find the information for you. <|endoftext|>\n\n\nASSISTANT: <functioncall> {\"name\": \"search_news\", \"arguments\": '{\"keywords\": [\"latest technology trends\"]}'}",
+    "description": "Natural-language text is emitted before the search_news function call. The expected behavior is for the function call to be emitted first/without preceding natural language when a tool call is required."
+  }
+]

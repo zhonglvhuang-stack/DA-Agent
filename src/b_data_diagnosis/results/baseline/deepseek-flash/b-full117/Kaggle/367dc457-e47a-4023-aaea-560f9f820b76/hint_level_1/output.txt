@@ -1,0 +1,16 @@
+I found the following data value issues in `shot_logs.csv`:
+
+```json
+[
+  {
+    "issue": "Invalid negative TOUCH_TIME values in shot_logs.csv",
+    "evidence": "21400625, JAN 21, 2015 - CHA vs. MIA, H, W, 2, 7, 4, 7:55, 9.0, 0, -4.3, 7.5, 2, made, Napier, Shabazz, 203894, 3.9, 1, 2, al jefferson, 2744\n21400459, DEC 29, 2014 - CHA vs. MIL, H, L, -10, 12, 4, 7:34, 6.3, 0, -0.4, 4.1, 2, missed, Henson, John, 203089, 0.1, 0, 0, al jefferson, 2744",
+    "description": "TOUCH_TIME is a duration and should be non-negative. These rows contain -4.3 and -0.4 seconds, which are impossible values and likely data-entry/API/export errors. They can distort touch-time summaries and player/defender analysis."
+  },
+  {
+    "issue": "Missing SHOT_CLOCK values in shot_logs.csv",
+    "evidence": "21400845, FEB 25, 2015 - CHA @ CHI, A, W, 12, 6, 2, 0:04, , 0, 0.7, 25.2, 3, missed, Butler, Jimmy, 202710, 3.6, 0, 0, brian roberts, 203148",
+    "description": "The SHOT_CLOCK field is empty, shown by the consecutive commas at `0:04, , 0`. Since GAME_CLOCK is 0:04, this is not limited to an end-of-period blank; the numeric SHOT_CLOCK value is missing and must be handled before analysis."
+  }
+]
+```

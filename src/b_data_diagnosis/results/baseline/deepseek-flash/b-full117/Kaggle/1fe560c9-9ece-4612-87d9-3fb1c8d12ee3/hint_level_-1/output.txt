@@ -1,0 +1,54 @@
+# Dataset Review — Findings
+
+Based on the provided context, I could only inspect the **PDF** (`Actualizacion_42_COVID-19.pdf`). Its content streams are `FlateDecode`-compressed so only metadata/structure are directly observable. The companion `covid-19-all.csv` content was **not included in the supplied context**, which is itself a review-blocking gap. Below are the issues I can substantiate.
+
+---
+
+## Issue 1 — Companion CSV content is absent / not reviewable
+
+```json
+{
+    "issue": "Companion CSV file content missing from review context",
+    "evidence": "uploaded files: [files\\Actualizacion_42_COVID-19.pdf, files\\covid-19-all.csv] — but the provided context block only contains [Contents of E:\\...\\Actualizacion_42_COVID-19.pdf]: %PDF-1.5 ... No rows, headers, or metadata from covid-19-all.csv appear anywhere in the supplied context.",
+    "description": "The dataset declares two uploaded files (a PDF report and a CSV 'covid-19-all.csv'), but only the PDF's binary content is present in the review context. The CSV cannot be validated (row counts, column schema, date range, missing values, duplicates, encoding, or cross-consistency with the PDF numbers). As a Dataset Review Officer, I cannot certify the dataset as complete/reviewed until the CSV content is actually attached and fully read (per the instruction to read text files completely, never truncated)."
+}
+```
+
+## Issue 2 — Filename drops the Spanish accent, inconsistent with document language
+
+```json
+{
+    "issue": "Filename spelling/encoding inconsistency for a Spanish-language document",
+    "evidence": "Filename: 'Actualizacion_42_COVID-19.pdf' (no accent). Document metadata (obj 39 / catalog obj 1): <</Type/Catalog/.../Lang(es-ES)...>> and DocInfo /Author( J e s ú s   P é r e z   F o r m i g ó).",
+    "description": "The document is declared Spanish (es-ES) and the correct title form is 'Actualización' (with accent). The uploaded filename uses the unaccented 'Actualizacion', which is a naming/encoding normalization issue. This can cause lookup/join failures if other artifacts reference the accented title, and it obscures correct transcription of the report's actual title."
+}
+```
+
+## Issue 3 — PDF has no /Title metadata entry
+
+```json
+{
+    "issue": "Missing Title metadata in PDF document info dictionary",
+    "evidence": "39 0 obj <</Author( J e s ú s  P é r e z  F o r m i g ó) /Creator( M i c r o s o f t  W o r d  2 0 1 0) /CreationDate(D:20200312154321+01'00') /ModDate(D:20200312154321+01'00') /Producer( M i c r o s o f t  W o r d  2 0 1 0) >> — the dictionary contains Author, Creator, Producer, CreationDate, ModDate, but no /Title key.",
+    "description": "A document used as a dataset artifact should carry a /Title so the report identity ('Actualización nº 42 – Enfermedad por COVID-19') is machine-readable. Its absence reduces metadata completeness and makes downstream cataloging rely solely on the filename (which itself has the accent issue noted above)."
+}
+```
+
+## Issue 4 — Date/numbering pairing should be verified for internal consistency
+
+```json
+{
+    "issue": "Report number ('42') vs. creation date (2020-03-12) consistency to be confirmed",
+    "evidence": "Filename 'Actualizacion_42_COVID-19.pdf' vs. DocInfo CreationDate D:20200312154321+01'00' → 12 March 2020, 15:43:21, UTC+01:00.",
+    "description": "The '42' in the filename implies the 42nd sequential update. For a daily-cadence COVID-19 report series that began 31 Jan 2020 (Spain's first case), 12 Mar 2020 does correspond to day ~42 — so the pairing is plausible only if the series was published daily from the start. If the series was in fact weekly (as some national surveillance 'Actualización nº' bulletins were), then №42 on 12 Mar 2020 is inconsistent. This should be cross-checked against the CSV's date coverage/header before the dataset is accepted."
+}
+```
+
+---
+
+### Reviewer summary
+- **Hard blocker:** the `covid-19-all.csv` contents are not present in the context → the CSV portion of the dataset could not be reviewed at all.
+- **Naming/metadata hygiene:** filename missing the Spanish accent; missing PDF `/Title`.
+- **Consistency to confirm:** numbering "42" vs. 2020-03-12 depends on the publication cadence of the source series.
+
+*Note: I was unable to actually execute the code-interpreter reading pass here because only the PDF binary was supplied in the context (its internal text streams are FlateDecode-compressed and not directly readable). The CSV must be re-attached so a full content-level review can be completed.*

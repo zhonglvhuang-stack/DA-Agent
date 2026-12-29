@@ -1,0 +1,51 @@
+I found several CSV parsing issues in `games_old.csv`. The header defines 13 columns, but the rows below contain unquoted commas inside the `title` field, causing the row to split into 14 fields and shifting subsequent columns.
+
+```json
+[
+  {
+    "issue": "Unquoted comma in title causes CSV parsing error",
+    "evidence": "518030, Aim, Hero, 2016-09-05, true, false, false, Very Positive, 85, 5536, 4.99, 4.99, 0.0, true",
+    "description": "The title 'Aim, Hero' contains an unquoted comma. A CSV parser will interpret 'Aim' and 'Hero' as separate fields, shifting date_release and all later columns; this row will have 14 fields instead of the expected 13."
+  },
+  {
+    "issue": "Unquoted comma in title causes CSV parsing error",
+    "evidence": "287070, Battle, Academy, 2014-04-16, true, false, false, Very Positive, 86, 189, 14.99, 14.99, 0.0, true",
+    "description": "The title 'Battle, Academy' contains an unquoted comma, causing column misalignment and an extra parsed field."
+  },
+  {
+    "issue": "Unquoted comma in title causes CSV parsing error",
+    "evidence": "918670, Jewel Matc,h Twilight Solitaire, 2018-09-13, true, false, false, Very Positive, 95, 82, 9.99, 9.99, 0.0, true",
+    "description": "The title 'Jewel Matc,h Twilight Solitaire' contains an unquoted comma. The parser will split the title and shift the date_release and later fields."
+  },
+  {
+    "issue": "Unquoted comma in title causes CSV parsing error",
+    "evidence": "398000, Twinse,n's Little Big Adventure 2 Classic, 2015-10-20, true, false, false, Overwhelmingly Positive, 98, 606, 9.99, 9.99, 0.0, true",
+    "description": "The title 'Twinse,n's Little Big Adventure 2 Classic' contains an unquoted comma, making the row parse incorrectly with an extra column."
+  },
+  {
+    "issue": "Unquoted comma in title causes CSV parsing error",
+    "evidence": "353850, Reassembly Sou,ndtrack, 2015-03-02, false, false, false, Positive, 100, 10, 4.99, 4.99, 0.0, true",
+    "description": "The title 'Reassembly Sou,ndtrack' contains an unquoted comma, causing a parsing error and column shift."
+  },
+  {
+    "issue": "Unquoted comma in title causes CSV parsing error",
+    "evidence": "589860, SoulSe,t, 2017-02-07, true, true, true, Very Positive, 91, 112, 8.49, 16.99, 50.0, true",
+    "description": "The title 'SoulSe,t' contains an unquoted comma, so the title is split into two fields and subsequent values are misaligned."
+  },
+  {
+    "issue": "Unquoted comma in title causes CSV parsing error",
+    "evidence": "914890, Nine Noir Liv,es, 2022-09-07, true, true, true, Positive, 87, 39, 19.99, 19.99, 0.0, true",
+    "description": "The title 'Nine Noir Liv,es' contains an unquoted comma, causing the row to parse as 14 fields instead of 13."
+  },
+  {
+    "issue": "Unquoted comma in title causes CSV parsing error",
+    "evidence": "1840660, Mad ,Adventures, 2022-11-22, true, false, false, Very Positive, 93, 829, 0.0, 0.0, 0.0, true",
+    "description": "The title 'Mad ,Adventures' contains an unquoted comma, causing column misalignment and a CSV parsing error."
+  },
+  {
+    "issue": "Incomplete final CSV row / truncated record",
+    "evidence": "1170010, Warhammer 40000: Gladius - Fortification Pack, 2019-10-17, true, false, true, Mostly Positive,",
+    "description": "The provided file content ends with an incomplete row: it stops after the rating field and is missing positive_ratio, user_reviews, price_final, price_original, discount, and steam_deck. This cannot be parsed as a complete 13-column record and indicates a truncated or malformed CSV row."
+  }
+]
+```

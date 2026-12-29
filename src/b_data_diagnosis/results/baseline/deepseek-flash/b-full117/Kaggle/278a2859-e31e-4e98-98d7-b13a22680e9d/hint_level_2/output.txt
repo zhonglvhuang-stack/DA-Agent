@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Missing symptom name in sym_t.csv row 34 (hint example cites row 33)",
+    "evidence": "33, Frequent urination (Frequency)\n34, \n35, Foot pain",
+    "description": "The symptom field after the comma is empty for row 34, so the record has an ID but no symptom name. In the provided file, row 33 is not blank; it contains 'Frequent urination (Frequency)', so the hint's row 33 example does not match the data."
+  },
+  {
+    "issue": "Missing symptom name in sym_t.csv row 44",
+    "evidence": "43, Heat illness\n44, \n45, Hip pain",
+    "description": "Row 44 has an empty symptom field, leaving a blank symptom name between 'Heat illness' and 'Hip pain'."
+  },
+  {
+    "issue": "Multiple additional rows with missing symptom names in sym_t.csv",
+    "evidence": "59, Lethargy (Sluggishness)\n60, \n61, Mouth pain; 116, Tired\n117, \n118, Wrist pain\n119, \n120, Throat pain",
+    "description": "Beyond rows 34 and 44, the symptom column is blank for additional records, including rows 60, 84, 117, 119, 122, 125, 127, 130, 133, 134, 135, 137, 138, 144, 151, 154, 175, 182, 201, 210, 215, 223, 224, and 245. These rows contain an ID but no corresponding symptom name."
+  }
+]

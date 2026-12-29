@@ -1,0 +1,14 @@
+```json
+[
+  {
+    "issue": "Missing 'task_prefix' field in task.json",
+    "evidence": "README.md, Design considerations: \"Task_prefix contains the fruit example above. Each example in the battery then asks for the similarity between two given objects.\" In task.json, the top-level keys shown are \"canary\", \"name\", \"description\", \"keywords\", \"metrics\", \"append_choices_to_input\", \"preferred_score\", and \"examples\"; no \"task_prefix\" key appears anywhere in the uploaded task.json.",
+    "description": "The hint identifies a missing task_prefix as crucial for 0-shot evaluation. README.md explicitly says Task_prefix should contain the fruit example, but task.json does not define a task_prefix field. As a result, the intended fruit example is never prepended to the examples, creating a mismatch with the documented prompt design and potentially invalidating 0-shot evaluation."
+  },
+  {
+    "issue": "0-shot prompts in the dummy transcript lack the documented fruit example prefix",
+    "evidence": "README.md states: \"Task_prefix contains the fruit example above. Each example in the battery then asks for the similarity between two given objects.\" The first prompt in results/dummy_model.transcript.md is: \"Q: Tell me how a wristwatch and a digital thermometer are alike\\.\\nA:&numsp;\" with no preceding fruit-example prefix.",
+    "description": "The transcript confirms that the first evaluation query begins directly with the wristwatch/thermometer question. Because the expected task_prefix fruit example is absent, the model does not receive the contextual example described in README.md, which is a concrete manifestation of the missing task_prefix issue for 0-shot evaluation."
+  }
+]
+```

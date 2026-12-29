@@ -1,0 +1,39 @@
+No `<hint>` was provided, so these are general dataset-review findings.
+
+[
+  {
+    "issue": "CSV delimiter collision: Wage values contain unquoted thousands separators",
+    "evidence": "Wage, Age, Club, League, Nation, Position, Apps, Caps\n46,427,000, 23, PSG, Ligue 1 Uber Eats, FRA, Forward, 190, 57",
+    "description": "The header defines 8 comma-separated columns, but the first data row splits into more than 8 fields because Wage is written as 46,427,000 without quoting. Standard CSV parsers will misalign Age, Club, League, Nation, Position, Apps, and Caps. Wage should be quoted, stored without thousands separators, or the delimiter/format should be documented."
+  },
+  {
+    "issue": "CSV content appears truncated mid-row at the end of the file",
+    "evidence": "309,000, 31, AJ Auxerre, Ligue 1 Uber Eats, FRA, Midfilde",
+    "description": "The final provided line ends with an incomplete Position value and lacks expected trailing fields such as Apps and Caps. This indicates a malformed/truncated final record or incomplete file extraction."
+  },
+  {
+    "issue": "Position category misspelling: 'Midfilder'",
+    "evidence": "18,200,000, 27, Chelsea, Premier League, ENG, Midfilder, 326, 77",
+    "description": "The Position field uses 'Midfilder' instead of the standard 'Midfielder'. This creates an inconsistent category and can split grouping/filtering results."
+  },
+  {
+    "issue": "League name misspelling: 'Primiera Liga'",
+    "evidence": "6,878,000, 22, Sporting CP, Primiera Liga, POR, Forward, 140, 7",
+    "description": "The Portuguese league is written as 'Primiera Liga' rather than the standard 'Primeira Liga'. This is a metadata/data-quality inconsistency affecting league grouping."
+  },
+  {
+    "issue": "Club names are non-canonical/obfuscated without a mapping",
+    "evidence": "R. Madrid; Man UFC; Capitoline; Parthenope; Salento; Brianza; Real Hispalis; Real San Sebastian; Atletico Pamplona; Vigo",
+    "description": "Club values mix abbreviations, aliases, and apparent pseudonyms. Without a documented mapping to canonical club names, joins, aggregation, and interpretation are ambiguous."
+  },
+  {
+    "issue": "No player identifier or player name in the CSV",
+    "evidence": "Wage, Age, Club, League, Nation, Position, Apps, Caps",
+    "description": "The datacard says the dataset contains data for 3900 players, but the CSV has no player ID or name. Duplicate rows cannot be reliably detected, individual players cannot be traced, and the claimed row/player count cannot be verified from the columns alone."
+  },
+  {
+    "issue": "Wage currency and time period are unspecified",
+    "evidence": "datacard.md: 'Wages are up to date as of 2022. Data was extracted from the game FM22.'; CSV header: 'Wage'",
+    "description": "The datacard does not state whether Wage is in GBP/EUR/USD or whether it is weekly, monthly, or annual. This makes the target variable ambiguous and prevents correct comparison or modeling."
+  }
+]

@@ -1,0 +1,42 @@
+# Dataset Review Report
+
+**Note on Hint:** The `<hint>` provided is `{None}` — no specific issue category was given. I therefore performed a general code review of the uploaded `dataset_dict.py` file (HuggingFace `datasets` library's `DatasetDict` class) and identified the following concrete issues.
+
+---
+
+```json
+{
+    "issue": "Logic bug: wrong variable appended to `repo_splits` in `push_to_hub`",
+    "evidence": "```python\nelif fnmatch.fnmatch(\n    repo_file.rfilename, PUSH_TO_HUB_WITHOUT_METADATA_CONFIGS_SPLIT_PATTERN_SHARDED.replace(\"{split}\", \"*\")\n):\n    repo_split = string_to_dict(\n        repo_file.rfilename,\n        glob_pattern_to_regex(PUSH_TO_HUB_WITHOUT_METADATA_CONFIGS_SPLIT_PATTERN_SHARDED),\n    )[\"split\"]\n    if repo_split not in repo_splits:\n        repo_splits.append(split)\n```",
+    "description": "Inside the loop that iterates over existing repo files, the code correctly extracts `repo_split` from the filename using `string_to_dict(...)[\"split\"]`, but then appends `split` instead of `repo_split` to the `repo_splits` list. Since `split` is a leftover loop variable from the earlier `for split in self.keys():` loop, it always holds the **last split of `self`**, not the split parsed from the repo file. This corrupts the reconstructed `repo_splits` list and the resulting `data_files` metadata (used later in: `default_metadata_configs_to_dump = {\"data_files\": [{\"split\": split, \"path\": f\"data/{split}-*\"} for split in repo_splits]}`). It should be `repo_splits.append(repo_split)`."
+},
+{
+    "issue": "Docstring for `shape` property reports tuple order incorrectly",
+    "evidence": "```python\n@property\ndef shape(self) -> Dict[str, Tuple[int]]:\n    \"\"\"Shape of each split of the dataset (number of columns, number of rows).\n\n    Example:\n\n    ```py\n    >>> from datasets import load_dataset\n    >>> ds = load_dataset(\"rotten_tomatoes\")\n    >>> ds.shape\n    {'test': (1066, 2), 'train': (8530, 2), 'validation': (1066, 2)}\n    ```\n    \"\"\"\n    self._check_values_type()\n    return {k: dataset.shape for k, dataset in self.items()}\n```",
+    "description": "The docstring claims `shape` returns `(number of columns, number of rows)` but the actual returned tuples in the example are `(1066, 2)` — which is `(num_rows, num_columns)` (1066 rows in the test split, 2 columns). `Dataset.shape` in HuggingFace `datasets` is defined as `(len(self), len(self.column_names))`, i.e. `(rows, columns)`. The docstring ordering is reversed and will mislead users who try to unpack `shape` expecting columns first."
+},
+{
+    "issue": "Escaped double curly braces render incorrectly in plain string error messages",
+    "evidence": "```python\nraise ValueError(\n    \"Please provide one `num_shards` per dataset in the dataset dictionary, e.g. {{'train': 128, 'test': 4}}\"\n)\n```\n(appears both in `DatasetDict.save_to_disk` and in `DatasetDict.push_to_hub`)",
+    "description": "Both `save_to_disk` and `push_to_hub` use the string `\"...e.g. {{'train': 128, 'test': 4}}\"` inside a `ValueError`, but this is **not an f-string** — the doubled braces are not escaped away. `str` values do not perform brace expansion in Python, so users will literally see `{{'train': 128, 'test': 4}}` in the raised error message instead of the intended `{'train': 128, 'test': 4}`. This is a copy-paste artifact from f-string-oriented template escaping. The plain string should use a single set of braces: `e.g. {'train': 128, 'test': 4}`."
+},
+{
+    "issue": "Variable name `repr` shadows Python built-in in `__repr__`",
+    "evidence": "```python\ndef __repr__(self):\n    repr = \"\\n\".join([f\"{k}: {v}\" for k, v in self.items()])\n    repr = re.sub(r\"^\", \" \" * 4, repr, 0, re.M)\n    return f\"DatasetDict({{\\n{repr}\\n}})\"\n```\n(identical pattern in `IterableDatasetDict.__repr__`)",
+    "description": "Both `DatasetDict.__repr__` and `IterableDatasetDict.__repr__` assign the built-in name `repr` as a local variable. This shadows Python's built-in `repr()` inside the scope of the method. While not a runtime error here (the method does not call `repr()` on anything else), it is a code-quality issue that can silently hide bugs if the function is ever extended to invoke `repr(...)` on nested values. It should use a different name, e.g. `_repr` or `result`."
+},
+{
+    "issue": "Incorrect type annotation `cache_dir: str = None` on `from_csv`, `from_json`, `from_parquet`, `from_text`",
+    "evidence": "```python\n@staticmethod\ndef from_csv(\n    path_or_paths: Dict[str, PathLike],\n    features: Optional[Features] = None,\n    cache_dir: str = None,\n    keep_in_memory: bool = False,\n    **kwargs,\n) -> \"DatasetDict\":\n```",
+    "description": "The `cache_dir` argument is annotated as `str` but has a default value of `None`. This contradicts the type system and will mislead static type checkers (mypy/pyright). The annotation should be `Optional[str] = None` (or `str | None = None`). The same annotation issue recurs in `from_csv`, `from_json`, `from_parquet`, and `from_text`, all of which share the pattern `cache_dir: str = None`."
+}
+```
+
+---
+
+**Summary:** Five concrete issues identified in `dataset_dict.py`:
+1. Real logic bug (`repo_splits.append(split)` → should be `repo_split`) — **highest priority**.
+2. Inverted docstring for `shape` property.
+3. Literal `{{...}}` escaping artifacts in `ValueError` messages.
+4. Built-in shadowing via `repr` local variable.
+5. Incorrect `str = None` type annotation for `cache_dir`.

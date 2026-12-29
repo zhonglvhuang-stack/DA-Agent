@@ -1,0 +1,21 @@
+Potential issues found in `cities_r2.csv`:
+
+```json
+[
+  {
+    "issue": "Trailing whitespace in name_of_city string values",
+    "evidence": "`Abohar , 3, PUNJAB, 9, 145238...`; `Achalpur , 27, MAHARASHTRA, 7, 112293...`; compared with `Bengaluru, 29, KARNATAKA, 18, 8425970...`",
+    "description": "The `name_of_city` field is not consistently trimmed. Values such as `Abohar ` and `Achalpur ` contain a trailing space before the comma, while `Bengaluru` does not. This can cause exact-match, grouping, deduplication, and join errors. String values should be normalized by trimming leading/trailing whitespace."
+  },
+  {
+    "issue": "Trailing whitespace in state_name string value",
+    "evidence": "`Imphal , 14, MANIPUR , 99, 264986, 128931, 136055...`",
+    "description": "The `state_name` value is `MANIPUR ` with a trailing space, unlike other state names such as `PUNJAB`. This can break filters or joins on `state_name`. It should be normalized to `MANIPUR`."
+  },
+  {
+    "issue": "Space after comma delimiter can introduce leading whitespace in string fields",
+    "evidence": "`Abohar , 3, PUNJAB, 9, 145238...`; `Achalpur , 27, MAHARASHTRA, 7, 112293...`",
+    "description": "Rows appear to use `, ` formatting after commas. Standard CSV parsing may treat the space after a comma as part of the next field unless `skipinitialspace` is enabled, so string fields such as `state_name` may be read as ` PUNJAB` or ` MAHARASHTRA`. The file should use comma-only delimiters or explicitly trim parsed string fields."
+  }
+]
+```

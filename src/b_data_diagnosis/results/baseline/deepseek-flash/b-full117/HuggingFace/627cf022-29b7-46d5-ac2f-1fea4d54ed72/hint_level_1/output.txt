@@ -1,0 +1,5 @@
+{
+    "issue": "Incorrect answer marked in Test Data.parquet",
+    "evidence": "Test Data.parquet row 11 (question_id 81): question = \"The six dimensions usually considered to constitute the external marketing environment include all of the following except:\"; options include \"Personal preferences of the marketing team\" at option C and \"Global factors.\" at option G; answer = \"G\"; answer_index = 6.",
+    "description": "The marked answer is incorrect. Option G corresponds to \"Global factors.\" However, the clearly non-external option is C, \"Personal preferences of the marketing team,\" because that is an internal organizational preference rather than a dimension of the external marketing environment. The correct answer should be C (answer_index 2), not G (answer_index 6)."
+}

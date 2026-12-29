@@ -1,0 +1,5145 @@
+{
+  "profile_version": "1.0",
+  "case_id": "242d31e3-417d-485e-873c-7cd99ff9b3d3",
+  "file": "2016_School_Explorer.csv",
+  "generated_at": "2026-12-29T22:27:35+08:00",
+  "row_count": 1272,
+  "column_count": 161,
+  "missing_cells": 5054,
+  "columns": [
+    {
+      "name": "Adjusted Grade",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2,
+      "null_count": 1270,
+      "null_rate": 0.998428,
+      "unique_count": 1,
+      "example_values": [
+        "x",
+        "x"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "x",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "New?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 27,
+      "null_count": 1245,
+      "null_rate": 0.978774,
+      "unique_count": 1,
+      "example_values": [
+        "x",
+        "x",
+        "x"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "x",
+          "count": 27
+        }
+      ]
+    },
+    {
+      "name": "Other Location Code in LCGMS",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 1271,
+      "null_rate": 0.999214,
+      "unique_count": 1,
+      "example_values": [
+        "75k372"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "75k372",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "School Name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1270,
+      "example_values": [
+        "P.S. 015 ROBERTO CLEMENTE",
+        "P.S. 019 ASHER LEVY",
+        "P.S. 020 ANNA SILVER"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 78,
+      "top_values": [
+        {
+          "value": "P.S. 212",
+          "count": 2
+        },
+        {
+          "value": "P.S. 253",
+          "count": 2
+        },
+        {
+          "value": "P.S. 015 ROBERTO CLEMENTE",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "SED Code",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1272,
+      "example_values": [
+        310100010015,
+        310100010019,
+        310100010020
+      ],
+      "min": 307500013372,
+      "max": 353100860984,
+      "mean": 328669772715.47327,
+      "std": 12220220373.799936
+    },
+    {
+      "name": "Location Code",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1272,
+      "example_values": [
+        "01M015",
+        "01M019",
+        "01M020"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "01M015",
+          "count": 1
+        },
+        {
+          "value": "01M019",
+          "count": 1
+        },
+        {
+          "value": "01M020",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "District",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 32,
+      "example_values": [
+        1,
+        1,
+        1
+      ],
+      "min": 1,
+      "max": 32,
+      "mean": 16.13522,
+      "std": 9.24527
+    },
+    {
+      "name": "Latitude",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1049,
+      "example_values": [
+        40.721834,
+        40.729892,
+        40.721274
+      ],
+      "min": 40.507803,
+      "max": 40.903455,
+      "mean": 40.734537,
+      "std": 0.086602
+    },
+    {
+      "name": "Longitude",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1044,
+      "example_values": [
+        -73.978766,
+        -73.984231,
+        -73.986315
+      ],
+      "min": -74.244025,
+      "max": -73.70892,
+      "mean": -73.918347,
+      "std": 0.080576
+    },
+    {
+      "name": "Address (Full)",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1091,
+      "example_values": [
+        "333 E 4TH ST NEW YORK, NY 10009",
+        "185 1ST AVE NEW YORK, NY 10003",
+        "166 ESSEX ST NEW YORK, NY 10002"
+      ],
+      "text_len_min": 26,
+      "text_len_max": 57,
+      "top_values": [
+        {
+          "value": "600 E 6TH ST NEW YORK, NY 10009",
+          "count": 3
+        },
+        {
+          "value": "220 HENRY ST NEW YORK, NY 10002",
+          "count": 3
+        },
+        {
+          "value": "100 W 77TH ST NEW YORK, NY 10024",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "City",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 45,
+      "example_values": [
+        "NEW YORK",
+        "NEW YORK",
+        "NEW YORK"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 19,
+      "top_values": [
+        {
+          "value": "BROOKLYN",
+          "count": 411
+        },
+        {
+          "value": "BRONX",
+          "count": 297
+        },
+        {
+          "value": "NEW YORK",
+          "count": 232
+        }
+      ]
+    },
+    {
+      "name": "Zip",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 169,
+      "example_values": [
+        10009,
+        10003,
+        10002
+      ],
+      "min": 10001,
+      "max": 11694,
+      "mean": 10815.720912,
+      "std": 529.588875
+    },
+    {
+      "name": "Grades",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 41,
+      "example_values": [
+        "PK,0K,01,02,03,04,05",
+        "PK,0K,01,02,03,04,05",
+        "PK,0K,01,02,03,04,05"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 41,
+      "top_values": [
+        {
+          "value": "PK,0K,01,02,03,04,05",
+          "count": 400
+        },
+        {
+          "value": "06,07,08",
+          "count": 264
+        },
+        {
+          "value": "0K,01,02,03,04,05",
+          "count": 207
+        }
+      ]
+    },
+    {
+      "name": "Grade Low",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 10,
+      "example_values": [
+        "PK",
+        "PK",
+        "PK"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 2,
+      "top_values": [
+        {
+          "value": "PK",
+          "count": 525
+        },
+        {
+          "value": "06",
+          "count": 355
+        },
+        {
+          "value": "0K",
+          "count": 349
+        }
+      ]
+    },
+    {
+      "name": "Grade High",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 11,
+      "example_values": [
+        "05",
+        "05",
+        "05"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 2,
+      "top_values": [
+        {
+          "value": "05",
+          "count": 626
+        },
+        {
+          "value": "08",
+          "count": 468
+        },
+        {
+          "value": "12",
+          "count": 127
+        }
+      ]
+    },
+    {
+      "name": "Community School?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "Yes",
+        "No",
+        "No"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "No",
+          "count": 1196
+        },
+        {
+          "value": "Yes",
+          "count": 76
+        }
+      ]
+    },
+    {
+      "name": "Economic Need Index",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 1247,
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "unique_count": 565,
+      "example_values": [
+        0.919,
+        0.641,
+        0.744
+      ],
+      "min": 0.049,
+      "max": 0.957,
+      "mean": 0.672281,
+      "std": 0.210959
+    },
+    {
+      "name": "School Income Estimate",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 876,
+      "null_count": 396,
+      "null_rate": 0.311321,
+      "unique_count": 876,
+      "example_values": [
+        "$31,141.72 ",
+        "$56,462.88 ",
+        "$44,342.61 "
+      ],
+      "text_len_min": 11,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "$31,141.72 ",
+          "count": 1
+        },
+        {
+          "value": "$56,462.88 ",
+          "count": 1
+        },
+        {
+          "value": "$44,342.61 ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Percent ELL",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 62,
+      "example_values": [
+        "9%",
+        "5%",
+        "15%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "3%",
+          "count": 85
+        },
+        {
+          "value": "4%",
+          "count": 85
+        },
+        {
+          "value": "2%",
+          "count": 84
+        }
+      ]
+    },
+    {
+      "name": "Percent Asian",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 84,
+      "example_values": [
+        "5%",
+        "10%",
+        "35%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "1%",
+          "count": 258
+        },
+        {
+          "value": "0%",
+          "count": 153
+        },
+        {
+          "value": "2%",
+          "count": 133
+        }
+      ]
+    },
+    {
+      "name": "Percent Black",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 98,
+      "example_values": [
+        "32%",
+        "20%",
+        "8%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "1%",
+          "count": 85
+        },
+        {
+          "value": "3%",
+          "count": 57
+        },
+        {
+          "value": "2%",
+          "count": 55
+        }
+      ]
+    },
+    {
+      "name": "Percent Hispanic",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 99,
+      "example_values": [
+        "60%",
+        "63%",
+        "49%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "11%",
+          "count": 34
+        },
+        {
+          "value": "14%",
+          "count": 30
+        },
+        {
+          "value": "19%",
+          "count": 29
+        }
+      ]
+    },
+    {
+      "name": "Percent Black / Hispanic",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 98,
+      "example_values": [
+        "92%",
+        "83%",
+        "57%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "97%",
+          "count": 124
+        },
+        {
+          "value": "98%",
+          "count": 116
+        },
+        {
+          "value": "96%",
+          "count": 97
+        }
+      ]
+    },
+    {
+      "name": "Percent White",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 88,
+      "example_values": [
+        "1%",
+        "6%",
+        "4%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "1%",
+          "count": 335
+        },
+        {
+          "value": "2%",
+          "count": 181
+        },
+        {
+          "value": "0%",
+          "count": 103
+        }
+      ]
+    },
+    {
+      "name": "Student Attendance Rate",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1247,
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "unique_count": 18,
+      "example_values": [
+        "94%",
+        "92%",
+        "94%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "95%",
+          "count": 213
+        },
+        {
+          "value": "94%",
+          "count": 181
+        },
+        {
+          "value": "96%",
+          "count": 159
+        }
+      ]
+    },
+    {
+      "name": "Percent of Students Chronically Absent",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1247,
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "unique_count": 59,
+      "example_values": [
+        "18%",
+        "30%",
+        "20%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "10%",
+          "count": 56
+        },
+        {
+          "value": "14%",
+          "count": 45
+        },
+        {
+          "value": "13%",
+          "count": 44
+        }
+      ]
+    },
+    {
+      "name": "Rigorous Instruction %",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1247,
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "unique_count": 35,
+      "example_values": [
+        "89%",
+        "96%",
+        "87%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "90%",
+          "count": 100
+        },
+        {
+          "value": "91%",
+          "count": 99
+        },
+        {
+          "value": "93%",
+          "count": 98
+        }
+      ]
+    },
+    {
+      "name": "Rigorous Instruction Rating",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1196,
+      "null_count": 76,
+      "null_rate": 0.059748,
+      "unique_count": 4,
+      "example_values": [
+        "Meeting Target",
+        "Meeting Target",
+        "Approaching Target"
+      ],
+      "text_len_min": 14,
+      "text_len_max": 18,
+      "top_values": [
+        {
+          "value": "Meeting Target",
+          "count": 553
+        },
+        {
+          "value": "Exceeding Target",
+          "count": 320
+        },
+        {
+          "value": "Approaching Target",
+          "count": 310
+        }
+      ]
+    },
+    {
+      "name": "Collaborative Teachers %",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1247,
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "unique_count": 42,
+      "example_values": [
+        "94%",
+        "96%",
+        "77%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "93%",
+          "count": 95
+        },
+        {
+          "value": "91%",
+          "count": 86
+        },
+        {
+          "value": "94%",
+          "count": 75
+        }
+      ]
+    },
+    {
+      "name": "Collaborative Teachers Rating",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1196,
+      "null_count": 76,
+      "null_rate": 0.059748,
+      "unique_count": 4,
+      "example_values": [
+        "Meeting Target",
+        "Meeting Target",
+        "Meeting Target"
+      ],
+      "text_len_min": 14,
+      "text_len_max": 18,
+      "top_values": [
+        {
+          "value": "Meeting Target",
+          "count": 575
+        },
+        {
+          "value": "Exceeding Target",
+          "count": 423
+        },
+        {
+          "value": "Approaching Target",
+          "count": 187
+        }
+      ]
+    },
+    {
+      "name": "Supportive Environment %",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1247,
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "unique_count": 34,
+      "example_values": [
+        "86%",
+        "97%",
+        "82%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "92%",
+          "count": 82
+        },
+        {
+          "value": "87%",
+          "count": 78
+        },
+        {
+          "value": "91%",
+          "count": 74
+        }
+      ]
+    },
+    {
+      "name": "Supportive Environment Rating",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1192,
+      "null_count": 80,
+      "null_rate": 0.062893,
+      "unique_count": 4,
+      "example_values": [
+        "Exceeding Target",
+        "Approaching Target",
+        "Meeting Target"
+      ],
+      "text_len_min": 14,
+      "text_len_max": 18,
+      "top_values": [
+        {
+          "value": "Meeting Target",
+          "count": 636
+        },
+        {
+          "value": "Exceeding Target",
+          "count": 306
+        },
+        {
+          "value": "Approaching Target",
+          "count": 247
+        }
+      ]
+    },
+    {
+      "name": "Effective School Leadership %",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1247,
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "unique_count": 56,
+      "example_values": [
+        "91%",
+        "90%",
+        "61%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "88%",
+          "count": 65
+        },
+        {
+          "value": "84%",
+          "count": 64
+        },
+        {
+          "value": "85%",
+          "count": 64
+        }
+      ]
+    },
+    {
+      "name": "Effective School Leadership Rating",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1199,
+      "null_count": 73,
+      "null_rate": 0.05739,
+      "unique_count": 4,
+      "example_values": [
+        "Exceeding Target",
+        "Exceeding Target",
+        "Not Meeting Target"
+      ],
+      "text_len_min": 14,
+      "text_len_max": 18,
+      "top_values": [
+        {
+          "value": "Meeting Target",
+          "count": 530
+        },
+        {
+          "value": "Exceeding Target",
+          "count": 313
+        },
+        {
+          "value": "Approaching Target",
+          "count": 262
+        }
+      ]
+    },
+    {
+      "name": "Strong Family-Community Ties %",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1247,
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "unique_count": 36,
+      "example_values": [
+        "85%",
+        "86%",
+        "80%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "83%",
+          "count": 106
+        },
+        {
+          "value": "84%",
+          "count": 100
+        },
+        {
+          "value": "82%",
+          "count": 96
+        }
+      ]
+    },
+    {
+      "name": "Strong Family-Community Ties Rating",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1199,
+      "null_count": 73,
+      "null_rate": 0.05739,
+      "unique_count": 4,
+      "example_values": [
+        "Meeting Target",
+        "Meeting Target",
+        "Approaching Target"
+      ],
+      "text_len_min": 14,
+      "text_len_max": 18,
+      "top_values": [
+        {
+          "value": "Meeting Target",
+          "count": 519
+        },
+        {
+          "value": "Approaching Target",
+          "count": 442
+        },
+        {
+          "value": "Exceeding Target",
+          "count": 182
+        }
+      ]
+    },
+    {
+      "name": "Trust %",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1247,
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "unique_count": 36,
+      "example_values": [
+        "94%",
+        "94%",
+        "79%"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "93%",
+          "count": 107
+        },
+        {
+          "value": "92%",
+          "count": 107
+        },
+        {
+          "value": "94%",
+          "count": 101
+        }
+      ]
+    },
+    {
+      "name": "Trust Rating",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1199,
+      "null_count": 73,
+      "null_rate": 0.05739,
+      "unique_count": 4,
+      "example_values": [
+        "Exceeding Target",
+        "Meeting Target",
+        "Not Meeting Target"
+      ],
+      "text_len_min": 14,
+      "text_len_max": 18,
+      "top_values": [
+        {
+          "value": "Meeting Target",
+          "count": 596
+        },
+        {
+          "value": "Exceeding Target",
+          "count": 364
+        },
+        {
+          "value": "Approaching Target",
+          "count": 208
+        }
+      ]
+    },
+    {
+      "name": "Student Achievement Rating",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1186,
+      "null_count": 86,
+      "null_rate": 0.06761,
+      "unique_count": 4,
+      "example_values": [
+        "Approaching Target",
+        "Exceeding Target",
+        "Approaching Target"
+      ],
+      "text_len_min": 14,
+      "text_len_max": 18,
+      "top_values": [
+        {
+          "value": "Meeting Target",
+          "count": 633
+        },
+        {
+          "value": "Approaching Target",
+          "count": 302
+        },
+        {
+          "value": "Exceeding Target",
+          "count": 245
+        }
+      ]
+    },
+    {
+      "name": "Average ELA Proficiency",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 1217,
+      "null_count": 55,
+      "null_rate": 0.043239,
+      "unique_count": 165,
+      "example_values": [
+        2.14,
+        2.63,
+        2.39
+      ],
+      "min": 1.81,
+      "max": 3.93,
+      "mean": 2.534215,
+      "std": 0.363589
+    },
+    {
+      "name": "Average Math Proficiency",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 1217,
+      "null_count": 55,
+      "null_rate": 0.043239,
+      "unique_count": 203,
+      "example_values": [
+        2.17,
+        2.98,
+        2.54
+      ],
+      "min": 1.83,
+      "max": 4.2,
+      "mean": 2.668956,
+      "std": 0.47047
+    },
+    {
+      "name": "Grade 3 ELA - All Students Tested",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 195,
+      "example_values": [
+        20,
+        33,
+        76
+      ],
+      "min": 0,
+      "max": 356,
+      "mean": 60.569182,
+      "std": 57.872496
+    },
+    {
+      "name": "Grade 3 ELA 4s - All Students",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 46,
+      "example_values": [
+        0,
+        2,
+        6
+      ],
+      "min": 0,
+      "max": 55,
+      "mean": 4.95283,
+      "std": 8.300568
+    },
+    {
+      "name": "Grade 3 ELA 4s - American Indian or Alaska Native",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 3,
+      "mean": 0.009434,
+      "std": 0.148124
+    },
+    {
+      "name": "Grade 3 ELA 4s - Black or African American",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 20,
+      "example_values": [
+        0,
+        1,
+        0
+      ],
+      "min": 0,
+      "max": 24,
+      "mean": 0.713836,
+      "std": 2.272858
+    },
+    {
+      "name": "Grade 3 ELA 4s - Hispanic or Latino",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 16,
+      "example_values": [
+        0,
+        1,
+        0
+      ],
+      "min": 0,
+      "max": 20,
+      "mean": 0.828616,
+      "std": 1.839046
+    },
+    {
+      "name": "Grade 3 ELA 4s - Asian or Pacific Islander",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 32,
+      "example_values": [
+        0,
+        0,
+        4
+      ],
+      "min": 0,
+      "max": 39,
+      "mean": 1.347484,
+      "std": 4.113688
+    },
+    {
+      "name": "Grade 3 ELA 4s - White",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 30,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 37,
+      "mean": 1.370283,
+      "std": 4.096073
+    },
+    {
+      "name": "Grade 3 ELA 4s - Multiracial",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 5,
+      "mean": 0.039308,
+      "std": 0.352617
+    },
+    {
+      "name": "Grade 3 ELA 4s - Limited English Proficient",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 3,
+      "mean": 0.024371,
+      "std": 0.182311
+    },
+    {
+      "name": "Grade 3 ELA 4s - Economically Disadvantaged",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 27,
+      "example_values": [
+        0,
+        0,
+        2
+      ],
+      "min": 0,
+      "max": 29,
+      "mean": 1.982704,
+      "std": 3.738251
+    },
+    {
+      "name": "Grade 3 Math - All Students tested",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 200,
+      "example_values": [
+        21,
+        33,
+        76
+      ],
+      "min": 0,
+      "max": 365,
+      "mean": 61.65173,
+      "std": 59.211955
+    },
+    {
+      "name": "Grade 3 Math 4s - All Students",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 94,
+      "example_values": [
+        0,
+        6,
+        11
+      ],
+      "min": 0,
+      "max": 130,
+      "mean": 13.878145,
+      "std": 20.003778
+    },
+    {
+      "name": "Grade 3 Math 4s - American Indian or Alaska Native",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 4,
+      "mean": 0.027516,
+      "std": 0.266157
+    },
+    {
+      "name": "Grade 3 Math 4s - Black or African American",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 45,
+      "example_values": [
+        0,
+        2,
+        0
+      ],
+      "min": 0,
+      "max": 67,
+      "mean": 2.255503,
+      "std": 7.041183
+    },
+    {
+      "name": "Grade 3 Math 4s - Hispanic or Latino",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 37,
+      "example_values": [
+        0,
+        1,
+        3
+      ],
+      "min": 0,
+      "max": 41,
+      "mean": 2.815252,
+      "std": 5.408097
+    },
+    {
+      "name": "Grade 3 Math 4s - Asian or Pacific Islander",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 66,
+      "example_values": [
+        0,
+        0,
+        7
+      ],
+      "min": 0,
+      "max": 110,
+      "mean": 4.025943,
+      "std": 11.844061
+    },
+    {
+      "name": "Grade 3 Math 4s - White",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 49,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 65,
+      "mean": 3.01022,
+      "std": 8.294485
+    },
+    {
+      "name": "Grade 3 Math 4s - Multiracial",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 8,
+      "mean": 0.066038,
+      "std": 0.557089
+    },
+    {
+      "name": "Grade 3 Math 4s - Limited English Proficient",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 19,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 39,
+      "mean": 0.53066,
+      "std": 2.181534
+    },
+    {
+      "name": "Grade 3 Math 4s - Economically Disadvantaged",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 57,
+      "example_values": [
+        0,
+        4,
+        6
+      ],
+      "min": 0,
+      "max": 98,
+      "mean": 6.677673,
+      "std": 11.261356
+    },
+    {
+      "name": "Grade 4 ELA - All Students Tested",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 192,
+      "example_values": [
+        15,
+        29,
+        70
+      ],
+      "min": 0,
+      "max": 330,
+      "mean": 58.007862,
+      "std": 57.186321
+    },
+    {
+      "name": "Grade 4 ELA 4s - All Students",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 73,
+      "example_values": [
+        0,
+        5,
+        9
+      ],
+      "min": 0,
+      "max": 101,
+      "mean": 9.904088,
+      "std": 15.164254
+    },
+    {
+      "name": "Grade 4 ELA 4s - American Indian or Alaska Native",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 6,
+      "mean": 0.023585,
+      "std": 0.303782
+    },
+    {
+      "name": "Grade 4 ELA 4s - Black or African American",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 27,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 52,
+      "mean": 1.349057,
+      "std": 3.916619
+    },
+    {
+      "name": "Grade 4 ELA 4s - Hispanic or Latino",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 29,
+      "example_values": [
+        0,
+        3,
+        1
+      ],
+      "min": 0,
+      "max": 43,
+      "mean": 2.029874,
+      "std": 4.108373
+    },
+    {
+      "name": "Grade 4 ELA 4s - Asian or Pacific Islander",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 45,
+      "example_values": [
+        0,
+        0,
+        6
+      ],
+      "min": 0,
+      "max": 64,
+      "mean": 2.525157,
+      "std": 7.496718
+    },
+    {
+      "name": "Grade 4 ELA 4s - White",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 43,
+      "example_values": [
+        0,
+        0,
+        2
+      ],
+      "min": 0,
+      "max": 67,
+      "mean": 2.540094,
+      "std": 7.276162
+    },
+    {
+      "name": "Grade 4 ELA 4s - Multiracial",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 8,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 9,
+      "mean": 0.051101,
+      "std": 0.521511
+    },
+    {
+      "name": "Grade 4 ELA 4s - Limited English Proficient",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 6,
+      "mean": 0.04717,
+      "std": 0.306204
+    },
+    {
+      "name": "Grade 4 ELA 4s - Economically Disadvantaged",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 43,
+      "example_values": [
+        0,
+        3,
+        1
+      ],
+      "min": 0,
+      "max": 68,
+      "mean": 4.569182,
+      "std": 7.784768
+    },
+    {
+      "name": "Grade 4 Math - All Students Tested",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 199,
+      "example_values": [
+        15,
+        28,
+        71
+      ],
+      "min": 0,
+      "max": 332,
+      "mean": 59.003931,
+      "std": 58.48158
+    },
+    {
+      "name": "Grade 4 Math 4s - All Students",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 90,
+      "example_values": [
+        2,
+        10,
+        13
+      ],
+      "min": 0,
+      "max": 125,
+      "mean": 13.19261,
+      "std": 20.400857
+    },
+    {
+      "name": "Grade 4 Math 4s - American Indian or Alaska Native",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 8,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 9,
+      "mean": 0.03695,
+      "std": 0.46368
+    },
+    {
+      "name": "Grade 4 Math 4s - Black or African American",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 40,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 54,
+      "mean": 1.761006,
+      "std": 5.883697
+    },
+    {
+      "name": "Grade 4 Math 4s - Hispanic or Latino",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 36,
+      "example_values": [
+        0,
+        6,
+        0
+      ],
+      "min": 0,
+      "max": 58,
+      "mean": 2.717767,
+      "std": 5.564703
+    },
+    {
+      "name": "Grade 4 Math 4s - Asian or Pacific Islander",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 67,
+      "example_values": [
+        0,
+        0,
+        11
+      ],
+      "min": 0,
+      "max": 121,
+      "mean": 3.949686,
+      "std": 11.973968
+    },
+    {
+      "name": "Grade 4 Math 4s - White",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 50,
+      "example_values": [
+        0,
+        0,
+        2
+      ],
+      "min": 0,
+      "max": 75,
+      "mean": 2.91195,
+      "std": 8.295114
+    },
+    {
+      "name": "Grade 4 Math 4s - Multiracial",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 8,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 8,
+      "mean": 0.062893,
+      "std": 0.624045
+    },
+    {
+      "name": "Grade 4 Math 4s - Limited English Proficient",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 16,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 27,
+      "mean": 0.386792,
+      "std": 1.685244
+    },
+    {
+      "name": "Grade 4 Math 4s - Economically Disadvantaged",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 58,
+      "example_values": [
+        0,
+        8,
+        4
+      ],
+      "min": 0,
+      "max": 101,
+      "mean": 6.514937,
+      "std": 11.771484
+    },
+    {
+      "name": "Grade 5 ELA - All Students Tested",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 188,
+      "example_values": [
+        16,
+        32,
+        73
+      ],
+      "min": 0,
+      "max": 333,
+      "mean": 56.336478,
+      "std": 55.255077
+    },
+    {
+      "name": "Grade 5 ELA 4s - All Students",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 54,
+      "example_values": [
+        0,
+        7,
+        2
+      ],
+      "min": 0,
+      "max": 76,
+      "mean": 6.540881,
+      "std": 10.587906
+    },
+    {
+      "name": "Grade 5 ELA 4s - American Indian or Alaska Native",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 9,
+      "mean": 0.017296,
+      "std": 0.304205
+    },
+    {
+      "name": "Grade 5 ELA 4s - Black or African American",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 18,
+      "example_values": [
+        0,
+        3,
+        0
+      ],
+      "min": 0,
+      "max": 20,
+      "mean": 0.75,
+      "std": 2.067793
+    },
+    {
+      "name": "Grade 5 ELA 4s - Hispanic or Latino",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 18,
+      "example_values": [
+        0,
+        1,
+        1
+      ],
+      "min": 0,
+      "max": 21,
+      "mean": 1.207547,
+      "std": 2.357372
+    },
+    {
+      "name": "Grade 5 ELA 4s - Asian or Pacific Islander",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 36,
+      "example_values": [
+        0,
+        2,
+        1
+      ],
+      "min": 0,
+      "max": 48,
+      "mean": 1.801887,
+      "std": 5.330322
+    },
+    {
+      "name": "Grade 5 ELA 4s - White",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 37,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 50,
+      "mean": 1.878931,
+      "std": 5.594293
+    },
+    {
+      "name": "Grade 5 ELA 4s - Multiracial",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 7,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 7,
+      "mean": 0.02673,
+      "std": 0.347058
+    },
+    {
+      "name": "Grade 5 ELA 4s - Limited English Proficient",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 3,
+      "mean": 0.01022,
+      "std": 0.121837
+    },
+    {
+      "name": "Grade 5 ELA 4s - Economically Disadvantaged",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 32,
+      "example_values": [
+        0,
+        6,
+        0
+      ],
+      "min": 0,
+      "max": 41,
+      "mean": 2.845126,
+      "std": 5.050531
+    },
+    {
+      "name": "Grade 5 Math - All Students Tested",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 194,
+      "example_values": [
+        16,
+        32,
+        73
+      ],
+      "min": 0,
+      "max": 337,
+      "mean": 57.263365,
+      "std": 56.479129
+    },
+    {
+      "name": "Grade 5 Math 4s - All Students",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 73,
+      "example_values": [
+        0,
+        4,
+        10
+      ],
+      "min": 0,
+      "max": 148,
+      "mean": 9.362421,
+      "std": 15.933969
+    },
+    {
+      "name": "Grade 5 Math 4s - American Indian or Alaska Native",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 12,
+      "mean": 0.028302,
+      "std": 0.461739
+    },
+    {
+      "name": "Grade 5 Math 4s - Black or African American",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 23,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 50,
+      "mean": 0.880503,
+      "std": 3.120178
+    },
+    {
+      "name": "Grade 5 Math 4s - Hispanic or Latino",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 24,
+      "example_values": [
+        0,
+        1,
+        1
+      ],
+      "min": 0,
+      "max": 38,
+      "mean": 1.662736,
+      "std": 3.484292
+    },
+    {
+      "name": "Grade 5 Math 4s - Asian or Pacific Islander",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 57,
+      "example_values": [
+        0,
+        2,
+        9
+      ],
+      "min": 0,
+      "max": 145,
+      "mean": 3.249214,
+      "std": 10.454276
+    },
+    {
+      "name": "Grade 5 Math 4s - White",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 46,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 69,
+      "mean": 2.352201,
+      "std": 6.802382
+    },
+    {
+      "name": "Grade 5 Math 4s - Multiracial",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 7,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 7,
+      "mean": 0.029088,
+      "std": 0.369919
+    },
+    {
+      "name": "Grade 5 Math 4s - Limited English Proficient",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 12,
+      "example_values": [
+        0,
+        0,
+        1
+      ],
+      "min": 0,
+      "max": 17,
+      "mean": 0.175314,
+      "std": 0.9192
+    },
+    {
+      "name": "Grade 5 Math 4s - Economically Disadvantaged",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 49,
+      "example_values": [
+        0,
+        3,
+        6
+      ],
+      "min": 0,
+      "max": 96,
+      "mean": 4.461478,
+      "std": 9.022662
+    },
+    {
+      "name": "Grade 6 ELA - All Students Tested",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 215,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 631,
+      "mean": 54.546384,
+      "std": 92.690764
+    },
+    {
+      "name": "Grade 6 ELA 4s - All Students",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 87,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 311,
+      "mean": 8.353774,
+      "std": 24.411738
+    },
+    {
+      "name": "Grade 6 ELA 4s - American Indian or Alaska Native",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 6,
+      "mean": 0.022799,
+      "std": 0.29464
+    },
+    {
+      "name": "Grade 6 ELA 4s - Black or African American",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 25,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 56,
+      "mean": 1.121069,
+      "std": 3.548401
+    },
+    {
+      "name": "Grade 6 ELA 4s - Hispanic or Latino",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 28,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 32,
+      "mean": 1.536164,
+      "std": 3.911726
+    },
+    {
+      "name": "Grade 6 ELA 4s - Asian or Pacific Islander",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 55,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 167,
+      "mean": 2.690252,
+      "std": 12.579064
+    },
+    {
+      "name": "Grade 6 ELA 4s - White",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 50,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 191,
+      "mean": 2.171384,
+      "std": 10.517702
+    },
+    {
+      "name": "Grade 6 ELA 4s - Multiracial",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 10,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 16,
+      "mean": 0.073113,
+      "std": 0.83407
+    },
+    {
+      "name": "Grade 6 ELA 4s - Limited English Proficient",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 2,
+      "mean": 0.018868,
+      "std": 0.141775
+    },
+    {
+      "name": "Grade 6 ELA 4s - Economically Disadvantaged",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 62,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 176,
+      "mean": 4.36478,
+      "std": 12.658336
+    },
+    {
+      "name": "Grade 6 Math - All Students Tested",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 216,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 646,
+      "mean": 55.455975,
+      "std": 94.444642
+    },
+    {
+      "name": "Grade 6 Math 4s - All Students",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 112,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 370,
+      "mean": 12.169025,
+      "std": 34.599753
+    },
+    {
+      "name": "Grade 6 Math 4s - American Indian or Alaska Native",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 7,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 7,
+      "mean": 0.023585,
+      "std": 0.313971
+    },
+    {
+      "name": "Grade 6 Math 4s - Black or African American",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 36,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 62,
+      "mean": 1.459119,
+      "std": 5.116724
+    },
+    {
+      "name": "Grade 6 Math 4s - Hispanic or Latino",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 39,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 55,
+      "mean": 2.285377,
+      "std": 5.990512
+    },
+    {
+      "name": "Grade 6 Math 4s - Asian or Pacific Islander",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 69,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 200,
+      "mean": 4.289308,
+      "std": 19.097199
+    },
+    {
+      "name": "Grade 6 Math 4s - White",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 58,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 226,
+      "mean": 2.990566,
+      "std": 14.420838
+    },
+    {
+      "name": "Grade 6 Math 4s - Multiracial",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 26,
+      "mean": 0.075472,
+      "std": 1.054291
+    },
+    {
+      "name": "Grade 6 Math 4s - Limited English Proficient",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 15,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 25,
+      "mean": 0.279088,
+      "std": 1.498996
+    },
+    {
+      "name": "Grade 6 Math 4s - Economically Disadvantaged",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 82,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 209,
+      "mean": 6.678459,
+      "std": 18.758633
+    },
+    {
+      "name": "Grade 7 ELA - All Students Tested",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 214,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 698,
+      "mean": 53.658805,
+      "std": 95.487807
+    },
+    {
+      "name": "Grade 7 ELA 4s - All Students",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 80,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 238,
+      "mean": 6.540881,
+      "std": 20.417589
+    },
+    {
+      "name": "Grade 7 ELA 4s - American Indian or Alaska Native",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 7,
+      "mean": 0.018868,
+      "std": 0.27418
+    },
+    {
+      "name": "Grade 7 ELA 4s - Black or African American",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 21,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 27,
+      "mean": 0.680818,
+      "std": 2.38115
+    },
+    {
+      "name": "Grade 7 ELA 4s - Hispanic or Latino",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 27,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 37,
+      "mean": 1.212264,
+      "std": 3.424203
+    },
+    {
+      "name": "Grade 7 ELA 4s - Asian or Pacific Islander",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 48,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 154,
+      "mean": 1.999214,
+      "std": 9.448065
+    },
+    {
+      "name": "Grade 7 ELA 4s - White",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 47,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 148,
+      "mean": 1.984277,
+      "std": 10.050764
+    },
+    {
+      "name": "Grade 7 ELA 4s - Multiracial",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 11,
+      "mean": 0.025943,
+      "std": 0.427372
+    },
+    {
+      "name": "Grade 7 ELA 4s - Limited English Proficient",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.002358,
+      "std": 0.048526
+    },
+    {
+      "name": "Grade 7 ELA 4s - Economically Disadvantaged",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 53,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 126,
+      "mean": 3.170597,
+      "std": 9.705335
+    },
+    {
+      "name": "Grade 7 Math - All Students Tested",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 220,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 715,
+      "mean": 54.28695,
+      "std": 97.107362
+    },
+    {
+      "name": "Grade 7 Math 4s - All Students",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 96,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 304,
+      "mean": 8.559748,
+      "std": 28.065472
+    },
+    {
+      "name": "Grade 7 Math 4s - American Indian or Alaska Native",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 7,
+      "mean": 0.018868,
+      "std": 0.293581
+    },
+    {
+      "name": "Grade 7 Math 4s - Black or African American",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 23,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 45,
+      "mean": 0.747642,
+      "std": 3.088263
+    },
+    {
+      "name": "Grade 7 Math 4s - Hispanic or Latino",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 30,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 51,
+      "mean": 1.360063,
+      "std": 4.380334
+    },
+    {
+      "name": "Grade 7 Math 4s - Asian or Pacific Islander",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 62,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 206,
+      "mean": 3.366352,
+      "std": 15.693947
+    },
+    {
+      "name": "Grade 7 Math 4s - White",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 52,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 176,
+      "mean": 2.316824,
+      "std": 12.118979
+    },
+    {
+      "name": "Grade 7 Math 4s - Multiracial",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 11,
+      "mean": 0.033805,
+      "std": 0.495095
+    },
+    {
+      "name": "Grade 7 Math 4s - Limited English Proficient",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 10,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 28,
+      "mean": 0.124214,
+      "std": 1.009933
+    },
+    {
+      "name": "Grade 7 Math 4s - Economically Disadvantaged",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 71,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 166,
+      "mean": 4.551887,
+      "std": 15.338986
+    },
+    {
+      "name": "Grade 8 ELA - All Students Tested",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 223,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 743,
+      "mean": 52.162736,
+      "std": 94.992705
+    },
+    {
+      "name": "Grade 8 ELA 4s - All Students",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 87,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 261,
+      "mean": 7.322327,
+      "std": 21.501246
+    },
+    {
+      "name": "Grade 8 ELA 4s - American Indian or Alaska Native",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 5,
+      "mean": 0.013365,
+      "std": 0.218666
+    },
+    {
+      "name": "Grade 8 ELA 4s - Black or African American",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 27,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 59,
+      "mean": 0.916667,
+      "std": 3.308569
+    },
+    {
+      "name": "Grade 8 ELA 4s - Hispanic or Latino",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 29,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 62,
+      "mean": 1.52044,
+      "std": 4.241108
+    },
+    {
+      "name": "Grade 8 ELA 4s - Asian or Pacific Islander",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 50,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 203,
+      "mean": 2.255503,
+      "std": 11.116576
+    },
+    {
+      "name": "Grade 8 ELA 4s - White",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 45,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 116,
+      "mean": 1.931604,
+      "std": 9.205968
+    },
+    {
+      "name": "Grade 8 ELA 4s - Multiracial",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 9,
+      "mean": 0.015723,
+      "std": 0.324317
+    },
+    {
+      "name": "Grade 8 ELA 4s - Limited English Proficient",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.001572,
+      "std": 0.039637
+    },
+    {
+      "name": "Grade 8 ELA 4s - Economically Disadvantaged",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 59,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 159,
+      "mean": 3.914308,
+      "std": 11.27636
+    },
+    {
+      "name": "Grade 8 Math - All Students Tested",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 208,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 652,
+      "mean": 43.841195,
+      "std": 82.87878
+    },
+    {
+      "name": "Grade 8 Math 4s - All Students",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 67,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 312,
+      "mean": 4.91195,
+      "std": 20.792371
+    },
+    {
+      "name": "Grade 8 Math 4s - American Indian or Alaska Native",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 2,
+      "mean": 0.003145,
+      "std": 0.068635
+    },
+    {
+      "name": "Grade 8 Math 4s - Black or African American",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 25,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 107,
+      "mean": 0.610063,
+      "std": 3.966083
+    },
+    {
+      "name": "Grade 8 Math 4s - Hispanic or Latino",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 31,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 71,
+      "mean": 0.947327,
+      "std": 4.056007
+    },
+    {
+      "name": "Grade 8 Math 4s - Asian or Pacific Islander",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 45,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 246,
+      "mean": 1.984277,
+      "std": 12.841333
+    },
+    {
+      "name": "Grade 8 Math 4s - White",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 31,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 126,
+      "mean": 0.970912,
+      "std": 6.880223
+    },
+    {
+      "name": "Grade 8 Math 4s - Multiracial",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 3,
+      "mean": 0.002358,
+      "std": 0.084116
+    },
+    {
+      "name": "Grade 8 Math 4s - Limited English Proficient",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 14,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 33,
+      "mean": 0.159591,
+      "std": 1.321195
+    },
+    {
+      "name": "Grade 8 Math 4s - Economically Disadvantaged",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 53,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 196,
+      "mean": 2.992138,
+      "std": 12.694124
+    }
+  ],
+  "missing_summary": {
+    "Adjusted Grade": {
+      "null_count": 1270,
+      "null_rate": 0.998428,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "New?": {
+      "null_count": 1245,
+      "null_rate": 0.978774,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Other Location Code in LCGMS": {
+      "null_count": 1271,
+      "null_rate": 0.999214,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Economic Need Index": {
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "row_ids_sample": [
+        63,
+        71,
+        98,
+        411,
+        527,
+        537,
+        796,
+        958,
+        1137,
+        1138,
+        1139,
+        1151,
+        1154,
+        1158,
+        1159,
+        1162,
+        1180,
+        1181,
+        1182,
+        1183
+      ]
+    },
+    "School Income Estimate": {
+      "null_count": 396,
+      "null_rate": 0.311321,
+      "row_ids_sample": [
+        13,
+        14,
+        16,
+        20,
+        21,
+        23,
+        32,
+        37,
+        39,
+        44,
+        48,
+        49,
+        56,
+        57,
+        60,
+        62,
+        66,
+        67,
+        68,
+        69
+      ]
+    },
+    "Student Attendance Rate": {
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "row_ids_sample": [
+        63,
+        71,
+        98,
+        411,
+        527,
+        537,
+        796,
+        958,
+        1137,
+        1138,
+        1139,
+        1151,
+        1154,
+        1158,
+        1159,
+        1162,
+        1180,
+        1181,
+        1182,
+        1183
+      ]
+    },
+    "Percent of Students Chronically Absent": {
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "row_ids_sample": [
+        63,
+        71,
+        98,
+        411,
+        527,
+        537,
+        796,
+        958,
+        1137,
+        1138,
+        1139,
+        1151,
+        1154,
+        1158,
+        1159,
+        1162,
+        1180,
+        1181,
+        1182,
+        1183
+      ]
+    },
+    "Rigorous Instruction %": {
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "row_ids_sample": [
+        63,
+        71,
+        98,
+        411,
+        527,
+        537,
+        796,
+        958,
+        1137,
+        1138,
+        1139,
+        1151,
+        1154,
+        1158,
+        1159,
+        1162,
+        1180,
+        1181,
+        1182,
+        1183
+      ]
+    },
+    "Rigorous Instruction Rating": {
+      "null_count": 76,
+      "null_rate": 0.059748,
+      "row_ids_sample": [
+        2,
+        11,
+        49,
+        63,
+        71,
+        74,
+        76,
+        90,
+        98,
+        153,
+        174,
+        192,
+        217,
+        253,
+        270,
+        290,
+        291,
+        293,
+        309,
+        334
+      ]
+    },
+    "Collaborative Teachers %": {
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "row_ids_sample": [
+        63,
+        71,
+        98,
+        411,
+        527,
+        537,
+        796,
+        958,
+        1137,
+        1138,
+        1139,
+        1151,
+        1154,
+        1158,
+        1159,
+        1162,
+        1180,
+        1181,
+        1182,
+        1183
+      ]
+    },
+    "Collaborative Teachers Rating": {
+      "null_count": 76,
+      "null_rate": 0.059748,
+      "row_ids_sample": [
+        2,
+        11,
+        49,
+        63,
+        71,
+        74,
+        76,
+        90,
+        98,
+        153,
+        174,
+        192,
+        217,
+        253,
+        270,
+        290,
+        291,
+        293,
+        309,
+        334
+      ]
+    },
+    "Supportive Environment %": {
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "row_ids_sample": [
+        63,
+        71,
+        98,
+        411,
+        527,
+        537,
+        796,
+        958,
+        1137,
+        1138,
+        1139,
+        1151,
+        1154,
+        1158,
+        1159,
+        1162,
+        1180,
+        1181,
+        1182,
+        1183
+      ]
+    },
+    "Supportive Environment Rating": {
+      "null_count": 80,
+      "null_rate": 0.062893,
+      "row_ids_sample": [
+        2,
+        11,
+        49,
+        63,
+        71,
+        74,
+        76,
+        90,
+        98,
+        111,
+        153,
+        174,
+        192,
+        217,
+        270,
+        290,
+        291,
+        293,
+        309,
+        411
+      ]
+    },
+    "Effective School Leadership %": {
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "row_ids_sample": [
+        63,
+        71,
+        98,
+        411,
+        527,
+        537,
+        796,
+        958,
+        1137,
+        1138,
+        1139,
+        1151,
+        1154,
+        1158,
+        1159,
+        1162,
+        1180,
+        1181,
+        1182,
+        1183
+      ]
+    },
+    "Effective School Leadership Rating": {
+      "null_count": 73,
+      "null_rate": 0.05739,
+      "row_ids_sample": [
+        49,
+        63,
+        71,
+        74,
+        90,
+        98,
+        153,
+        174,
+        192,
+        217,
+        253,
+        270,
+        290,
+        291,
+        293,
+        309,
+        334,
+        411,
+        426,
+        437
+      ]
+    },
+    "Strong Family-Community Ties %": {
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "row_ids_sample": [
+        63,
+        71,
+        98,
+        411,
+        527,
+        537,
+        796,
+        958,
+        1137,
+        1138,
+        1139,
+        1151,
+        1154,
+        1158,
+        1159,
+        1162,
+        1180,
+        1181,
+        1182,
+        1183
+      ]
+    },
+    "Strong Family-Community Ties Rating": {
+      "null_count": 73,
+      "null_rate": 0.05739,
+      "row_ids_sample": [
+        49,
+        63,
+        71,
+        74,
+        90,
+        98,
+        153,
+        174,
+        192,
+        217,
+        270,
+        290,
+        291,
+        293,
+        309,
+        411,
+        437,
+        527,
+        537,
+        586
+      ]
+    },
+    "Trust %": {
+      "null_count": 25,
+      "null_rate": 0.019654,
+      "row_ids_sample": [
+        63,
+        71,
+        98,
+        411,
+        527,
+        537,
+        796,
+        958,
+        1137,
+        1138,
+        1139,
+        1151,
+        1154,
+        1158,
+        1159,
+        1162,
+        1180,
+        1181,
+        1182,
+        1183
+      ]
+    },
+    "Trust Rating": {
+      "null_count": 73,
+      "null_rate": 0.05739,
+      "row_ids_sample": [
+        49,
+        63,
+        71,
+        74,
+        90,
+        98,
+        153,
+        174,
+        192,
+        217,
+        270,
+        290,
+        291,
+        293,
+        309,
+        411,
+        437,
+        527,
+        537,
+        586
+      ]
+    },
+    "Student Achievement Rating": {
+      "null_count": 86,
+      "null_rate": 0.06761,
+      "row_ids_sample": [
+        49,
+        58,
+        63,
+        71,
+        74,
+        98,
+        103,
+        153,
+        170,
+        174,
+        192,
+        217,
+        270,
+        290,
+        291,
+        293,
+        309,
+        411,
+        437,
+        497
+      ]
+    },
+    "Average ELA Proficiency": {
+      "null_count": 55,
+      "null_rate": 0.043239,
+      "row_ids_sample": [
+        63,
+        71,
+        98,
+        153,
+        192,
+        217,
+        270,
+        290,
+        291,
+        293,
+        309,
+        411,
+        437,
+        527,
+        537,
+        586,
+        643,
+        769,
+        776,
+        796
+      ]
+    },
+    "Average Math Proficiency": {
+      "null_count": 55,
+      "null_rate": 0.043239,
+      "row_ids_sample": [
+        63,
+        71,
+        98,
+        153,
+        192,
+        217,
+        270,
+        290,
+        291,
+        293,
+        309,
+        411,
+        437,
+        527,
+        537,
+        586,
+        643,
+        769,
+        776,
+        796
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "SED Code": {
+      "count": 1272,
+      "min": 307500013372,
+      "q1": 320875222764.0,
+      "median": 331500436187.5,
+      "q3": 342400010074.0,
+      "max": 353100860984,
+      "mean": 328669772715.47327,
+      "std": 12220220373.799936
+    },
+    "District": {
+      "count": 1272,
+      "min": 1,
+      "q1": 9.0,
+      "median": 15.0,
+      "q3": 24.0,
+      "max": 32,
+      "mean": 16.13522,
+      "std": 9.24527
+    },
+    "Latitude": {
+      "count": 1272,
+      "min": 40.507803,
+      "q1": 40.669499,
+      "median": 40.722995,
+      "q3": 40.815632,
+      "max": 40.903455,
+      "mean": 40.734537,
+      "std": 0.086602
+    },
+    "Longitude": {
+      "count": 1272,
+      "min": -74.244025,
+      "q1": -73.957057,
+      "median": -73.920571,
+      "q3": -73.879264,
+      "max": -73.70892,
+      "mean": -73.918347,
+      "std": 0.080576
+    },
+    "Zip": {
+      "count": 1272,
+      "min": 10001,
+      "q1": 10452.0,
+      "median": 11203.0,
+      "q3": 11232.0,
+      "max": 11694,
+      "mean": 10815.720912,
+      "std": 529.588875
+    },
+    "Economic Need Index": {
+      "count": 1247,
+      "min": 0.049,
+      "q1": 0.55,
+      "median": 0.731,
+      "q3": 0.841,
+      "max": 0.957,
+      "mean": 0.672281,
+      "std": 0.210959
+    },
+    "Average ELA Proficiency": {
+      "count": 1217,
+      "min": 1.81,
+      "q1": 2.25,
+      "median": 2.45,
+      "q3": 2.76,
+      "max": 3.93,
+      "mean": 2.534215,
+      "std": 0.363589
+    },
+    "Average Math Proficiency": {
+      "count": 1217,
+      "min": 1.83,
+      "q1": 2.3,
+      "median": 2.58,
+      "q3": 2.98,
+      "max": 4.2,
+      "mean": 2.668956,
+      "std": 0.47047
+    },
+    "Grade 3 ELA - All Students Tested": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 54.0,
+      "q3": 94.0,
+      "max": 356,
+      "mean": 60.569182,
+      "std": 57.872496
+    },
+    "Grade 3 ELA 4s - All Students": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 7.0,
+      "max": 55,
+      "mean": 4.95283,
+      "std": 8.300568
+    },
+    "Grade 3 ELA 4s - American Indian or Alaska Native": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 3,
+      "mean": 0.009434,
+      "std": 0.148124
+    },
+    "Grade 3 ELA 4s - Black or African American": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 24,
+      "mean": 0.713836,
+      "std": 2.272858
+    },
+    "Grade 3 ELA 4s - Hispanic or Latino": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 20,
+      "mean": 0.828616,
+      "std": 1.839046
+    },
+    "Grade 3 ELA 4s - Asian or Pacific Islander": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 39,
+      "mean": 1.347484,
+      "std": 4.113688
+    },
+    "Grade 3 ELA 4s - White": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 37,
+      "mean": 1.370283,
+      "std": 4.096073
+    },
+    "Grade 3 ELA 4s - Multiracial": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 5,
+      "mean": 0.039308,
+      "std": 0.352617
+    },
+    "Grade 3 ELA 4s - Limited English Proficient": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 3,
+      "mean": 0.024371,
+      "std": 0.182311
+    },
+    "Grade 3 ELA 4s - Economically Disadvantaged": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 2.0,
+      "max": 29,
+      "mean": 1.982704,
+      "std": 3.738251
+    },
+    "Grade 3 Math - All Students tested": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 55.0,
+      "q3": 96.0,
+      "max": 365,
+      "mean": 61.65173,
+      "std": 59.211955
+    },
+    "Grade 3 Math 4s - All Students": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 5.0,
+      "q3": 20.0,
+      "max": 130,
+      "mean": 13.878145,
+      "std": 20.003778
+    },
+    "Grade 3 Math 4s - American Indian or Alaska Native": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 4,
+      "mean": 0.027516,
+      "std": 0.266157
+    },
+    "Grade 3 Math 4s - Black or African American": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 67,
+      "mean": 2.255503,
+      "std": 7.041183
+    },
+    "Grade 3 Math 4s - Hispanic or Latino": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 3.0,
+      "max": 41,
+      "mean": 2.815252,
+      "std": 5.408097
+    },
+    "Grade 3 Math 4s - Asian or Pacific Islander": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 110,
+      "mean": 4.025943,
+      "std": 11.844061
+    },
+    "Grade 3 Math 4s - White": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 65,
+      "mean": 3.01022,
+      "std": 8.294485
+    },
+    "Grade 3 Math 4s - Multiracial": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 8,
+      "mean": 0.066038,
+      "std": 0.557089
+    },
+    "Grade 3 Math 4s - Limited English Proficient": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 39,
+      "mean": 0.53066,
+      "std": 2.181534
+    },
+    "Grade 3 Math 4s - Economically Disadvantaged": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 9.0,
+      "max": 98,
+      "mean": 6.677673,
+      "std": 11.261356
+    },
+    "Grade 4 ELA - All Students Tested": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 52.0,
+      "q3": 92.0,
+      "max": 330,
+      "mean": 58.007862,
+      "std": 57.186321
+    },
+    "Grade 4 ELA 4s - All Students": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 3.0,
+      "q3": 13.0,
+      "max": 101,
+      "mean": 9.904088,
+      "std": 15.164254
+    },
+    "Grade 4 ELA 4s - American Indian or Alaska Native": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 6,
+      "mean": 0.023585,
+      "std": 0.303782
+    },
+    "Grade 4 ELA 4s - Black or African American": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 52,
+      "mean": 1.349057,
+      "std": 3.916619
+    },
+    "Grade 4 ELA 4s - Hispanic or Latino": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 3.0,
+      "max": 43,
+      "mean": 2.029874,
+      "std": 4.108373
+    },
+    "Grade 4 ELA 4s - Asian or Pacific Islander": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 64,
+      "mean": 2.525157,
+      "std": 7.496718
+    },
+    "Grade 4 ELA 4s - White": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 67,
+      "mean": 2.540094,
+      "std": 7.276162
+    },
+    "Grade 4 ELA 4s - Multiracial": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 9,
+      "mean": 0.051101,
+      "std": 0.521511
+    },
+    "Grade 4 ELA 4s - Limited English Proficient": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 6,
+      "mean": 0.04717,
+      "std": 0.306204
+    },
+    "Grade 4 ELA 4s - Economically Disadvantaged": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 6.0,
+      "max": 68,
+      "mean": 4.569182,
+      "std": 7.784768
+    },
+    "Grade 4 Math - All Students Tested": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 53.0,
+      "q3": 93.0,
+      "max": 332,
+      "mean": 59.003931,
+      "std": 58.48158
+    },
+    "Grade 4 Math 4s - All Students": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 4.0,
+      "q3": 17.0,
+      "max": 125,
+      "mean": 13.19261,
+      "std": 20.400857
+    },
+    "Grade 4 Math 4s - American Indian or Alaska Native": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 9,
+      "mean": 0.03695,
+      "std": 0.46368
+    },
+    "Grade 4 Math 4s - Black or African American": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 54,
+      "mean": 1.761006,
+      "std": 5.883697
+    },
+    "Grade 4 Math 4s - Hispanic or Latino": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 3.0,
+      "max": 58,
+      "mean": 2.717767,
+      "std": 5.564703
+    },
+    "Grade 4 Math 4s - Asian or Pacific Islander": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 121,
+      "mean": 3.949686,
+      "std": 11.973968
+    },
+    "Grade 4 Math 4s - White": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 75,
+      "mean": 2.91195,
+      "std": 8.295114
+    },
+    "Grade 4 Math 4s - Multiracial": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 8,
+      "mean": 0.062893,
+      "std": 0.624045
+    },
+    "Grade 4 Math 4s - Limited English Proficient": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 27,
+      "mean": 0.386792,
+      "std": 1.685244
+    },
+    "Grade 4 Math 4s - Economically Disadvantaged": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 8.0,
+      "max": 101,
+      "mean": 6.514937,
+      "std": 11.771484
+    },
+    "Grade 5 ELA - All Students Tested": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 50.0,
+      "q3": 90.0,
+      "max": 333,
+      "mean": 56.336478,
+      "std": 55.255077
+    },
+    "Grade 5 ELA 4s - All Students": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 2.0,
+      "q3": 9.0,
+      "max": 76,
+      "mean": 6.540881,
+      "std": 10.587906
+    },
+    "Grade 5 ELA 4s - American Indian or Alaska Native": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 9,
+      "mean": 0.017296,
+      "std": 0.304205
+    },
+    "Grade 5 ELA 4s - Black or African American": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 20,
+      "mean": 0.75,
+      "std": 2.067793
+    },
+    "Grade 5 ELA 4s - Hispanic or Latino": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 21,
+      "mean": 1.207547,
+      "std": 2.357372
+    },
+    "Grade 5 ELA 4s - Asian or Pacific Islander": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 48,
+      "mean": 1.801887,
+      "std": 5.330322
+    },
+    "Grade 5 ELA 4s - White": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 50,
+      "mean": 1.878931,
+      "std": 5.594293
+    },
+    "Grade 5 ELA 4s - Multiracial": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 7,
+      "mean": 0.02673,
+      "std": 0.347058
+    },
+    "Grade 5 ELA 4s - Limited English Proficient": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 3,
+      "mean": 0.01022,
+      "std": 0.121837
+    },
+    "Grade 5 ELA 4s - Economically Disadvantaged": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 4.0,
+      "max": 41,
+      "mean": 2.845126,
+      "std": 5.050531
+    },
+    "Grade 5 Math - All Students Tested": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 51.0,
+      "q3": 91.0,
+      "max": 337,
+      "mean": 57.263365,
+      "std": 56.479129
+    },
+    "Grade 5 Math 4s - All Students": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 2.0,
+      "q3": 11.0,
+      "max": 148,
+      "mean": 9.362421,
+      "std": 15.933969
+    },
+    "Grade 5 Math 4s - American Indian or Alaska Native": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 12,
+      "mean": 0.028302,
+      "std": 0.461739
+    },
+    "Grade 5 Math 4s - Black or African American": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 50,
+      "mean": 0.880503,
+      "std": 3.120178
+    },
+    "Grade 5 Math 4s - Hispanic or Latino": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 2.0,
+      "max": 38,
+      "mean": 1.662736,
+      "std": 3.484292
+    },
+    "Grade 5 Math 4s - Asian or Pacific Islander": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 145,
+      "mean": 3.249214,
+      "std": 10.454276
+    },
+    "Grade 5 Math 4s - White": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 69,
+      "mean": 2.352201,
+      "std": 6.802382
+    },
+    "Grade 5 Math 4s - Multiracial": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 7,
+      "mean": 0.029088,
+      "std": 0.369919
+    },
+    "Grade 5 Math 4s - Limited English Proficient": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 17,
+      "mean": 0.175314,
+      "std": 0.9192
+    },
+    "Grade 5 Math 4s - Economically Disadvantaged": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 6.0,
+      "max": 96,
+      "mean": 4.461478,
+      "std": 9.022662
+    },
+    "Grade 6 ELA - All Students Tested": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 82.0,
+      "max": 631,
+      "mean": 54.546384,
+      "std": 92.690764
+    },
+    "Grade 6 ELA 4s - All Students": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 5.0,
+      "max": 311,
+      "mean": 8.353774,
+      "std": 24.411738
+    },
+    "Grade 6 ELA 4s - American Indian or Alaska Native": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 6,
+      "mean": 0.022799,
+      "std": 0.29464
+    },
+    "Grade 6 ELA 4s - Black or African American": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 56,
+      "mean": 1.121069,
+      "std": 3.548401
+    },
+    "Grade 6 ELA 4s - Hispanic or Latino": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 32,
+      "mean": 1.536164,
+      "std": 3.911726
+    },
+    "Grade 6 ELA 4s - Asian or Pacific Islander": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 167,
+      "mean": 2.690252,
+      "std": 12.579064
+    },
+    "Grade 6 ELA 4s - White": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 191,
+      "mean": 2.171384,
+      "std": 10.517702
+    },
+    "Grade 6 ELA 4s - Multiracial": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 16,
+      "mean": 0.073113,
+      "std": 0.83407
+    },
+    "Grade 6 ELA 4s - Limited English Proficient": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 2,
+      "mean": 0.018868,
+      "std": 0.141775
+    },
+    "Grade 6 ELA 4s - Economically Disadvantaged": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 3.0,
+      "max": 176,
+      "mean": 4.36478,
+      "std": 12.658336
+    },
+    "Grade 6 Math - All Students Tested": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 82.25,
+      "max": 646,
+      "mean": 55.455975,
+      "std": 94.444642
+    },
+    "Grade 6 Math 4s - All Students": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 8.0,
+      "max": 370,
+      "mean": 12.169025,
+      "std": 34.599753
+    },
+    "Grade 6 Math 4s - American Indian or Alaska Native": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 7,
+      "mean": 0.023585,
+      "std": 0.313971
+    },
+    "Grade 6 Math 4s - Black or African American": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 62,
+      "mean": 1.459119,
+      "std": 5.116724
+    },
+    "Grade 6 Math 4s - Hispanic or Latino": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 55,
+      "mean": 2.285377,
+      "std": 5.990512
+    },
+    "Grade 6 Math 4s - Asian or Pacific Islander": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 200,
+      "mean": 4.289308,
+      "std": 19.097199
+    },
+    "Grade 6 Math 4s - White": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 226,
+      "mean": 2.990566,
+      "std": 14.420838
+    },
+    "Grade 6 Math 4s - Multiracial": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 26,
+      "mean": 0.075472,
+      "std": 1.054291
+    },
+    "Grade 6 Math 4s - Limited English Proficient": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 25,
+      "mean": 0.279088,
+      "std": 1.498996
+    },
+    "Grade 6 Math 4s - Economically Disadvantaged": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 4.0,
+      "max": 209,
+      "mean": 6.678459,
+      "std": 18.758633
+    },
+    "Grade 7 ELA - All Students Tested": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 78.0,
+      "max": 698,
+      "mean": 53.658805,
+      "std": 95.487807
+    },
+    "Grade 7 ELA 4s - All Students": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 3.0,
+      "max": 238,
+      "mean": 6.540881,
+      "std": 20.417589
+    },
+    "Grade 7 ELA 4s - American Indian or Alaska Native": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 7,
+      "mean": 0.018868,
+      "std": 0.27418
+    },
+    "Grade 7 ELA 4s - Black or African American": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 27,
+      "mean": 0.680818,
+      "std": 2.38115
+    },
+    "Grade 7 ELA 4s - Hispanic or Latino": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 37,
+      "mean": 1.212264,
+      "std": 3.424203
+    },
+    "Grade 7 ELA 4s - Asian or Pacific Islander": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 154,
+      "mean": 1.999214,
+      "std": 9.448065
+    },
+    "Grade 7 ELA 4s - White": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 148,
+      "mean": 1.984277,
+      "std": 10.050764
+    },
+    "Grade 7 ELA 4s - Multiracial": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 11,
+      "mean": 0.025943,
+      "std": 0.427372
+    },
+    "Grade 7 ELA 4s - Limited English Proficient": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 1,
+      "mean": 0.002358,
+      "std": 0.048526
+    },
+    "Grade 7 ELA 4s - Economically Disadvantaged": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 2.0,
+      "max": 126,
+      "mean": 3.170597,
+      "std": 9.705335
+    },
+    "Grade 7 Math - All Students Tested": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 78.0,
+      "max": 715,
+      "mean": 54.28695,
+      "std": 97.107362
+    },
+    "Grade 7 Math 4s - All Students": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 3.0,
+      "max": 304,
+      "mean": 8.559748,
+      "std": 28.065472
+    },
+    "Grade 7 Math 4s - American Indian or Alaska Native": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 7,
+      "mean": 0.018868,
+      "std": 0.293581
+    },
+    "Grade 7 Math 4s - Black or African American": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 45,
+      "mean": 0.747642,
+      "std": 3.088263
+    },
+    "Grade 7 Math 4s - Hispanic or Latino": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 51,
+      "mean": 1.360063,
+      "std": 4.380334
+    },
+    "Grade 7 Math 4s - Asian or Pacific Islander": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 206,
+      "mean": 3.366352,
+      "std": 15.693947
+    },
+    "Grade 7 Math 4s - White": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 176,
+      "mean": 2.316824,
+      "std": 12.118979
+    },
+    "Grade 7 Math 4s - Multiracial": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 11,
+      "mean": 0.033805,
+      "std": 0.495095
+    },
+    "Grade 7 Math 4s - Limited English Proficient": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 28,
+      "mean": 0.124214,
+      "std": 1.009933
+    },
+    "Grade 7 Math 4s - Economically Disadvantaged": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 166,
+      "mean": 4.551887,
+      "std": 15.338986
+    },
+    "Grade 8 ELA - All Students Tested": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 74.25,
+      "max": 743,
+      "mean": 52.162736,
+      "std": 94.992705
+    },
+    "Grade 8 ELA 4s - All Students": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 4.0,
+      "max": 261,
+      "mean": 7.322327,
+      "std": 21.501246
+    },
+    "Grade 8 ELA 4s - American Indian or Alaska Native": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 5,
+      "mean": 0.013365,
+      "std": 0.218666
+    },
+    "Grade 8 ELA 4s - Black or African American": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 59,
+      "mean": 0.916667,
+      "std": 3.308569
+    },
+    "Grade 8 ELA 4s - Hispanic or Latino": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 62,
+      "mean": 1.52044,
+      "std": 4.241108
+    },
+    "Grade 8 ELA 4s - Asian or Pacific Islander": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 203,
+      "mean": 2.255503,
+      "std": 11.116576
+    },
+    "Grade 8 ELA 4s - White": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 116,
+      "mean": 1.931604,
+      "std": 9.205968
+    },
+    "Grade 8 ELA 4s - Multiracial": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 9,
+      "mean": 0.015723,
+      "std": 0.324317
+    },
+    "Grade 8 ELA 4s - Limited English Proficient": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 1,
+      "mean": 0.001572,
+      "std": 0.039637
+    },
+    "Grade 8 ELA 4s - Economically Disadvantaged": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 3.0,
+      "max": 159,
+      "mean": 3.914308,
+      "std": 11.27636
+    },
+    "Grade 8 Math - All Students Tested": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 59.0,
+      "max": 652,
+      "mean": 43.841195,
+      "std": 82.87878
+    },
+    "Grade 8 Math 4s - All Students": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 312,
+      "mean": 4.91195,
+      "std": 20.792371
+    },
+    "Grade 8 Math 4s - American Indian or Alaska Native": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 2,
+      "mean": 0.003145,
+      "std": 0.068635
+    },
+    "Grade 8 Math 4s - Black or African American": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 107,
+      "mean": 0.610063,
+      "std": 3.966083
+    },
+    "Grade 8 Math 4s - Hispanic or Latino": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 71,
+      "mean": 0.947327,
+      "std": 4.056007
+    },
+    "Grade 8 Math 4s - Asian or Pacific Islander": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 246,
+      "mean": 1.984277,
+      "std": 12.841333
+    },
+    "Grade 8 Math 4s - White": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 126,
+      "mean": 0.970912,
+      "std": 6.880223
+    },
+    "Grade 8 Math 4s - Multiracial": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 3,
+      "mean": 0.002358,
+      "std": 0.084116
+    },
+    "Grade 8 Math 4s - Limited English Proficient": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 33,
+      "mean": 0.159591,
+      "std": 1.321195
+    },
+    "Grade 8 Math 4s - Economically Disadvantaged": {
+      "count": 1272,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 196,
+      "mean": 2.992138,
+      "std": 12.694124
+    }
+  },
+  "size_bytes": 814366,
+  "sha256": "5e3ec567b9cdd407a5f85a48d1cea0a1eb2250714db3bab4838a147e7ee68078",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Inconsistent data",
+  "profile_scope": "full",
+  "source_row_count": 1272,
+  "generated_by": "scripts/profile_all_cases.py"
+}

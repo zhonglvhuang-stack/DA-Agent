@@ -1,0 +1,5 @@
+{
+  "issue": "Unnecessary whitespace between closing and opening conversation tags",
+  "evidence": "Row 3: `... buscar algo similar. </s>\\n<s>[INST] EarthBound suena divertido, puedes contarme más sobre su historia [/INST] ...`; Row 4: `... consultar a un especialista en el área de la salud infantil. </s>\\n<s>[INST] J'habite dans le centre de Paris ...`",
+  "description": "The conversation data contains an unnecessary whitespace/newline separator (`\\n`) between the closing tag `</s>` and the opening tag `<s>`, producing `</s>\\n<s>` instead of adjacent `</s><s>` tags. This extra whitespace between closing and opening tags can cause inconsistent delimiter parsing or tokenization and deviates from contiguous turn-boundary formatting."
+}

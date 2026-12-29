@@ -1,0 +1,29 @@
+```json
+[
+  {
+    "issue": "CSV header/data row column-count mismatch in Protein_Supply_Quantity_Data.csv",
+    "evidence": "Header includes: `..., Treenuts, Vegetal Products, Vegetable Oils, Vegetables, Miscellaneous, Obesity, Undernourished, Confirmed, Deaths, Recovered, Active, Population, Unit (all except Population)`. Afghanistan row includes: `Afghanistan, 0, 9.7523, 0.0277, 0, 35.9771, 0.4067, 0.0647, 0.5824, 3.1337, 5.5278, 0.5916, 0.2034, 1.2479, 0.1664, 0.1941, 0.5546, 0, 0, 0.1387, 40.2477, 0, 1.137, 0.0462, 4.5, 29.8, 0.142134196465269, 0.00618577887381833, 0.12337392108508, 0.0125744965063707, 38928000, %`",
+    "description": "The header declares 25 food-related columns before `Obesity`, but the data row appears to contain only 23 food values before the obesity/undernourished values (`4.5, 29.8`). This makes `Vegetables` and `Miscellaneous` absent or misaligned, causing subsequent columns (`Obesity`, `Undernourished`, `Confirmed`, etc.) to be shifted when parsed by header. The CSV needs consistent column counts and proper alignment."
+  },
+  {
+    "issue": "Unquoted country names containing commas break CSV parsing",
+    "evidence": "`Korea, North, 0.0287, 10.0832, 0, 0, 23.907, ...` and `Korea, South, 1.0359, 25.3298, 0, 1.0719, 14.4764, ...`",
+    "description": "`Korea, North` and `Korea, South` contain commas but are not quoted. In a comma-delimited CSV, these are parsed as separate fields, shifting all following values and creating inconsistent row widths. Country names with commas should be quoted or normalized."
+  },
+  {
+    "issue": "Mixed missing and censored values in numeric columns without documentation",
+    "evidence": "`Australia, ..., 30.4, <2.5, 0.112025316455696, ...`; `Kiribati, ..., 45.6, 2.7, NA, NA, NA, NA, 125000, %`; `French Polynesia, ..., 1.1129, NA, 4.2, NA, NA, NA, NA, 280000, %`",
+    "description": "Columns such as `Obesity`, `Undernourished`, `Confirmed`, `Deaths`, `Recovered`, and `Active` contain numeric values, `NA`, and censored values like `<2.5`. The README does not explain these markers or how to treat them. This is both a data inconsistency and a lack of information for numeric analysis."
+  },
+  {
+    "issue": "README references datasets and category definitions that are not uploaded",
+    "evidence": "`In each of the 4 datasets below, I have calculated fat quantity, energy intake (kcal), food supply quantity (kg), and protein for different categories of food...` and `To see the specific types of food included in each category from the FAO data, take a look at the last dataset Supply_Food_Data_Description.csv.`",
+    "description": "Only `Protein_Supply_Quantity_Data.csv` and the README are present, but the README refers to four datasets and to `Supply_Food_Data_Description.csv`. The missing files prevent verification of food-category definitions and make the dataset description incomplete."
+  },
+  {
+    "issue": "Missing COVID-19 data not explained in README",
+    "evidence": "`Kiribati, ..., 45.6, 2.7, NA, NA, NA, NA, 125000, %` and `Korea, North, ..., 7.1, 47.8, NA, NA, NA, NA, 25779000, %`",
+    "description": "Several countries have `NA` for `Confirmed`, `Deaths`, `Recovered`, and `Active`, but the README does not state why these values are missing or how missingness was handled. This is a lack of information and creates inconsistency across country records."
+  }
+]
+```

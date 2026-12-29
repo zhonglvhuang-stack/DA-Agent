@@ -1,0 +1,53 @@
+# Dataset Review Report: `application_record.csv`
+
+Based on a thorough review of the provided context, here are the potential issues identified:
+
+---
+
+**Issue 1: Sentinel value `365243` in `DAYS_EMPLOYED` — physically impossible value**
+
+- **evidence**: `"5008812, F, N, Y, 0, 283500.0, Pensioner, Higher education, Separated, House / apartment, -22464, 365243, 1, 0, 0, 0, , 1.0"` (and repeated across all Pensioner rows, e.g., 5008813, 5008814, 5008884, 5009033–5009038, 5009133–5009140, 5009264, 5009295, 5009302, 5009435, 5009436, 5009577, 5009636, 5009664, 5009701, 5009785, …)
+- **description**: `DAYS_EMPLOYED = 365243` corresponds to ~1000 years of employment, which is impossible. This is a well-known placeholder/sentinel value used to encode "unemployed / pensioner" in this dataset family. It must be flagged and handled (e.g., recoded to `NaN` or 0) before any modeling, otherwise it corrupts age/tenure-based analysis and model training. Note this sentinel appears specifically where `NAME_INCOME_TYPE = Pensioner`, confirming its meaning.
+
+---
+
+**Issue 2: Missing values in `OCCUPATION_TYPE`**
+
+- **evidence**: `"5008804, M, Y, Y, 0, 427500.0, Working, Higher education, Civil marriage, Rented apartment, -12005, -4542, 1, 1, 0, 0, , 2.0"` — the field between `FLAG_EMAIL` (0) and `CNT_FAM_MEMBERS` (2.0) is empty. Same blank appears in many rows (e.g., 5008805, 5008812–5008814, 5008834–5008835, 5008951–5008954, 5009027, 5009116–5009131, 5009460, 5009473, 5009642, 5009745–5009755, 5009799–5009804, 5009819–5009824, …).
+- **description**: `OCCUPATION_TYPE` contains a large proportion of blank values, including for records with `NAME_INCOME_TYPE = Working` and high incomes (e.g., 427,500). These are silent missing values (not explicit `NA`/null tokens). They should be explicitly encoded as `NaN`/`Unknown`, and the missingness pattern analyzed — the blank rows cluster heavily among pensioners and certain income types, suggesting the data was not uniformly collected.
+
+---
+
+**Issue 3: `FLAG_MOBIL` is a constant (zero-variance) column**
+
+- **evidence**: Every record in the file shows `FLAG_MOBIL = 1`, e.g. `"5008804, …, -12005, -4542, 1, 1, 0, 0, …"`, `"5008812, …, -22464, 365243, 1, 0, 0, 0, …"`, `"5009694, …, -12999, -1560, 1, 0, 1, 1, …"`.
+- **description**: `FLAG_MOBIL` takes the value `1` for all visible rows, giving it zero variance. A constant feature carries no information and should be dropped. Its presence suggests either poor data collection or that the column was pre-filtered/corrupted during export.
+
+---
+
+**Issue 4: Inconsistent data type — `CNT_FAM_MEMBERS` stored as float**
+
+- **evidence**: `"5008804, M, Y, Y, 0, 427500.0, …, 2.0"` — `CNT_FAM_MEMBERS` is written as `2.0`, `1.0`, `3.0`, `4.0`, `5.0` throughout.
+- **description**: `CNT_FAM_MEMBERS` is a count of household members and logically should be an integer. It is stored as a floating-point value (`.0` suffix), which can introduce type mismatches, prevent exact equality comparisons, and inflate memory. It should be cast to integer. The same `.0` pattern is also applied to `AMT_INCOME_TOTAL` (e.g., `427500.0`) and should be reviewed against the schema's expected types.
+
+---
+
+**Issue 5: Non-sequential / gapped `ID` values (possible truncation or sampling artifact)**
+
+- **evidence**: The ID column jumps: `5008806 → 5008808` (5008807 missing), `5008808 → 5008811 → 5008812`, `5008826 → 5008830` (5008827–5008829 missing), `5008847 → 5008849` (5008848 missing), `5008884 → 5008888` (5008885–5008887 missing), and later prefix changes like `5112956`, `6153651`, `6153712`, `6153733`.
+- **description**: The `ID` field is supposed to be the primary key, but the sequence contains many unexplained gaps and three distinct numeric prefixes (`500xxxx`, `511xxxx`, `615xxxx`). While gaps can occur in legitimate exports, the pattern — combined with the prefixes and the highly duplicated row content (e.g., 5008804/5008805, 5008808–5008811 are identical) — suggests the file may have been incorrectly merged, shuffled, or partially truncated. This should be verified against the source extract and documented.
+
+---
+
+**Issue 6: Extensive exact-duplicate rows (likely inflated record counts)**
+
+- **evidence**:
+  - `"5008804, M, Y, Y, 0, 427500.0, Working, Higher education, Civil marriage, Rented apartment, -12005, -4542, 1, 1, 0, 0, , 2.0"` and `"5008805, M, Y, Y, 0, 427500.0, …"` — identical except ID.
+  - `"5008808"`, `"5008809"`, `"5008810"`, `"5008811"` — four identical rows.
+  - `"5008854"` through `"5008867"` plus `5112846`, `6153736` — fourteen+ identical rows.
+  - `"5008891"`–`"5008941"` plus `6153773`–`6153775` — dozens of identical `297000.0` rows.
+- **description**: A large share of rows are exact duplicates on every feature except `ID`. This severely skews frequency statistics, distorts any train/test split (leakage), and inflates apparent sample size. These duplicates should be de-duplicated (or their origin explained — e.g., if `ID` is per-application but the attributes legitimately repeat across clients, the file must be clearly documented as such).
+
+---
+
+**Note on tooling:** The full file content was provided inline in the context and reviewed end-to-end (no truncation). If additional files (e.g., `credit_record.csv`, a data dictionary, or schema/README) are supplied, further cross-field checks (e.g., `DAYS_BIRTH` plausibility, `DAYS_EMPLOYED > DAYS_BIRTH` inconsistency for the `365243` sentinel, income outliers like `1350000.0`) can be completed.

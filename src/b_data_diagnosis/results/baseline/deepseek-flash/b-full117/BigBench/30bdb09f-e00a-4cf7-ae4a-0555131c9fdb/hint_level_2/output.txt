@@ -1,0 +1,5 @@
+{
+  "issue": "Incorrect email domain for author Jiacheng Xu in README.md",
+  "evidence": "**Authors:** Aditya Gupta (gaditya@google.com), Jiacheng Xu(jcxu@cs.utexas.edy), Shyam Upadhyay (shyamupa@google.com),  Diyi Yang (diyi.yang@cc.gatech.edu), Manaal Faruqui (mfaruqui@google.com).",
+  "description": "The author email address for Jiacheng Xu uses the incorrect domain 'cs.utexas.edy'. The expected domain for the University of Texas at Austin is 'cs.utexas.edu', so the address should likely be 'jcxu@cs.utexas.edu'. This is an incorrect email domain in the authors list under README.md."
+}

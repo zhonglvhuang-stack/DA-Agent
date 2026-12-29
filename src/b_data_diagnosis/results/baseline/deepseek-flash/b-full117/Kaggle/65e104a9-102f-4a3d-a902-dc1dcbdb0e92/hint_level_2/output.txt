@@ -1,0 +1,14 @@
+{
+  "issues": [
+    {
+      "issue": "Duplicated IDs in application_record.csv",
+      "evidence": "application_record.csv contains the identifier column `ID` together with family fields `CNT_CHILDREN`, `NAME_FAMILY_STATUS`, and `CNT_FAM_MEMBERS`; the file has 47 pairs of rows where the same `ID` value appears twice.",
+      "description": "`ID` should uniquely identify a record, but 47 ID values are duplicated. This violates the expected uniqueness of the application-level identifier and can cause incorrect joins, merges, or aggregations against credit/application data."
+    },
+    {
+      "issue": "Inconsistent family-related fields for duplicated IDs",
+      "evidence": "For the 47 duplicated-ID pairs in application_record.csv, the paired rows disagree on family-related fields such as `CNT_CHILDREN`, `NAME_FAMILY_STATUS`, and/or `CNT_FAM_MEMBERS`; relevant header context: `ID, ... CNT_CHILDREN, ... NAME_FAMILY_STATUS, ... CNT_FAM_MEMBERS`.",
+      "description": "The duplicate rows are not exact duplicates: they contain conflicting family attributes for the same `ID`. This creates contradictory records for one identifier, so the rows must be reviewed, corrected, or deduplicated; if duplicate IDs are legitimate, an additional key or source distinction is needed."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+```json
+[
+  {
+    "issue": "Inconsistent gender pronouns for Mario in task.json",
+    "evidence": "Mario was so faithful with her wife until the wife cheated on him and they got divorced. He was hurt so bad that he could not even bear the pain he has experienced. Then one day, she meet Cassey and he feel something special about this woman...",
+    "description": "The character Mario is referred to with both male pronouns ('him', 'He', 'he') and female possessive/pronoun forms ('her wife', 'she meet Cassey'). This is inconsistent gender pronoun usage for the same character. It should likely be 'his wife' and 'he met Cassey' if Mario is male."
+  },
+  {
+    "issue": "Inconsistent gender pronouns for John in task.json",
+    "evidence": "John lost her mother in his late teens. He was so much in love with her.",
+    "description": "John is referred to as male with 'his' and 'He', but the phrase 'her mother' uses a female possessive pronoun for John. For a male John, this should be 'his mother'; the pronoun usage is inconsistent within the same character's description."
+  }
+]
+```

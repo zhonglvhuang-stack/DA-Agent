@@ -1,0 +1,194 @@
+{
+  "profile_version": "1.0",
+  "case_id": "311537d7-754f-4380-9867-c71daa374815",
+  "file": "_annotations.coco.json",
+  "generated_at": "2026-12-29T22:27:32+08:00",
+  "row_count": 215,
+  "column_count": 6,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "id",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 215,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 215,
+      "example_values": [
+        0,
+        1,
+        2
+      ],
+      "min": 0,
+      "max": 214,
+      "mean": 107.0,
+      "std": 62.209324
+    },
+    {
+      "name": "license",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 215,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        1,
+        1,
+        1
+      ],
+      "min": 1,
+      "max": 1,
+      "mean": 1.0,
+      "std": 0.0
+    },
+    {
+      "name": "file_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 215,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 215,
+      "example_values": [
+        "1706_jpg.rf.004b87f63425ef145855aab826e33eee.jpg",
+        "1363_jpg.rf.01c4537b57f360820b9e00c7e0c99ae1.jpg",
+        "1136_jpg.rf.02df64849485272e48139498c36c8e44.jpg"
+      ],
+      "text_len_min": 46,
+      "text_len_max": 48,
+      "top_values": [
+        {
+          "value": "1706_jpg.rf.004b87f63425ef145855aab826e3",
+          "count": 1
+        },
+        {
+          "value": "1363_jpg.rf.01c4537b57f360820b9e00c7e0c9",
+          "count": 1
+        },
+        {
+          "value": "1136_jpg.rf.02df64849485272e48139498c36c",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "height",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 215,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        640,
+        640,
+        640
+      ],
+      "min": 640,
+      "max": 640,
+      "mean": 640.0,
+      "std": 0.0
+    },
+    {
+      "name": "width",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 215,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        640,
+        640,
+        640
+      ],
+      "min": 640,
+      "max": 640,
+      "mean": 640.0,
+      "std": 0.0
+    },
+    {
+      "name": "date_captured",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 215,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "2023-08-19T04:37:54+00:00",
+        "2023-08-19T04:37:54+00:00",
+        "2023-08-19T04:37:54+00:00"
+      ],
+      "text_len_min": 25,
+      "text_len_max": 25,
+      "top_values": [
+        {
+          "value": "2023-08-19T04:37:54+00:00",
+          "count": 215
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "id": {
+      "count": 215,
+      "min": 0,
+      "q1": 53.5,
+      "median": 107.0,
+      "q3": 160.5,
+      "max": 214,
+      "mean": 107.0,
+      "std": 62.209324
+    },
+    "license": {
+      "count": 215,
+      "min": 1,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "height": {
+      "count": 215,
+      "min": 640,
+      "q1": 640.0,
+      "median": 640.0,
+      "q3": 640.0,
+      "max": 640,
+      "mean": 640.0,
+      "std": 0.0
+    },
+    "width": {
+      "count": 215,
+      "min": 640,
+      "q1": 640.0,
+      "median": 640.0,
+      "q3": 640.0,
+      "max": 640,
+      "mean": 640.0,
+      "std": 0.0
+    }
+  },
+  "size_bytes": 106506,
+  "sha256": "72cbf3fb6c123a20e09cfb95f218f314fb70280fe5986f5778319e2b3687106f",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "name labels of the categories and corresponding supercategory labels are confusing",
+  "profile_scope": "full",
+  "source_row_count": 215,
+  "generated_by": "scripts/profile_all_cases.py",
+  "json_shape_adapter": "largest_record_list_field:images"
+}

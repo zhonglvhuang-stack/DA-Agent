@@ -1,0 +1,241 @@
+{
+  "profile_version": "1.0",
+  "case_id": "229e2b98-74a1-40bc-84fd-0b52f8bb72c7",
+  "file": "recommendations.csv_small.csv",
+  "generated_at": "2026-12-29T22:27:34+08:00",
+  "row_count": 9999,
+  "column_count": 8,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "app_id",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 9999,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 199,
+      "example_values": [
+        975370,
+        304390,
+        1085660
+      ],
+      "min": 440,
+      "max": 2208920,
+      "mean": 623414.162416,
+      "std": 513806.30291
+    },
+    {
+      "name": "helpful",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 9999,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 123,
+      "example_values": [
+        0,
+        4,
+        2
+      ],
+      "min": 0,
+      "max": 3749,
+      "mean": 3.119312,
+      "std": 47.325217
+    },
+    {
+      "name": "funny",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 9999,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 68,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 3055,
+      "mean": 1.114211,
+      "std": 34.779003
+    },
+    {
+      "name": "date",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 9999,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2412,
+      "example_values": [
+        "2022-12-12",
+        "2017-02-17",
+        "2019-11-17"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "2022-11-22",
+          "count": 58
+        },
+        {
+          "value": "2022-11-23",
+          "count": 55
+        },
+        {
+          "value": "2022-11-24",
+          "count": 41
+        }
+      ]
+    },
+    {
+      "name": "is_recommended",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 9999,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "hours",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 9999,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4362,
+      "example_values": [
+        36.3,
+        11.5,
+        336.5
+      ],
+      "min": 0.0,
+      "max": 999.9,
+      "mean": 199.317612,
+      "std": 235.069753
+    },
+    {
+      "name": "user_id",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 9999,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9989,
+      "example_values": [
+        51580,
+        2586,
+        253880
+      ],
+      "min": 2586,
+      "max": 14299904,
+      "mean": 6239358.360136,
+      "std": 3973887.517123
+    },
+    {
+      "name": "review_id",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 9999,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9999,
+      "example_values": [
+        0,
+        1,
+        2
+      ],
+      "min": 0,
+      "max": 9998,
+      "mean": 4999.0,
+      "std": 2886.607005
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "app_id": {
+      "count": 9999,
+      "min": 440,
+      "q1": 255710.0,
+      "median": 394360.0,
+      "q3": 1091500.0,
+      "max": 2208920,
+      "mean": 623414.162416,
+      "std": 513806.30291
+    },
+    "helpful": {
+      "count": 9999,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 3749,
+      "mean": 3.119312,
+      "std": 47.325217
+    },
+    "funny": {
+      "count": 9999,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 3055,
+      "mean": 1.114211,
+      "std": 34.779003
+    },
+    "hours": {
+      "count": 9999,
+      "min": 0.0,
+      "q1": 30.05,
+      "median": 97.4,
+      "q3": 286.75,
+      "max": 999.9,
+      "mean": 199.317612,
+      "std": 235.069753
+    },
+    "user_id": {
+      "count": 9999,
+      "min": 2586,
+      "q1": 2887757.5,
+      "median": 5756680.0,
+      "q3": 9348061.0,
+      "max": 14299904,
+      "mean": 6239358.360136,
+      "std": 3973887.517123
+    },
+    "review_id": {
+      "count": 9999,
+      "min": 0,
+      "q1": 2499.5,
+      "median": 4999.0,
+      "q3": 7498.5,
+      "max": 9998,
+      "mean": 4999.0,
+      "std": 2886.607005
+    }
+  },
+  "size_bytes": 457205,
+  "sha256": "df586c290933350592b0618ecad092c9520299cb30a924230055771f3285086d",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Mismatch of updating time time for games.csv and recommendations.csv ",
+  "profile_scope": "full",
+  "source_row_count": 9999,
+  "generated_by": "scripts/profile_all_cases.py"
+}

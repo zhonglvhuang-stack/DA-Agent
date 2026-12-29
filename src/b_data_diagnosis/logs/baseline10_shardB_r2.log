@@ -1,0 +1,86 @@
+START-SHARD-B-R2 2026-12-29 17:24:32
+E:\deepseek-harness\data-governance-agent\dca-bench
+root_path E:\deepseek-harness\data-governance-agent\dca-bench
+E:\deepseek-harness\python311\Lib\site-packages\langchain\tools\__init__.py:73: LangChainDeprecationWarning: Importing tools from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:
+
+`from langchain_community.tools import ShellTool`.
+
+To install langchain-community run `pip install -U langchain-community`.
+  warnings.warn(
+E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\models\langchain\tools.py:15: LangChainDeprecationWarning: Importing Weaviate from langchain.vectorstores is deprecated. Please replace deprecated imports:
+
+>> from langchain.vectorstores import Weaviate
+
+with new imports of:
+
+>> from langchain_community.vectorstores import Weaviate
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/v0.2/docs/versions/v0_2/>
+  from langchain.vectorstores import Weaviate
+[tokenizer fallback] deepseek-flash: LocalEntryNotFoundError; using deepseek-ai/DeepSeek-V3 tokenizer
+tokenizer initialized
+'Only process the labeled data'
+Processing Kaggle
+'Number of processed ids: 4'
+'Number of inputs_id: 6'
+['242d31e3-417d-485e-873c-7cd99ff9b3d3', '278a2859-e31e-4e98-98d7-b13a22680e9d', '3ba7445d-e4bf-48a3-9bf4-cd5538532f48', '40c5354a-bfa4-4ea4-a21b-0ad676278821', '485ca8a2-9738-408b-bbea-c6704c8538fb']
+
+'skip 242d31e3-417d-485e-873c-7cd99ff9b3d3, -1 not in labels'
+'skip 242d31e3-417d-485e-873c-7cd99ff9b3d3, 0 not in labels'
+'skip 242d31e3-417d-485e-873c-7cd99ff9b3d3, 1 not in labels'
+'skip 242d31e3-417d-485e-873c-7cd99ff9b3d3, 2 not in labels'
+'skip 278a2859-e31e-4e98-98d7-b13a22680e9d, -1 not in labels'
+'skip 278a2859-e31e-4e98-98d7-b13a22680e9d, 0 not in labels'
+'skip 278a2859-e31e-4e98-98d7-b13a22680e9d, 1 not in labels'
+'skip 278a2859-e31e-4e98-98d7-b13a22680e9d, 2 not in labels'
+'skip 3ba7445d-e4bf-48a3-9bf4-cd5538532f48, -1 not in labels'
+'skip 3ba7445d-e4bf-48a3-9bf4-cd5538532f48, 0 not in labels'
+'skip 3ba7445d-e4bf-48a3-9bf4-cd5538532f48, 1 not in labels'
+'skip 3ba7445d-e4bf-48a3-9bf4-cd5538532f48, 2 not in labels'
+'skip 40c5354a-bfa4-4ea4-a21b-0ad676278821, -1 not in labels'
+'skip 40c5354a-bfa4-4ea4-a21b-0ad676278821, 0 not in labels'
+'skip 40c5354a-bfa4-4ea4-a21b-0ad676278821, 1 not in labels'
+'skip 40c5354a-bfa4-4ea4-a21b-0ad676278821, 2 not in labels'
+'skip 485ca8a2-9738-408b-bbea-c6704c8538fb, -1 not in labels'
+'skip 485ca8a2-9738-408b-bbea-c6704c8538fb, 0 not in labels'
+'skip 485ca8a2-9738-408b-bbea-c6704c8538fb, 1 not in labels'
+'skip 485ca8a2-9738-408b-bbea-c6704c8538fb, 2 not in labels'
+'skip Kaggle 5c1af0c8-56ef-495b-b137-15c7531270b9 hint_level_-1'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\5c1af0c8-56ef-495b-b137-15c7531270b9\input_with_hint_0.txt
+  0%|          | 0/6 [00:00<?, ?it/s]
+Processing Kaggle 5c1af0c8-56ef-495b-b137-15c7531270b9 hint_level_0:   0%|          | 0/6 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\5c1af0c8-56ef-495b-b137-15c7531270b9\classes.json
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\5c1af0c8-56ef-495b-b137-15c7531270b9\readme_semantic-segmentation-of-aerial-imagery.md
+Reading files:  50%|█████     | 1/2 [00:00<00:00,  3.53it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00,  7.05it/s]
+Finished tokenizing file context, length:  1725
+
+results written to  pipeline/output\deepseek-flash\b-baseline10\Kaggle\5c1af0c8-56ef-495b-b137-15c7531270b9\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\5c1af0c8-56ef-495b-b137-15c7531270b9\input_with_hint_1.txt
+Processing Kaggle 5c1af0c8-56ef-495b-b137-15c7531270b9 hint_level_0:   0%|          | 0/6 [00:09<?, ?it/s, average_cost=0, average_time=9.68, cost=0, time=9.68]
+Processing Kaggle 5c1af0c8-56ef-495b-b137-15c7531270b9 hint_level_1:   0%|          | 0/6 [00:09<?, ?it/s, average_cost=0, average_time=9.68, cost=0, time=9.68]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\5c1af0c8-56ef-495b-b137-15c7531270b9\classes.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\5c1af0c8-56ef-495b-b137-15c7531270b9\readme_semantic-segmentation-of-aerial-imagery.md
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  1725
+results written to  pipeline/output\deepseek-flash\b-baseline10\Kaggle\5c1af0c8-56ef-495b-b137-15c7531270b9\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\5c1af0c8-56ef-495b-b137-15c7531270b9\input_with_hint_2.txt
+Processing Kaggle 5c1af0c8-56ef-495b-b137-15c7531270b9 hint_level_1:   0%|          | 0/6 [00:18<?, ?it/s, average_cost=0, average_time=9.24, cost=0, time=8.8] 
+Processing Kaggle 5c1af0c8-56ef-495b-b137-15c7531270b9 hint_level_2:   0%|          | 0/6 [00:18<?, ?it/s, average_cost=0, average_time=9.24, cost=0, time=8.8]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\5c1af0c8-56ef-495b-b137-15c7531270b9\classes.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\5c1af0c8-56ef-495b-b137-15c7531270b9\readme_semantic-segmentation-of-aerial-imagery.md
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  1725
+
+results written to  pipeline/output\deepseek-flash\b-baseline10\Kaggle\5c1af0c8-56ef-495b-b137-15c7531270b9\hint_level_2
+Processing Kaggle 5c1af0c8-56ef-495b-b137-15c7531270b9 hint_level_2:   0%|          | 0/6 [00:31<?, ?it/s, average_cost=0, average_time=10.3, cost=0, time=12.6]
+Processing Kaggle 5c1af0c8-56ef-495b-b137-15c7531270b9 hint_level_2: 100%|██████████| 6/6 [00:31<00:00,  5.19s/it, average_cost=0, average_time=10.3, cost=0, time=12.6]
+Processing Kaggle 5c1af0c8-56ef-495b-b137-15c7531270b9 hint_level_2: 100%|██████████| 6/6 [00:31<00:00,  5.19s/it, average_cost=0, average_time=10.3, cost=0, time=12.6]
+END 2026-12-29 17:25:29 exit=0

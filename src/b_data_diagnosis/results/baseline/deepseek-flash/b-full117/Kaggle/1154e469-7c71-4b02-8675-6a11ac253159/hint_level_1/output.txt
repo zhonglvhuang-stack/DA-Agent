@@ -1,0 +1,31 @@
+I reviewed `dataset_malwares.csv` and found the following potential column-specific issues.
+
+```json
+[
+  {
+    "issue": "Section max columns are zero-filled and smaller than the corresponding min columns",
+    "evidence": "Header: '..., SectionsLength, SectionMinEntropy, SectionMaxEntropy, SectionMinRawsize, SectionMaxRawsize, SectionMinVirtualsize, SectionMaxVirtualsize, ...'; first row segment: '..., 0, 16, 1, 0, 0, 6, 0.0, 0, 512, 0, 274, 0, 188416, ...'",
+    "description": "For min/max aggregate columns, max should be greater than or equal to min. In the first row, SectionMinRawsize=512 but SectionMaxRawsize=0, and SectionMinVirtualsize=274 but SectionMaxVirtualsize=0. This suggests SectionMaxRawsize and SectionMaxVirtualsize are missing, zero-filled, or the min/max columns are swapped."
+  },
+  {
+    "issue": "SectionMaxEntropy is smaller than SectionMinEntropy",
+    "evidence": "VirusShare_e76cac211258723745f66bd9f9e29590 row segment: '..., 0, 16, 1, 9, 0, 5, 2.1048463591905904, 0, 4096, 0, 3964, 0, 263656, 0, ...'",
+    "description": "The row has SectionMinEntropy=2.1048463591905904 and SectionMaxEntropy=0. A maximum entropy value cannot be less than the minimum entropy value, indicating a data-quality or column-mapping error in SectionMaxEntropy."
+  },
+  {
+    "issue": "Malware target column appears constant",
+    "evidence": "Header: '..., NumberOfRvaAndSizes, Malware, SuspiciousImportFunctions, ...'; first row segment: '..., 0, 16, 1, 0, 0, 6, ...'; second row segment: '..., 0, 16, 1, 0, 0, 5, ...'",
+    "description": "The Malware column is consistently 1 in the supplied rows. If this CSV is intended for binary malware classification, the target column lacks class variance and cannot support supervised training without negative examples."
+  },
+  {
+    "issue": "Duplicate/ambiguous directory-entry import/export columns",
+    "evidence": "Header segment: '..., DirectoryEntryImport, DirectoryEntryImportSize, DirectoryEntryExport, ImageDirectoryEntryExport, ImageDirectoryEntryImport, ImageDirectoryEntryResource, ImageDirectoryEntryException, ImageDirectoryEntrySecurity'",
+    "description": "The header contains both DirectoryEntryImport/DirectoryEntryExport and ImageDirectoryEntryImport/ImageDirectoryEntryExport. The naming is ambiguous and may represent duplicate or overlapping features, making it unclear whether these are RVA, file-offset, or size fields."
+  },
+  {
+    "issue": "Inconsistent DOS header fields for one row",
+    "evidence": "VirusShare_e76a43b34fd586d7acd47adb2cf32da0 row: 'VirusShare_e76a43b34fd586d7acd47adb2cf32da0, 23117, 144, 29822, 0, 8192, 0, 45211, 0, 22281, 0, 60447, 0, 10469, 0, 53249, 17289, 64, 332, 2, ...'",
+    "description": "This row has e_cparhdr=8192 and e_cp=29822 while e_lfanew=64. In a typical PE/DOS header, e_cparhdr is small and should be consistent with the header size implied by e_lfanew. The extreme values suggest a malformed or corrupted DOS header, which may affect columns e_cparhdr, e_cp, e_maxalloc, e_oemid, and e_oeminfo."
+  }
+]
+```

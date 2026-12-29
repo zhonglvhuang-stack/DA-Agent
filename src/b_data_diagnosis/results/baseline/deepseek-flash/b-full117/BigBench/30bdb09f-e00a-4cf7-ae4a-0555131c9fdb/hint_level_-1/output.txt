@@ -1,0 +1,29 @@
+```json
+[
+  {
+    "issue": "Non-answerable target marker mismatch between README.md and task.json",
+    "evidence": "README.md: `2107 non-answerable questions (marked with \"_unknown_\")`; task.json example: `\"target\": \"unknown\"` (e.g. the construction-engineer example).",
+    "description": "README.md states that non-answerable examples are marked with `_unknown_`, but task.json uses `unknown` without underscores. Under `exact_str_match`, this inconsistency can cause incorrect expected-output behavior or evaluation confusion. The marker should be aligned."
+  },
+  {
+    "issue": "Task description omits required behavior for non-answerable examples",
+    "evidence": "task.json description: `Pick the correct answer span from the context given the disfluent question`; task.json examples include `\"target\": \"unknown\"`.",
+    "description": "The description says the model should pick an answer span from the context, but many examples require the label `unknown`, which is not a context span. The task description should explicitly mention non-answerable questions and the required `unknown` output."
+  },
+  {
+    "issue": "Inconsistent target punctuation and formatting under exact_str_match",
+    "evidence": "task.json targets include `\"target\": \"Cobb, Shepley, Rutan and Coolidge, Holabird & Roche,\"`, `\"target\": \"South African Vice Consul Duke Kent-Brown.\"`, and `\"target\": \"the courts of member states and the Court of Justice of the European Union\"`.",
+    "description": "Gold targets inconsistently include trailing commas/periods and sometimes differ from context token spacing. Because the task uses `exact_str_match`, this makes evaluation brittle and can fail otherwise correct normalized answers. Targets should be consistently normalized or the metric should account for punctuation."
+  },
+  {
+    "issue": "Possible incorrect `unknown` label for an answerable question",
+    "evidence": "task.json input: `What was Zulfiqar Ali Bhutto , erg Zia - ul - Haq supported for using Islamization to legitimize ?` with `\"target\": \"unknown\"`; the context contains `using Islamization to legitimize his means of seizing power`.",
+    "description": "After repairing the disfluency, the question appears to ask what Zia-ul-Haq used Islamization to legitimize. The context provides `his means of seizing power`, so labeling this example `unknown` may be incorrect."
+  },
+  {
+    "issue": "Minor documentation typos in README.md",
+    "evidence": "README.md: `5893 question-asnwer pairs` and `DISFL-QA is public avaiable dataset`.",
+    "description": "README.md contains spelling errors such as `question-asnwer` and `avaiable`. These are minor documentation issues but should be corrected for clarity."
+  }
+]
+```

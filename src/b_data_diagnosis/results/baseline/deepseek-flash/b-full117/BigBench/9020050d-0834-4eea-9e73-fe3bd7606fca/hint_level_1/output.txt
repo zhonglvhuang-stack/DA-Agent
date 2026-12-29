@@ -1,0 +1,5 @@
+{
+  "issue": "Empty 'Data source' section in README.md",
+  "evidence": "## Data source\n\n## References",
+  "description": "The README contains a 'Data source' section heading that is immediately followed by the 'References' heading with no content in between. This leaves the data-source section empty, so the dataset documentation does not state where the task data comes from."
+}

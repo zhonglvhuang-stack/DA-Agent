@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Extraneous macOS metadata file in the dataset archive",
+    "evidence": "The uploaded archive listing contains `5130db91-144c-472d-8650-f5b96d695c17/.DS_Store`.",
+    "description": "The dataset package includes a `.DS_Store` file, which is macOS Finder metadata rather than dataset content. This unnecessary system artifact should be removed before distribution to keep the dataset clean and reproducible."
+  }
+]

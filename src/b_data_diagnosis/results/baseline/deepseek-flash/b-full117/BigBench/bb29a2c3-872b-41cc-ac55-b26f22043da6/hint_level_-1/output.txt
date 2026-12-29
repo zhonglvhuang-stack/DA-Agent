@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Malformed JSON in task.json",
+    "evidence": "Error reading E:\\deepseek-harness\\data-governance-agent\\dca-bench\\benchmark\\platforms\\BigBench\\files\\bb29a2c3-872b-41cc-ac55-b26f22043da6\\task.json: Expecting ',' delimiter: line 14 column 6 (char 2188)",
+    "description": "The uploaded task.json is not valid JSON. Parsing fails at line 14, column 6 (char 2188) with \"Expecting ',' delimiter\", so the task specification cannot be loaded, validated, or reviewed."
+  },
+  {
+    "issue": "Missing referenced README under gornam_from",
+    "evidence": "See README under `gornam_from`.",
+    "description": "README.md directs readers to a README under `gornam_from`, but the uploaded files list contains only files/task.json and files/README.md. The referenced README/directory is absent, so the main documentation is unavailable."
+  },
+  {
+    "issue": "README lacks substantive task description",
+    "evidence": "# Gornam: Ciphered German\n\nSee README under `gornam_from`.",
+    "description": "The uploaded README contains only a title and a cross-reference. It does not describe the dataset/task, inputs, outputs, expected behavior, or evaluation, making it insufficient for review or use."
+  }
+]

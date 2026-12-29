@@ -1,0 +1,23 @@
+Potential duplicate-content issues found:
+
+```json
+[
+  {
+    "issue": "Duplicate song entry with variant title in classic-rock-song-list.csv",
+    "evidence": "\"Load Out/Stay, Jackson Browne, 1977, Load Out/Stay by Jackson Browne, 1, 1, 2, 2\" and \"The Load-out/stay, Jackson Browne, 1977, The Load-out/stay by Jackson Browne, 1, 1, 21, 21\"",
+    "description": "The same Jackson Browne song and release year appear twice under variant title/casing. This creates duplicate content and may double-count the track if aggregated by song or artist."
+  },
+  {
+    "issue": "Duplicate song entry under inconsistent artist attribution in classic-rock-song-list.csv",
+    "evidence": "\"Under Pressure, Queen, 1981, Under Pressure by Queen, 1, 1, 12, 12\" and \"Under Pressure, Queen / David Bowie, 1981, Under Pressure by Queen / David Bowie, 1, 1, 73, 73\"",
+    "description": "The same song/year is listed twice with different artist labels. This is duplicate content and can split counts for the same recording across two artist keys."
+  },
+  {
+    "issue": "Duplicate song entry with inconsistent artist attribution in classic-rock-song-list.csv",
+    "evidence": "\"Uncle Albert/Admiral Halsey, Paul McCartney & Linda McCartney, 1971, Uncle Albert/Admiral Halsey by Paul McCartney & Linda McCartney, 1, 1, 2, 2\" and \"Uncle Albert/Admiral Halsey, Paul McCartney & Wings, 1971, Uncle Albert/Admiral Halsey by Paul McCartney & Wings, 1, 1, 4, 4\"",
+    "description": "The same song title and release year appear twice under two closely related artist labels, indicating duplicate content in the dataset."
+  }
+]
+```
+
+Note: `classic-rock-raw-data.csv` could not be read due a CSV parsing error, so duplicate-content review for that file was not possible from the provided context.

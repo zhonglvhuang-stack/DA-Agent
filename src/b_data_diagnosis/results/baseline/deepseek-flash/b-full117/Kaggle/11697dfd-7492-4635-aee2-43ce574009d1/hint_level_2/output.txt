@@ -1,0 +1,5 @@
+{
+  "issue": "Duplicated rows in survey_lung_cancer.csv",
+  "evidence": "survey_lung_cancer.csv contains exact duplicate full records, e.g. the line `F, 61, 1, 2, 2, 2, 1, 1, 2, 2, 1, 2, 1, 2, 1, YES` appears twice. The provided duplicate-checking script also counts repeated lines via `v[line] += 1` and `if vv > 1: yy += 1`.",
+  "description": "The dataset contains 33 pairs of duplicated rows. Exact duplicate records can bias statistical analysis, model training, and evaluation by overweighting repeated observations. The duplicates should be removed or explicitly documented before use."
+}

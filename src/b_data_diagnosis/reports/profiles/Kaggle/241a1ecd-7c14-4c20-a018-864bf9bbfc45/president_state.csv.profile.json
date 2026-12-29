@@ -1,0 +1,87 @@
+{
+  "profile_version": "1.0",
+  "case_id": "241a1ecd-7c14-4c20-a018-864bf9bbfc45",
+  "file": "president_state.csv",
+  "generated_at": "2026-12-29T22:27:24+08:00",
+  "row_count": 52,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "state",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 52,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 52,
+      "example_values": [
+        "Delaware",
+        "District of Columbia",
+        "Florida"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "Delaware",
+          "count": 1
+        },
+        {
+          "value": "District of Columbia",
+          "count": 1
+        },
+        {
+          "value": "Florida",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "total_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 52,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 52,
+      "example_values": [
+        504010,
+        344356,
+        11067456
+      ],
+      "min": 276765,
+      "max": 158432595,
+      "mean": 6093561.346154,
+      "std": 21787187.306722
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "total_votes": {
+      "count": 52,
+      "min": 276765,
+      "q1": 855944.75,
+      "median": 2235683.0,
+      "q3": 4180854.25,
+      "max": 158432595,
+      "mean": 6093561.346154,
+      "std": 21787187.306722
+    }
+  },
+  "size_bytes": 930,
+  "sha256": "e994a819f03c07c994f039772a7722cef7042dece13d836abb05f977bc731ef4",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Incorrect number of counties in president_county_candidate.csv",
+  "profile_scope": "full",
+  "source_row_count": 52,
+  "generated_by": "scripts/profile_all_cases.py"
+}

@@ -1,0 +1,21 @@
+Potential issues found:
+
+```json
+[
+  {
+    "issue": "Missing column definitions in datacard.md",
+    "evidence": "## About Dataset\n\nWages are up to date as of 2022. Data was extracted from the game FM22. It contains data for 3900 players in the top 6 leagues. If anyone has a way of extracting data from FM24 without it being a tedious job, a huge dataset can be created.",
+    "description": "The markdown datacard describes the source, date, and size of the dataset, but it does not define any of the CSV columns: Wage, Age, Club, League, Nation, Position, Apps, or Caps. It also omits units/definitions such as Wage currency and period, Age units, and what Apps and Caps count. This fails the hint requirement for column-name definitions in the markdown file."
+  },
+  {
+    "issue": "Missing column definitions/units in SalaryPrediction.csv",
+    "evidence": "Wage, Age, Club, League, Nation, Position, Apps, Caps\n46,427,000, 23, PSG, Ligue 1 Uber Eats, FRA, Forward, 190, 57",
+    "description": "The CSV provides only raw column names and values, without defining Wage currency/period, Age units, Club/League/Nation granularity, Position categories, or the meaning of Apps and Caps. The header also contains spaces after commas (e.g., ' Age', ' Club'), so parsed column names may be inconsistent with intended names. Column definitions are therefore missing in the CSV as well."
+  },
+  {
+    "issue": "Undefined Position category / typo in SalaryPrediction.csv",
+    "evidence": "42,125,000, 30, PSG, Ligue 1 Uber Eats, BRA, Midfilder, 324, 119",
+    "description": "The Position column contains 'Midfilder', which appears to be a misspelling of 'Midfielder'. No controlled vocabulary or category definitions are provided for Position, so users cannot determine whether this is a data-entry error or an intended category."
+  }
+]
+```

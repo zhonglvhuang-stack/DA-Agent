@@ -1,0 +1,88 @@
+{
+  "profile_version": "1.0",
+  "case_id": "30bdb09f-e00a-4cf7-ae4a-0555131c9fdb",
+  "file": "task.json",
+  "generated_at": "2026-12-29T22:27:59+08:00",
+  "row_count": 8000,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "input",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 7995,
+      "example_values": [
+        "What part the composition of the Earth ' s biosphere is comp",
+        "What do petrologists use rock samples or rather electron mic",
+        "Post 2008 undergraduate students are required to complete co"
+      ],
+      "text_len_min": 234,
+      "text_len_max": 4301,
+      "top_values": [
+        {
+          "value": " # VALUE !  \ncontext: Packet switching c",
+          "count": 2
+        },
+        {
+          "value": " # VALUE !  \ncontext: Baran developed th",
+          "count": 2
+        },
+        {
+          "value": " # VALUE !  \ncontext: Starting in the la",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "target",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5224,
+      "example_values": [
+        "major",
+        "identifying rocks",
+        "eight General Education categories"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 160,
+      "top_values": [
+        {
+          "value": "unknown",
+          "count": 2107
+        },
+        {
+          "value": "two",
+          "count": 14
+        },
+        {
+          "value": "four",
+          "count": 10
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 8083394,
+  "sha256": "513772f10d94dcffe9966c831d3359553c9aa7ad96a1c42a09642cbfb6d58ce0",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "BigBench",
+  "case_title": "fixes a typo in author list.",
+  "profile_scope": "full",
+  "source_row_count": 8000,
+  "generated_by": "scripts/profile_all_cases.py"
+}

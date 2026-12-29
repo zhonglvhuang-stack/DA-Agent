@@ -1,0 +1,24 @@
+<issues>
+[
+  {
+    "issue": "Inconsistent dataset split counts vs README total",
+    "evidence": "README dataset_info states: `validation ... num_examples: 70` and `test ... num_examples: 11873`. The README discipline table states: `| **Total** | **12032** | 6810 | 5222 |`. Also, `Test Data.parquet` begins at `question_id 70`, consistent with 70 validation IDs before the test split.",
+    "description": "The split metadata totals 70 + 11873 = 11943 examples, but the README discipline table reports 12032 total questions. This leaves 89 questions unaccounted for. The split counts and the README total should be reconciled, or the README should clarify why the table total differs from the downloadable splits."
+  },
+  {
+    "issue": "Non-reproducible random fallback in Claude evaluation script",
+    "evidence": "`run claude3.py` contains `return random.choice(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'])` on extraction failure, but does not set a random seed. `run gpt4o.py` does set `random.seed(42)`.",
+    "description": "When answer extraction fails, the Claude script makes a random guess without seeding the RNG. This makes reported accuracy non-reproducible across runs and inconsistent with the GPT-4o script. A failed extraction should ideally be recorded as a failure or use a deterministic fallback."
+  },
+  {
+    "issue": "Random guess may select invalid option letters for reduced-option questions",
+    "evidence": "`form_options` maps only the available options via `for opt, o in zip(options, opts)`, while `get_prediction` falls back to `random.choice(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'])` regardless of `len(options)`.",
+    "description": "MMLU-Pro includes some questions with fewer than ten options. On extraction failure, the script can randomly guess a letter that does not exist for that question. This can bias accuracy downward and should restrict guesses to the valid option letters for the current question."
+  },
+  {
+    "issue": "Evaluation scripts do not enforce exactly 5-shot prompting per category",
+    "evidence": "Both scripts build prompts with: `for d in dataset['validation']: prompts[d['category']] += 'Q:' + ' ' + d['question'] + '\\n' + form_options(d['options']) + '\\n' + d['cot_content'] + '\\n\\n'`. The README says `Normally we use 5-shot`, and validation has `num_examples: 70` total.",
+    "description": "The scripts concatenate every validation example in each category, rather than explicitly taking five examples per category. This only produces 5-shot prompts if the validation split is exactly balanced at five examples per category. If any category has more or fewer validation examples, the actual shot count will differ from the documented 5-shot setting."
+  }
+]
+</issues>

@@ -1,0 +1,9 @@
+```json
+[
+  {
+    "issue": "Incorrect geographical tagging in metadata.json: dataset tagged as Asia > India",
+    "evidence": "metadata.json keywords contains \"geography and places > asia > india\". The datacard states: \"all patients here are females at least 21 years old of Pima Indian heritage\" and that the dataset is originally from the National Institute of Diabetes and Digestive and Kidney Diseases.",
+    "description": "The metadata geographically tags the dataset under \"Asia > India\", but the dataset describes patients of \"Pima Indian heritage\". \"Pima Indian\" refers to the Pima people, an Indigenous North American group, not to India/South Asia. The \"India\" geographic tag is therefore misleading and should be removed or corrected to reflect North America/United States (or the relevant Pima geography) rather than Asia > India."
+  }
+]
+```

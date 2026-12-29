@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Potential cross-file country-name mismatch for UAE",
+    "evidence": "Male, Athlete, UAE, UA Emirates, United Arab Emirates, UA Emirates, United Arab Emirates, UAE",
+    "description": "For country_code `UAE`, athletes.csv uses `country`/`nationality` = `UA Emirates` but `country_long`/`nationality_full` = `United Arab Emirates`. If teams.csv or medallists.csv joins on a country-name field rather than `country_code`, UAE records may fail to match or may be treated as different countries."
+  },
+  {
+    "issue": "Potential cross-file country-name mismatch for Iran",
+    "evidence": "Athlete, IRI, IR Iran, Islamic Republic of Iran, IR Iran, Islamic Republic of Iran, IRI",
+    "description": "For country_code `IRI`, athletes.csv uses abbreviated names (`IR Iran`) and full names (`Islamic Republic of Iran`). Cross-file joins or aggregations that use country/nationality names instead of the code may produce inconsistent Iran counts or unmatched records."
+  },
+  {
+    "issue": "Potential cross-file jurisdiction mismatch for Puerto Rico",
+    "evidence": "1537144, VEGA Jerome, VEGA J, Jerome VEGA, Male, Athlete, PUR, Puerto Rico, Puerto Rico, United States, United States of Americ",
+    "description": "The Puerto Rico row has `country_code` = `PUR` and country fields = `Puerto Rico`, but nationality fields begin with `United States`. If teams.csv/medallists.csv use nationality/country_long as a join key, Puerto Rico may be conflated with USA or not matched consistently across files."
+  }
+]

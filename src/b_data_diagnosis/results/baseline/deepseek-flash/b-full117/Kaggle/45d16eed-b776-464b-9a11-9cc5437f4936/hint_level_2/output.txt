@@ -1,0 +1,9 @@
+```json
+[
+  {
+    "issue": "Missing target variable 'Status' in loan_test.csv",
+    "evidence": "loan_test.csv header: \"Gender, Married, Dependents, Education, Self_Employed, Applicant_Income, Coapplicant_Income, Loan_Amount, Term, Credit_History, Area\"\nloan_train.csv header: \"Gender, Married, Dependents, Education, Self_Employed, Applicant_Income, Coapplicant_Income, Loan_Amount, Term, Credit_History, Area, Status\"",
+    "description": "The test dataset omits the target column 'Status' that is present in loan_train.csv. The training file includes 'Status' after 'Area' with Y/N labels, while loan_test.csv ends at 'Area' and contains no 'Status' column. Therefore, loan_test.csv does not include the target variable needed for supervised evaluation, matching the stated hint: missing target variable in 'loan_test.csv'."
+  }
+]
+```

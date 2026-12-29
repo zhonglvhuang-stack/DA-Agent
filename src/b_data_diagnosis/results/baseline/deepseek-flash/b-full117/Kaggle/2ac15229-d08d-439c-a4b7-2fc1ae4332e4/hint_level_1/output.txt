@@ -1,0 +1,14 @@
+{
+  "issues": [
+    {
+      "issue": "Potential broken/redirected Forbes link in datacard.md",
+      "evidence": "-   [Does Facebook Generate Over Half of its Revenue from Fake News? (Forbes)](http://www.forbes.com/forbes/welcome/?toURL=http://www.forbes.com/sites/petercohan/2016/11/25/does-facebook-generate-over-half-its-revenue-from-fake-news)",
+      "description": "The Forbes citation is not a direct article URL. It uses a `forbes.com/forbes/welcome/?toURL=...` redirect wrapper with an unencoded nested URL. This is likely to break or resolve to a Forbes welcome/redirect page rather than the intended article, making the markdown link unreliable as a source link."
+    },
+    {
+      "issue": "Potentially broken label-description link in datacard.md",
+      "evidence": "[Link to label descriptions](https://github.com/selfagency/bs-detector/blob/master/chrome/data/data.json)",
+      "description": "This link depends on a specific GitHub repository, branch, and file path (`selfagency/bs-detector`, `master`, `chrome/data/data.json`). If that repository/path has changed or been removed, the link will return 404 and the label descriptions will be inaccessible. The datacard provides no alternative mirror or access date, so this is a potential broken-link issue."
+    }
+  ]
+}

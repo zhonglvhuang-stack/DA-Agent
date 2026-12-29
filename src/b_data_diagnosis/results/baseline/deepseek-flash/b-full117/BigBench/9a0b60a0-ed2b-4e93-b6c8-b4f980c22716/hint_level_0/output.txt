@@ -1,0 +1,5 @@
+{
+    "issue": "Incorrect value type in `score_dict` dictionary",
+    "evidence": "score_data.append(\n                task.ScoreData(\n                    score_dict={\"alignment_score\": alignment_scores},",
+    "description": "The `score_dict` dictionary maps `\"alignment_score\"` to `alignment_scores`, which is a Python list populated by appending per-sample alignment scores. A BigBench `ScoreData.score_dict` should contain scalar numeric values for each metric, such as a float or int aggregate, not a list. This should be replaced with an appropriate scalar summary, e.g. the mean alignment score."
+}

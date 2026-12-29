@@ -1,0 +1,2561 @@
+{
+  "profile_version": "1.0",
+  "case_id": "32d40134-d786-429b-8a3f-31c980f2cea9",
+  "file": "us_states_covid19_daily.csv",
+  "generated_at": "2026-12-29T22:27:57+08:00",
+  "row_count": 15633,
+  "column_count": 55,
+  "missing_cells": 326265,
+  "columns": [
+    {
+      "name": "date",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 320,
+      "example_values": [
+        20201206,
+        20201206,
+        20201206
+      ],
+      "min": 20200122,
+      "max": 20201206,
+      "mean": 20200727.282607,
+      "std": 265.311416
+    },
+    {
+      "name": "state",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 56,
+      "example_values": [
+        "AK",
+        "AL",
+        "AR"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 2,
+      "top_values": [
+        {
+          "value": "MA",
+          "count": 320
+        },
+        {
+          "value": "WA",
+          "count": 320
+        },
+        {
+          "value": "FL",
+          "count": 313
+        }
+      ]
+    },
+    {
+      "name": "positive",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15481,
+      "null_count": 152,
+      "null_rate": 0.009723,
+      "unique_count": 12299,
+      "example_values": [
+        35720.0,
+        269877.0,
+        170924.0
+      ],
+      "min": 0.0,
+      "max": 1341700.0,
+      "mean": 81924.755636,
+      "std": 149876.736841
+    },
+    {
+      "name": "probableCases",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 5449,
+      "null_count": 10184,
+      "null_rate": 0.651442,
+      "unique_count": 3432,
+      "example_values": [
+        45962.0,
+        22753.0,
+        12590.0
+      ],
+      "min": 0.0,
+      "max": 100964.0,
+      "mean": 5132.611488,
+      "std": 8372.729572
+    },
+    {
+      "name": "negative",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15323,
+      "null_count": 310,
+      "null_rate": 0.01983,
+      "unique_count": 13027,
+      "example_values": [
+        1042056.0,
+        1421126.0,
+        1614979.0
+      ],
+      "min": 0.0,
+      "max": 23853346.0,
+      "mean": 983024.273054,
+      "std": 2094830.154299
+    },
+    {
+      "name": "pending",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 1684,
+      "null_count": 13949,
+      "null_rate": 0.892279,
+      "unique_count": 769,
+      "example_values": [
+        5892.0,
+        7028.0,
+        479.0
+      ],
+      "min": 0.0,
+      "max": 64400.0,
+      "mean": 1492.718527,
+      "std": 5032.866393
+    },
+    {
+      "name": "totalTestResultsSource",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        "totalTestsViral",
+        "totalTestsPeopleViral",
+        "totalTestsViral"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 24,
+      "top_values": [
+        {
+          "value": "posNeg",
+          "count": 6621
+        },
+        {
+          "value": "totalTestsViral",
+          "count": 4215
+        },
+        {
+          "value": "totalTestEncountersViral",
+          "count": 3694
+        }
+      ]
+    },
+    {
+      "name": "totalTestResults",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15598,
+      "null_count": 35,
+      "null_rate": 0.002239,
+      "unique_count": 13975,
+      "example_values": [
+        1077776.0,
+        1645041.0,
+        1763150.0
+      ],
+      "min": 0.0,
+      "max": 25195046.0,
+      "mean": 1159399.590589,
+      "std": 2326293.467248
+    },
+    {
+      "name": "hospitalizedCurrently",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 12516,
+      "null_count": 3117,
+      "null_rate": 0.199386,
+      "unique_count": 2922,
+      "example_values": [
+        164.0,
+        1927.0,
+        1076.0
+      ],
+      "min": 0.0,
+      "max": 18825.0,
+      "mean": 942.667705,
+      "std": 1585.64039
+    },
+    {
+      "name": "hospitalizedCumulative",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 9434,
+      "null_count": 6199,
+      "null_rate": 0.396533,
+      "unique_count": 5457,
+      "example_values": [
+        799.0,
+        26331.0,
+        9401.0
+      ],
+      "min": 1.0,
+      "max": 89995.0,
+      "mean": 8156.94859,
+      "std": 15230.676264
+    },
+    {
+      "name": "inIcuCurrently",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 7713,
+      "null_count": 7920,
+      "null_rate": 0.506621,
+      "unique_count": 1225,
+      "example_values": [
+        374.0,
+        714.0,
+        2393.0
+      ],
+      "min": 0.0,
+      "max": 5225.0,
+      "mean": 305.377026,
+      "std": 502.551557
+    },
+    {
+      "name": "inIcuCumulative",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2700,
+      "null_count": 12933,
+      "null_rate": 0.827288,
+      "unique_count": 1652,
+      "example_values": [
+        2290.0,
+        6676.0,
+        814.0
+      ],
+      "min": 6.0,
+      "max": 6676.0,
+      "mean": 1368.261852,
+      "std": 1325.765418
+    },
+    {
+      "name": "onVentilatorCurrently",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 6211,
+      "null_count": 9422,
+      "null_rate": 0.602699,
+      "unique_count": 645,
+      "example_values": [
+        21.0,
+        179.0,
+        462.0
+      ],
+      "min": 0.0,
+      "max": 2425.0,
+      "mean": 130.178715,
+      "std": 201.98988
+    },
+    {
+      "name": "onVentilatorCumulative",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 929,
+      "null_count": 14704,
+      "null_rate": 0.940574,
+      "unique_count": 504,
+      "example_values": [
+        1317.0,
+        1038.0,
+        409.0
+      ],
+      "min": 32.0,
+      "max": 1317.0,
+      "mean": 418.093649,
+      "std": 320.056082
+    },
+    {
+      "name": "recovered",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 11111,
+      "null_count": 4522,
+      "null_rate": 0.28926,
+      "unique_count": 7329,
+      "example_values": [
+        7165.0,
+        168387.0,
+        149490.0
+      ],
+      "min": 2.0,
+      "max": 1030716.0,
+      "mean": 41219.516785,
+      "std": 86980.548965
+    },
+    {
+      "name": "dataQualityGrade",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 14372,
+      "null_count": 1261,
+      "null_rate": 0.080663,
+      "unique_count": 7,
+      "example_values": [
+        "A",
+        "A",
+        "A+"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "A+",
+          "count": 4625
+        },
+        {
+          "value": "A",
+          "count": 4202
+        },
+        {
+          "value": "B",
+          "count": 3847
+        }
+      ]
+    },
+    {
+      "name": "lastUpdateEt",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 15146,
+      "null_count": 487,
+      "null_rate": 0.031152,
+      "unique_count": 7226,
+      "example_values": [
+        "12/6/2020 03:59",
+        "12/6/2020 11:00",
+        "12/6/2020 00:00"
+      ],
+      "text_len_min": 14,
+      "text_len_max": 16,
+      "top_values": [
+        {
+          "value": "9/1/2020 00:00",
+          "count": 46
+        },
+        {
+          "value": "10/1/2020 00:00",
+          "count": 44
+        },
+        {
+          "value": "6/1/2020 00:00",
+          "count": 43
+        }
+      ]
+    },
+    {
+      "name": "dateModified",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 15146,
+      "null_count": 487,
+      "null_rate": 0.031152,
+      "unique_count": 7226,
+      "example_values": [
+        "2020-12-06T03:59:00Z",
+        "2020-12-06T11:00:00Z",
+        "2020-12-06T00:00:00Z"
+      ],
+      "text_len_min": 20,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "2020-09-01T00:00:00Z",
+          "count": 46
+        },
+        {
+          "value": "2020-10-01T00:00:00Z",
+          "count": 44
+        },
+        {
+          "value": "2020-06-01T00:00:00Z",
+          "count": 43
+        }
+      ]
+    },
+    {
+      "name": "checkTimeEt",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 15146,
+      "null_count": 487,
+      "null_rate": 0.031152,
+      "unique_count": 7226,
+      "example_values": [
+        "12/05 22:59",
+        "12/06 06:00",
+        "12/05 19:00"
+      ],
+      "text_len_min": 11,
+      "text_len_max": 11,
+      "top_values": [
+        {
+          "value": "08/31 20:00",
+          "count": 46
+        },
+        {
+          "value": "09/30 20:00",
+          "count": 44
+        },
+        {
+          "value": "05/31 20:00",
+          "count": 43
+        }
+      ]
+    },
+    {
+      "name": "death",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 14807,
+      "null_count": 826,
+      "null_rate": 0.052837,
+      "unique_count": 5194,
+      "example_values": [
+        143.0,
+        3889.0,
+        2660.0
+      ],
+      "min": 0.0,
+      "max": 27149.0,
+      "mean": 2495.210914,
+      "std": 4485.895894
+    },
+    {
+      "name": "hospitalized",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 9434,
+      "null_count": 6199,
+      "null_rate": 0.396533,
+      "unique_count": 5457,
+      "example_values": [
+        799.0,
+        26331.0,
+        9401.0
+      ],
+      "min": 1.0,
+      "max": 89995.0,
+      "mean": 8156.94859,
+      "std": 15230.676264
+    },
+    {
+      "name": "dateChecked",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 15146,
+      "null_count": 487,
+      "null_rate": 0.031152,
+      "unique_count": 7226,
+      "example_values": [
+        "2020-12-06T03:59:00Z",
+        "2020-12-06T11:00:00Z",
+        "2020-12-06T00:00:00Z"
+      ],
+      "text_len_min": 20,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "2020-09-01T00:00:00Z",
+          "count": 46
+        },
+        {
+          "value": "2020-10-01T00:00:00Z",
+          "count": 44
+        },
+        {
+          "value": "2020-06-01T00:00:00Z",
+          "count": 43
+        }
+      ]
+    },
+    {
+      "name": "totalTestsViral",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 9821,
+      "null_count": 5812,
+      "null_rate": 0.371778,
+      "unique_count": 8330,
+      "example_values": [
+        1077776.0,
+        1763150.0,
+        2140.0
+      ],
+      "min": 0.0,
+      "max": 25195046.0,
+      "mean": 1372988.130027,
+      "std": 2475689.062291
+    },
+    {
+      "name": "positiveTestsViral",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 5012,
+      "null_count": 10621,
+      "null_rate": 0.679396,
+      "unique_count": 4276,
+      "example_values": [
+        43746.0,
+        40267.0,
+        1350646.0
+      ],
+      "min": 0.0,
+      "max": 1350646.0,
+      "mean": 96515.901636,
+      "std": 166753.26799
+    },
+    {
+      "name": "negativeTestsViral",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 3315,
+      "null_count": 12318,
+      "null_rate": 0.787949,
+      "unique_count": 2856,
+      "example_values": [
+        1032815.0,
+        1614979.0,
+        10238741.0
+      ],
+      "min": 1.0,
+      "max": 10238741.0,
+      "mean": 1045823.251584,
+      "std": 1558689.404718
+    },
+    {
+      "name": "positiveCasesViral",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 12117,
+      "null_count": 3516,
+      "null_rate": 0.224909,
+      "unique_count": 10384,
+      "example_values": [
+        223915.0,
+        148171.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 1341700.0,
+      "mean": 95908.54081,
+      "std": 159122.939455
+    },
+    {
+      "name": "deathConfirmed",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 6850,
+      "null_count": 8783,
+      "null_rate": 0.561824,
+      "unique_count": 3843,
+      "example_values": [
+        143.0,
+        3462.0,
+        2437.0
+      ],
+      "min": 0.0,
+      "max": 19423.0,
+      "mean": 2876.953723,
+      "std": 3516.114831
+    },
+    {
+      "name": "deathProbable",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 5104,
+      "null_count": 10529,
+      "null_rate": 0.673511,
+      "unique_count": 648,
+      "example_values": [
+        427.0,
+        223.0,
+        519.0
+      ],
+      "min": 0.0,
+      "max": 1836.0,
+      "mean": 235.667516,
+      "std": 378.233991
+    },
+    {
+      "name": "totalTestEncountersViral",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 3678,
+      "null_count": 11955,
+      "null_rate": 0.764728,
+      "unique_count": 3536,
+      "example_values": [
+        3478160.0,
+        734633.0,
+        778298.0
+      ],
+      "min": 0.0,
+      "max": 20594694.0,
+      "mean": 1439921.784666,
+      "std": 2765142.487575
+    },
+    {
+      "name": "totalTestsPeopleViral",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 6628,
+      "null_count": 9005,
+      "null_rate": 0.576025,
+      "unique_count": 6015,
+      "example_values": [
+        1645041.0,
+        2370499.0,
+        1858341.0
+      ],
+      "min": 0.0,
+      "max": 7545964.0,
+      "mean": 659753.371605,
+      "std": 941603.300483
+    },
+    {
+      "name": "totalTestsAntibody",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 3017,
+      "null_count": 12616,
+      "null_rate": 0.807011,
+      "unique_count": 2261,
+      "example_values": [
+        370928.0,
+        214953.0,
+        650372.0
+      ],
+      "min": 5.0,
+      "max": 650372.0,
+      "mean": 122048.959562,
+      "std": 146395.659003
+    },
+    {
+      "name": "positiveTestsAntibody",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2218,
+      "null_count": 13415,
+      "null_rate": 0.858121,
+      "unique_count": 1295,
+      "example_values": [
+        18864.0,
+        71851.0,
+        37176.0
+      ],
+      "min": 1.0,
+      "max": 71851.0,
+      "mean": 10594.323715,
+      "std": 15254.272218
+    },
+    {
+      "name": "negativeTestsAntibody",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 995,
+      "null_count": 14638,
+      "null_rate": 0.936353,
+      "unique_count": 749,
+      "example_values": [
+        196089.0,
+        578113.0,
+        12438.0
+      ],
+      "min": 587.0,
+      "max": 578113.0,
+      "mean": 107411.380905,
+      "std": 149570.202549
+    },
+    {
+      "name": "totalTestsPeopleAntibody",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 1258,
+      "null_count": 14375,
+      "null_rate": 0.919529,
+      "unique_count": 896,
+      "example_values": [
+        74784.0,
+        630838.0,
+        77835.0
+      ],
+      "min": 1.0,
+      "max": 630838.0,
+      "mean": 118760.291733,
+      "std": 142339.841303
+    },
+    {
+      "name": "positiveTestsPeopleAntibody",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 799,
+      "null_count": 14834,
+      "null_rate": 0.94889,
+      "unique_count": 389,
+      "example_values": [
+        69600.0,
+        5189.0,
+        12193.0
+      ],
+      "min": 0.0,
+      "max": 69600.0,
+      "mean": 11997.618273,
+      "std": 16483.672836
+    },
+    {
+      "name": "negativeTestsPeopleAntibody",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 768,
+      "null_count": 14865,
+      "null_rate": 0.950873,
+      "unique_count": 401,
+      "example_values": [
+        560932.0,
+        72606.0,
+        144346.0
+      ],
+      "min": 1.0,
+      "max": 560932.0,
+      "mean": 141688.27474,
+      "std": 154313.472389
+    },
+    {
+      "name": "totalTestsPeopleAntigen",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 544,
+      "null_count": 15089,
+      "null_rate": 0.965202,
+      "unique_count": 526,
+      "example_values": [
+        155934.0,
+        148950.0,
+        280427.0
+      ],
+      "min": 3.0,
+      "max": 280427.0,
+      "mean": 66709.397059,
+      "std": 65993.518614
+    },
+    {
+      "name": "positiveTestsPeopleAntigen",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 411,
+      "null_count": 15222,
+      "null_rate": 0.973709,
+      "unique_count": 393,
+      "example_values": [
+        27710.0,
+        57583.0,
+        30921.0
+      ],
+      "min": 3.0,
+      "max": 57583.0,
+      "mean": 9585.394161,
+      "std": 12479.064698
+    },
+    {
+      "name": "totalTestsAntigen",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 1177,
+      "null_count": 14456,
+      "null_rate": 0.924711,
+      "unique_count": 835,
+      "example_values": [
+        21856.0,
+        49816.0,
+        2591.0
+      ],
+      "min": 2.0,
+      "max": 757015.0,
+      "mean": 73391.841121,
+      "std": 106002.546859
+    },
+    {
+      "name": "positiveTestsAntigen",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 731,
+      "null_count": 14902,
+      "null_rate": 0.95324,
+      "unique_count": 528,
+      "example_values": [
+        3300.0,
+        153.0,
+        1041.0
+      ],
+      "min": 0.0,
+      "max": 62928.0,
+      "mean": 8793.983584,
+      "std": 11367.496245
+    },
+    {
+      "name": "fips",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 56,
+      "example_values": [
+        2,
+        1,
+        5
+      ],
+      "min": 1,
+      "max": 78,
+      "mean": 32.418602,
+      "std": 18.770694
+    },
+    {
+      "name": "positiveIncrease",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3396,
+      "example_values": [
+        757,
+        2288,
+        1542
+      ],
+      "min": -7757,
+      "max": 30075,
+      "mean": 929.695708,
+      "std": 1771.139717
+    },
+    {
+      "name": "negativeIncrease",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9243,
+      "example_values": [
+        9788,
+        5769,
+        13244
+      ],
+      "min": -340903,
+      "max": 956990,
+      "mean": 10361.758971,
+      "std": 22951.717814
+    },
+    {
+      "name": "total",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 14009,
+      "example_values": [
+        1077776,
+        1691003,
+        1785903
+      ],
+      "min": 0,
+      "max": 25195046,
+      "mean": 1044820.048359,
+      "std": 2209803.364481
+    },
+    {
+      "name": "totalTestResultsIncrease",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 10018,
+      "example_values": [
+        10545,
+        7880,
+        14704
+      ],
+      "min": -336892,
+      "max": 958213,
+      "mean": 13052.927269,
+      "std": 25378.395705
+    },
+    {
+      "name": "posNeg",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 13992,
+      "example_values": [
+        1077776,
+        1691003,
+        1785903
+      ],
+      "min": 0,
+      "max": 25195046,
+      "mean": 1044659.251455,
+      "std": 2209745.281513
+    },
+    {
+      "name": "deathIncrease",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 313,
+      "example_values": [
+        0,
+        12,
+        40
+      ],
+      "min": -213,
+      "max": 951,
+      "mean": 17.486983,
+      "std": 43.364168
+    },
+    {
+      "name": "hospitalizedIncrease",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 530,
+      "example_values": [
+        0,
+        0,
+        21
+      ],
+      "min": -4124,
+      "max": 16373,
+      "mean": 37.463827,
+      "std": 230.386136
+    },
+    {
+      "name": "hash",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 15633,
+      "example_values": [
+        "7b1d31e2756687bb9259b29195f1db6cdb321ea6",
+        "19454ed8fe28fc0a7948fc0771b2f3c846c1c92e",
+        "25fc83bffff5b32ba1a737be8e087fad9f4fde33"
+      ],
+      "text_len_min": 40,
+      "text_len_max": 40,
+      "top_values": [
+        {
+          "value": "7b1d31e2756687bb9259b29195f1db6cdb321ea6",
+          "count": 1
+        },
+        {
+          "value": "19454ed8fe28fc0a7948fc0771b2f3c846c1c92e",
+          "count": 1
+        },
+        {
+          "value": "25fc83bffff5b32ba1a737be8e087fad9f4fde33",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "commercialScore",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "name": "negativeRegularScore",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "name": "negativeScore",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "name": "positiveScore",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "name": "score",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 15633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "name": "grade",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 0,
+      "null_count": 15633,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "min": null,
+      "max": null,
+      "mean": null,
+      "std": null
+    }
+  ],
+  "missing_summary": {
+    "positive": {
+      "null_count": 152,
+      "null_rate": 0.009723,
+      "row_ids_sample": [
+        14060,
+        14116,
+        14172,
+        14228,
+        14284,
+        14340,
+        14396,
+        14452,
+        14508,
+        14564,
+        14620,
+        14676,
+        14732,
+        14788,
+        14841,
+        14844,
+        14897,
+        14948,
+        14999,
+        15050
+      ]
+    },
+    "probableCases": {
+      "null_count": 10184,
+      "null_rate": 0.651442,
+      "row_ids_sample": [
+        1,
+        4,
+        6,
+        9,
+        12,
+        15,
+        18,
+        19,
+        23,
+        27,
+        28,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        40
+      ]
+    },
+    "negative": {
+      "null_count": 310,
+      "null_rate": 0.01983,
+      "row_ids_sample": [
+        11243,
+        11299,
+        11355,
+        11411,
+        11467,
+        11523,
+        11579,
+        11635,
+        11691,
+        11747,
+        11803,
+        11859,
+        11915,
+        11971,
+        12027,
+        13972,
+        14028,
+        14060,
+        14084,
+        14116
+      ]
+    },
+    "pending": {
+      "null_count": 13949,
+      "null_rate": 0.892279,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "totalTestResults": {
+      "null_count": 35,
+      "null_rate": 0.002239,
+      "row_ids_sample": [
+        14471,
+        14527,
+        14583,
+        14639,
+        14695,
+        14751,
+        14807,
+        14863,
+        14917,
+        14968,
+        15019,
+        15070,
+        15121,
+        15157,
+        15160,
+        15172,
+        15208,
+        15211,
+        15223,
+        15231
+      ]
+    },
+    "hospitalizedCurrently": {
+      "null_count": 3117,
+      "null_rate": 0.199386,
+      "row_ids_sample": [
+        4,
+        28,
+        51,
+        60,
+        84,
+        107,
+        116,
+        140,
+        163,
+        172,
+        196,
+        219,
+        228,
+        252,
+        275,
+        284,
+        308,
+        331,
+        340,
+        364
+      ]
+    },
+    "hospitalizedCumulative": {
+      "null_count": 6199,
+      "null_rate": 0.396533,
+      "row_ids_sample": [
+        4,
+        6,
+        9,
+        10,
+        13,
+        15,
+        17,
+        21,
+        25,
+        27,
+        31,
+        37,
+        42,
+        43,
+        48,
+        51,
+        52,
+        55,
+        60,
+        62
+      ]
+    },
+    "inIcuCurrently": {
+      "null_count": 7920,
+      "null_rate": 0.506621,
+      "row_ids_sample": [
+        1,
+        2,
+        4,
+        7,
+        8,
+        11,
+        12,
+        21,
+        28,
+        33,
+        34,
+        36,
+        51,
+        56,
+        57,
+        58,
+        60,
+        63,
+        64,
+        67
+      ]
+    },
+    "inIcuCumulative": {
+      "null_count": 12933,
+      "null_rate": 0.827288,
+      "row_ids_sample": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        17,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27
+      ]
+    },
+    "onVentilatorCurrently": {
+      "null_count": 9422,
+      "null_rate": 0.602699,
+      "row_ids_sample": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        16,
+        23,
+        26,
+        28,
+        31,
+        32,
+        33,
+        34,
+        36,
+        40,
+        48,
+        49
+      ]
+    },
+    "onVentilatorCumulative": {
+      "null_count": 14704,
+      "null_rate": 0.940574,
+      "row_ids_sample": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "recovered": {
+      "null_count": 4522,
+      "null_rate": 0.28926,
+      "row_ids_sample": [
+        4,
+        6,
+        11,
+        12,
+        17,
+        27,
+        37,
+        53,
+        60,
+        62,
+        67,
+        68,
+        73,
+        83,
+        93,
+        109,
+        116,
+        118,
+        123,
+        124
+      ]
+    },
+    "dataQualityGrade": {
+      "null_count": 1261,
+      "null_rate": 0.080663,
+      "row_ids_sample": [
+        1071,
+        1100,
+        12660,
+        12669,
+        12684,
+        12707,
+        12716,
+        12725,
+        12740,
+        12763,
+        12772,
+        12781,
+        12796,
+        12819,
+        12828,
+        12837,
+        12852,
+        12875,
+        12884,
+        12893
+      ]
+    },
+    "lastUpdateEt": {
+      "null_count": 487,
+      "null_rate": 0.031152,
+      "row_ids_sample": [
+        15101,
+        15103,
+        15104,
+        15105,
+        15107,
+        15108,
+        15109,
+        15110,
+        15111,
+        15112,
+        15113,
+        15114,
+        15115,
+        15117,
+        15118,
+        15119,
+        15120,
+        15121,
+        15122,
+        15123
+      ]
+    },
+    "dateModified": {
+      "null_count": 487,
+      "null_rate": 0.031152,
+      "row_ids_sample": [
+        15101,
+        15103,
+        15104,
+        15105,
+        15107,
+        15108,
+        15109,
+        15110,
+        15111,
+        15112,
+        15113,
+        15114,
+        15115,
+        15117,
+        15118,
+        15119,
+        15120,
+        15121,
+        15122,
+        15123
+      ]
+    },
+    "checkTimeEt": {
+      "null_count": 487,
+      "null_rate": 0.031152,
+      "row_ids_sample": [
+        15101,
+        15103,
+        15104,
+        15105,
+        15107,
+        15108,
+        15109,
+        15110,
+        15111,
+        15112,
+        15113,
+        15114,
+        15115,
+        15117,
+        15118,
+        15119,
+        15120,
+        15121,
+        15122,
+        15123
+      ]
+    },
+    "death": {
+      "null_count": 826,
+      "null_rate": 0.052837,
+      "row_ids_sample": [
+        12660,
+        12716,
+        12772,
+        12828,
+        12884,
+        12940,
+        12996,
+        13052,
+        13108,
+        13164,
+        13220,
+        13276,
+        13332,
+        13388,
+        13827,
+        13883,
+        13939,
+        13972,
+        13995,
+        14014
+      ]
+    },
+    "hospitalized": {
+      "null_count": 6199,
+      "null_rate": 0.396533,
+      "row_ids_sample": [
+        4,
+        6,
+        9,
+        10,
+        13,
+        15,
+        17,
+        21,
+        25,
+        27,
+        31,
+        37,
+        42,
+        43,
+        48,
+        51,
+        52,
+        55,
+        60,
+        62
+      ]
+    },
+    "dateChecked": {
+      "null_count": 487,
+      "null_rate": 0.031152,
+      "row_ids_sample": [
+        15101,
+        15103,
+        15104,
+        15105,
+        15107,
+        15108,
+        15109,
+        15110,
+        15111,
+        15112,
+        15113,
+        15114,
+        15115,
+        15117,
+        15118,
+        15119,
+        15120,
+        15121,
+        15122,
+        15123
+      ]
+    },
+    "totalTestsViral": {
+      "null_count": 5812,
+      "null_rate": 0.371778,
+      "row_ids_sample": [
+        2,
+        5,
+        7,
+        9,
+        10,
+        14,
+        15,
+        19,
+        26,
+        38,
+        44,
+        50,
+        53,
+        54,
+        58,
+        61,
+        63,
+        65,
+        66,
+        70
+      ]
+    },
+    "positiveTestsViral": {
+      "null_count": 10621,
+      "null_rate": 0.679396,
+      "row_ids_sample": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        13,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        26,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    "negativeTestsViral": {
+      "null_count": 12318,
+      "null_rate": 0.787949,
+      "row_ids_sample": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "positiveCasesViral": {
+      "null_count": 3516,
+      "null_rate": 0.224909,
+      "row_ids_sample": [
+        1,
+        9,
+        18,
+        19,
+        51,
+        57,
+        65,
+        74,
+        75,
+        107,
+        113,
+        121,
+        130,
+        131,
+        163,
+        169,
+        177,
+        186,
+        187,
+        219
+      ]
+    },
+    "deathConfirmed": {
+      "null_count": 8783,
+      "null_rate": 0.561824,
+      "row_ids_sample": [
+        4,
+        6,
+        7,
+        9,
+        13,
+        14,
+        15,
+        19,
+        27,
+        30,
+        33,
+        34,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        44,
+        46
+      ]
+    },
+    "deathProbable": {
+      "null_count": 10529,
+      "null_rate": 0.673511,
+      "row_ids_sample": [
+        1,
+        4,
+        6,
+        7,
+        9,
+        11,
+        13,
+        14,
+        15,
+        19,
+        27,
+        28,
+        30,
+        33,
+        34,
+        36,
+        37,
+        38,
+        40,
+        41
+      ]
+    },
+    "totalTestEncountersViral": {
+      "null_count": 11955,
+      "null_rate": 0.764728,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    "totalTestsPeopleViral": {
+      "null_count": 9005,
+      "null_rate": 0.576025,
+      "row_ids_sample": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        12,
+        13,
+        17,
+        20,
+        21,
+        24,
+        25,
+        29,
+        30,
+        31,
+        35,
+        36,
+        38,
+        39,
+        40
+      ]
+    },
+    "totalTestsAntibody": {
+      "null_count": 12616,
+      "null_rate": 0.807011,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        10,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        26,
+        28,
+        30
+      ]
+    },
+    "positiveTestsAntibody": {
+      "null_count": 13415,
+      "null_rate": 0.858121,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25
+      ]
+    },
+    "negativeTestsAntibody": {
+      "null_count": 14638,
+      "null_rate": 0.936353,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    "totalTestsPeopleAntibody": {
+      "null_count": 14375,
+      "null_rate": 0.919529,
+      "row_ids_sample": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25
+      ]
+    },
+    "positiveTestsPeopleAntibody": {
+      "null_count": 14834,
+      "null_rate": 0.94889,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24
+      ]
+    },
+    "negativeTestsPeopleAntibody": {
+      "null_count": 14865,
+      "null_rate": 0.950873,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    "totalTestsPeopleAntigen": {
+      "null_count": 15089,
+      "null_rate": 0.965202,
+      "row_ids_sample": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23
+      ]
+    },
+    "positiveTestsPeopleAntigen": {
+      "null_count": 15222,
+      "null_rate": 0.973709,
+      "row_ids_sample": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "totalTestsAntigen": {
+      "null_count": 14456,
+      "null_rate": 0.924711,
+      "row_ids_sample": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        19,
+        22,
+        23,
+        25,
+        28,
+        30
+      ]
+    },
+    "positiveTestsAntigen": {
+      "null_count": 14902,
+      "null_rate": 0.95324,
+      "row_ids_sample": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    "grade": {
+      "null_count": 15633,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "date": {
+      "count": 15633,
+      "min": 20200122,
+      "q1": 20200511.0,
+      "median": 20200720.0,
+      "q3": 20200928.0,
+      "max": 20201206,
+      "mean": 20200727.282607,
+      "std": 265.311416
+    },
+    "positive": {
+      "count": 15481,
+      "min": 0.0,
+      "q1": 2817.0,
+      "median": 23134.0,
+      "q3": 96942.0,
+      "max": 1341700.0,
+      "mean": 81924.755636,
+      "std": 149876.736841
+    },
+    "probableCases": {
+      "count": 5449,
+      "min": 0.0,
+      "q1": 464.0,
+      "median": 2108.0,
+      "q3": 6259.0,
+      "max": 100964.0,
+      "mean": 5132.611488,
+      "std": 8372.729572
+    },
+    "negative": {
+      "count": 15323,
+      "min": 0.0,
+      "q1": 50442.0,
+      "median": 295153.0,
+      "q3": 982957.0,
+      "max": 23853346.0,
+      "mean": 983024.273054,
+      "std": 2094830.154299
+    },
+    "pending": {
+      "count": 1684,
+      "min": 0.0,
+      "q1": 29.0,
+      "median": 195.0,
+      "q3": 991.0,
+      "max": 64400.0,
+      "mean": 1492.718527,
+      "std": 5032.866393
+    },
+    "totalTestResults": {
+      "count": 15598,
+      "min": 0.0,
+      "q1": 51517.75,
+      "median": 353231.0,
+      "q3": 1192386.75,
+      "max": 25195046.0,
+      "mean": 1159399.590589,
+      "std": 2326293.467248
+    },
+    "hospitalizedCurrently": {
+      "count": 12516,
+      "min": 0.0,
+      "q1": 135.0,
+      "median": 464.0,
+      "q3": 1013.0,
+      "max": 18825.0,
+      "mean": 942.667705,
+      "std": 1585.64039
+    },
+    "hospitalizedCumulative": {
+      "count": 9434,
+      "min": 1.0,
+      "q1": 680.25,
+      "median": 3016.5,
+      "q3": 9338.75,
+      "max": 89995.0,
+      "mean": 8156.94859,
+      "std": 15230.676264
+    },
+    "inIcuCurrently": {
+      "count": 7713,
+      "min": 0.0,
+      "q1": 59.0,
+      "median": 148.0,
+      "q3": 315.0,
+      "max": 5225.0,
+      "mean": 305.377026,
+      "std": 502.551557
+    },
+    "inIcuCumulative": {
+      "count": 2700,
+      "min": 6.0,
+      "q1": 363.75,
+      "median": 990.0,
+      "q3": 1849.75,
+      "max": 6676.0,
+      "mean": 1368.261852,
+      "std": 1325.765418
+    },
+    "onVentilatorCurrently": {
+      "count": 6211,
+      "min": 0.0,
+      "q1": 27.0,
+      "median": 76.0,
+      "q3": 143.0,
+      "max": 2425.0,
+      "mean": 130.178715,
+      "std": 201.98988
+    },
+    "onVentilatorCumulative": {
+      "count": 929,
+      "min": 32.0,
+      "q1": 167.0,
+      "median": 323.0,
+      "q3": 557.0,
+      "max": 1317.0,
+      "mean": 418.093649,
+      "std": 320.056082
+    },
+    "recovered": {
+      "count": 11111,
+      "min": 2.0,
+      "q1": 2297.0,
+      "median": 9800.0,
+      "q3": 46118.0,
+      "max": 1030716.0,
+      "mean": 41219.516785,
+      "std": 86980.548965
+    },
+    "death": {
+      "count": 14807,
+      "min": 0.0,
+      "q1": 95.0,
+      "median": 647.0,
+      "q3": 2754.5,
+      "max": 27149.0,
+      "mean": 2495.210914,
+      "std": 4485.895894
+    },
+    "hospitalized": {
+      "count": 9434,
+      "min": 1.0,
+      "q1": 680.25,
+      "median": 3016.5,
+      "q3": 9338.75,
+      "max": 89995.0,
+      "mean": 8156.94859,
+      "std": 15230.676264
+    },
+    "totalTestsViral": {
+      "count": 9821,
+      "min": 0.0,
+      "q1": 90045.0,
+      "median": 461049.0,
+      "q3": 1521747.0,
+      "max": 25195046.0,
+      "mean": 1372988.130027,
+      "std": 2475689.062291
+    },
+    "positiveTestsViral": {
+      "count": 5012,
+      "min": 0.0,
+      "q1": 7002.0,
+      "median": 33394.0,
+      "q3": 131025.25,
+      "max": 1350646.0,
+      "mean": 96515.901636,
+      "std": 166753.26799
+    },
+    "negativeTestsViral": {
+      "count": 3315,
+      "min": 1.0,
+      "q1": 169305.0,
+      "median": 499207.0,
+      "q3": 1186812.5,
+      "max": 10238741.0,
+      "mean": 1045823.251584,
+      "std": 1558689.404718
+    },
+    "positiveCasesViral": {
+      "count": 12117,
+      "min": 0.0,
+      "q1": 6152.0,
+      "median": 37041.0,
+      "q3": 117333.0,
+      "max": 1341700.0,
+      "mean": 95908.54081,
+      "std": 159122.939455
+    },
+    "deathConfirmed": {
+      "count": 6850,
+      "min": 0.0,
+      "q1": 380.0,
+      "median": 1722.5,
+      "q3": 3730.25,
+      "max": 19423.0,
+      "mean": 2876.953723,
+      "std": 3516.114831
+    },
+    "deathProbable": {
+      "count": 5104,
+      "min": 0.0,
+      "q1": 31.0,
+      "median": 132.0,
+      "q3": 241.0,
+      "max": 1836.0,
+      "mean": 235.667516,
+      "std": 378.233991
+    },
+    "totalTestEncountersViral": {
+      "count": 3678,
+      "min": 0.0,
+      "q1": 87491.75,
+      "median": 454845.0,
+      "q3": 1401169.0,
+      "max": 20594694.0,
+      "mean": 1439921.784666,
+      "std": 2765142.487575
+    },
+    "totalTestsPeopleViral": {
+      "count": 6628,
+      "min": 0.0,
+      "q1": 117570.25,
+      "median": 308090.0,
+      "q3": 848795.0,
+      "max": 7545964.0,
+      "mean": 659753.371605,
+      "std": 941603.300483
+    },
+    "totalTestsAntibody": {
+      "count": 3017,
+      "min": 5.0,
+      "q1": 13793.0,
+      "median": 55882.0,
+      "q3": 189523.0,
+      "max": 650372.0,
+      "mean": 122048.959562,
+      "std": 146395.659003
+    },
+    "positiveTestsAntibody": {
+      "count": 2218,
+      "min": 1.0,
+      "q1": 355.75,
+      "median": 4185.0,
+      "q3": 12823.5,
+      "max": 71851.0,
+      "mean": 10594.323715,
+      "std": 15254.272218
+    },
+    "negativeTestsAntibody": {
+      "count": 995,
+      "min": 587.0,
+      "q1": 9287.0,
+      "median": 56573.0,
+      "q3": 135048.0,
+      "max": 578113.0,
+      "mean": 107411.380905,
+      "std": 149570.202549
+    },
+    "totalTestsPeopleAntibody": {
+      "count": 1258,
+      "min": 1.0,
+      "q1": 33362.25,
+      "median": 68135.0,
+      "q3": 125237.25,
+      "max": 630838.0,
+      "mean": 118760.291733,
+      "std": 142339.841303
+    },
+    "positiveTestsPeopleAntibody": {
+      "count": 799,
+      "min": 0.0,
+      "q1": 2612.5,
+      "median": 3674.0,
+      "q3": 12275.5,
+      "max": 69600.0,
+      "mean": 11997.618273,
+      "std": 16483.672836
+    },
+    "negativeTestsPeopleAntibody": {
+      "count": 768,
+      "min": 1.0,
+      "q1": 44810.75,
+      "median": 71709.0,
+      "q3": 143097.0,
+      "max": 560932.0,
+      "mean": 141688.27474,
+      "std": 154313.472389
+    },
+    "totalTestsPeopleAntigen": {
+      "count": 544,
+      "min": 3.0,
+      "q1": 12950.0,
+      "median": 44726.5,
+      "q3": 102671.25,
+      "max": 280427.0,
+      "mean": 66709.397059,
+      "std": 65993.518614
+    },
+    "positiveTestsPeopleAntigen": {
+      "count": 411,
+      "min": 3.0,
+      "q1": 1490.5,
+      "median": 4083.0,
+      "q3": 13065.0,
+      "max": 57583.0,
+      "mean": 9585.394161,
+      "std": 12479.064698
+    },
+    "totalTestsAntigen": {
+      "count": 1177,
+      "min": 2.0,
+      "q1": 14859.0,
+      "median": 31219.0,
+      "q3": 94651.0,
+      "max": 757015.0,
+      "mean": 73391.841121,
+      "std": 106002.546859
+    },
+    "positiveTestsAntigen": {
+      "count": 731,
+      "min": 0.0,
+      "q1": 1041.0,
+      "median": 3300.0,
+      "q3": 13458.5,
+      "max": 62928.0,
+      "mean": 8793.983584,
+      "std": 11367.496245
+    },
+    "fips": {
+      "count": 15633,
+      "min": 1,
+      "q1": 17.0,
+      "median": 31.0,
+      "q3": 46.0,
+      "max": 78,
+      "mean": 32.418602,
+      "std": 18.770694
+    },
+    "positiveIncrease": {
+      "count": 15633,
+      "min": -7757,
+      "q1": 42.0,
+      "median": 319.0,
+      "q3": 976.0,
+      "max": 30075,
+      "mean": 929.695708,
+      "std": 1771.139717
+    },
+    "negativeIncrease": {
+      "count": 15633,
+      "min": -340903,
+      "q1": 481.0,
+      "median": 3293.0,
+      "q3": 10520.0,
+      "max": 956990,
+      "mean": 10361.758971,
+      "std": 22951.717814
+    },
+    "total": {
+      "count": 15633,
+      "min": 0,
+      "q1": 47809.0,
+      "median": 309582.0,
+      "q3": 1056810.0,
+      "max": 25195046,
+      "mean": 1044820.048359,
+      "std": 2209803.364481
+    },
+    "totalTestResultsIncrease": {
+      "count": 15633,
+      "min": -336892,
+      "q1": 788.0,
+      "median": 4638.0,
+      "q3": 13946.0,
+      "max": 958213,
+      "mean": 13052.927269,
+      "std": 25378.395705
+    },
+    "posNeg": {
+      "count": 15633,
+      "min": 0,
+      "q1": 47377.0,
+      "median": 309582.0,
+      "q3": 1056107.0,
+      "max": 25195046,
+      "mean": 1044659.251455,
+      "std": 2209745.281513
+    },
+    "deathIncrease": {
+      "count": 15633,
+      "min": -213,
+      "q1": 0.0,
+      "median": 4.0,
+      "q3": 17.0,
+      "max": 951,
+      "mean": 17.486983,
+      "std": 43.364168
+    },
+    "hospitalizedIncrease": {
+      "count": 15633,
+      "min": -4124,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 31.0,
+      "max": 16373,
+      "mean": 37.463827,
+      "std": 230.386136
+    },
+    "commercialScore": {
+      "count": 15633,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "negativeRegularScore": {
+      "count": 15633,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "negativeScore": {
+      "count": 15633,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "positiveScore": {
+      "count": 15633,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "score": {
+      "count": 15633,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "grade": {}
+  },
+  "size_bytes": 4201535,
+  "sha256": "a551f6ec5bd5ca780fda0817a5ae285dd08ae838a96a27894c6519c4ab6f8ef7",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Data Source missing, abbreviation scheme of the US states not clear",
+  "profile_scope": "full",
+  "source_row_count": 15633,
+  "generated_by": "scripts/profile_all_cases.py"
+}

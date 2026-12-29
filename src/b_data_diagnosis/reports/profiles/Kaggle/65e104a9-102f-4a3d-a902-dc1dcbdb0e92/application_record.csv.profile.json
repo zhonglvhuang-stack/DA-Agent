@@ -1,0 +1,573 @@
+{
+  "profile_version": "1.0",
+  "case_id": "65e104a9-102f-4a3d-a902-dc1dcbdb0e92",
+  "file": "application_record.csv",
+  "generated_at": "2026-12-29T22:28:03+08:00",
+  "row_count": 5000,
+  "column_count": 18,
+  "missing_cells": 1574,
+  "columns": [
+    {
+      "name": "ID",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5000,
+      "example_values": [
+        6743541,
+        6111654,
+        6094024
+      ],
+      "min": 5008949,
+      "max": 7998933,
+      "mean": 6021387.0924,
+      "std": 584484.964319
+    },
+    {
+      "name": "CODE_GENDER",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "F",
+        "M",
+        "F"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "F",
+          "count": 3331
+        },
+        {
+          "value": "M",
+          "count": 1669
+        }
+      ]
+    },
+    {
+      "name": "FLAG_OWN_CAR",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "N",
+        "N",
+        "N"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "N",
+          "count": 3145
+        },
+        {
+          "value": "Y",
+          "count": 1855
+        }
+      ]
+    },
+    {
+      "name": "FLAG_OWN_REALTY",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "N",
+        "N",
+        "N"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "Y",
+          "count": 3415
+        },
+        {
+          "value": "N",
+          "count": 1585
+        }
+      ]
+    },
+    {
+      "name": "CNT_CHILDREN",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 5,
+      "mean": 0.4186,
+      "std": 0.719081
+    },
+    {
+      "name": "AMT_INCOME_TOTAL",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 182,
+      "example_values": [
+        126000.0,
+        180000.0,
+        112500.0
+      ],
+      "min": 31500.0,
+      "max": 2025000.0,
+      "mean": 189598.4145,
+      "std": 101888.055667
+    },
+    {
+      "name": "NAME_INCOME_TYPE",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        "Commercial associate",
+        "Commercial associate",
+        "Working"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "Working",
+          "count": 2526
+        },
+        {
+          "value": "Commercial associate",
+          "count": 1191
+        },
+        {
+          "value": "Pensioner",
+          "count": 873
+        }
+      ]
+    },
+    {
+      "name": "NAME_EDUCATION_TYPE",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        "Secondary / secondary special",
+        "Secondary / secondary special",
+        "Secondary / secondary special"
+      ],
+      "text_len_min": 15,
+      "text_len_max": 29,
+      "top_values": [
+        {
+          "value": "Secondary / secondary special",
+          "count": 3487
+        },
+        {
+          "value": "Higher education",
+          "count": 1245
+        },
+        {
+          "value": "Incomplete higher",
+          "count": 217
+        }
+      ]
+    },
+    {
+      "name": "NAME_FAMILY_STATUS",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        "Married",
+        "Married",
+        "Married"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "Married",
+          "count": 3407
+        },
+        {
+          "value": "Single / not married",
+          "count": 621
+        },
+        {
+          "value": "Civil marriage",
+          "count": 418
+        }
+      ]
+    },
+    {
+      "name": "NAME_HOUSING_TYPE",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        "With parents",
+        "House / apartment",
+        "House / apartment"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 19,
+      "top_values": [
+        {
+          "value": "House / apartment",
+          "count": 4497
+        },
+        {
+          "value": "With parents",
+          "count": 224
+        },
+        {
+          "value": "Municipal apartment",
+          "count": 146
+        }
+      ]
+    },
+    {
+      "name": "DAYS_BIRTH",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4151,
+      "example_values": [
+        -11982,
+        -18283,
+        -19742
+      ],
+      "min": -24826,
+      "max": -7688,
+      "mean": -16048.1276,
+      "std": 4241.934212
+    },
+    {
+      "name": "DAYS_EMPLOYED",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2830,
+      "example_values": [
+        -3965,
+        -1282,
+        -3681
+      ],
+      "min": -16343,
+      "max": 365243,
+      "mean": 61415.6632,
+      "std": 139576.460098
+    },
+    {
+      "name": "FLAG_MOBIL",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        1,
+        1,
+        1
+      ],
+      "min": 1,
+      "max": 1,
+      "mean": 1.0,
+      "std": 0.0
+    },
+    {
+      "name": "FLAG_WORK_PHONE",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0,
+        1,
+        1
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.2116,
+      "std": 0.408484
+    },
+    {
+      "name": "FLAG_PHONE",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0,
+        0,
+        1
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.303,
+      "std": 0.459601
+    },
+    {
+      "name": "FLAG_EMAIL",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.1124,
+      "std": 0.31589
+    },
+    {
+      "name": "OCCUPATION_TYPE",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 3426,
+      "null_count": 1574,
+      "null_rate": 0.3148,
+      "unique_count": 18,
+      "example_values": [
+        "Sales staff",
+        "Security staff",
+        "Sales staff"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 21,
+      "top_values": [
+        {
+          "value": "Laborers",
+          "count": 915
+        },
+        {
+          "value": "Sales staff",
+          "count": 492
+        },
+        {
+          "value": "Core staff",
+          "count": 457
+        }
+      ]
+    },
+    {
+      "name": "CNT_FAM_MEMBERS",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 7,
+      "example_values": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "min": 1.0,
+      "max": 7.0,
+      "mean": 2.184,
+      "std": 0.887864
+    }
+  ],
+  "missing_summary": {
+    "OCCUPATION_TYPE": {
+      "null_count": 1574,
+      "null_rate": 0.3148,
+      "row_ids_sample": [
+        6,
+        13,
+        16,
+        21,
+        23,
+        29,
+        31,
+        35,
+        38,
+        39,
+        42,
+        51,
+        53,
+        56,
+        64,
+        71,
+        72,
+        74,
+        78,
+        81
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "ID": {
+      "count": 5000,
+      "min": 5008949,
+      "q1": 5581412.0,
+      "median": 6047559.0,
+      "q3": 6430198.0,
+      "max": 7998933,
+      "mean": 6021387.0924,
+      "std": 584484.964319
+    },
+    "CNT_CHILDREN": {
+      "count": 5000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 5,
+      "mean": 0.4186,
+      "std": 0.719081
+    },
+    "AMT_INCOME_TOTAL": {
+      "count": 5000,
+      "min": 31500.0,
+      "q1": 126000.0,
+      "median": 171000.0,
+      "q3": 225000.0,
+      "max": 2025000.0,
+      "mean": 189598.4145,
+      "std": 101888.055667
+    },
+    "DAYS_BIRTH": {
+      "count": 5000,
+      "min": -24826,
+      "q1": -19578.5,
+      "median": -15653.0,
+      "q3": -12513.0,
+      "max": -7688,
+      "mean": -16048.1276,
+      "std": 4241.934212
+    },
+    "DAYS_EMPLOYED": {
+      "count": 5000,
+      "min": -16343,
+      "q1": -3160.0,
+      "median": -1471.0,
+      "q3": -368.0,
+      "max": 365243,
+      "mean": 61415.6632,
+      "std": 139576.460098
+    },
+    "FLAG_MOBIL": {
+      "count": 5000,
+      "min": 1,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "FLAG_WORK_PHONE": {
+      "count": 5000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 1,
+      "mean": 0.2116,
+      "std": 0.408484
+    },
+    "FLAG_PHONE": {
+      "count": 5000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 0.303,
+      "std": 0.459601
+    },
+    "FLAG_EMAIL": {
+      "count": 5000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 1,
+      "mean": 0.1124,
+      "std": 0.31589
+    },
+    "CNT_FAM_MEMBERS": {
+      "count": 5000,
+      "min": 1.0,
+      "q1": 2.0,
+      "median": 2.0,
+      "q3": 3.0,
+      "max": 7.0,
+      "mean": 2.184,
+      "std": 0.887864
+    }
+  },
+  "size_bytes": 54342959,
+  "sha256": "4833f502d02ad94295de3ffe74f665e726a4b04342d2e94f8cec41dce951925b",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Duplicated ID",
+  "profile_scope": "sample",
+  "source_row_count": 438557,
+  "generated_by": "scripts/profile_all_cases.py",
+  "sample": {
+    "strategy": "reservoir_rows_uniform_over_chunks",
+    "sampled_rows": 5000,
+    "source_rows": 438557,
+    "source_rows_exact": true,
+    "row_id_scope": "sample_local",
+    "seed": 20261229,
+    "note": "文件超过 full_max_bytes，统计基于全文件均匀随机抽样，不是全量精确值；row_id 为样本内编号"
+  }
+}

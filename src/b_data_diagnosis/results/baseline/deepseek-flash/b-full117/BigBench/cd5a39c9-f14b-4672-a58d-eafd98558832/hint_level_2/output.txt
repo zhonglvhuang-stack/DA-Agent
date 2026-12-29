@@ -1,0 +1,5 @@
+{
+  "issue": "README lacks an RTL/bidirectional-text warning for Persian content, which can affect how task.json inputs render",
+  "evidence": "README.md: \"This tasks measures the understanding of common Persian idioms, asking for the literal meaning of these idioms (both in Persian and English).\"\n\nExamples:\n```\n        Persian idiom: \"بخت خواب الود\".\n        choice: خوش شانس.\n...\n```\n\nNo note about right-to-left rendering appears in README.md. In task.json, mixed-direction inputs occur, e.g.: `\"input\": \"50 تا 20 تا برابر است با ......\"` and `\"input\": \"%50 عدد 24 برابر است با با ....\"`.",
+  "description": "README.md presents Persian text and examples without warning that Persian is right-to-left or that task.json contains mixed RTL Persian and LTR Latin numerals/operators. This can cause bidirectional reordering or confusing presentation in Markdown/JSON viewers, making task inputs appear in an unintended order. The README should explicitly document the RTL/bidi rendering concern and advise reviewers to use a bidi-aware viewer when inspecting task.json."
+}

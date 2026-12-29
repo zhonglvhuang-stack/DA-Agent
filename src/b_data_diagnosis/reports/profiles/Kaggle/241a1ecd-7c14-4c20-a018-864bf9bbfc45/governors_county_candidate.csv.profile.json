@@ -1,0 +1,191 @@
+{
+  "profile_version": "1.0",
+  "case_id": "241a1ecd-7c14-4c20-a018-864bf9bbfc45",
+  "file": "governors_county_candidate.csv",
+  "generated_at": "2026-12-29T22:27:34+08:00",
+  "row_count": 5145,
+  "column_count": 6,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "state",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5145,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 11,
+      "example_values": [
+        "Delaware",
+        "Delaware",
+        "Delaware"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 14,
+      "top_values": [
+        {
+          "value": "Vermont",
+          "count": 2214
+        },
+        {
+          "value": "New Hampshire",
+          "count": 948
+        },
+        {
+          "value": "Missouri",
+          "count": 460
+        }
+      ]
+    },
+    {
+      "name": "county",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5145,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 864,
+      "example_values": [
+        "Kent County",
+        "Kent County",
+        "Kent County"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 22,
+      "top_values": [
+        {
+          "value": "Wayne County",
+          "count": 21
+        },
+        {
+          "value": "Lincoln County",
+          "count": 18
+        },
+        {
+          "value": "Jefferson County",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "name": "candidate",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5145,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 43,
+      "example_values": [
+        "John Carney",
+        "Julianne Murray",
+        "Kathy DeMatteis"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 19,
+      "top_values": [
+        {
+          "value": " Write-ins",
+          "count": 577
+        },
+        {
+          "value": "Phil Scott",
+          "count": 246
+        },
+        {
+          "value": "David Zuckerman",
+          "count": 246
+        }
+      ]
+    },
+    {
+      "name": "party",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5145,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 12,
+      "example_values": [
+        "DEM",
+        "REP",
+        "IPD"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "DEM",
+          "count": 1025
+        },
+        {
+          "value": "REP",
+          "count": 1025
+        },
+        {
+          "value": "IND",
+          "count": 984
+        }
+      ]
+    },
+    {
+      "name": "votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5145,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1955,
+      "example_values": [
+        44352,
+        39332,
+        1115
+      ],
+      "min": 0,
+      "max": 887374,
+      "mean": 3968.942857,
+      "std": 21982.215072
+    },
+    {
+      "name": "won",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 5145,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        false,
+        false
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "votes": {
+      "count": 5145,
+      "min": 0,
+      "q1": 5.0,
+      "median": 90.0,
+      "q3": 1124.0,
+      "max": 887374,
+      "mean": 3968.942857,
+      "std": 21982.215072
+    }
+  },
+  "size_bytes": 245794,
+  "sha256": "9b79e7d0588a2ea3e0770c453b514a8b84db9f9bf7efa3a917e67ef35d8494bc",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Incorrect number of counties in president_county_candidate.csv",
+  "profile_scope": "full",
+  "source_row_count": 5145,
+  "generated_by": "scripts/profile_all_cases.py"
+}

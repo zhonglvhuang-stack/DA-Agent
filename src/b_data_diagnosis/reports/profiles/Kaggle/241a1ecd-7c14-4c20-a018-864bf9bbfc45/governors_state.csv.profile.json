@@ -1,0 +1,87 @@
+{
+  "profile_version": "1.0",
+  "case_id": "241a1ecd-7c14-4c20-a018-864bf9bbfc45",
+  "file": "governors_state.csv",
+  "generated_at": "2026-12-29T22:27:24+08:00",
+  "row_count": 11,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "state",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 11,
+      "example_values": [
+        "Delaware",
+        "Indiana",
+        "Missouri"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 14,
+      "top_values": [
+        {
+          "value": "Delaware",
+          "count": 1
+        },
+        {
+          "value": "Indiana",
+          "count": 1
+        },
+        {
+          "value": "Missouri",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 11,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 11,
+      "example_values": [
+        492635,
+        3020383,
+        3012274
+      ],
+      "min": 340121,
+      "max": 5502777,
+      "mean": 1856382.818182,
+      "std": 1767481.42444
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "votes": {
+      "count": 11,
+      "min": 340121,
+      "q1": 548111.0,
+      "median": 792804.0,
+      "q3": 3016328.5,
+      "max": 5502777,
+      "mean": 1856382.818182,
+      "std": 1767481.42444
+    }
+  },
+  "size_bytes": 208,
+  "sha256": "63328ce7a333a97493355957ade9c2f50595f83b6ed6b7bdbf6d3d6d24960f5e",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Incorrect number of counties in president_county_candidate.csv",
+  "profile_scope": "full",
+  "source_row_count": 11,
+  "generated_by": "scripts/profile_all_cases.py"
+}

@@ -1,0 +1,51 @@
+# Dataset Review Findings
+
+After reviewing `datacard.md` and `games.csv`, I have identified several data quality and consistency issues.
+
+```json
+[
+    {
+        "issue": "Timestamps stored in scientific notation instead of readable dates",
+        "evidence": "id, rated, created_at, last_move_at, ...\nTZJHLljE, FALSE, 1.50421E+12, 1.50421E+12, ...",
+        "description": "The columns `created_at` and `last_move_at` (which the datacard describes as 'Start Time' and 'End Time') are serialized in scientific notation (e.g., `1.50421E+12`). This is a floating-point representation of a Unix epoch timestamp that loses significant digits (1.50421E+12 = 1,504,210,000,000 but only 6 significant figures are shown), making the exact game start/end times unrecoverable and impossible to parse reliably. Timestamps should be stored as full integer epoch milliseconds or ISO-8601 strings."
+    },
+    {
+        "issue": "Final row is truncated / malformed",
+        "evidence": "Ger5Zno3, TRUE, 1.50419E+12, 1.50419E+12, 106, mate, black, ... gxf6+ Kxf6 g2 Ka3 ... f5 Rxb",
+        "description": "The last record (`id=Ger5Zno3`) ends mid-move with an incomplete SAN move `Rxb` and the `moves` field does not contain a valid terminating move, nor are the final columns (`opening_eco`, `opening_name`, `opening_ply`) present/closed. This indicates the CSV file was truncated during export/download, so the last game record is corrupt and unusable."
+    },
+    {
+        "issue": "Header field names contain leading whitespace",
+        "evidence": "id, rated, created_at, last_move_at, turns, victory_status, winner, increment_code, ...",
+        "description": "Every column name in the CSV header is preceded by a space after the comma delimiter (` rated`, ` created_at`, ` last_move_at`, etc.). Scripts that reference columns as `df['turns']` will fail or require manual stripping. This is a formatting defect that should be cleaned."
+    },
+    {
+        "issue": "Non-standard / disambiguated opening names with '#2', '#3', '#4' suffixes",
+        "evidence": "\nKYPdQv8e, ... C00, French Defense #2, 2\nVf5fKWzI, ... C00, French Defense: Normal Variation, 3\n2fEjSei6, ... C00, French Defense #2, 2\nO3wdIwg7, ... C00, French Defense: Normal Variation, 3\n2P2u5f63, ... B01, Scandinavian Defense: Panov Transfer, 6\nbtHFH9xr, ... C20, ... \n... and more",
+        "description": "Multiple `opening_name` values contain `#2`, `#3`, `#4` suffixes (e.g., `French Defense #2`, `King's Pawn Game #2`, `Queen's Pawn Game #3`, `Nimzowitsch Defense: Kennedy Variation | Linksspringer Variation`, `Philidor Defense #2/#3/#4`, `French Defense: Advance Variation #4`, `Pirc Defense #4`, `English Defense #2`, `Russian Game: Damiano Variation`). These are not valid standardized ECO opening names — they are artifacts from a disambiguation step (likely a name-lookup that appended duplicate counters). The datacard states opening names come from a standard ECO list, so these entries break the stated schema and compromise any opening-based analysis."
+    },
+    {
+        "issue": "Opening name field contains stray pipe characters and double spaces",
+        "evidence": "RVN0N3VK, ... B00, Nimzowitsch Defense: Kennedy Variation |  Linksspringer Variation, 5\n15nlkNRf, ... A46, Yusupov-Rubinstein System, 5",
+        "description": "Several `opening_name` entries include a trailing/embedded pipe separator `|` and multiple consecutive spaces (e.g., `...Kennedy Variation |  Linksspringer Variation`), which appear to be remnants of a pipe-delimited concatenation. This corrupts the opening name string and will break any string matching or normalization against an ECO reference table."
+    },
+    {
+        "issue": "Boolean column 'rated' uses inconsistent UPPERCASE encoding",
+        "evidence": "TZJHLljE, FALSE, ...\nl1NXvwaE, TRUE, ...\nMsoDV9wj, FALSE, ...",
+        "description": "The `rated` column stores booleans as the strings `TRUE`/`FALSE` in all-caps, while the datacard describes the field as `Rated (T/F)`. Standard CSV/pandas convention is lowercase `true`/`false` or native booleans; the all-caps strings are treated as opaque text on import and will not be parsed as booleans automatically. Additionally, the datacard's `(T/F)` spec does not match the actual `TRUE/FALSE` encoding."
+    },
+    {
+        "issue": "Datacard column list does not match CSV headers",
+        "evidence": "Datacard: '-   Game ID; -   Rated (T/F); -   Start Time; -   End Time; -   Number of Turns; -   Game Status; -   Winner; -   Time Increment; ...'\nCSV header: 'id, rated, created_at, last_move_at, turns, victory_status, winner, increment_code, white_id, white_rating, black_id, black_rating, moves, opening_eco, opening_name, opening_ply'",
+        "description": "The datacard's field names ('Start Time', 'End Time', 'Game Status', 'Time Increment', 'Game ID') do not exactly match the CSV column names (`created_at`, `last_move_at`, `victory_status`, `increment_code`, `id`). A data consumer mapping the documentation to the file would have to perform undocumented renaming, and the meaning of `victory_status` vs 'Game Status' and `increment_code` vs 'Time Increment' is not defined. The datacard is therefore out of sync with the delivered file."
+    },
+    {
+        "issue": "Suspicious repeated placeholder player ID 'a-00'",
+        "evidence": "TZJHLljE, ... white_id=a-00, ... black_id=a-00, ...\nl1NXvwaE, ... white_id=a-00, ...\nmIICvQHh, ... black_id=a-00, ...\nkWKvrqYL, ... ",
+        "description": "The player id `a-00` appears as both white and black across multiple unrelated games (e.g., in `TZJHLljE` it is both `white_id` and `black_id`; in `l1NXvwaE`/`mIICvQHh` it appears again). This is not a real Lichess username and looks like an anonymization/placeholder artifact that has been applied inconsistently and even assigned to both sides of a single game. It prevents reliable player-level analysis and contradicts the datacard's claim that 'White Player ID' and 'Black Player ID' are collected verbatim from the Lichess API."
+    }
+]
+```
+
+### Summary
+The most critical issues are: (1) unrecoverable scientific-notation timestamps, (2) a truncated final row, and (3) corrupted/non-standard `opening_name` values. Secondary issues (header whitespace, boolean encoding, datacard/CSV naming mismatches, placeholder player IDs) degrade reproducibility and require cleanup before the dataset can be reliably used for the analyses proposed in the datacard.

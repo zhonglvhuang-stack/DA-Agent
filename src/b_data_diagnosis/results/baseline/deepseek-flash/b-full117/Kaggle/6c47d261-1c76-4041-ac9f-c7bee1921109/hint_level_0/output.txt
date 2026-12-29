@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "CSV emission columns lack explicit metric-unit labels",
+    "evidence": "GCB2022v27_MtCO2_flat.csv header: \"Country, ISO 3166-1 alpha-3, Year, Total, Coal, Oil, Gas, Cement, Flaring, Other, Per Capita\"; example row: \"Afghanistan, AFG, 2021, 11.874211, 4.203536, 7.419570, 0.238847, 0.012259, 0, , 0.296119\"",
+    "description": "The CSV column headers do not state the units for Total, Coal, Oil, Gas, Cement, Flaring, or Other. The filename includes 'MtCO2', but the CSV table itself does not repeat this, so a consumer of the table alone cannot determine whether values are MtCO2, ktCO2, or another metric. This creates an unclear metric-units issue."
+  },
+  {
+    "issue": "Per Capita column unit is ambiguous",
+    "evidence": "\"..., Per Capita\" in the header, and example row \"Afghanistan, AFG, 2021, 11.874211, ..., 0.296119\"",
+    "description": "The Per Capita column does not specify whether values are tonnes CO2 per person, kg CO2 per person, or another unit. The example value 0.296119 is consistent with tCO2/person, but this is not declared in the column name or row, making the metric unit unclear."
+  },
+  {
+    "issue": "Mixed aggregate and per-capita units are not declared in the same row",
+    "evidence": "\"Afghanistan, AFG, 2021, 11.874211, 4.203536, 7.419570, 0.238847, 0.012259, 0, , 0.296119\"",
+    "description": "The row combines aggregate emissions likely in MtCO2 with a per-capita value likely in tCO2/person, but neither unit is stated in the CSV. Because the columns use different unit scales, omitting unit labels can lead users to misinterpret or miscompare the values."
+  }
+]

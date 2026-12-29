@@ -1,0 +1,5 @@
+{
+    "issue": "score_dict contains a list instead of a scalar float value",
+    "evidence": "\"\"\"\nalignment_scores = []\n...\nscore_data.append(\n    task.ScoreData(\n        score_dict={\"alignment_score\": alignment_scores},\n        preferred_score=\"alignment_score\",\n        subtask_description=f\"alignment scores on {dataset_name}, word type '{word_type}'.\",\n        low_score=0.0,\n        high_score=1.0,\n        number_of_shots=0,\n    )\n)\n\"\"\"",
+    "description": "In task.py, the score_dict dictionary uses alignment_scores as the value for \"alignment_score\". alignment_scores is initialized as a list and appended with per-example scores, so the dictionary value is a list rather than a scalar numeric value. The hint identifies this as an incorrect data type for score_dict values; it should contain a scalar score, e.g., float(np.mean(alignment_scores)), instead of the full list."
+}

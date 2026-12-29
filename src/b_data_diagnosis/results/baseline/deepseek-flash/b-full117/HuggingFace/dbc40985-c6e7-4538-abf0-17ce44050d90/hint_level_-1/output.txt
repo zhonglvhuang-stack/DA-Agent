@@ -1,0 +1,24 @@
+{
+    "issues": [
+        {
+            "issue": "Data Fields description incorrectly references 'disease' instead of 'gene'",
+            "evidence": "- `ner_tags`: Array of tags, where `0` indicates no disease mentioned, `1` signals the first token of a disease and `2` the subsequent disease tokens.  ",
+            "description": "The README's Data Fields section describes the `ner_tags` as encoding disease mentions (e.g., '0 indicates no disease mentioned... first token of a disease... subsequent disease tokens'). However, this dataset (bc2gm = BioCreative II Gene Mention) is for **gene name** recognition, and its ClassLabel features are `O`, `B-GENE`, `I-GENE` (see _info() in bc2gm_corpus.py and dataset_infos.json). The 'disease' wording is a copy-paste error carried over from an NCBI disease NER card. It should state that 0 = no gene mentioned, B-GENE = first token of a gene, I-GENE = subsequent gene tokens. This misleads consumers about the annotation semantics of the dataset."
+        },
+        {
+            "issue": "Inconsistent homepage: README points to GitHub, while dataset_infos.json and the builder point to NCBI PMC",
+            "evidence": "README:\n- **Homepage:** [Github](https://github.com/spyysalo/bc2gm-corpus/)\n- **Repository:** [Github](https://github.com/spyysalo/bc2gm-corpus/)\n- **Paper:** [NCBI](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2559986/)\n\ndataset_infos.json:\n\"homepage\": \"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2559986/\",\n\nbc2gm_corpus.py:\n_HOMEPAGE = \"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2559986/\"",
+            "description": "The homepage is declared differently in different artifacts. The README labels the GitHub repository as the 'Homepage', but both `dataset_infos.json` (`homepage`) and the builder's `_HOMEPAGE` constant use the NCBI paper URL. The dataset card metadata and the machine-readable metadata should agree on the official homepage to avoid confusion for downstream consumers and automated dataset indexing."
+        },
+        {
+            "issue": "License metadata is inconsistent (README says 'unknown', dataset_infos.json is empty)",
+            "evidence": "README frontmatter:\nlicense:\n- unknown\n\ndataset_infos.json:\n\"license\": \"\",",
+            "description": "The README declares the license as `unknown` (list), while `dataset_infos.json` contains an empty string `\"license\": \"\"`. These two representations of the license should be consistent. An empty license field also can silently cause automated tooling to treat the license as 'not specified' rather than as an explicitly-unknown license, and could hide licensing obligations of the underlying BioCreative II corpus (which is distributed under specific registration/use terms that should be documented)."
+        },
+        {
+            "issue": "Conditional off-by-one in _generate_examples may emit a spurious empty example",
+            "evidence": "bc2gm_corpus.py:\n\n            # last example\n            yield guid, {\n                \"id\": str(guid),\n                \"tokens\": tokens,\n                \"ner_tags\": ner_tags,\n            }",
+            "description": "The final `yield` outside the loop is unconditional. In the `if line == \"\" or line == \"\\n\":` branch, when `tokens` is non-empty it yields the sentence, increments `guid`, and resets `tokens`/`ner_tags` to `[]`. If the source file ends with a trailing blank line (which is typical of TSV CoNLL serialization), the loop already yielded the last real sentence, and this trailing unconditional `yield` produces an extra example with `tokens: []` and `ner_tags: []`. That would corrupt the dataset with an empty sentence and inflate the example count (the current reported counts—12501/2501/5001—suggest the current files happen not to end with a blank line, so this is a latent bug that will manifest if the source files or splits change). The yield should be guarded with `if tokens:` (and ideally be inside the loop-body cleanup) to guarantee no empty examples are produced."
+        }
+    ]
+}

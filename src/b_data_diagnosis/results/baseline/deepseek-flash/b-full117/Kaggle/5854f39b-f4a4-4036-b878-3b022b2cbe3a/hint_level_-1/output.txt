@@ -1,0 +1,27 @@
+[
+  {
+    "issue": "Malformed CSV header: duplicate column name and unnamed empty column",
+    "evidence": "age, gender, occupation, line_of_work, time_bp, time_dp, travel_time, easeof_online, home_env, prod_inc, sleep_bal, new_skill, fam_connect, relaxed, self_time, like_hw, dislike_hw, prefer, certaindays_hw, , time_bp, travel+work",
+    "description": "The header contains an unnamed empty column between `certaindays_hw` and the second `time_bp`, and the column name `time_bp` appears twice. This makes the schema ambiguous and can cause incorrect parsing or duplicate-column errors in downstream analysis."
+  },
+  {
+    "issue": "Age column contains date-like corrupted values",
+    "evidence": "Dec-18, Male, Student in School, , 7, 11, 0.5, 4, 2, -0.5, 0.5, -1, 1, 1, 1, 1111, 1110, Complete Physical Attendance, No, , 7, ",
+    "description": "The `age` field contains `Dec-18` in multiple rows, while other rows use age buckets such as `19-25`, `33-40`, `60+`. `Dec-18` appears to be an Excel date-conversion artifact rather than a valid age category, creating inconsistent data types and invalid age grouping."
+  },
+  {
+    "issue": "Entire trailing `travel+work` column appears empty",
+    "evidence": "Complete Physical Attendance, Yes, , 7, ",
+    "description": "The final column `travel+work` has no visible values in the provided rows; rows end with a trailing comma/blank after the repeated `time_bp` value. If this field is required, the column is effectively missing; if not required, it should be removed to avoid an empty/dead attribute."
+  },
+  {
+    "issue": "Variable-length binary-like values in `like_hw`/`dislike_hw` fields",
+    "evidence": "..., self_time, like_hw, dislike_hw, prefer, certaindays_hw ... 100, 1, Complete Physical Attendance, Yes, , 7, ",
+    "description": "Fields such as `like_hw` and `dislike_hw` contain inconsistent binary-like strings of varying lengths, e.g. `100`, `1`, `1111`, `1110`. Without documentation or fixed-width encoding, these values may be parsed as numbers, strings, or bitmasks inconsistently, leading to incorrect analysis."
+  },
+  {
+    "issue": "Exact duplicate rows present",
+    "evidence": "19-25, Male, Student in College, , 5, 5, 0.5, 1, 2, -0.5, -1, 0.5, 0.5, 0.5, 1, 10, 100, Complete Physical Attendance, No, , 5, ",
+    "description": "This exact row appears twice consecutively in the provided CSV content. Duplicate records may be legitimate repeated responses, but they should be verified because unmarked duplicates can bias counts and model training."
+  }
+]

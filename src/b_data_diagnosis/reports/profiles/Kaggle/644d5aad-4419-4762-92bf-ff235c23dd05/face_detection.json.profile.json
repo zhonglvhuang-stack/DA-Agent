@@ -1,0 +1,219 @@
+{
+  "profile_version": "1.0",
+  "case_id": "644d5aad-4419-4762-92bf-ff235c23dd05",
+  "file": "face_detection.json",
+  "generated_at": "2026-12-29T22:27:34+08:00",
+  "row_count": 409,
+  "column_count": 3,
+  "missing_cells": 409,
+  "columns": [
+    {
+      "name": "content",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 409,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 409,
+      "example_values": [
+        "http://com.dataturks.a96-i23.open.s3.amazonaws.com/2c9fafb06",
+        "http://com.dataturks.a96-i23.open.s3.amazonaws.com/2c9fafb06",
+        "http://com.dataturks.a96-i23.open.s3.amazonaws.com/2c9fafb06"
+      ],
+      "text_len_min": 128,
+      "text_len_max": 240,
+      "top_values": [
+        {
+          "value": "http://com.dataturks.a96-i23.open.s3.ama",
+          "count": 1
+        },
+        {
+          "value": "http://com.dataturks.a96-i23.open.s3.ama",
+          "count": 1
+        },
+        {
+          "value": "http://com.dataturks.a96-i23.open.s3.ama",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "annotation",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 409,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 409,
+      "example_values": [
+        [
+          {
+            "label": [
+              "Face"
+            ],
+            "notes": "",
+            "points": [
+              {
+                "x": 0.08615384615384615,
+                "y": 0.3063063063063063
+              },
+              {
+                "x": 0.1723076923076923,
+                "y": 0.45345345345345345
+              }
+            ],
+            "imageWidth": 650,
+            "imageHeight": 333
+          },
+          {
+            "label": [
+              "Face"
+            ],
+            "notes": "",
+            "points": [
+              {
+                "x": 0.583076923076923,
+                "y": 0.2912912912912913
+              },
+              {
+                "x": 0.6584615384615384,
+                "y": 0.46846846846846846
+              }
+            ],
+            "imageWidth": 650,
+            "imageHeight": 333
+          }
+        ],
+        [
+          {
+            "label": [
+              "Face"
+            ],
+            "notes": "",
+            "points": [
+              {
+                "x": 0.7053087757313109,
+                "y": 0.23260437375745527
+              },
+              {
+                "x": 0.7692307692307693,
+                "y": 0.36182902584493043
+              }
+            ],
+            "imageWidth": 1280,
+            "imageHeight": 697
+          }
+        ],
+        [
+          {
+            "label": [
+              "Face"
+            ],
+            "notes": "",
+            "points": [
+              {
+                "x": 0.46956521739130436,
+                "y": 0.05
+              },
+              {
+                "x": 0.6065217391304348,
+                "y": 0.3333333333333333
+              }
+            ],
+            "imageWidth": 460,
+            "imageHeight": 240
+          },
+          {
+            "label": [
+              "Face"
+            ],
+            "notes": "",
+            "points": [
+              {
+                "x": 0.6282608695652174,
+                "y": 0.008333333333333333
+              },
+              {
+                "x": 0.7456521739130435,
+                "y": 0.30833333333333335
+              }
+            ],
+            "imageWidth": 460,
+            "imageHeight": 240
+          }
+        ]
+      ],
+      "text_len_min": 155,
+      "text_len_max": 3063,
+      "top_values": [
+        {
+          "value": "[{'label': ['Face'], 'notes': '', 'point",
+          "count": 1
+        },
+        {
+          "value": "[{'label': ['Face'], 'notes': '', 'point",
+          "count": 1
+        },
+        {
+          "value": "[{'label': ['Face'], 'notes': '', 'point",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "extras",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 409,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    }
+  ],
+  "missing_summary": {
+    "extras": {
+      "null_count": 409,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 273830,
+  "sha256": "667e02f18547549184a58a64243ff853575b54fa47bed7d03a31ee44d7d76520",
+  "format": "json",
+  "encoding": "ndjson",
+  "platform": "Kaggle",
+  "case_title": "access for images is denied",
+  "profile_scope": "full",
+  "source_row_count": 409,
+  "generated_by": "scripts/profile_all_cases.py"
+}

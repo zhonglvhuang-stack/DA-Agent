@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Duplicate/misassigned date entry in confirmed_acc.csv",
+    "evidence": "4/2/2020, 1790\n4/3/2020, 1986\n4/3/2020, 2092\n4/5/2020, 2273",
+    "description": "The date 4/3/2020 appears twice with different case counts (1986 and 2092), and the sequence then skips 4/4/2020. This indicates an incorrect data entry: one of the duplicate 4/3/2020 rows is likely a date typo for 4/4/2020 or otherwise erroneous. Date entries should be unique and chronological; the duplicate date and missing 4/4/2020 row should be corrected."
+  }
+]

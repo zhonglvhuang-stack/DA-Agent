@@ -1,0 +1,22 @@
+Potential issues found:
+
+{
+  "issue": "Parenthetical nickname in formal author name (author_list.txt)",
+  "evidence": "Shyamolima (Shammie) Debnath,",
+  "description": "The formal author list includes a parenthetical nickname embedded within the name. This is inconsistent with the other author-name entries and is an incorrectly formatted formal name; it should likely be “Shyamolima Debnath” unless a separate nickname field is explicitly supported."
+},
+{
+  "issue": "Bare final initial in author name (author_list.txt / BIG-bench.bbl)",
+  "evidence": "Mukund Varma T, ... Tony Sun, Mukund~Varma T, A~Tabassum, Fiona~Anting Tan",
+  "description": "The name ends with a bare “T” without a period or expanded surname. If “T” is an initial, it should be formatted as “T.” or expanded to the full surname; the same malformed pattern appears in the bibliography."
+},
+{
+  "issue": "Bare initial without punctuation in bibliography author name (BIG-bench.bbl)",
+  "evidence": "Tony Sun, Mukund~Varma T, A~Tabassum, Fiona~Anting Tan",
+  "description": "The author name “A~Tabassum” uses a bare initial with no period. Bibliography names should be formatted as “A. Tabassum” or expanded to the full given name."
+},
+{
+  "issue": "Concatenated initials without punctuation in bibliography author name (BIG-bench.bbl)",
+  "evidence": "Aman Srivastava, KV~Aditya Srivatsa, Tony Sun",
+  "description": "The name “KV~Aditya Srivatsa” presents two initials as “KV” without periods or spacing. If these are initials, the name should be formatted as “K. V. Aditya Srivatsa” or expanded."
+}

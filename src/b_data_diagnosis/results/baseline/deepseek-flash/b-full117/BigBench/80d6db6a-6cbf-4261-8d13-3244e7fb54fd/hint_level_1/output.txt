@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Paper-count mismatch between README.md and task.json source references",
+    "evidence": "README.md states: \"We collected 194 stories from 30 papers published in the span of 1989 to 2021.\" It then says, \"We list the papers we have collected from below:\" and provides 29 paper bullets. The source comments in task.json likewise identify those 29 distinct paper sources (from Knobe 2003 / Knobe & Fraser 2008 through Samland et al. 2016 and Uttich & Lombrozo 2010); no 30th distinct source paper is represented.",
+    "description": "The README reports that the dataset comes from 30 papers, but both the README's own source list and the source comments in task.json account for only 29 distinct papers. This is a quantitative mismatch in the dataset documentation; either the count should be corrected to 29 or the missing 30th source/paper citation should be added."
+  }
+]

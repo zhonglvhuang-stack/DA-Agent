@@ -1,0 +1,29 @@
+```json
+[
+  {
+    "issue": "Missing required `num_classes` in GraphClassification task config",
+    "evidence": "ogbg-molpcba_task.json contains: `\"type\": \"GraphClassification\"`, `\"feature\": [\"Node/NodeFeature\", \"Edge/EdgeFeature\"]`, `\"target\": \"Graph/GraphLabel\"`, `\"train_set\": {...}`, `\"val_set\": {...}`, `\"test_set\": {...}`; no `num_classes` field is present.",
+    "description": "FORMAT.md states that for GraphClassification, `num_classes` is required: `num_classes: the number of classes. (required for GraphClassification, not for GraphRegression)`. The uploaded task config omits this required key, so the task is not fully GLI-compliant."
+  },
+  {
+    "issue": "GraphLabel metadata missing required `description`",
+    "evidence": "metadata.json: `\"GraphLabel\": { \"file\": \"ogbg-molpcba.npz\", \"type\": \"int\", \"format\": \"Tensor\", \"key\": \"graph_class\" }`",
+    "description": "FORMAT.md requires extra user-defined attributes to provide `description`, `type`, `format`, `file`, and `key`. `GraphLabel` lacks `description`, so its metadata is incomplete."
+  },
+  {
+    "issue": "Node/edge feature metadata declares SparseTensor but notebook saves dense arrays",
+    "evidence": "metadata.json declares `\"format\": \"SparseTensor\"` for `NodeFeature` (`\"key\": \"node_feats\"`) and `EdgeFeature` (`\"key\": \"edge_feats\"`). In ogbg-molpcba.ipynb: `_edge_feats = np.concatenate(edge_feats)` and `_node_feats = np.concatenate(node_feats)`, then `np.savez_compressed(\"ogbg-molpcba.npz\", **data)` with `\"node_feats\": _node_feats, \"edge_feats\": _edge_feats`.",
+    "description": "The actual stored node/edge features are dense NumPy arrays, not SparseTensor data. The metadata `format` is inconsistent with the file content, which can cause GLI loaders to fail or misinterpret the features."
+  },
+  {
+    "issue": "_NodeList uses LIL sparse matrix, not stable CSR/COO SparseTensor",
+    "evidence": "ogbg-molpcba.ipynb: `_node_list = sparse.lil_matrix((len(dataset), num_nodes))`; FORMAT.md: `SparseTensor (In particular, only csr and coo tensor are stably supported.)`",
+    "description": "`_NodeList` is constructed as a LIL sparse matrix, but GLI only stably supports CSR/COO SparseTensor. Saving this through `np.savez_compressed` may not produce a GLI-compatible sparse tensor representation."
+  },
+  {
+    "issue": "README statistics mislabel graph/node/edge counts",
+    "evidence": "README.md: `Statistics:\n1. Nodes: 437929\n2. Edges: 11373137`; ogbg-molpcba.ipynb: `print(len(edges))` outputs `437929`, and `edges` is appended once per graph in `for g, label in tqdm(dataset): edges.append(...)`.",
+    "description": "The README labels 437,929 as Nodes, but in the notebook that value is the number of graphs (`len(edges)` before concatenation). The stated node/edge counts are mislabeled and inconsistent with the preprocessing code."
+  }
+]
+```

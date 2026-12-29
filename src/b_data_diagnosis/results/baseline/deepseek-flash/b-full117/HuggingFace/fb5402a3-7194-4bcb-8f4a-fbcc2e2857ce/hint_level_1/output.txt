@@ -1,0 +1,27 @@
+Issues found:
+
+{
+  "issue": "Typo in `filter` docstring: 'chaching'",
+  "evidence": "load_from_cache_file (`Optional[bool]`, defaults to `True` if chaching is enabled):",
+  "description": "The word `chaching` is misspelled; it should be `caching`. This is a typographical error in the `DatasetDict.filter` docstring in `dataset_dict.py`."
+},
+{
+  "issue": "Typo in `cleanup_cache_files` docstring: 'excepted'",
+  "evidence": "Clean up all cache files in the dataset cache directory, excepted the currently used cache file if there is one.",
+  "description": "`excepted` is incorrect in this context; it should be `except` or `except for`. This is a typographical/grammatical error in the `cleanup_cache_files` docstring."
+},
+{
+  "issue": "Malformed S3 URI example in `load_from_disk` docstring",
+  "evidence": "Path (e.g. `\"dataset/train\"`) or remote URI (e.g. `\"s3//my-bucket/dataset/train\"`) of the dataset dict directory where the dataset dict will be loaded from.",
+  "description": "The example URI `s3//my-bucket/dataset/train` is missing the colon after `s3`; it should be `s3://my-bucket/dataset/train`. This is a typographical error in the docstring."
+},
+{
+  "issue": "Incorrect negative construction in `push_to_hub` docstring",
+  "evidence": "The [`DatasetDict`] is pushed using HTTP requests and does not need to have neither git or git-lfs installed.",
+  "description": "The phrase `does not need to have neither git or git-lfs` is grammatically incorrect. It should be `does not need to have either git or git-lfs` or `needs neither git nor git-lfs`. This is a typographical/grammatical error."
+},
+{
+  "issue": "Incorrect file type in `from_parquet` docstring",
+  "evidence": "path_or_paths (`dict` of path-like):\n                Path(s) of the CSV file(s).",
+  "description": "The `from_parquet` docstring says `CSV file(s)`, but this method reads Parquet files. It should say `Parquet file(s)`. This appears to be a copy-paste typographical error."
+}

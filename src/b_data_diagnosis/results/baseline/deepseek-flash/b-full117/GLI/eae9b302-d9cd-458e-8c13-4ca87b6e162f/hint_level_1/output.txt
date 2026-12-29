@@ -1,0 +1,5 @@
+{
+  "issue": "Inconsistent node and edge statistics in README.md compared with the notebook/data-loading output",
+  "evidence": "README.md states: “It has a total of 310,116 triplets with 14530 entities and 237 unique relationships. Statistics: - Nodes: 14530 - Edges: 310116”. In FB15K237.ipynb, the executed output for `print(num_nodes, num_edges)` is: “40943 93003”.",
+  "description": "The README reports 14,530 nodes and 310,116 edges, but the notebook’s computed data statistics show 40,943 nodes and 93,003 edges. These counts are mutually inconsistent; the dataset documentation does not match the loaded data file statistics."
+}

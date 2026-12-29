@@ -1,0 +1,19 @@
+{
+  "issues": [
+    {
+      "issue": "Score denominator mismatch when max_examples is used",
+      "evidence": "if max_examples:\n    trials = int(max_examples / 5)\n...\nscore_data.append(\n    task.ScoreData(\n        {\"exact_str_match\": score / self.num_trials},",
+      "description": "When max_examples is provided, the evaluation loop scores `trials` examples, but the reported `exact_str_match` divides by `self.num_trials` instead of `trials`. This can produce scores above 1.0 when trials > self.num_trials or understate scores when trials < self.num_trials, violating the declared high_score of 1.0."
+    },
+    {
+      "issue": "Subtask exact_str_match scores exceed declared high_score",
+      "evidence": "\"high_score\": 1.0,\n\"low_score\": 0.0,\n...\n\"score_dict\": {\n  \"exact_str_match\": 1.78\n}\n...\n\"score_dict\": {\n  \"exact_str_match\": 1.28\n}",
+      "description": "The JSON reports exact string match scores of 1.78 and 1.28 for 1- and 2-digit arithmetic subtasks while high_score is 1.0. Exact-match accuracy should be in [0,1]; these values are impossible as rates and inconsistent with the task's scoring contract. The listed subtask values also average to 0.66, matching the reported aggregate exact_str_match 0.66."
+    },
+    {
+      "issue": "Input-length metadata does not match generated query length",
+      "evidence": "max_input_length_per_query=4,\nmax_queries=5000,\n...\nproblem = str(a) + \" + \" + str(b) + \" = \"",
+      "description": "The task metadata declares max_input_length_per_query=4, but generated queries include operands up to 5 digits plus spaces and symbols, e.g. '12345 + 67890 = ', which is much longer than 4. This metadata is inaccurate and may mislead downstream validation or truncation logic."
+    }
+  ]
+}

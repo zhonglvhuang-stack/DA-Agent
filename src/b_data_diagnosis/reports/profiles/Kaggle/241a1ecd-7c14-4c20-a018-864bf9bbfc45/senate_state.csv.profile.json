@@ -1,0 +1,87 @@
+{
+  "profile_version": "1.0",
+  "case_id": "241a1ecd-7c14-4c20-a018-864bf9bbfc45",
+  "file": "senate_state.csv",
+  "generated_at": "2026-12-29T22:27:24+08:00",
+  "row_count": 35,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "state",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 35,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 34,
+      "example_values": [
+        "Delaware",
+        "Georgia",
+        "Idaho"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 14,
+      "top_values": [
+        {
+          "value": "Georgia",
+          "count": 2
+        },
+        {
+          "value": "Delaware",
+          "count": 1
+        },
+        {
+          "value": "Idaho",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "total_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 35,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 35,
+      "example_values": [
+        490935,
+        4952440,
+        858826
+      ],
+      "min": 270866,
+      "max": 11144040,
+      "mean": 2552798.485714,
+      "std": 2267813.447938
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "total_votes": {
+      "count": 35,
+      "min": 270866,
+      "q1": 839004.5,
+      "median": 2071543.0,
+      "q3": 3459726.5,
+      "max": 11144040,
+      "mean": 2552798.485714,
+      "std": 2267813.447938
+    }
+  },
+  "size_bytes": 622,
+  "sha256": "f55ee0df7acd3f0418f135d8470cc6cccd3a2306ee8a87dc43f2908d11793516",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Incorrect number of counties in president_county_candidate.csv",
+  "profile_scope": "full",
+  "source_row_count": 35,
+  "generated_by": "scripts/profile_all_cases.py"
+}

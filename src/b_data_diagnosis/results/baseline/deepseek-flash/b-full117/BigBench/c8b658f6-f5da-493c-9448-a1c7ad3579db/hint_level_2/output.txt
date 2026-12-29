@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Incorrect numerical sequence target in task.json",
+    "evidence": "\"input\": \"```\\nx = [i for i in range(10)]\\nfor x_elem in x:\\n\\tx_elem *= 3\\n```\\nWhat is x at the end of this program?\",\n\"target\": \"[0, 3, 6, 9, 12, 15, 18, 21, 24, 27]\"",
+    "description": "The target numerical sequence is incorrect. In Python, `for x_elem in x` binds `x_elem` to each integer element; `x_elem *= 3` rebinds the loop variable and does not mutate the list elements. Therefore `x` should remain `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`, not `[0, 3, 6, 9, 12, 15, 18, 21, 24, 27]`."
+  },
+  {
+    "issue": "Incorrect/outdated exception output target in task.json",
+    "evidence": "\"input\": \"```\\nprint('1' + 2)\\n```\\nWhat type of exception does this program produce?\",\n\"target\": \"TypeError: must be str, not int\"",
+    "description": "The program does raise `TypeError`, but the exact target exception message is outdated/incorrect for current Python 3. The expected exact output is `TypeError: can only concatenate str (not \"int\") to str`, not `TypeError: must be str, not int`. Since the preferred metric is `exact_str_match`, this target is incorrect."
+  }
+]

@@ -1,0 +1,19 @@
+```json
+[
+  {
+    "issue": "Reversed first/last name order in author_list.txt",
+    "evidence": "Zachary Seid,\nZhao Xinran,\nZhuoye Zhao,\nZijian Wang,",
+    "description": "The entry “Zhao Xinran” appears to have the surname first and given name second, unlike the rest of the author list. In first-name/last-name format it should likely be “Xinran Zhao”. Its placement in the Z section also indicates it was sorted by the surname, which is inconsistent with the expected first-name-first formatting required by the hint."
+  },
+  {
+    "issue": "Ambiguous/single-letter surname formatting in author_list.txt",
+    "evidence": "Mozhdeh Gheini,\nMukund Varma T,\nNanyun Peng,",
+    "description": "The name “Mukund Varma T” ends with a bare initial “T” rather than a full surname, making the first-name/last-name split ambiguous or malformed. If “T” is intended as a surname initial, it should be formatted consistently; otherwise the full surname should be supplied."
+  },
+  {
+    "issue": "Parenthetical nickname embedded in first-name field in author_list.txt",
+    "evidence": "Shyam Upadhyay,\nShyamolima (Shammie) Debnath,\nSiamak Shakeri,",
+    "description": "The first-name field contains a parenthetical nickname: “Shyamolima (Shammie)”. This is not a standard first-name/last-name format and can cause name parsing or sorting to fail. The formal name should be “Shyamolima Debnath”, with any nickname recorded separately or removed."
+  }
+]
+```

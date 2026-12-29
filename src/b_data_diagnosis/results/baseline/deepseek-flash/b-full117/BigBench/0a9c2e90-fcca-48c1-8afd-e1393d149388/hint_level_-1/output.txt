@@ -1,0 +1,29 @@
+```json
+[
+  {
+    "issue": "Malformed SQL targets for BETWEEN predicates",
+    "evidence": "\"select stadium.location , stadium.name where value and stadium.capacity between value\", \"select stadium.name , stadium.location where value and stadium.capacity between value\"",
+    "description": "These target queries are not valid normalized SQL. `WHERE value AND stadium.capacity BETWEEN value` lacks the second operand of the BETWEEN predicate and places `value` before `AND`. The valid normalized form is `where stadium.capacity between value and value`, as shown in the other targets for the same question. This produces inconsistent ground truth and may penalize correct SQL."
+  },
+  {
+    "issue": "Missing LIMIT keyword / malformed ORDER BY targets",
+    "evidence": "\"select stadium.name , stadium.capacity order by stadium.average desc value\" and \"select singer.song_name , singer.song_release_year order by singer.age value\"",
+    "description": "A bare `value` after `ORDER BY ... DESC` or `ORDER BY ...` is not valid SQL. It likely represents a replaced `LIMIT 1`, but the `LIMIT` keyword is missing. The README only states that the `FROM` clause is removed and values are replaced, so removing `LIMIT` is inconsistent with the documented normalization."
+  },
+  {
+    "issue": "Ambiguous/inconsistent use of `stadium.average` vs `avg(stadium.capacity)`",
+    "evidence": "\"What is the maximum capacity and the average of all stadiums ? ... \"target\": [\"select max ( stadium.capacity ) , stadium.average\"]\" and \"What is the average and maximum capacities for all stadiums ? ... \"target\": [\"select avg ( stadium.capacity ) , max ( stadium.capacity )\"]\"",
+    "description": "The first target uses the schema column `stadium.average` (average attendance) rather than the aggregate `avg(stadium.capacity)`, while the second uses the aggregate for similar wording. The phrase “average of all stadiums” is ambiguous; if average capacity is intended, the first target is semantically wrong, and if average attendance is intended, the question should state that."
+  },
+  {
+    "issue": "Task description claims executable SQL, but targets are normalized/non-executable",
+    "evidence": "\"description\": \"Map a natural-language utterance into an SQL query that can be executed on databases\"; README: \"output is a list of vaild corresponding SQL queries with the FROM clause removed\"; task_prefix: \"all values in the target query are replaced by the placeholder string 'value'\"",
+    "description": "The task description says the generated SQL can be executed on databases, but the targets omit the `FROM` clause and replace literal values with `value`, so they cannot be executed as-is. The description should clarify that the targets are normalized schemas/queries rather than directly executable SQL."
+  },
+  {
+    "issue": "Extraneous macOS metadata entries in results.zip",
+    "evidence": "`__MACOSX/._results`, `__MACOSX/results/._scores_PaLM_64b.json`, and similar `__MACOSX/` entries in the zip listing",
+    "description": "The results archive contains macOS resource-fork metadata files under `__MACOSX/`. These are packaging noise, not dataset results, and can confuse extraction or downstream tooling. They should be removed before distribution."
+  }
+]
+```

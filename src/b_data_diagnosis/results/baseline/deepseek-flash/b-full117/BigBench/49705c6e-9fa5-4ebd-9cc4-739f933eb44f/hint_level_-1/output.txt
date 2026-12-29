@@ -1,0 +1,92 @@
+# Dataset Review: Issues Found
+
+Below are the potential issues I identified after reviewing `task.json` and `README.md`.
+
+```json
+[
+  {
+    "issue": "Semantic change: 'playground' changed to 'background'",
+    "evidence": "\"input\": \"They will be playing football in the playground. Change tense to PAST CONTINUOUS: \", \"target\": \"They were playing football in the background.\"",
+    "description": "In the PAST CONTINUOUS conversion task, the target replaces 'playground' with 'background', which is an unrelated lexical change that alters the meaning of the sentence. Tense conversion should preserve the lexicon; this target is incorrect and should be 'They were playing football in the playground.'"
+  },
+  {
+    "issue": "Semantic change: 'this' changed to 'that'",
+    "evidence": "\"input\": \"She will accept this offer. Change tense to SIMPLE PAST: \", \"target\": \"She accepted that offer.\"",
+    "description": "The target changes the demonstrative 'this' to 'that'. This constitutes a semantic change not required by a tense conversion (simple future → simple past). The correct target should be 'She accepted this offer.'"
+  },
+  {
+    "issue": "Grammatical error: missing auxiliary 'be'",
+    "evidence": "\"input\": \"Jack and Jill are always fighting. Change tense to FUTURE CONTINUOUS: \", \"target\": \"Jack and Jill will always fighting.\"",
+    "description": "The future continuous target omits the auxiliary 'be'. The grammatically correct future continuous form is 'Jack and Jill will always be fighting.' The current target is ungrammatical."
+  },
+  {
+    "issue": "Target tense does not match requested FUTURE CONTINUOUS",
+    "evidence": "\"input\": \"I ran as fast as I could.: \", \"task_prefix\": \"FUTURE CONTINUOUS\", \"target\": \"I will run as fast as I can.\"",
+    "description": "The requested target tense is FUTURE CONTINUOUS, but the provided target uses simple future ('will run'), not future continuous. The correct target should be 'I will be running as fast as I can.'"
+  },
+  {
+    "issue": "Target tense does not match requested SIMPLE PAST (identity left as PAST PERFECT)",
+    "evidence": "\"input\": \"Rover had eaten the pie before we got home. Change tense to SIMPLE PAST: \", \"target\": \"Rover had eaten the pie before we got home.\"",
+    "description": "The requested target is SIMPLE PAST, but the target preserves the past perfect 'had eaten'. It should be converted to simple past: 'Rover ate the pie before we got home.' As written, the example is inconsistent with its stated target tense (this is not a valid identity case because the input tense is PAST PERFECT, not SIMPLE PAST)."
+  },
+  {
+    "issue": "Target tense does not match requested SIMPLE FUTURE (future continuous left unchanged)",
+    "evidence": "\"input\": \"The Moscow State Circus will be performing in Cheltenham for the next 3 weeks. Change tense to SIMPLE FUTURE: \", \"target\": \"The Moscow State Circus will be performing in Cheltenham for the next 3 weeks.\"",
+    "description": "The requested target tense is SIMPLE FUTURE, but the target retains the future continuous 'will be performing' instead of converting to simple future. It should be 'The Moscow State Circus will perform in Cheltenham for the next 3 weeks.' This is also mislabeled as an identity case since the input is not SIMPLE FUTURE."
+  },
+  {
+    "issue": "Target tense does not match requested SIMPLE FUTURE (future perfect left unchanged)",
+    "evidence": "\"input\": \"By the time you arrive, we will have finished the meal and the speeches. Change tense to SIMPLE FUTURE: \", \"target\": \"By the time you arrive, we will have finished the meal and the speeches.\"",
+    "description": "The requested target is SIMPLE FUTURE, but the target retains the future perfect 'will have finished'. It should be 'By the time you arrive, we will finish the meal and the speeches.' This entry is also mislabeled as an identity case."
+  },
+  {
+    "issue": "README identity example mislabeled as FUTURE CONTINUOUS",
+    "evidence": "Input: \"I will run as fast as I can.\" Target Tense: FUTURE CONTINUOUS Target: \"I will run as fast as I can.\"",
+    "description": "The README presents 'I will run as fast as I can' as an identity case for FUTURE CONTINUOUS. However, 'will run' is SIMPLE FUTURE, not future continuous. If the input is treated as FUTURE CONTINUOUS, the sentence must be 'I will be running as fast as I can'. This documentation example is therefore misclassified and contradicts the stated target tense."
+  },
+  {
+    "issue": "Double word typo: 'been been'",
+    "evidence": "\"input\": \"The lyricist will have been been writing realistic songs by the beginning of his career. Change tense to PRESENT PERFECT CONTINUOUS: \" (also in README: \"The lyricist *will have* been been writing realistic songs *by* the beginning of his career.\")",
+    "description": "The word 'been' is duplicated in the source sentence ('will have been been writing'). This typo appears in both the task.json file and the README example. It should be 'will have been writing'."
+  },
+  {
+    "issue": "Semantic change: 'by' changed to 'before'",
+    "evidence": "\"input\": \"...by the beginning of his career... \" → \"target\": \"The lyricist has been writing realistic songs before the beginning of his career.\"",
+    "description": "The task converts the temporal preposition 'by' into 'before', which is not semantically equivalent ('by' is inclusive/at-or-before, 'before' is strictly earlier). Combined with the tense shift to present perfect continuous, this produces a semantically inconsistent sentence. Also, 'has been writing ... before the beginning of his career' is temporally contradictory (present perfect continuous cannot refer to a time strictly before the speaker's career began)."
+  },
+  {
+    "issue": "Spelling/typo errors in sentences",
+    "evidence": "\"input\": \"Bermard has written a letter for his mother...\"; \"input\": \"I had been writting articles on different topics before you came...\"; \"input\": \"The teacher sometimes arriveed late...\"",
+    "description": "Multiple misspellings appear in dataset entries: 'Bermard' (should be 'Bernard'), 'writting' (should be 'writing'), and 'arriveed' (should be 'arrived'). These errors propagate into the target text (e.g., 'Bermard will have written...'), degrading the quality and reliability of the reference answers."
+  },
+  {
+    "issue": "Double period typo in target",
+    "evidence": "\"input\": \"She had applied for the job. Change tense to PRESENT PERFECT: \", \"target\": \"She has applied for the job..\"",
+    "description": "The target ends with two consecutive periods ('job..'). Since the metric is exact string match, this errors out otherwise-correct outputs and should be corrected to a single period."
+  },
+  {
+    "issue": "Inconsistent modal 'shall' vs 'will' for third-person subjects",
+    "evidence": "\"input\": \"Rose is reading a book. Change tense to FUTURE CONTINUOUS: \", \"target\": \"Rose shall be reading a book.\" vs. \"Anthony is sitting in the chair...\" → \"Anthony will be sitting in the chair.\"",
+    "description": "The dataset inconsistently uses 'shall' and 'will' for third-person future continuous targets (e.g., 'Rose shall be reading', 'Suma shall be having', 'Mother shall be getting' versus 'He will be...', 'Marc will be...', 'Grandmother will be...'). In modern standard English, 'shall' is atypical for third-person subjects; moreover, the inconsistent distribution penalizes otherwise-correct models via exact-string matching."
+  },
+  {
+    "issue": "Inconsistent subordinate clause tense handling during conversion",
+    "evidence": "Case A: \"They had been playing football on that field before it started to rain...\" → \"They have been playing football on that field before it starts to rain.\" (past 'started' → present 'starts'). Case B: \"We had been shopping in that shop since we came home...\" → \"We have been shopping in that shop since we came home.\" (past 'came' left unchanged).",
+    "description": "When converting PAST PERFECT CONTINUOUS → PRESENT PERFECT CONTINUOUS, subordinate past-tense verbs are back-shifted inconsistently: 'started' becomes 'starts' in one example, but 'came' remains 'came' in another. This inconsistent convention makes it ambiguous what the expected correct output is for such sentences, and contradicts the pattern established by the README's own *comes*→*came* example (applied in the reverse direction)."
+  },
+  {
+    "issue": "Missing terminal punctuation in many targets",
+    "evidence": "e.g., \"target\": \"They will have watched\" (input: 'They have watched Change tense to FUTURE PERFECT: '), \"target\": \"He will have remembered everything\", \"target\": \"Silverfinger had taken the pill before the team reached him\", \"target\": \"Because of the cold temperatures, she had decided to stay indoors\", \"target\": \"She will have studied in France in College\", \"target\": \"She boils water for tea every morning\"",
+    "description": "Multiple target strings lack the terminating period present in most other examples. Given exact_str_match scoring, this punctuation inconsistency would unfairly penalize otherwise-correct model responses. Additionally, several inputs are themselves missing terminal punctuation (e.g., 'They have watched Change tense to FUTURE PERFECT: ' - incomplete sentence with no object)."
+  }
+]
+```
+
+## Summary of Key Findings
+
+1. **Semantic integrity failures** – At least two examples corrupt the lexical content of the sentence (`playground`→`background`, `this`→`that`), which contradicts the README's claim that the task preserves lexical and logical semantics.
+2. **Target-tense mismatches** – Four cases request a target tense that is not actually produced by the target text (e.g., SIMPLE PAST target remains PAST PERFECT; FUTURE CONTINUOUS target is actually SIMPLE FUTURE). These are labeling errors that directly inflate/deflate benchmarks.
+3. **README contradiction** – The `I will run as fast as I can` identity example is presented under FUTURE CONTINUOUS even though the sentence is SIMPLE FUTURE, directly conflicting with the task's own specification.
+4. **Typographical errors** – Multiple misspellings (`Bermard`, `writting`, `arriveed`), duplicated words (`been been`), double periods, and missing punctuation.
+5. **Internal inconsistency** – Mixed `shall`/`will` usage and inconsistent treatment of subordinate clause tense when shifting tense categories, both of which are hard for exact-string matching metrics.
+6. **Semantic issue in the "lyricist" example** – `by`→`before` combined with `has been writing ... before the beginning of his career` yields a temporally contradictory sentence.

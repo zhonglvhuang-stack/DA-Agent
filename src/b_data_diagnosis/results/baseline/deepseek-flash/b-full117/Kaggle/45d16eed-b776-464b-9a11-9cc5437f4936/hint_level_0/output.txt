@@ -1,0 +1,14 @@
+{
+  "issues": [
+    {
+      "issue": "Missing values in loan_train.csv",
+      "evidence": "Male, No, 1, Not Graduate, No, 359600, 0, 10000000, 240, , Urban, Y\nMale, Yes, 0, Graduate, , 260000, 350000, 11500000, , 1, Urban, Y\nMale, Yes, , Graduate, No, 1365000, 0, 0, 360, 1, Urban, Y",
+      "description": "loan_train.csv contains blank CSV fields in multiple predictor columns, including Credit_History, Term, Self_Employed, and Dependents. These blanks are not documented and appear as empty strings/missing values, which can break models expecting numeric/categorical values unless explicitly imputed or dropped. Missing values in Credit_History and Term are especially problematic because they are likely important loan-risk features."
+    },
+    {
+      "issue": "Missing values in loan_test.csv",
+      "evidence": "Male, Yes, 2, Graduate, No, 234000, 254600, 10000000, 360, , Urban\n, No, 0, Graduate, No, 390900, 0, 10100000, 360, 1, Urban\nMale, Yes, 0, Graduate, No, 426000, 390000, 18500000, , , Urban",
+      "description": "loan_test.csv also contains blank fields in multiple columns, including Credit_History, Gender, Self_Employed, and Term. The test set therefore has missing values in the same general schema as the training set, but with no documented missing-value convention. Preprocessing must be consistent between train and test, and rows with blank Credit_History or Term may require imputation or special handling before prediction."
+    }
+  ]
+}

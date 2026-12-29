@@ -1,0 +1,21 @@
+Found potential issue(s):
+
+```json
+[
+  {
+    "issue": "Missing 'Total Watch Time' column in NetflixUserbase.csv",
+    "evidence": "datacard.md: \"Additional columns have been included to provide insights into user behavior and preferences. These columns include Device Type (e.g., Smart TV, Mobile, Desktop, Tablet) and Account Status (whether the account is active or not). Total Watch Time is also included.\" NetflixUserbase.csv header: \"User ID, Subscription Type, Monthly Revenue, Join Date, Last Payment Date, Country, Age, Gender, Device, Plan Duration\"",
+    "description": "The datacard explicitly states that 'Total Watch Time' is included in the dataset, but the CSV header does not contain a 'Total Watch Time' column or any equivalent watch-time field. This is a schema mismatch: the documented dataset includes a column that is absent from the actual CSV."
+  },
+  {
+    "issue": "Missing 'Account Status' column in NetflixUserbase.csv",
+    "evidence": "datacard.md: \"These columns include Device Type ... and Account Status (whether the account is active or not).\" NetflixUserbase.csv header: \"User ID, Subscription Type, Monthly Revenue, Join Date, Last Payment Date, Country, Age, Gender, Device, Plan Duration\"",
+    "description": "The datacard describes an 'Account Status' column indicating whether an account is active, but the CSV header contains no 'Account Status' field. This makes the actual data incomplete relative to the documented schema."
+  },
+  {
+    "issue": "Documented 'Device Type' column is named 'Device' in NetflixUserbase.csv",
+    "evidence": "datacard.md: \"These columns include Device Type (e.g., Smart TV, Mobile, Desktop, Tablet)\" NetflixUserbase.csv header: \"..., Device, Plan Duration\"",
+    "description": "The datacard refers to the column as 'Device Type', while the CSV header uses 'Device'. This is a naming inconsistency between documentation and data schema, which may cause confusion or failed lookups when users follow the datacard."
+  }
+]
+```

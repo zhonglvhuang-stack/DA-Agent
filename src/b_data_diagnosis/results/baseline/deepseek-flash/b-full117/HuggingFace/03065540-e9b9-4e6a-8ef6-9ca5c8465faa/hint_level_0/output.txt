@@ -1,0 +1,5 @@
+{
+  "issue": "Integer keys used in README dataset_info class_label names metadata",
+  "evidence": "README.md front matter:\n\ndataset_info:\n  features:\n  - name: id\n    dtype: string\n  - name: tokens\n    sequence: string\n  - name: labels\n    sequence:\n      class_label:\n        names:\n          0: B-long\n          1: B-short\n          2: I-long\n          3: I-short\n          4: O",
+  "description": "The `class_label.names` mapping in the README metadata uses unquoted YAML integer keys (`0` through `4`). This is an incorrect key data type for metadata because the hint/issue notes that YAML integer keys are transformed to strings server-side and only string keys are planned to be enforced. The keys should be string keys, e.g. `\"0\": B-long`, `\"1\": B-short`, etc., to avoid metadata type inconsistency."
+}

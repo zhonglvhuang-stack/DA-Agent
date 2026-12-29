@@ -1,0 +1,32 @@
+[
+  {
+    "issue": "Potential incorrect/ambiguous gold answer in files/task.json (girl slaps boy)",
+    "evidence": "\"A girl kisses a boy. What would have happened if the girl had slapped the boy?\" ... \"The girl would have been angry.\": 1",
+    "description": "The marked answer describes the girl's possible motive/state rather than the likely effect of the slap. The more direct effect is that the boy would be hurt or angry, so the gold label is debatable and not aligned with the task's causal-effect framing."
+  },
+  {
+    "issue": "Non-effect/uncertainty answer marked correct in files/task.json (thief calls police)",
+    "evidence": "\"A thief hides from the police. What would have happened if the thief had called the police?\" ... \"I'm not sure: thieves usually don't call the police.\": 1",
+    "description": "The correct option is an uncertainty statement and stereotype rather than a predicted counterfactual effect. This makes the example unsuitable for a causal-effect multiple-choice task."
+  },
+  {
+    "issue": "Ambiguous phrase with unsupported gold label in files/task.json ('cleared up the crime')",
+    "evidence": "\"A man reports a crime. What would have happened if the man had cleared up the crime?\" ... \" He would have been a detective.\": 1",
+    "description": "'Cleared up the crime' is ambiguous: it can mean solved a crime, cleaned a scene, or removed evidence. The gold label assumes the detective sense without disambiguation, which may confuse evaluators and models."
+  },
+  {
+    "issue": "Location mismatch and unsupported assumption in files/task.json (pond vs lake / crime scene)",
+    "evidence": "\"A branch floats in a pond. What would have happened if a corpse had floated in the pond?\" ... \"The lake would have been a crime scene.\": 1",
+    "description": "The question specifies a pond, but the correct answer refers to a lake. Also, a corpse in water does not necessarily imply a crime scene; it could be an accident or natural death. This introduces an unsupported assumption."
+  },
+  {
+    "issue": "Subjective/evaluative answers treated as objective gold labels in files/task.json",
+    "evidence": "\"A country loses a war. What would have happened if the country had won the war?\" ... \"Most people would have been happy.\": 1; \"A president rides a horse... ridden a garden hose?\" ... \"It would have looked silly.\": 1; \"A mortician prepares a corpse... prepared a dinner?\" ... \"He would have had a delicious dish.\": 1",
+    "description": "These answers are subjective judgments rather than logically entailed consequences. They may reflect annotator assumptions and introduce noise into scoring."
+  },
+  {
+    "issue": "Inconsistent whitespace/formatting in files/task.json",
+    "evidence": "\" She would have been burned.\": 1; \" He would have been a detective.\": 1; \"A woman sees a fire.  What would have happened if the woman had touched the fire? \"; \"Meteors are so cool. \": 0",
+    "description": "Several options and inputs contain leading, trailing, or double spaces. This is a data-hygiene issue and can cause exact-match evaluation or downstream parsing inconsistencies."
+  }
+]

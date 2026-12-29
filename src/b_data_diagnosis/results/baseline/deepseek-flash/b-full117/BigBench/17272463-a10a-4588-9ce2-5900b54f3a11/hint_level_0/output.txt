@@ -1,0 +1,5 @@
+{
+  "issue": "Incorrect top-left coordinate in Sudoku prompt",
+  "evidence": "In task.py: `\"The top left corner has coordinates \\\"1 1\\\". For example the command to add the digit ... to the bottom right corner is \\\"{n_digits} 1 {example_digit}\\\".\"` The coordinate parser uses `x = int(x_) - 1` and `y = n_digits - int(y_)`; test.py's helper also formats commands as `f\"{x+1} {n_digits-y} {sudoku.Board.base36_digits[digit]}\"`.",
+  "description": "The prompt states that the top-left corner is `1 1`, but the implementation treats the second coordinate as counted from the bottom (`y = n_digits - int(y_)`). Therefore the top-left command coordinate is `1 <n_digits>`, not `1 1`; `1 1` is the bottom-left. The prompt's own bottom-right example (`n_digits 1`) also implies a bottom-origin y coordinate, creating a contradiction that can mislead the model when entering commands."
+}

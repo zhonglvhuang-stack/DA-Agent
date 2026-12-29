@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Undefined coded categorical values for P1_EMP_STATUS and PROP_TYPE",
+    "evidence": "CSV header includes: \"..., P1_EMP_STATUS, P1_PT_EMP_STATUS, BUS_USE, ... PAYING_GUESTS, PROP_TYPE, SAFE_INSTALLED, ...\". First data row contains: \"..., N, R, , N, , Y, 19, ...\" and \"..., PH, 8, 0, 10, Y, Y, N, 1960, ...\". Other rows show P1_EMP_STATUS values such as E/S/H/U/A and PROP_TYPE values such as 2/9/19/1. No corresponding data dictionary is provided in README.",
+    "description": "P1_EMP_STATUS uses single-letter codes and PROP_TYPE uses numeric codes, but neither the CSV header nor the project README defines their meanings or allowed values. This makes the fields ambiguous and prevents reliable interpretation, filtering, or validation."
+  },
+  {
+    "issue": "UNSPEC_HRP_PREM lacks a clear definition, units, and derivation",
+    "evidence": "CSV header includes: \"..., SPEC_SUM_INSURED, SPEC_ITEM_PREM, UNSPEC_HRP_PREM, P1_DOB, ...\". First data row contains: \"..., 7500, 44.42, 12.45, 15/06/1939, ...\". No README definition explains UNSPEC_HRP_PREM or its values.",
+    "description": "The abbreviation HRP and the meaning of UNSPEC_HRP_PREM are not defined. It is unclear whether the values are annual/monthly premiums, what currency/units are used, how the value is derived, and whether 0 or blank has a special meaning."
+  },
+  {
+    "issue": "README lacks a column-level data dictionary for home_insurance.csv",
+    "evidence": "The CSV header lists abbreviated fields such as: \"QUOTE_DATE, COVER_START, CLAIM3YEARS, P1_EMP_STATUS, ... UNSPEC_HRP_PREM, ... PROP_TYPE, ... YEARBUILT, ... LAST_ANN_PREM_GROSS, POL_STATUS, i, Police\". The supplied README.md does not contain a matching column-by-column definition table.",
+    "description": "The README does not document column meanings, coded values, units, date formats, or missing-value conventions such as blank versus N versus 0. Without this documentation, the dataset cannot be reliably understood or audited from the project documentation alone."
+  }
+]

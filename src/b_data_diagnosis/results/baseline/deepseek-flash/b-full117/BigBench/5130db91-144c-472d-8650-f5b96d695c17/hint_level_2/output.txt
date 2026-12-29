@@ -1,0 +1,9 @@
+```json
+[
+  {
+    "issue": "Unwanted hidden file (.DS_Store) present in the project directory",
+    "evidence": "5130db91-144c-472d-8650-f5b96d695c17/.DS_Store",
+    "description": "The dataset archive contains a hidden macOS Finder metadata file, '.DS_Store', in the project directory alongside 'README.md' and 'task.json'. This is not part of the intended dataset content and should be removed before submission. Hidden system/metadata files can cause repository clutter and unintended information leakage."
+  }
+]
+```

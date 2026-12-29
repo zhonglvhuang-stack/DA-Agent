@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Inconsistent top-left coordinate in task.py prompt",
+    "evidence": "task.py: `The top left corner has coordinates \"1 1\". For example the command to add the digit ... bottom right corner is \"{n_digits} 1 {example_digit}\".` and parsing: `x = int(x_) - 1` / `y = n_digits - int(y_)`.",
+    "description": "The parser treats the second coordinate as bottom-origin: `y = n_digits - int(y_)`, so `1` is the bottom row and `n_digits` is the top row. The bottom-right example `\"{n_digits} 1\"` is consistent with this, but top-left should be `\"1 {n_digits}\"`, not `\"1 1\"`. `\"1 1\"` maps to the bottom-left cell. The prompt instructions and coordinate handling contradict each other."
+  },
+  {
+    "issue": "Transposed coordinates from remove_one_element used in example_command",
+    "evidence": "sudoku.py: `xs, ys = np.where(array >= 0)` ... `pos = xs[i], ys[i]` ... `return (*pos, array[pos]), array_new`; task.py: `example_command = (f\"{pos_digit[0]+1} {n_digits-pos_digit[1]} {sudoku.Board.base36_digits[pos_digit[2]]}\")`.",
+    "description": "`array` is created by `asarray()` and is indexed as `[y, x]` (row, column), so `np.where` returns `(row, column)`, not `(x, y)`. `remove_one_element` returns `(row, column, digit)`, but `task.py` treats `pos_digit[0]` as x/column and `pos_digit[1]` as y/row. The generated example command therefore targets `(row+1, n-column)` instead of `(column+1, n-row)`, i.e. the transposed cell. It may not demonstrate filling the removed cell."
+  },
+  {
+    "issue": "Transposed block coordinates in test.py meta_test_correct_solution",
+    "evidence": "test.py: `for y in range(group_size): for x in range(group_size): cell = array_repr[x*group_size:(x+1)*group_size, y*group_size:(y+1)*group_size]`.",
+    "description": "`array_repr` is row-major, with the first index corresponding to y/row and the second to x/column. The cell slice indexes rows by `x` and columns by `y`, transposing the coordinate convention. It should slice rows with `y*group_size:(y+1)*group_size` and columns with `x*group_size:(x+1)*group_size`. Although all block combinations are still visited, the test uses transposed coordinates and could hide/confuse block-specific errors."
+  }
+]

@@ -1,0 +1,21 @@
+No explicit `<hint>` was provided (`None`), so I reviewed for general dataset-quality issues. I did not find obvious errors in the visible age calculations, names, states, or chamber values, but I would flag the following:
+
+```json
+[
+  {
+    "issue": "Incomplete CSV record / malformed final row",
+    "evidence": "101, 1989-01-03, House, GA, 100,",
+    "description": "The provided CSV content ends with a record containing only five fields and no bioname, bioguide_id, birthday, cmltv_cong, cmltv_chamber, age_days, age_years, or generation. The schema appears to require 13 columns. If this is the actual end of the uploaded file, the CSV is malformed and the final record cannot be parsed reliably."
+  },
+  {
+    "issue": "Unexplained/nonstandard party_code values in visible data",
+    "evidence": "86, 1959-01-03, House, AR, 329, ALFORD, Thomas Dale, A000105, 1916-01-28, 1, 1, 15681, 42.9322381930185, Greatest",
+    "description": "The CSV contains party_code values such as 329 and 537, not just 100/200. Unless the README provides a complete party_code mapping, these values are opaque and may be misinterpreted by consumers. This is a data-dictionary/completeness issue rather than a proven wrong value."
+  },
+  {
+    "issue": "Party code changes for same bioguide_id across consecutive Congresses",
+    "evidence": "86, 1959-01-03, House, AR, 329, ALFORD, Thomas Dale, A000105, 1916-01-28, 1, 1, 15681, 42.9322381930185, Greatest\n87, 1961-01-03, House, AR, 100, ALFORD, Thomas Dale, A000105, 1916-01-28, 2, 2, 16412, 44.933607118412, Greatest",
+    "description": "For the same bioguide_id A000105, party_code changes from 329 in Congress 86 to 100 in Congress 87. This may be legitimate, but it should be verified against the README/party-code mapping or source data; if 329 and 100 are both intended to mean the same party, this would be an inconsistency."
+  }
+]
+```

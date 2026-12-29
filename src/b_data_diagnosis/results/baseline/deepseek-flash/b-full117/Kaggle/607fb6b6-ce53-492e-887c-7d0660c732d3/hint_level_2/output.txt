@@ -1,0 +1,24 @@
+```json
+[
+  {
+    "issue": "Daily TotalSteps does not match sum of hourly StepTotal for 1624580081 on 3/25/2016",
+    "evidence": "dailyActivity_merged.csv: \"1624580081, 3/25/2016, 1810, 1.17999994754791, 1.17999994754791, 0, 0, 0, 1.12999999523163, 0.00999999977648258, 0, 0, 121, 1319, 1373\". hourlySteps_merged.csv contains 24 rows for \"1624580081, 3/25/2016\" (from \"1624580081, 3/25/2016 12:00:00 AM, 47\" through \"1624580081, 3/25/2016 11:00:00 PM, 272\") whose StepTotal values sum to 1750.",
+    "description": "The daily TotalSteps is 1810, but the hourly StepTotal rows for the same Id and date sum to 1750, a difference of 60. This is a data inconsistency between the hourly and daily step totals."
+  },
+  {
+    "issue": "Daily TotalSteps does not match sum of hourly StepTotal for 1624580081 on 3/29/2016",
+    "evidence": "dailyActivity_merged.csv: \"1624580081, 3/29/2016, 1552, 1.00999999046326, 1.00999999046326, 0, 0, 0, 1, 0, 0, 0, 66, 1374, 1300\". hourlySteps_merged.csv has hourly rows for \"1624580081, 3/29/2016\" whose StepTotal values sum to 1544.",
+    "description": "The daily TotalSteps is 1552, while the hourly StepTotal sum is 1544, a difference of 8. The two files do not reconcile for the same Id and date."
+  },
+  {
+    "issue": "Daily TotalSteps does not match sum of hourly StepTotal for 1624580081 on 4/1/2016",
+    "evidence": "dailyActivity_merged.csv: \"1624580081, 4/1/2016, 9218, 5.98999977111816, 5.98999977111816, 0, 0, 0, 5.96999979019165, 0.00999999977648258, 0, 0, 221, 1219, 1541\". hourlySteps_merged.csv has hourly rows for \"1624580081, 4/1/2016\" whose StepTotal values sum to 9191.",
+    "description": "The daily TotalSteps is 9218, but the hourly StepTotal sum is 9191, a difference of 27. This indicates inconsistent step totals between the daily and hourly datasets."
+  },
+  {
+    "issue": "Daily TotalSteps does not match sum of hourly StepTotal for 1624580081 on 4/8/2016",
+    "evidence": "dailyActivity_merged.csv: \"1624580081, 4/8/2016, 6344, 4.11999988555908, 4.11999988555908, 0, 0, 0, 4.09999990463257, 0, 0, 0, 143, 1297, 1409\". hourlySteps_merged.csv has hourly rows for \"1624580081, 4/8/2016\" whose StepTotal values sum to 6309.",
+    "description": "The daily TotalSteps is 6344, while the hourly StepTotal sum is 6309, a difference of 35. The expected relationship sum(hourly StepTotal) = daily TotalSteps is not satisfied."
+  }
+]
+```

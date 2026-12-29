@@ -1,0 +1,10 @@
+{
+  "issue": "License mismatch between README and dataset metadata/tags",
+  "evidence": "README.md frontmatter: `license: cc-by-nc-4.0`; tags.html metadata: `&quot;license&quot;:&quot;mit&quot;` and displayed license tag `mit`; discussion: `Hi, the license in the tags and the readme doesnt match. Can you please correct the license tag or readme.` and owner reply `Thanks! Fixed in the tag`.",
+  "description": "The README declares the dataset is licensed under CC BY-NC 4.0, while the Hugging Face dataset metadata/tag declares MIT. These are different licenses with different reuse terms. The discussion confirms the mismatch was reported, but the uploaded tags.html still shows `license: mit`, so the inconsistency remains in the provided files. The README and dataset metadata/tag must agree."
+},
+{
+  "issue": "Invalid task category in README metadata",
+  "evidence": "README.md: `task_categories: - text-generation - conversational - question-answering`; tags.html cardError warning: `The task_categories \"conversational\" is not in the official list...`",
+  "description": "The README includes `conversational` as a `task_categories` value, but Hugging Face reports it is not in the official task category list. This produces a dataset card validation warning. It should be removed or replaced with an official supported category."
+}

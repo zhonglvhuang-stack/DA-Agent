@@ -1,0 +1,41 @@
+I found the following documentation typographical issues in `dataset_dict.py`:
+
+```json
+[
+  {
+    "issue": "Typo 'chaching' in DatasetDict.filter docstring",
+    "evidence": "load_from_cache_file (`Optional[bool]`, defaults to `True` if chaching is enabled):",
+    "description": "The DatasetDict.filter docstring misspells 'caching' as 'chaching'. It should read 'if caching is enabled'."
+  },
+  {
+    "issue": "Typo 'excepted' in DatasetDict.cleanup_cache_files docstring",
+    "evidence": "Clean up all cache files in the dataset cache directory, excepted the currently used cache file if there is one.",
+    "description": "The word 'excepted' is incorrect in this context. It should be 'except the currently used cache file'."
+  },
+  {
+    "issue": "Malformed S3 URI in DatasetDict.load_from_disk docstring",
+    "evidence": "Path (e.g. `\"dataset/train\"`) or remote URI (e.g. `\"s3//my-bucket/dataset/train\"`)",
+    "description": "The S3 URI example is missing a colon. It should be `s3://my-bucket/dataset/train`, not `s3//my-bucket/dataset/train`."
+  },
+  {
+    "issue": "Incorrect method name in IterableDatasetDict.select_columns example",
+    "evidence": ">>> ds = ds.select(\"text\")",
+    "description": "The example calls `select`, but the documented method is `select_columns`. It should be `ds = ds.select_columns(\"text\")`."
+  },
+  {
+    "issue": "Wrong file type in DatasetDict.from_parquet docstring",
+    "evidence": "path_or_paths (`dict` of path-like):\n                Path(s) of the CSV file(s).",
+    "description": "The `from_parquet` docstring incorrectly says 'CSV file(s)'. It should refer to Parquet file(s)."
+  },
+  {
+    "issue": "Incorrect 'neither ... or' phrasing in DatasetDict.push_to_hub docstring",
+    "evidence": "The [`DatasetDict`] is pushed using HTTP requests and does not need to have neither git or git-lfs installed.",
+    "description": "The sentence uses incorrect double-negative/grammar. It should be either 'does not need to have either git or git-lfs installed' or 'needs neither git nor git-lfs installed'."
+  },
+  {
+    "issue": "Wrong method reference in DatasetDict.filter docstring",
+    "evidence": "Higher value makes the processing do fewer lookups, lower value consume less temporary memory while running `map`.",
+    "description": "This is in the `filter` docstring, so the final reference to `map` should be `filter`. The phrase also likely should be 'lower value consumes less temporary memory'."
+  }
+]
+```

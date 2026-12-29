@@ -1,0 +1,5 @@
+{
+  "issue": "No mismatched numerical data issue identified",
+  "evidence": "README.md dataset_info: train num_bytes=113850006, num_examples=76256; test num_bytes=7649255, num_examples=5103; download_size=73006535; dataset_size=121499261",
+  "description": "The numerical metadata is internally consistent: 113,850,006 + 7,649,255 = 121,499,261, which exactly matches dataset_size. The smaller download_size is consistent with compressed Parquet download size. The provided Parquet excerpt shows only rows 0–7 and cannot be used to contradict the declared 5,103 test examples. No verifiable mismatched numerical data was found."
+}

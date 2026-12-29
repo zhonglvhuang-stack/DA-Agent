@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Incorrect task type: `NodeClassification` conflicts with graph-level molecular target",
+    "evidence": "\"type\": \"NodeClassification\", ... \"target\": { \"object\": \"Graph\", \"attribute\": \"GraphLabel\", \"num_classes\": 40 }, ... \"The task is to predict the target molecular properties as accurately as possible, where the molecular properties are cast as binary labels, e.g, whether a molecule inhibits HIV virus replication or not.\"",
+    "description": "The target is declared as `Graph` / `GraphLabel`, and the description indicates molecule-level property prediction. The task type should be graph-level classification, not `NodeClassification`. The `type` attribute value is inconsistent with the target object and attribute."
+  },
+  {
+    "issue": "Incorrect `num_classes` value for ogbn-molhiv binary task",
+    "evidence": "\"target\": { \"object\": \"Graph\", \"attribute\": \"GraphLabel\", \"num_classes\": 40 }, ... \"molecular properties are cast as binary labels\" ... \"whether a molecule inhibits HIV virus replication or not.\" ... \"file\": \"ogbn-molhiv_task.npz\"",
+    "description": "The task is described as binary HIV inhibition prediction and references `ogbn-molhiv_task.npz`, so `num_classes` should be 2 for binary classification. The value 40 is inconsistent with binary labels and appears likely copied from a multi-task dataset such as `ogbg-molpcba`, which is mentioned in the description."
+  }
+]

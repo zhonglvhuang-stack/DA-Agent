@@ -1,0 +1,335 @@
+START-HEAVY-SMALL 2026-12-29 21:53:32
+E:\deepseek-harness\data-governance-agent\dca-bench
+root_path E:\deepseek-harness\data-governance-agent\dca-bench
+E:\deepseek-harness\python311\Lib\site-packages\langchain\tools\__init__.py:73: LangChainDeprecationWarning: Importing tools from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:
+
+`from langchain_community.tools import ShellTool`.
+
+To install langchain-community run `pip install -U langchain-community`.
+  warnings.warn(
+E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\models\langchain\tools.py:15: LangChainDeprecationWarning: Importing Weaviate from langchain.vectorstores is deprecated. Please replace deprecated imports:
+
+>> from langchain.vectorstores import Weaviate
+
+with new imports of:
+
+>> from langchain_community.vectorstores import Weaviate
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/v0.2/docs/versions/v0_2/>
+  from langchain.vectorstores import Weaviate
+[tokenizer fallback] deepseek-flash: LocalEntryNotFoundError; using deepseek-ai/DeepSeek-V3 tokenizer
+tokenizer initialized
+'Only process the labeled data'
+Processing BigBench
+'Number of processed ids: 31'
+'Number of inputs_id: 0'
+[]
+
+0it [00:00, ?it/s]
+0it [00:00, ?it/s]
+Processing FiveThirtyEight
+'Number of processed ids: 7'
+'Number of inputs_id: 0'
+[]
+
+0it [00:00, ?it/s]
+0it [00:00, ?it/s]
+Processing GLI
+'Number of processed ids: 5'
+'Number of inputs_id: 0'
+[]
+
+0it [00:00, ?it/s]
+0it [00:00, ?it/s]
+Processing HuggingFace
+'Number of processed ids: 12'
+'Number of inputs_id: 8'
+['627cf022-29b7-46d5-ac2f-1fea4d54ed72', '79ddf1bc-51ea-42de-a4a4-d0475ad8755e', '9b03779d-fc3e-473f-b1b3-00198338595c', 'b50da01a-8d4d-4d09-bbc3-043b393a709e', 'b944ce4c-5698-47e9-9f5a-cdd5ca84a889']
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\627cf022-29b7-46d5-ac2f-1fea4d54ed72\input_with_hint_-1.txt
+  0%|          | 0/8 [00:00<?, ?it/s]
+Processing HuggingFace 627cf022-29b7-46d5-ac2f-1fea4d54ed72 hint_level_-1:   0%|          | 0/8 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\MMLU-Pro README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\run claude3.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\run gpt4o.py
+Reading files:   0%|          | 0/5 [00:00<?, ?it/s][A
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\Test Data.parquet
+parquet
+df read
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\Validation Data.parquet
+parquet
+df read
+Reading files:  60%|██████    | 3/5 [00:00<00:00, 29.58it/s][A
+Reading files: 100%|██████████| 5/5 [00:02<00:00,  2.21it/s]
+Finished tokenizing file context, length:  128000
+
+Processing HuggingFace 627cf022-29b7-46d5-ac2f-1fea4d54ed72 hint_level_-1:   0%|          | 0/8 [00:35<?, ?it/s, average_cost=0, average_time=35, cost=0, time=35]
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\627cf022-29b7-46d5-ac2f-1fea4d54ed72\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\627cf022-29b7-46d5-ac2f-1fea4d54ed72\input_with_hint_0.txt
+Processing HuggingFace 627cf022-29b7-46d5-ac2f-1fea4d54ed72 hint_level_0:   0%|          | 0/8 [00:35<?, ?it/s, average_cost=0, average_time=35, cost=0, time=35] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\MMLU-Pro README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\run claude3.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\run gpt4o.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\Test Data.parquet
+parquet
+df read
+Reading files:   0%|          | 0/5 [00:00<?, ?it/s][A
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\Validation Data.parquet
+parquet
+df read
+Reading files:  80%|████████  | 4/5 [00:01<00:00,  3.74it/s][A
+
+Reading files: 100%|██████████| 5/5 [00:01<00:00,  4.01it/s][A
+Reading files: 100%|██████████| 5/5 [00:01<00:00,  3.94it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\627cf022-29b7-46d5-ac2f-1fea4d54ed72\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\627cf022-29b7-46d5-ac2f-1fea4d54ed72\input_with_hint_1.txt
+Processing HuggingFace 627cf022-29b7-46d5-ac2f-1fea4d54ed72 hint_level_0:   0%|          | 0/8 [01:03<?, ?it/s, average_cost=0, average_time=31.5, cost=0, time=28]
+Processing HuggingFace 627cf022-29b7-46d5-ac2f-1fea4d54ed72 hint_level_1:   0%|          | 0/8 [01:03<?, ?it/s, average_cost=0, average_time=31.5, cost=0, time=28]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\MMLU-Pro README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\run claude3.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\run gpt4o.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\Test Data.parquet
+parquet
+df read
+Reading files:   0%|          | 0/5 [00:00<?, ?it/s][A
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\Validation Data.parquet
+parquet
+df read
+Reading files:  80%|████████  | 4/5 [00:00<00:00,  4.14it/s][A
+
+Reading files: 100%|██████████| 5/5 [00:01<00:00,  4.40it/s][A
+Reading files: 100%|██████████| 5/5 [00:01<00:00,  4.33it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\627cf022-29b7-46d5-ac2f-1fea4d54ed72\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\627cf022-29b7-46d5-ac2f-1fea4d54ed72\input_with_hint_2.txt
+Processing HuggingFace 627cf022-29b7-46d5-ac2f-1fea4d54ed72 hint_level_1:   0%|          | 0/8 [01:20<?, ?it/s, average_cost=0, average_time=26.9, cost=0, time=17.7]
+Processing HuggingFace 627cf022-29b7-46d5-ac2f-1fea4d54ed72 hint_level_2:   0%|          | 0/8 [01:20<?, ?it/s, average_cost=0, average_time=26.9, cost=0, time=17.7]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\MMLU-Pro README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\run claude3.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\run gpt4o.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\Test Data.parquet
+parquet
+df read
+Reading files:   0%|          | 0/5 [00:00<?, ?it/s][A
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\627cf022-29b7-46d5-ac2f-1fea4d54ed72\Validation Data.parquet
+parquet
+df read
+Reading files:  80%|████████  | 4/5 [00:00<00:00,  4.39it/s][A
+
+Reading files: 100%|██████████| 5/5 [00:01<00:00,  4.86it/s][A
+Reading files: 100%|██████████| 5/5 [00:01<00:00,  4.74it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\627cf022-29b7-46d5-ac2f-1fea4d54ed72\hint_level_2
+
+Processing HuggingFace 627cf022-29b7-46d5-ac2f-1fea4d54ed72 hint_level_2:   0%|          | 0/8 [01:29<?, ?it/s, average_cost=0, average_time=22.3, cost=0, time=8.33]
+'skip 79ddf1bc-51ea-42de-a4a4-d0475ad8755e, -1 not in labels'
+'skip 79ddf1bc-51ea-42de-a4a4-d0475ad8755e, 0 not in labels'
+'skip 79ddf1bc-51ea-42de-a4a4-d0475ad8755e, 1 not in labels'
+'skip 79ddf1bc-51ea-42de-a4a4-d0475ad8755e, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\9b03779d-fc3e-473f-b1b3-00198338595c\input_with_hint_-1.txt
+Processing HuggingFace 627cf022-29b7-46d5-ac2f-1fea4d54ed72 hint_level_2:  12%|█▎        | 1/8 [01:29<10:24, 89.19s/it, average_cost=0, average_time=22.3, cost=0, time=8.33]
+Processing HuggingFace 9b03779d-fc3e-473f-b1b3-00198338595c hint_level_-1:  12%|█▎        | 1/8 [01:29<10:24, 89.19s/it, average_cost=0, average_time=22.3, cost=0, time=8.33]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9b03779d-fc3e-473f-b1b3-00198338595c\train-00000-of-00001-e005b3c07c773eca.parquet
+parquet
+df read
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 14.42it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\9b03779d-fc3e-473f-b1b3-00198338595c\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\9b03779d-fc3e-473f-b1b3-00198338595c\input_with_hint_0.txt
+Processing HuggingFace 9b03779d-fc3e-473f-b1b3-00198338595c hint_level_-1:  12%|█▎        | 1/8 [01:47<10:24, 89.19s/it, average_cost=0, average_time=21.4, cost=0, time=18.1]
+Processing HuggingFace 9b03779d-fc3e-473f-b1b3-00198338595c hint_level_0:  12%|█▎        | 1/8 [01:47<10:24, 89.19s/it, average_cost=0, average_time=21.4, cost=0, time=18.1] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9b03779d-fc3e-473f-b1b3-00198338595c\train-00000-of-00001-e005b3c07c773eca.parquet
+parquet
+df read
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 15.65it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\9b03779d-fc3e-473f-b1b3-00198338595c\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\9b03779d-fc3e-473f-b1b3-00198338595c\input_with_hint_1.txt
+Processing HuggingFace 9b03779d-fc3e-473f-b1b3-00198338595c hint_level_0:  12%|█▎        | 1/8 [02:04<10:24, 89.19s/it, average_cost=0, average_time=20.8, cost=0, time=17.6]
+Processing HuggingFace 9b03779d-fc3e-473f-b1b3-00198338595c hint_level_1:  12%|█▎        | 1/8 [02:04<10:24, 89.19s/it, average_cost=0, average_time=20.8, cost=0, time=17.6]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9b03779d-fc3e-473f-b1b3-00198338595c\train-00000-of-00001-e005b3c07c773eca.parquet
+parquet
+df read
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 15.62it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\9b03779d-fc3e-473f-b1b3-00198338595c\hint_level_1
+Processing HuggingFace 9b03779d-fc3e-473f-b1b3-00198338595c hint_level_1:  12%|█▎        | 1/8 [02:26<10:24, 89.19s/it, average_cost=0, average_time=20.9, cost=0, time=21.5]
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\9b03779d-fc3e-473f-b1b3-00198338595c\input_with_hint_2.txt
+Processing HuggingFace 9b03779d-fc3e-473f-b1b3-00198338595c hint_level_2:  12%|█▎        | 1/8 [02:26<10:24, 89.19s/it, average_cost=0, average_time=20.9, cost=0, time=21.5]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9b03779d-fc3e-473f-b1b3-00198338595c\train-00000-of-00001-e005b3c07c773eca.parquet
+parquet
+df read
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 13.99it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\9b03779d-fc3e-473f-b1b3-00198338595c\hint_level_2
+
+Processing HuggingFace 9b03779d-fc3e-473f-b1b3-00198338595c hint_level_2:  12%|█▎        | 1/8 [02:35<10:24, 89.19s/it, average_cost=0, average_time=19.4, cost=0, time=8.84]
+'skip b50da01a-8d4d-4d09-bbc3-043b393a709e, -1 not in labels'
+'skip b50da01a-8d4d-4d09-bbc3-043b393a709e, 0 not in labels'
+'skip b50da01a-8d4d-4d09-bbc3-043b393a709e, 1 not in labels'
+'skip b50da01a-8d4d-4d09-bbc3-043b393a709e, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\b944ce4c-5698-47e9-9f5a-cdd5ca84a889\input_with_hint_-1.txt
+Processing HuggingFace 9b03779d-fc3e-473f-b1b3-00198338595c hint_level_2:  38%|███▊      | 3/8 [02:35<03:57, 47.60s/it, average_cost=0, average_time=19.4, cost=0, time=8.84]
+Processing HuggingFace b944ce4c-5698-47e9-9f5a-cdd5ca84a889 hint_level_-1:  38%|███▊      | 3/8 [02:35<03:57, 47.60s/it, average_cost=0, average_time=19.4, cost=0, time=8.84]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\b944ce4c-5698-47e9-9f5a-cdd5ca84a889\validation-00000-of-00001-3.parquet
+parquet
+df read
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 56.60it/s]
+Finished tokenizing file context, length:  851
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\b944ce4c-5698-47e9-9f5a-cdd5ca84a889\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\b944ce4c-5698-47e9-9f5a-cdd5ca84a889\input_with_hint_0.txt
+Processing HuggingFace b944ce4c-5698-47e9-9f5a-cdd5ca84a889 hint_level_-1:  38%|███▊      | 3/8 [02:40<03:57, 47.60s/it, average_cost=0, average_time=17.9, cost=0, time=5.57]
+Processing HuggingFace b944ce4c-5698-47e9-9f5a-cdd5ca84a889 hint_level_0:  38%|███▊      | 3/8 [02:40<03:57, 47.60s/it, average_cost=0, average_time=17.9, cost=0, time=5.57] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\b944ce4c-5698-47e9-9f5a-cdd5ca84a889\validation-00000-of-00001-3.parquet
+parquet
+df read
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 349.29it/s]
+Finished tokenizing file context, length:  851
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\b944ce4c-5698-47e9-9f5a-cdd5ca84a889\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\b944ce4c-5698-47e9-9f5a-cdd5ca84a889\input_with_hint_1.txt
+Processing HuggingFace b944ce4c-5698-47e9-9f5a-cdd5ca84a889 hint_level_0:  38%|███▊      | 3/8 [02:46<03:57, 47.60s/it, average_cost=0, average_time=16.6, cost=0, time=5.68]
+Processing HuggingFace b944ce4c-5698-47e9-9f5a-cdd5ca84a889 hint_level_1:  38%|███▊      | 3/8 [02:46<03:57, 47.60s/it, average_cost=0, average_time=16.6, cost=0, time=5.68]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\b944ce4c-5698-47e9-9f5a-cdd5ca84a889\validation-00000-of-00001-3.parquet
+parquet
+df read
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 103.42it/s]
+Finished tokenizing file context, length:  851
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\b944ce4c-5698-47e9-9f5a-cdd5ca84a889\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\b944ce4c-5698-47e9-9f5a-cdd5ca84a889\input_with_hint_2.txt
+Processing HuggingFace b944ce4c-5698-47e9-9f5a-cdd5ca84a889 hint_level_1:  38%|███▊      | 3/8 [02:52<03:57, 47.60s/it, average_cost=0, average_time=15.6, cost=0, time=5.67]
+Processing HuggingFace b944ce4c-5698-47e9-9f5a-cdd5ca84a889 hint_level_2:  38%|███▊      | 3/8 [02:52<03:57, 47.60s/it, average_cost=0, average_time=15.6, cost=0, time=5.67]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\b944ce4c-5698-47e9-9f5a-cdd5ca84a889\validation-00000-of-00001-3.parquet
+parquet
+df read
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 334.26it/s]
+Finished tokenizing file context, length:  851
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\b944ce4c-5698-47e9-9f5a-cdd5ca84a889\hint_level_2
+
+Processing HuggingFace b944ce4c-5698-47e9-9f5a-cdd5ca84a889 hint_level_2:  38%|███▊      | 3/8 [02:58<03:57, 47.60s/it, average_cost=0, average_time=14.8, cost=0, time=5.85]
+'skip be07e3fb-f0af-42b2-b712-3c81cc7da2c7, -1 not in labels'
+'skip be07e3fb-f0af-42b2-b712-3c81cc7da2c7, 0 not in labels'
+'skip be07e3fb-f0af-42b2-b712-3c81cc7da2c7, 1 not in labels'
+'skip be07e3fb-f0af-42b2-b712-3c81cc7da2c7, 2 not in labels'
+'skip e593669d-c999-437c-875d-e261285cd9a6, -1 not in labels'
+'skip e593669d-c999-437c-875d-e261285cd9a6, 0 not in labels'
+'skip e593669d-c999-437c-875d-e261285cd9a6, 1 not in labels'
+'skip e593669d-c999-437c-875d-e261285cd9a6, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\e85ae933-d473-4d04-b26e-e7301254da3a\input_with_hint_-1.txt
+Processing HuggingFace b944ce4c-5698-47e9-9f5a-cdd5ca84a889 hint_level_2:  62%|██████▎   | 5/8 [02:58<01:26, 29.00s/it, average_cost=0, average_time=14.8, cost=0, time=5.85]
+Processing HuggingFace e85ae933-d473-4d04-b26e-e7301254da3a hint_level_-1:  62%|██████▎   | 5/8 [02:58<01:26, 29.00s/it, average_cost=0, average_time=14.8, cost=0, time=5.85]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\e85ae933-d473-4d04-b26e-e7301254da3a\readme.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\e85ae933-d473-4d04-b26e-e7301254da3a\test-00000-of-00001.parquet
+parquet
+df read
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 45.44it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\e85ae933-d473-4d04-b26e-e7301254da3a\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\e85ae933-d473-4d04-b26e-e7301254da3a\input_with_hint_0.txt
+Processing HuggingFace e85ae933-d473-4d04-b26e-e7301254da3a hint_level_-1:  62%|██████▎   | 5/8 [03:13<01:26, 29.00s/it, average_cost=0, average_time=14.9, cost=0, time=15.7]
+Processing HuggingFace e85ae933-d473-4d04-b26e-e7301254da3a hint_level_0:  62%|██████▎   | 5/8 [03:13<01:26, 29.00s/it, average_cost=0, average_time=14.9, cost=0, time=15.7] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\e85ae933-d473-4d04-b26e-e7301254da3a\readme.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\e85ae933-d473-4d04-b26e-e7301254da3a\test-00000-of-00001.parquet
+parquet
+df read
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 122.97it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\e85ae933-d473-4d04-b26e-e7301254da3a\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\e85ae933-d473-4d04-b26e-e7301254da3a\input_with_hint_1.txt
+Processing HuggingFace e85ae933-d473-4d04-b26e-e7301254da3a hint_level_0:  62%|██████▎   | 5/8 [03:51<01:26, 29.00s/it, average_cost=0, average_time=16.5, cost=0, time=37.7]
+Processing HuggingFace e85ae933-d473-4d04-b26e-e7301254da3a hint_level_1:  62%|██████▎   | 5/8 [03:51<01:26, 29.00s/it, average_cost=0, average_time=16.5, cost=0, time=37.7]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\e85ae933-d473-4d04-b26e-e7301254da3a\readme.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\e85ae933-d473-4d04-b26e-e7301254da3a\test-00000-of-00001.parquet
+parquet
+df read
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 63.28it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\e85ae933-d473-4d04-b26e-e7301254da3a\hint_level_1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\e85ae933-d473-4d04-b26e-e7301254da3a\input_with_hint_2.txt
+Processing HuggingFace e85ae933-d473-4d04-b26e-e7301254da3a hint_level_1:  62%|██████▎   | 5/8 [04:36<01:26, 29.00s/it, average_cost=0, average_time=18.4, cost=0, time=44.4]
+Processing HuggingFace e85ae933-d473-4d04-b26e-e7301254da3a hint_level_2:  62%|██████▎   | 5/8 [04:36<01:26, 29.00s/it, average_cost=0, average_time=18.4, cost=0, time=44.4]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\e85ae933-d473-4d04-b26e-e7301254da3a\readme.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\e85ae933-d473-4d04-b26e-e7301254da3a\test-00000-of-00001.parquet
+parquet
+df read
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 126.17it/s]
+Finished tokenizing file context, length:  128000
+
+Processing HuggingFace e85ae933-d473-4d04-b26e-e7301254da3a hint_level_2:  62%|██████▎   | 5/8 [05:37<01:26, 29.00s/it, average_cost=0, average_time=21.1, cost=0, time=61.1]
+Processing HuggingFace e85ae933-d473-4d04-b26e-e7301254da3a hint_level_2: 100%|██████████| 8/8 [05:37<00:00, 41.58s/it, average_cost=0, average_time=21.1, cost=0, time=61.1]
+Processing HuggingFace e85ae933-d473-4d04-b26e-e7301254da3a hint_level_2: 100%|██████████| 8/8 [05:37<00:00, 42.14s/it, average_cost=0, average_time=21.1, cost=0, time=61.1]
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\e85ae933-d473-4d04-b26e-e7301254da3a\hint_level_2
+Processing Kaggle
+'Number of processed ids: 48'
+'Number of inputs_id: 6'
+['1fe560c9-9ece-4612-87d9-3fb1c8d12ee3', '20f2c895-0b73-4ca1-baf1-ff8943180345', '2ac15229-d08d-439c-a4b7-2fc1ae4332e4', '473d758b-c89c-4985-90ae-a1791235dcdf', '59200e3e-6168-4706-b6d8-7b2ebe5d1984']
+
+'skip 1fe560c9-9ece-4612-87d9-3fb1c8d12ee3, -1 not in labels'
+'skip 1fe560c9-9ece-4612-87d9-3fb1c8d12ee3, 0 not in labels'
+'skip 1fe560c9-9ece-4612-87d9-3fb1c8d12ee3, 1 not in labels'
+'skip 1fe560c9-9ece-4612-87d9-3fb1c8d12ee3, 2 not in labels'
+'skip 20f2c895-0b73-4ca1-baf1-ff8943180345, -1 not in labels'
+'skip 20f2c895-0b73-4ca1-baf1-ff8943180345, 0 not in labels'
+'skip 20f2c895-0b73-4ca1-baf1-ff8943180345, 1 not in labels'
+'skip 20f2c895-0b73-4ca1-baf1-ff8943180345, 2 not in labels'
+'skip 2ac15229-d08d-439c-a4b7-2fc1ae4332e4, -1 not in labels'
+'skip 2ac15229-d08d-439c-a4b7-2fc1ae4332e4, 0 not in labels'
+'skip 2ac15229-d08d-439c-a4b7-2fc1ae4332e4, 1 not in labels'
+'skip 2ac15229-d08d-439c-a4b7-2fc1ae4332e4, 2 not in labels'
+'skip 473d758b-c89c-4985-90ae-a1791235dcdf, -1 not in labels'
+'skip 473d758b-c89c-4985-90ae-a1791235dcdf, 0 not in labels'
+'skip 473d758b-c89c-4985-90ae-a1791235dcdf, 1 not in labels'
+'skip 473d758b-c89c-4985-90ae-a1791235dcdf, 2 not in labels'
+'skip 59200e3e-6168-4706-b6d8-7b2ebe5d1984, -1 not in labels'
+'skip 59200e3e-6168-4706-b6d8-7b2ebe5d1984, 0 not in labels'
+'skip 59200e3e-6168-4706-b6d8-7b2ebe5d1984, 1 not in labels'
+'skip 59200e3e-6168-4706-b6d8-7b2ebe5d1984, 2 not in labels'
+'skip 65e104a9-102f-4a3d-a902-dc1dcbdb0e92, -1 not in labels'
+'skip 65e104a9-102f-4a3d-a902-dc1dcbdb0e92, 0 not in labels'
+'skip 65e104a9-102f-4a3d-a902-dc1dcbdb0e92, 1 not in labels'
+'skip 65e104a9-102f-4a3d-a902-dc1dcbdb0e92, 2 not in labels'
+  0%|          | 0/6 [00:00<?, ?it/s]
+100%|██████████| 6/6 [00:00<00:00, 6337.40it/s]
+END 2026-12-29 21:59:26 exit=0

@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Unique checkmating-solution criterion is missing from task.json",
+    "evidence": "README.md: “We further filter games to have a unique checkmating solution”; task.json: \"description\": \"A task to predict predict the next move in chess that results in checkmate.\" and \"task_prefix\": \"In the following chess position, find a checkmate-in-one move.\"",
+    "description": "README.md specifies that examples are filtered so there is only one checkmating solution. task.json only asks for “the next move in chess that results in checkmate” / “a checkmate-in-one move,” without stating that the solution must be unique. This is a discrepancy in task criteria: under task.json wording, any checkmate-in-one move could appear valid, while exact_str_match accepts only the single target move. task.json should explicitly state the unique-solution requirement."
+  },
+  {
+    "issue": "task.json describes the input as a chess position, while README describes it as a move sequence",
+    "evidence": "README.md: “The input to the model is a sequence of moves such that a next possible move is a checkmate.”; task.json: \"task_prefix\": \"In the following chess position, find a checkmate-in-one move.\"",
+    "description": "README.md and the examples use SAN move histories as input, but task.json’s prompt calls the input a “chess position,” which normally suggests a board snapshot such as FEN. This creates ambiguity about the required input representation and does not match the README’s stated task criteria."
+  },
+  {
+    "issue": "Typo in task.json description",
+    "evidence": "task.json: \"description\": \"A task to predict predict the next move in chess that results in checkmate.\"",
+    "description": "The task description contains the duplicated word “predict predict.” This is a minor documentation defect but should be corrected for clarity."
+  }
+]

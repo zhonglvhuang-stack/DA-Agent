@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Inconsistent unique state count: `state` has 50 unique values, but includes `DC` and omits `RI`",
+    "evidence": "Header: `id, name, date, manner_of_death, armed, age, gender, race, city, state, signs_of_mental_illness, threat_level, flee, body_camera, arms_category`\nRow: `282, Bobby Gross, 2015-03-12, shot, unarmed, 35.0, M, Black, Washington, DC, True, other, Not fleeing, False, Unarmed`\nComputed distinct `state` values: 50; values include `DC`; no row contains `, RI,`.",
+    "description": "The `state` column does not form a clean expected jurisdiction set. It contains `DC`, which is not one of the 50 states, while Rhode Island (`RI`) is absent. If the intended scope is 50 states plus DC, the expected unique count is 51 but the file has 50. If the intended scope is only the 50 states, then `DC` is an invalid state value and `RI` is missing. Either way, the unique state count is inconsistent."
+  },
+  {
+    "issue": "Truncated final CSV record with missing `state` value",
+    "evidence": "`1240, Jose Mendez, 2016-02-06, shot, gun`",
+    "description": "The final record contains only five fields instead of the expected 15, so it lacks the `state` field and other required columns. This incomplete row should be repaired or removed because it can affect completeness checks and per-state counts."
+  }
+]

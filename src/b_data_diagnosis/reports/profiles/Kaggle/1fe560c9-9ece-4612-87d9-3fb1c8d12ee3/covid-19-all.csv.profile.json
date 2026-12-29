@@ -1,0 +1,389 @@
+{
+  "profile_version": "1.0",
+  "case_id": "1fe560c9-9ece-4612-87d9-3fb1c8d12ee3",
+  "file": "covid-19-all.csv",
+  "generated_at": "2026-12-29T22:28:06+08:00",
+  "row_count": 5000,
+  "column_count": 8,
+  "missing_cells": 2889,
+  "columns": [
+    {
+      "name": "Country/Region",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 4333,
+      "null_count": 667,
+      "null_rate": 0.1334,
+      "unique_count": 148,
+      "example_values": [
+        "US",
+        "US",
+        "US"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 32,
+      "top_values": [
+        {
+          "value": "US",
+          "count": 3596
+        },
+        {
+          "value": "Russia",
+          "count": 83
+        },
+        {
+          "value": "China",
+          "count": 47
+        }
+      ]
+    },
+    {
+      "name": "Province/State",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 4116,
+      "null_count": 884,
+      "null_rate": 0.1768,
+      "unique_count": 377,
+      "example_values": [
+        "Wyoming",
+        "Kentucky",
+        "Alaska"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 40,
+      "top_values": [
+        {
+          "value": "Texas",
+          "count": 270
+        },
+        {
+          "value": "Georgia",
+          "count": 199
+        },
+        {
+          "value": "Virginia",
+          "count": 147
+        }
+      ]
+    },
+    {
+      "name": "Latitude",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 4333,
+      "null_count": 667,
+      "null_rate": 0.1334,
+      "unique_count": 2613,
+      "example_values": [
+        41.654987,
+        38.943843,
+        62.31305
+      ],
+      "min": -51.7963,
+      "max": 71.7069,
+      "mean": 36.145727,
+      "std": 12.705326
+    },
+    {
+      "name": "Longitude",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 4333,
+      "null_count": 667,
+      "null_rate": 0.1334,
+      "unique_count": 2636,
+      "example_values": [
+        -105.723542,
+        -84.378752,
+        -149.574174
+      ],
+      "min": -172.1046,
+      "max": 178.065,
+      "mean": -72.795922,
+      "std": 52.677904
+    },
+    {
+      "name": "Confirmed",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2558,
+      "example_values": [
+        1386.0,
+        1564.0,
+        29.0
+      ],
+      "min": 0.0,
+      "max": 2441737.0,
+      "mean": 10816.1428,
+      "std": 74259.536747
+    },
+    {
+      "name": "Recovered",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 4998,
+      "null_count": 2,
+      "null_rate": 0.0004,
+      "unique_count": 681,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 3518140.0,
+      "mean": 7031.153261,
+      "std": 76683.618345
+    },
+    {
+      "name": "Deaths",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 4998,
+      "null_count": 2,
+      "null_rate": 0.0004,
+      "unique_count": 682,
+      "example_values": [
+        4.0,
+        16.0,
+        1.0
+      ],
+      "min": 0.0,
+      "max": 59869.0,
+      "mean": 274.40076,
+      "std": 1806.018803
+    },
+    {
+      "name": "Date",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 344,
+      "example_values": [
+        "2020-10-27",
+        "2020-11-05",
+        "2020-06-01"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "2021-01-09",
+          "count": 30
+        },
+        {
+          "value": "2020-10-27",
+          "count": 28
+        },
+        {
+          "value": "2020-10-26",
+          "count": 26
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "Country/Region": {
+      "null_count": 667,
+      "null_rate": 0.1334,
+      "row_ids_sample": [
+        18,
+        25,
+        29,
+        38,
+        44,
+        45,
+        46,
+        65,
+        67,
+        71,
+        92,
+        96,
+        99,
+        105,
+        112,
+        128,
+        129,
+        131,
+        138,
+        142
+      ]
+    },
+    "Province/State": {
+      "null_count": 884,
+      "null_rate": 0.1768,
+      "row_ids_sample": [
+        8,
+        10,
+        18,
+        25,
+        29,
+        32,
+        38,
+        44,
+        45,
+        46,
+        65,
+        67,
+        71,
+        86,
+        92,
+        96,
+        99,
+        105,
+        112,
+        128
+      ]
+    },
+    "Latitude": {
+      "null_count": 667,
+      "null_rate": 0.1334,
+      "row_ids_sample": [
+        18,
+        25,
+        29,
+        38,
+        44,
+        45,
+        46,
+        65,
+        67,
+        71,
+        92,
+        96,
+        99,
+        105,
+        112,
+        128,
+        129,
+        131,
+        138,
+        142
+      ]
+    },
+    "Longitude": {
+      "null_count": 667,
+      "null_rate": 0.1334,
+      "row_ids_sample": [
+        18,
+        25,
+        29,
+        38,
+        44,
+        45,
+        46,
+        65,
+        67,
+        71,
+        92,
+        96,
+        99,
+        105,
+        112,
+        128,
+        129,
+        131,
+        138,
+        142
+      ]
+    },
+    "Recovered": {
+      "null_count": 2,
+      "null_rate": 0.0004,
+      "row_ids_sample": [
+        246,
+        4685
+      ]
+    },
+    "Deaths": {
+      "null_count": 2,
+      "null_rate": 0.0004,
+      "row_ids_sample": [
+        246,
+        4685
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "Latitude": {
+      "count": 4333,
+      "min": -51.7963,
+      "q1": 33.296866,
+      "median": 37.961301,
+      "q3": 42.251902,
+      "max": 71.7069,
+      "mean": 36.145727,
+      "std": 12.705326
+    },
+    "Longitude": {
+      "count": 4333,
+      "min": -172.1046,
+      "q1": -96.566564,
+      "median": -87.36995,
+      "q3": -78.243981,
+      "max": 178.065,
+      "mean": -72.795922,
+      "std": 52.677904
+    },
+    "Confirmed": {
+      "count": 5000,
+      "min": 0.0,
+      "q1": 62.0,
+      "median": 484.5,
+      "q3": 2527.0,
+      "max": 2441737.0,
+      "mean": 10816.1428,
+      "std": 74259.536747
+    },
+    "Recovered": {
+      "count": 4998,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 3518140.0,
+      "mean": 7031.153261,
+      "std": 76683.618345
+    },
+    "Deaths": {
+      "count": 4998,
+      "min": 0.0,
+      "q1": 1.0,
+      "median": 8.0,
+      "q3": 49.0,
+      "max": 59869.0,
+      "mean": 274.40076,
+      "std": 1806.018803
+    }
+  },
+  "size_bytes": 74553295,
+  "sha256": "ad7e78b4213d915bbf11c0c95c3f6e7291adbcaae14ac5a66b21ae11434aff5e",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "data for Spain is wrong on 2020.03.12",
+  "profile_scope": "sample",
+  "source_row_count": 1241952,
+  "generated_by": "scripts/profile_all_cases.py",
+  "sample": {
+    "strategy": "reservoir_rows_uniform_over_chunks",
+    "sampled_rows": 5000,
+    "source_rows": 1241952,
+    "source_rows_exact": true,
+    "row_id_scope": "sample_local",
+    "seed": 20261229,
+    "note": "文件超过 full_max_bytes，统计基于全文件均匀随机抽样，不是全量精确值；row_id 为样本内编号"
+  }
+}

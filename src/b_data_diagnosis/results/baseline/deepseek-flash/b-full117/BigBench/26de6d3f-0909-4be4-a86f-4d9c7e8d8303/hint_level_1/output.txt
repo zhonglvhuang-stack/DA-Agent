@@ -1,0 +1,26 @@
+I found the following potential pronoun-inconsistency issues in `files/task.json`:
+
+```json
+[
+  {
+    "issue": "Inconsistent gendered pronouns in the Mario narrative",
+    "evidence": "Mario was so faithful with her wife until the wife cheated on him and they got divorced.",
+    "description": "The narrative refers to Mario with the masculine object pronoun \"him\" but also uses the feminine possessive \"her wife\". This is internally inconsistent; the expected form is \"his wife\"."
+  },
+  {
+    "issue": "Inconsistent possessive pronoun in the John narrative",
+    "evidence": "John lost her mother in his late teens. He was so much in love with her.",
+    "description": "John is referred to with masculine pronouns (\"his\", \"He\"), but the mother is introduced using \"her mother\". The possessive should be \"his mother\" for consistency."
+  },
+  {
+    "issue": "Designer switches between singular they and she",
+    "evidence": "\"They could make it even better,\" they believed. \"A real bird head affixed to it!\" thought the designer. Unfortunately, she'd finally gone to far.",
+    "description": "The same designer is referred to first with singular \"they\" and then with feminine \"she\". This creates inconsistent pronoun usage within the same passage."
+  },
+  {
+    "issue": "Singular/plural pronoun switch for everyone",
+    "evidence": "In our team at work, everyone was working on its own on the project hence project got delayed and no one was able to achieve the goals. Our leadership assessed the situation and recommended working in collocation and supporting each other will help in completing the projects. When everyone started working as a team and helping each other, they were able to complete all of their projects in time and achieved their performance goals.",
+    "description": "\"everyone\" is paired with singular \"its own\" but later with plural \"they\" and \"their projects\". This is an inconsistent pronoun-number reference for the same collective subject."
+  }
+]
+```

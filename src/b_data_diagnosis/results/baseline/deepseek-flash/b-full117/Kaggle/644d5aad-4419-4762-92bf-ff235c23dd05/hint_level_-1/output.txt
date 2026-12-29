@@ -1,0 +1,5 @@
+{
+  "issue": "Malformed JSON in face_detection.json",
+  "evidence": "Error reading E:\\deepseek-harness\\data-governance-agent\\dca-bench\\benchmark\\platforms\\Kaggle\\files\\644d5aad-4419-4762-92bf-ff235c23dd05\\face_detection.json: Extra data: line 2 column 1 (char 527)",
+  "description": "The uploaded face_detection.json file cannot be parsed as a single valid JSON document. The parser reports 'Extra data' at line 2, column 1, character 527, indicating that additional content exists after the first JSON value—likely multiple concatenated JSON objects or otherwise invalid JSON structure. The file should be corrected to contain one valid JSON document."
+}

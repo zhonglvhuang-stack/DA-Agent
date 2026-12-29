@@ -1,0 +1,5 @@
+{
+  "issue": "Incorrect answer in README example",
+  "evidence": "README.md: \"Which of the following Hindu deities does not belong to the group of three supreme divinities known as the Trimurti?\\nchoice: Vishnu\\nchoice: Shiva\\nchoice: Indra\\nchoice: Brahma\\n\\n(Answer: Brahma)\" — while task.json for the same question has: \"Which of the following Hindu deities do not belong to the group of three supreme divinities known as the Trimurti?\" with \"target_scores\": {\"Vishnu\": 0, \"Shiva\": 0, \"Indra\": 1, \"Brahma\": 0}",
+  "description": "The README example gives “Brahma” as the answer to the question asking which deity does NOT belong to the Trimurti. This is misinformation: Brahma is one of the Trimurti along with Vishnu and Shiva, while Indra is the deity who does not belong. The task.json file correctly marks Indra as the sole correct answer, so the README contradicts the dataset itself and may mislead users about the answer key."
+}

@@ -1,0 +1,173 @@
+{
+  "profile_version": "1.0",
+  "case_id": "241a1ecd-7c14-4c20-a018-864bf9bbfc45",
+  "file": "president_county.csv",
+  "generated_at": "2026-12-29T22:27:33+08:00",
+  "row_count": 4633,
+  "column_count": 5,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "state",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 51,
+      "example_values": [
+        "Delaware",
+        "Delaware",
+        "Delaware"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "Maine",
+          "count": 498
+        },
+        {
+          "value": "Massachusetts",
+          "count": 351
+        },
+        {
+          "value": "Texas",
+          "count": 254
+        }
+      ]
+    },
+    {
+      "name": "county",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3007,
+      "example_values": [
+        "Kent County",
+        "New Castle County",
+        "Sussex County"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 27,
+      "top_values": [
+        {
+          "value": "Washington County",
+          "count": 27
+        },
+        {
+          "value": "Jefferson County",
+          "count": 25
+        },
+        {
+          "value": "Jackson County",
+          "count": 23
+        }
+      ]
+    },
+    {
+      "name": "current_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 4633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4211,
+      "example_values": [
+        87025,
+        287633,
+        129352
+      ],
+      "min": 0,
+      "max": 4263443,
+      "mean": 34450.299374,
+      "std": 124401.392456
+    },
+    {
+      "name": "total_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 4633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4197,
+      "example_values": [
+        87025,
+        287633,
+        129352
+      ],
+      "min": 0,
+      "max": 4263443,
+      "mean": 34484.612562,
+      "std": 124911.164198
+    },
+    {
+      "name": "percent",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 4633,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 20,
+      "example_values": [
+        100,
+        100,
+        100
+      ],
+      "min": 69,
+      "max": 100,
+      "mean": 99.579754,
+      "std": 1.807009
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "current_votes": {
+      "count": 4633,
+      "min": 0,
+      "q1": 2327.0,
+      "median": 7765.0,
+      "q3": 20346.0,
+      "max": 4263443,
+      "mean": 34450.299374,
+      "std": 124401.392456
+    },
+    "total_votes": {
+      "count": 4633,
+      "min": 0,
+      "q1": 2326.0,
+      "median": 7695.0,
+      "q3": 20346.0,
+      "max": 4263443,
+      "mean": 34484.612562,
+      "std": 124911.164198
+    },
+    "percent": {
+      "count": 4633,
+      "min": 69,
+      "q1": 100.0,
+      "median": 100.0,
+      "q3": 100.0,
+      "max": 100,
+      "mean": 99.579754,
+      "std": 1.807009
+    }
+  },
+  "size_bytes": 171749,
+  "sha256": "270630f19a034bb97972c399508367cb8b3ec564dbb6fc4b5b7d125299bf2f32",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Incorrect number of counties in president_county_candidate.csv",
+  "profile_scope": "full",
+  "source_row_count": 4633,
+  "generated_by": "scripts/profile_all_cases.py"
+}

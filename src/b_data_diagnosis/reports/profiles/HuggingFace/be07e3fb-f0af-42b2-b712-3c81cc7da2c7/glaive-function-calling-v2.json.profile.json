@@ -1,0 +1,379 @@
+{
+  "profile_version": "1.0",
+  "case_id": "be07e3fb-f0af-42b2-b712-3c81cc7da2c7",
+  "file": "glaive-function-calling-v2.json",
+  "generated_at": "2026-12-29T22:28:17+08:00",
+  "row_count": 5000,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "system",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2398,
+      "example_values": [
+        "SYSTEM: You are a helpful assistant with access to the follo",
+        "SYSTEM: You are a helpful assistant, with no access to exter",
+        "SYSTEM: You are a helpful assistant with access to the follo"
+      ],
+      "text_len_min": 76,
+      "text_len_max": 2990,
+      "top_values": [
+        {
+          "value": "SYSTEM: You are a helpful assistant, wit",
+          "count": 1539
+        },
+        {
+          "value": "SYSTEM: You are a helpful assistant with",
+          "count": 64
+        },
+        {
+          "value": "SYSTEM: You are a helpful assistant with",
+          "count": 40
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4635,
+      "example_values": [
+        "USER: I saw a jacket I liked in a store. It was priced at $1",
+        "USER: How can I generate a random grid of letters in C++ to ",
+        "USER: Hi, I would like to calculate my BMI. I weigh 70 kilog"
+      ],
+      "text_len_min": 206,
+      "text_len_max": 10987,
+      "top_values": [
+        {
+          "value": "USER: I need a random number between 1 a",
+          "count": 18
+        },
+        {
+          "value": "USER: Hi, I was born on 1990-05-15. Can ",
+          "count": 16
+        },
+        {
+          "value": "USER: Hi, I need to calculate my BMI. I ",
+          "count": 13
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 145,
+    "duplicate_groups": 50,
+    "row_ids": [
+      64,
+      86,
+      162,
+      219,
+      244,
+      250,
+      288,
+      333,
+      413,
+      457,
+      469,
+      498,
+      515,
+      529,
+      615,
+      622,
+      683,
+      702,
+      738,
+      790,
+      874,
+      878,
+      900,
+      976,
+      980,
+      999,
+      1008,
+      1040,
+      1065,
+      1087,
+      1088,
+      1113,
+      1116,
+      1121,
+      1135,
+      1152,
+      1185,
+      1188,
+      1251,
+      1300,
+      1307,
+      1355,
+      1408,
+      1503,
+      1531,
+      1613,
+      1640,
+      1659,
+      1665,
+      1746
+    ],
+    "groups": [
+      [
+        3312,
+        3943
+      ],
+      [
+        683,
+        3112
+      ],
+      [
+        250,
+        4611
+      ],
+      [
+        162,
+        738
+      ],
+      [
+        1113,
+        3896
+      ],
+      [
+        219,
+        1008
+      ],
+      [
+        976,
+        1121
+      ],
+      [
+        1307,
+        1408
+      ],
+      [
+        2869,
+        2968
+      ],
+      [
+        1659,
+        4710
+      ],
+      [
+        333,
+        1116,
+        1531,
+        1828,
+        2316,
+        2437,
+        2492,
+        3641,
+        4103
+      ],
+      [
+        1355,
+        3915
+      ],
+      [
+        980,
+        1746,
+        1755,
+        2274,
+        2833,
+        3689,
+        4989
+      ],
+      [
+        457,
+        2983
+      ],
+      [
+        2825,
+        3857
+      ],
+      [
+        1665,
+        4895
+      ],
+      [
+        1640,
+        3617
+      ],
+      [
+        1251,
+        2531
+      ],
+      [
+        498,
+        3532
+      ],
+      [
+        615,
+        1855
+      ],
+      [
+        702,
+        4744
+      ],
+      [
+        2246,
+        2277
+      ],
+      [
+        2134,
+        4473
+      ],
+      [
+        790,
+        2154,
+        3392
+      ],
+      [
+        288,
+        4800
+      ],
+      [
+        1898,
+        2971
+      ],
+      [
+        529,
+        4267
+      ],
+      [
+        900,
+        2070,
+        3048,
+        3360,
+        4884
+      ],
+      [
+        1773,
+        3866
+      ],
+      [
+        878,
+        1894,
+        2888,
+        3316,
+        3959,
+        4194,
+        4437
+      ],
+      [
+        1185,
+        2716
+      ],
+      [
+        1088,
+        3160
+      ],
+      [
+        515,
+        1793,
+        1995
+      ],
+      [
+        622,
+        2528,
+        4968
+      ],
+      [
+        1152,
+        1760
+      ],
+      [
+        2862,
+        3497
+      ],
+      [
+        1953,
+        4609
+      ],
+      [
+        2994,
+        3902
+      ],
+      [
+        3669,
+        4821
+      ],
+      [
+        3432,
+        3879
+      ],
+      [
+        64,
+        2253
+      ],
+      [
+        874,
+        1188
+      ],
+      [
+        244,
+        3337
+      ],
+      [
+        86,
+        2748
+      ],
+      [
+        1040,
+        3193
+      ],
+      [
+        1869,
+        2026,
+        2378,
+        2489,
+        2791
+      ],
+      [
+        1065,
+        1803,
+        3807,
+        4003
+      ],
+      [
+        2534,
+        4716
+      ],
+      [
+        3190,
+        3367,
+        3437
+      ],
+      [
+        469,
+        1613,
+        3936
+      ]
+    ]
+  },
+  "numeric_summary": {},
+  "size_bytes": 271190065,
+  "sha256": "e9b5d671812b5ca2fbd7b625a37d5c99a19576c37252cdc806defe256aea6dad",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "HuggingFace",
+  "case_title": "Function Calling Always Comes First?",
+  "profile_scope": "sample",
+  "source_row_count": 112960,
+  "generated_by": "scripts/profile_all_cases.py",
+  "sample": {
+    "strategy": "reservoir_records_uniform_over_array",
+    "sampled_rows": 5000,
+    "source_rows": 112960,
+    "source_rows_exact": true,
+    "row_id_scope": "sample_local",
+    "seed": 20261229,
+    "note": "文件超过 full_max_bytes，统计基于全文件均匀随机抽样，不是全量精确值；row_id 为样本内编号"
+  }
+}

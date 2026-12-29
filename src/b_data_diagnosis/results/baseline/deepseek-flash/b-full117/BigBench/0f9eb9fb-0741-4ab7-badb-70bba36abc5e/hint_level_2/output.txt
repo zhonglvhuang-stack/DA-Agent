@@ -1,0 +1,29 @@
+```json
+[
+  {
+    "issue": "Missing correct target score for rocket displacement problem",
+    "evidence": "\"input\": \"A rocket traveling at 88 m/s is accelerated to 132 m/s over a 15 second interval. What is its displacement in this time?\", \"target_scores\": {\"d = x_0 + v_0 * t + 1/2 * a * t ^ 2\": 0, \"E = k * q / r ^ 2\": 0, \"dt = dx / v\": 0}",
+    "description": "All listed target scores are 0. The kinematic displacement formula 'd = x_0 + v_0 * t + 1/2 * a * t ^ 2' is a correct/useful formula for this problem and should be marked 1; as written, this example has no correct target answer."
+  },
+  {
+    "issue": "Missing correct target score for constant-speed time problem",
+    "evidence": "\"input\": \"How long will it take a car traveling at a constant speed of 45m/s to cover a distance of 2.5km?\", \"target_scores\": {\"dt = dx / v\": 0, \"W = F * d\": 0, \"F = m * a\": 0}",
+    "description": "The target_scores dictionary contains only zeros. The correct formula for time from constant speed and distance is 'dt = dx / v', which is present but incorrectly marked 0."
+  },
+  {
+    "issue": "Missing correct target score for repeated soccer-ball problem",
+    "evidence": "\"input\": \"A 0.85 kg soccer ball is booted straight up in the air. If it left the soccer player’s foot at a height of 1.0 m and reaches a height of 47.0 m, what was its kinetic energy immediately after it was kicked?\", \"target_scores\": {\"E = K + U + Q\": 0, \"dt = dx / v\": 0, \"dv = a * dt\": 0}",
+    "description": "No option is marked 1. This occurrence should use energy conservation to relate kinetic and potential energy, so 'E = K + U + Q' should be marked 1 rather than 0."
+  },
+  {
+    "issue": "Incorrect target score for cart stopping-distance problem",
+    "evidence": "\"input\": \"A cart is initially moving at 0.5 m/s along a track. The cart comes to rest after traveling 1 m. The experiment is repeated on the same track, but now the cart is initially moving at 1 m/s. How far does the cart travel before coming to rest?\", \"target_scores\": {\"v = dx / dt\": 1, \"v ^ 2 = v_0 ^ 2 + 2 * a * d\": 0, \"E = k * q / r ^ 2\": 0, \"dE = k * λ * dx / x ^ 2\": 0}",
+    "description": "The kinematic relation 'v ^ 2 = v_0 ^ 2 + 2 * a * d' is the key formula for comparing stopping distances when initial speed changes under the same acceleration, but it is marked 0 while the less relevant 'v = dx / dt' is marked 1."
+  },
+  {
+    "issue": "Conflicting target scores for held-bowling-ball work problem",
+    "evidence": "First occurrence: \"input\": \"A student holds a 15 kg bowling ball 1.5 m above the ground for 15 s. How much work is done on the ball?\", \"target_scores\": {\"W = dE\": 1, ...}. Second occurrence: same input, \"target_scores\": {\"W = dE\": 0, \"U = m * g * h\": 1, \"dx = v * dt\": 0, \"F_f = μ * N\": 0}",
+    "description": "The same question is scored inconsistently: the first occurrence marks 'W = dE' as 1, while the second marks it 0 and instead marks 'U = m * g * h' as 1. Since no displacement occurs while the ball is held, the potential-energy formula is not the correct target for the question asking for work done."
+  }
+]
+```

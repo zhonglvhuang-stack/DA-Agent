@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Inadequate column descriptions in README",
+    "evidence": "readme.md, Content section: 'This data consists of different things like number of viewers, number of active viewers, followers gained and many other relevant columns regarding a particular streamer. It has 11 different columns with all the necessary information that is needed.'",
+    "description": "The README does not provide a column-level data dictionary. It only gives vague examples such as 'number of viewers' and 'number of active viewers' and does not define the 11 actual columns, their meanings, units, data types, calculation methods, allowed values, or missing-value handling. This is inadequate column documentation for a dataset."
+  },
+  {
+    "issue": "CSV columns lack documented definitions and units",
+    "evidence": "twitchdata-update.csv, header row: 'Channel, Watch time(Minutes), Stream time(minutes), Peak viewers, Average viewers, Followers, Followers gained, Views gained, Partnered, Mature, Language'",
+    "description": "The CSV header lists columns but the README does not explain them. For example, 'Watch time(Minutes)' and 'Stream time(minutes)' are not defined as totals, averages, or period-specific metrics; 'Followers gained' and 'Views gained' do not state the time window; 'Peak viewers' and 'Average viewers' do not specify the aggregation period. Column naming is also inconsistent in capitalization for minutes."
+  },
+  {
+    "issue": "No documentation for categorical and boolean columns",
+    "evidence": "twitchdata-update.csv, header row includes 'Partnered, Mature, Language'; sample rows contain values such as 'True, False, English' and 'Other' appears in the Language column.",
+    "description": "The dataset does not document the meaning or allowed values for 'Partnered', 'Mature', or 'Language'. It is unclear whether booleans are strictly True/False, how 'Other' is assigned for language, or what language codes/names are permitted. This is a missing column-description issue."
+  }
+]

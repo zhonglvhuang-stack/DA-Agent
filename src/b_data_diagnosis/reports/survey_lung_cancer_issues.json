@@ -1,0 +1,125 @@
+{
+  "file": "survey_lung_cancer.csv",
+  "issues": [
+    {
+      "issue_id": "ISS-0001",
+      "issue_type": "duplicate_rows",
+      "severity": "medium",
+      "description": "发现 33 组整行重复，涉及 66 条记录（多出的重复行 33 条）",
+      "evidence": {
+        "file": "survey_lung_cancer.csv",
+        "column": "(整行)",
+        "row_ids": [
+          8,
+          14,
+          24,
+          52,
+          76,
+          78,
+          90,
+          100,
+          101,
+          118,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137
+        ],
+        "observed_value": {
+          "groups": [
+            [
+              141,
+              298
+            ],
+            [
+              131,
+              288
+            ],
+            [
+              8,
+              118
+            ],
+            [
+              139,
+              296
+            ],
+            [
+              90,
+              200
+            ],
+            [
+              148,
+              305
+            ],
+            [
+              137,
+              294
+            ],
+            [
+              129,
+              286
+            ],
+            [
+              132,
+              289
+            ],
+            [
+              133,
+              290
+            ]
+          ],
+          "duplicate_rows": 66
+        }
+      },
+      "confidence": 1.0,
+      "recommended_action": "核对是否为重复录入；保留原始 row_id 与原始文件，仅在实验副本去重",
+      "duplicate_groups": 33
+    },
+    {
+      "issue_id": "ISS-0002",
+      "issue_type": "numeric_outlier",
+      "severity": "medium",
+      "description": "字段「AGE」按 IQR 规则有 2 个可疑离群值（q1=57, q3=69, 上界=87）",
+      "evidence": {
+        "file": "survey_lung_cancer.csv",
+        "column": "AGE",
+        "row_ids": [
+          239,
+          23
+        ],
+        "observed_value": [
+          38.0,
+          21.0
+        ]
+      },
+      "confidence": 0.75,
+      "recommended_action": "仅标记为可疑记录，转人工复核；不要直接删除或截断。需核对单位/录入是否出错",
+      "stats": {
+        "q1": 57.0,
+        "q3": 69.0,
+        "iqr": 12.0,
+        "lower": 39.0,
+        "upper": 87.0,
+        "outlier_count": 2
+      }
+    }
+  ],
+  "summary": {
+    "total": 2,
+    "by_type": {
+      "duplicate_rows": 1,
+      "numeric_outlier": 1
+    },
+    "by_severity": {
+      "high": 0,
+      "medium": 2,
+      "low": 0
+    }
+  }
+}

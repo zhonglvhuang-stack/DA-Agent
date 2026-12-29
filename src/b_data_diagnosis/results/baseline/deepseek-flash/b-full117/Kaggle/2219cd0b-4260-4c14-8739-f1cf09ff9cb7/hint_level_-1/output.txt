@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue": "Malformed CSV quoting in SMSSpamCollection.csv",
+      "evidence": "Header: `v1, v2, , ,`\nRow: `ham, Go until jurong point, crazy.. Available only in bugis n great world la e buffet... Cine there got amore wat..., , ,`",
+      "description": "The message text contains commas but is not quoted/escaped as a CSV field. A CSV parser will split v2 into multiple columns, causing row misalignment and data loss. This conflicts with the datacard statement that each line has two columns: v1 label and v2 raw text."
+    },
+    {
+      "issue": "Schema mismatch: extra unnamed columns in SMSSpamCollection.csv",
+      "evidence": "CSV header: `v1, v2, , ,`\nDatacard: `Each line is composed by two columns: v1 contains the label (ham or spam) and v2 contains the raw text.`",
+      "description": "The CSV has additional trailing/empty column headers and rows end with `, , ,`, while the datacard documents only two columns. This makes the schema inconsistent and may break ingestion."
+    },
+    {
+      "issue": "Encoding corruption/mojibake in message text",
+      "evidence": "`spam, FreeMsg Hey there darling it's been 3 week's now and no word back! I'd like some fun you up for it still? Tb ok! XxX std chgs to send, å£1.50 to rcv, , ,`\n`ham, IÛ÷m going to try for 2 months ha ha only joking, , ,`",
+      "description": "Characters such as `å£`, `åÕ`, `Ì_`, `ÌÏ`, and `Û÷` indicate likely encoding corruption. This will affect text cleaning, tokenization, and model performance unless corrected."
+    },
+    {
+      "issue": "Potential PII/privacy exposure in raw SMS text",
+      "evidence": "`spam, 07732584351 - Rodger Burns - MSG = We tried to call you re your reply to our sms for a free nokia mobile + free camcorder...`\n`ham, I only haf msn. It's yijue@hotmail.com, , ,`\n`ham, MY NO. IN LUTON 0125698789 RING ME IF UR AROUND! H*, , ,`",
+      "description": "The dataset contains phone numbers, personal names, email addresses, and possibly addresses in message text. The datacard mentions public sources/volunteers but does not document anonymization or consent for redistribution, creating a privacy/governance risk."
+    },
+    {
+      "issue": "Exact duplicate messages present",
+      "evidence": "`ham, As per your request 'Melle Melle (Oru Minnaminunginte Nurungu Vettam)' has been set as your callertune for all Callers. Press *9 to copy your friends Callertune, , ,` appears multiple times.\n`ham, Sorry, I'll call later, , ,` appears repeatedly.",
+      "description": "Duplicate rows can bias classification models and cause train/test leakage if duplicates are split across sets. The datacard does not mention deduplication."
+    },
+    {
+      "issue": "Undocumented placeholders and HTML entities in text",
+      "evidence": "`ham, Your account has been refilled successfully by INR  &lt;DECIMAL&gt; . Your KeralaCircle prepaid account balance is Rs  &lt;DECIMAL&gt; . Your Transaction ID is KR &lt;#&gt; ., , ,`\n`ham, I'm back &amp; we're packing the car now, I'll let you know if there's room, , ,`",
+      "description": "The data contains anonymization placeholders such as `&lt;#&gt;`, `&lt;DECIMAL&gt;`, and HTML entities such as `&amp;`. These are not documented in the datacard and require preprocessing."
+    },
+    {
+      "issue": "Sensitive/adult and drug-related content not documented",
+      "evidence": "`spam, Fancy a shag? I do.Interested? sextextuk.com txt XXUK SUZY to 69876...`\n`ham, Imagine you finally get to sink into that bath after I have put you through your paces, maybe even having you eat me for a while before I left ... Enjoy, my cuck, , ,`",
+      "description": "The dataset includes explicit sexual content, profanity, and drug-related messages. The datacard does not provide content warnings or usage restrictions, which may matter for downstream use."
+    },
+    {
+      "issue": "Datacard says English but includes regional/non-English transliterations",
+      "evidence": "`ham, Aiyo... U always c our ex one... I dunno abt mei...`\n`ham, Macha dont feel upset.i can assume your mindset...`\n`ham, Poyyarikatur,kolathupalayam,unjalur post,erode dis, &lt;#&gt; ., , ,`",
+      "description": "The datacard states the collection is SMS messages in English, but the text includes Tamil/Malayalam transliterations, regional slang, and place names. This may affect language assumptions and preprocessing."
+    }
+  ]
+}

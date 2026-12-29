@@ -1,0 +1,5 @@
+{
+  "issue": "Inaccurate 118th Congress entry for Karen Bass in data_aging_congress.csv",
+  "evidence": "118, 2023-01-03, House, CA, 100, BASS, Karen, B001270, ...",
+  "description": "The CSV includes Karen Bass as a House member in the 118th Congress with start_date 2023-01-03. Karen Bass resigned from the House in December 2022 after being elected Mayor of Los Angeles, so she was not a member of the 118th Congress. This row should not list her under congress 118; her service should end with the 117th Congress."
+}

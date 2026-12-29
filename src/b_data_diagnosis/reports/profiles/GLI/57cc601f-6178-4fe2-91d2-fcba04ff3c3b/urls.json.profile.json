@@ -1,0 +1,79 @@
+{
+  "profile_version": "1.0",
+  "case_id": "57cc601f-6178-4fe2-91d2-fcba04ff3c3b",
+  "file": "urls.json",
+  "generated_at": "2026-12-29T22:27:24+08:00",
+  "row_count": 2,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "ogbg-molpcba.npz",
+        "ogbg-molpcba_task.npz"
+      ],
+      "text_len_min": 16,
+      "text_len_max": 21,
+      "top_values": [
+        {
+          "value": "ogbg-molpcba.npz",
+          "count": 1
+        },
+        {
+          "value": "ogbg-molpcba_task.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "https://drive.google.com/uc?id=1DvnQGV-fN6QoP1x37aK4LKbKrsQo",
+        "https://drive.google.com/uc?id=1eIPdT2OyenYd-D-Xu15K0hvjatsc"
+      ],
+      "text_len_min": 80,
+      "text_len_max": 80,
+      "top_values": [
+        {
+          "value": "https://drive.google.com/uc?id=1DvnQGV-f",
+          "count": 1
+        },
+        {
+          "value": "https://drive.google.com/uc?id=1eIPdT2Oy",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 223,
+  "sha256": "5d13634021c60d971390a5298a765ef4cbc9a472a83b3eee68b8f0e09d5226a9",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "GLI",
+  "case_title": "Missing num_classes in ogbg-molpcba",
+  "profile_scope": "full",
+  "source_row_count": 2,
+  "generated_by": "scripts/profile_all_cases.py",
+  "json_shape_adapter": "mapping_key_value"
+}

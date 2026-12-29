@@ -1,0 +1,651 @@
+{
+  "profile_version": "1.0",
+  "case_id": "55d66d92-e2ff-4132-a7da-286b3d3e600e",
+  "file": "cities_r2.csv",
+  "generated_at": "2026-12-29T22:27:30+08:00",
+  "row_count": 493,
+  "column_count": 22,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "name_of_city",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 492,
+      "example_values": [
+        "Abohar ",
+        "Achalpur ",
+        "Adilabad "
+      ],
+      "text_len_min": 4,
+      "text_len_max": 29,
+      "top_values": [
+        {
+          "value": "Aurangabad ",
+          "count": 2
+        },
+        {
+          "value": "Abohar ",
+          "count": 1
+        },
+        {
+          "value": "Achalpur ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "state_code",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 29,
+      "example_values": [
+        3,
+        27,
+        28
+      ],
+      "min": 1,
+      "max": 35,
+      "mean": 18.643002,
+      "std": 9.297168
+    },
+    {
+      "name": "state_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 29,
+      "example_values": [
+        "PUNJAB",
+        "MAHARASHTRA",
+        "ANDHRA PRADESH"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 25,
+      "top_values": [
+        {
+          "value": "UTTAR PRADESH",
+          "count": 63
+        },
+        {
+          "value": "WEST BENGAL",
+          "count": 61
+        },
+        {
+          "value": "MAHARASHTRA",
+          "count": 43
+        }
+      ]
+    },
+    {
+      "name": "dist_code",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 61,
+      "example_values": [
+        9,
+        7,
+        1
+      ],
+      "min": 1,
+      "max": 99,
+      "mean": 16.782961,
+      "std": 15.566131
+    },
+    {
+      "name": "population_total",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 493,
+      "example_values": [
+        145238,
+        112293,
+        117388
+      ],
+      "min": 100036,
+      "max": 12478447,
+      "mean": 448112.373225,
+      "std": 1033227.586036
+    },
+    {
+      "name": "population_male",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 493,
+      "example_values": [
+        76840,
+        58256,
+        59232
+      ],
+      "min": 50201,
+      "max": 6736815,
+      "mean": 234346.789047,
+      "std": 548778.642449
+    },
+    {
+      "name": "population_female",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 493,
+      "example_values": [
+        68398,
+        54037,
+        58156
+      ],
+      "min": 45126,
+      "max": 5741632,
+      "mean": 213765.584178,
+      "std": 484862.232684
+    },
+    {
+      "name": "0-6_population_total",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 491,
+      "example_values": [
+        15870,
+        11810,
+        13103
+      ],
+      "min": 6547,
+      "max": 1209275,
+      "mean": 47092.84787,
+      "std": 105027.922496
+    },
+    {
+      "name": "0-6_population_male",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 489,
+      "example_values": [
+        8587,
+        6186,
+        6731
+      ],
+      "min": 3406,
+      "max": 647938,
+      "mean": 24849.527383,
+      "std": 55535.310272
+    },
+    {
+      "name": "0-6_population_female",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 480,
+      "example_values": [
+        7283,
+        5624,
+        6372
+      ],
+      "min": 3107,
+      "max": 561337,
+      "mean": 22243.320487,
+      "std": 49523.241379
+    },
+    {
+      "name": "literates_total",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 492,
+      "example_values": [
+        103319,
+        92433,
+        83955
+      ],
+      "min": 56998,
+      "max": 10237586,
+      "mean": 346152.728195,
+      "std": 822095.236186
+    },
+    {
+      "name": "literates_male",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 493,
+      "example_values": [
+        58347,
+        49347,
+        46295
+      ],
+      "min": 34751,
+      "max": 5727774,
+      "mean": 189438.440162,
+      "std": 453475.287339
+    },
+    {
+      "name": "literates_female",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 490,
+      "example_values": [
+        44972,
+        43086,
+        37660
+      ],
+      "min": 22247,
+      "max": 4509812,
+      "mean": 156714.288032,
+      "std": 369067.688905
+    },
+    {
+      "name": "sex_ratio",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 195,
+      "example_values": [
+        890,
+        928,
+        982
+      ],
+      "min": 700,
+      "max": 1093,
+      "mean": 930.294118,
+      "std": 55.849106
+    },
+    {
+      "name": "child_sex_ratio",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 179,
+      "example_values": [
+        848,
+        909,
+        947
+      ],
+      "min": 762,
+      "max": 1185,
+      "mean": 902.332657,
+      "std": 49.794689
+    },
+    {
+      "name": "effective_literacy_rate_total",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 435,
+      "example_values": [
+        79.86,
+        91.99,
+        80.51
+      ],
+      "min": 49.51,
+      "max": 98.8,
+      "mean": 85.13146,
+      "std": 6.186345
+    },
+    {
+      "name": "effective_literacy_rate_male",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 413,
+      "example_values": [
+        85.49,
+        94.77,
+        88.18
+      ],
+      "min": 52.27,
+      "max": 99.3,
+      "mean": 89.920162,
+      "std": 5.377492
+    },
+    {
+      "name": "effective_literacy_rate_female",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 444,
+      "example_values": [
+        73.59,
+        89.0,
+        72.73
+      ],
+      "min": 46.45,
+      "max": 98.31,
+      "mean": 79.967181,
+      "std": 7.577825
+    },
+    {
+      "name": "location",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 490,
+      "example_values": [
+        "30.1452928,74.1993043",
+        "21.257584,77.5086754",
+        "19.0809075,79.560344"
+      ],
+      "text_len_min": 15,
+      "text_len_max": 21,
+      "top_values": [
+        {
+          "value": "22.6500518,88.3423199",
+          "count": 2
+        },
+        {
+          "value": "26.449923,80.3318736",
+          "count": 2
+        },
+        {
+          "value": "18.9894007,73.1175162",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "total_graduates",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 489,
+      "example_values": [
+        16287,
+        8863,
+        10565
+      ],
+      "min": 2532,
+      "max": 2221137,
+      "mean": 66202.356998,
+      "std": 177818.667775
+    },
+    {
+      "name": "male_graduates",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 485,
+      "example_values": [
+        8612,
+        5269,
+        6797
+      ],
+      "min": 1703,
+      "max": 1210040,
+      "mean": 37715.561866,
+      "std": 98495.743475
+    },
+    {
+      "name": "female_graduates",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 493,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 486,
+      "example_values": [
+        7675,
+        3594,
+        3768
+      ],
+      "min": 829,
+      "max": 1011097,
+      "mean": 28486.795132,
+      "std": 79515.562922
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "state_code": {
+      "count": 493,
+      "min": 1,
+      "q1": 9.0,
+      "median": 19.0,
+      "q3": 27.0,
+      "max": 35,
+      "mean": 18.643002,
+      "std": 9.297168
+    },
+    "dist_code": {
+      "count": 493,
+      "min": 1,
+      "q1": 7.0,
+      "median": 13.0,
+      "q3": 21.0,
+      "max": 99,
+      "mean": 16.782961,
+      "std": 15.566131
+    },
+    "population_total": {
+      "count": 493,
+      "min": 100036,
+      "q1": 126142.0,
+      "median": 184133.0,
+      "q3": 349033.0,
+      "max": 12478447,
+      "mean": 448112.373225,
+      "std": 1033227.586036
+    },
+    "population_male": {
+      "count": 493,
+      "min": 50201,
+      "q1": 66384.0,
+      "median": 96655.0,
+      "q3": 175055.0,
+      "max": 6736815,
+      "mean": 234346.789047,
+      "std": 548778.642449
+    },
+    "population_female": {
+      "count": 493,
+      "min": 45126,
+      "q1": 60411.0,
+      "median": 87768.0,
+      "q3": 170026.0,
+      "max": 5741632,
+      "mean": 213765.584178,
+      "std": 484862.232684
+    },
+    "0-6_population_total": {
+      "count": 493,
+      "min": 6547,
+      "q1": 13639.0,
+      "median": 19440.0,
+      "q3": 37945.0,
+      "max": 1209275,
+      "mean": 47092.84787,
+      "std": 105027.922496
+    },
+    "0-6_population_male": {
+      "count": 493,
+      "min": 3406,
+      "q1": 7221.0,
+      "median": 10342.0,
+      "q3": 19982.0,
+      "max": 647938,
+      "mean": 24849.527383,
+      "std": 55535.310272
+    },
+    "0-6_population_female": {
+      "count": 493,
+      "min": 3107,
+      "q1": 6457.0,
+      "median": 9172.0,
+      "q3": 17954.0,
+      "max": 561337,
+      "mean": 22243.320487,
+      "std": 49523.241379
+    },
+    "literates_total": {
+      "count": 493,
+      "min": 56998,
+      "q1": 97687.0,
+      "median": 141329.0,
+      "q3": 267900.0,
+      "max": 10237586,
+      "mean": 346152.728195,
+      "std": 822095.236186
+    },
+    "literates_male": {
+      "count": 493,
+      "min": 34751,
+      "q1": 53578.0,
+      "median": 75906.0,
+      "q3": 145548.0,
+      "max": 5727774,
+      "mean": 189438.440162,
+      "std": 453475.287339
+    },
+    "literates_female": {
+      "count": 493,
+      "min": 22247,
+      "q1": 43914.0,
+      "median": 63836.0,
+      "q3": 123503.0,
+      "max": 4509812,
+      "mean": 156714.288032,
+      "std": 369067.688905
+    },
+    "sex_ratio": {
+      "count": 493,
+      "min": 700,
+      "q1": 890.0,
+      "median": 922.0,
+      "q3": 971.0,
+      "max": 1093,
+      "mean": 930.294118,
+      "std": 55.849106
+    },
+    "child_sex_ratio": {
+      "count": 493,
+      "min": 762,
+      "q1": 868.0,
+      "median": 903.0,
+      "q3": 942.0,
+      "max": 1185,
+      "mean": 902.332657,
+      "std": 49.794689
+    },
+    "effective_literacy_rate_total": {
+      "count": 493,
+      "min": 49.51,
+      "q1": 81.75,
+      "median": 85.97,
+      "q3": 89.33,
+      "max": 98.8,
+      "mean": 85.13146,
+      "std": 6.186345
+    },
+    "effective_literacy_rate_male": {
+      "count": 493,
+      "min": 52.27,
+      "q1": 87.28,
+      "median": 91.18,
+      "q3": 93.4,
+      "max": 99.3,
+      "mean": 89.920162,
+      "std": 5.377492
+    },
+    "effective_literacy_rate_female": {
+      "count": 493,
+      "min": 46.45,
+      "q1": 75.8,
+      "median": 80.92,
+      "q3": 85.4,
+      "max": 98.31,
+      "mean": 79.967181,
+      "std": 7.577825
+    },
+    "total_graduates": {
+      "count": 493,
+      "min": 2532,
+      "q1": 15277.0,
+      "median": 23959.0,
+      "q3": 50367.0,
+      "max": 2221137,
+      "mean": 66202.356998,
+      "std": 177818.667775
+    },
+    "male_graduates": {
+      "count": 493,
+      "min": 1703,
+      "q1": 9289.0,
+      "median": 14049.0,
+      "q3": 27872.0,
+      "max": 1210040,
+      "mean": 37715.561866,
+      "std": 98495.743475
+    },
+    "female_graduates": {
+      "count": 493,
+      "min": 829,
+      "q1": 6114.0,
+      "median": 9558.0,
+      "q3": 20866.0,
+      "max": 1011097,
+      "mean": 28486.795132,
+      "std": 79515.562922
+    }
+  },
+  "size_bytes": 75089,
+  "sha256": "9f40665bfcba9cddb35252f2d8a7223edb81fea517e884b9d55c095fc709edf4",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Duplicate record - Aurangabad",
+  "profile_scope": "full",
+  "source_row_count": 493,
+  "generated_by": "scripts/profile_all_cases.py"
+}

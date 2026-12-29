@@ -1,0 +1,4750 @@
+{
+  "profile_version": "1.0",
+  "case_id": "5a6a5e0a-bb44-4bfb-8a64-24b36b25d0d0",
+  "file": "complete.csv",
+  "generated_at": "2026-12-29T22:28:01+08:00",
+  "row_count": 17994,
+  "column_count": 185,
+  "missing_cells": 70772,
+  "columns": [
+    {
+      "name": "ID",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 17994,
+      "example_values": [
+        20801,
+        158023,
+        190871
+      ],
+      "min": 16,
+      "max": 241489,
+      "mean": 207791.796543,
+      "std": 32328.527723
+    },
+    {
+      "name": "name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 17022,
+      "example_values": [
+        "Cristiano Ronaldo",
+        "L. Messi",
+        "Neymar"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 22,
+      "top_values": [
+        {
+          "value": "J. Rodríguez",
+          "count": 7
+        },
+        {
+          "value": "J. Williams",
+          "count": 7
+        },
+        {
+          "value": "J. Valencia",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "name": "full_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 17891,
+      "example_values": [
+        "C. Ronaldo dos Santos Aveiro",
+        "Lionel Messi",
+        "Neymar da Silva Santos Jr."
+      ],
+      "text_len_min": 6,
+      "text_len_max": 35,
+      "top_values": [
+        {
+          "value": "Danny Rose",
+          "count": 3
+        },
+        {
+          "value": "Ben Davies",
+          "count": 3
+        },
+        {
+          "value": "Scott Brown",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "club",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 17741,
+      "null_count": 253,
+      "null_rate": 0.01406,
+      "unique_count": 647,
+      "example_values": [
+        "Real Madrid CF",
+        "FC Barcelona",
+        "Paris Saint-Germain"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 33,
+      "top_values": [
+        {
+          "value": "Manchester United",
+          "count": 33
+        },
+        {
+          "value": "Chelsea",
+          "count": 33
+        },
+        {
+          "value": "Manchester City",
+          "count": 33
+        }
+      ]
+    },
+    {
+      "name": "club_logo",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 17741,
+      "null_count": 253,
+      "null_rate": 0.01406,
+      "unique_count": 647,
+      "example_values": [
+        "https://cdn.sofifa.org/18/teams/243.png",
+        "https://cdn.sofifa.org/18/teams/241.png",
+        "https://cdn.sofifa.org/18/teams/73.png"
+      ],
+      "text_len_min": 37,
+      "text_len_max": 42,
+      "top_values": [
+        {
+          "value": "https://cdn.sofifa.org/18/teams/11.png",
+          "count": 33
+        },
+        {
+          "value": "https://cdn.sofifa.org/18/teams/5.png",
+          "count": 33
+        },
+        {
+          "value": "https://cdn.sofifa.org/18/teams/10.png",
+          "count": 33
+        }
+      ]
+    },
+    {
+      "name": "special",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1394,
+      "example_values": [
+        2228,
+        2158,
+        2100
+      ],
+      "min": 728,
+      "max": 2291,
+      "mean": 1594.417306,
+      "std": 271.587232
+    },
+    {
+      "name": "age",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 29,
+      "example_values": [
+        32,
+        30,
+        25
+      ],
+      "min": 16,
+      "max": 47,
+      "mean": 25.120151,
+      "std": 4.617428
+    },
+    {
+      "name": "league",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 17741,
+      "null_count": 253,
+      "null_rate": 0.01406,
+      "unique_count": 41,
+      "example_values": [
+        "Spanish Primera División",
+        "Spanish Primera División",
+        "French Ligue 1"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 29,
+      "top_values": [
+        {
+          "value": "Argentinian Superliga",
+          "count": 780
+        },
+        {
+          "value": "English Championship",
+          "count": 717
+        },
+        {
+          "value": "English League One",
+          "count": 668
+        }
+      ]
+    },
+    {
+      "name": "birth_date",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6010,
+      "example_values": [
+        "1985-02-05",
+        "1987-06-24",
+        "1992-02-05"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "1992-02-29",
+          "count": 225
+        },
+        {
+          "value": "1984-02-29",
+          "count": 218
+        },
+        {
+          "value": "1988-02-29",
+          "count": 210
+        }
+      ]
+    },
+    {
+      "name": "height_cm",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 50,
+      "example_values": [
+        185.0,
+        170.0,
+        175.0
+      ],
+      "min": 155.0,
+      "max": 205.0,
+      "mean": 181.27198,
+      "std": 6.690392
+    },
+    {
+      "name": "weight_kg",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 58,
+      "example_values": [
+        80.0,
+        72.0,
+        68.0
+      ],
+      "min": 49.0,
+      "max": 110.0,
+      "mean": 75.400856,
+      "std": 6.994824
+    },
+    {
+      "name": "body_type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9,
+      "example_values": [
+        "C. Ronaldo",
+        "Messi",
+        "Neymar"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "Normal",
+          "count": 10587
+        },
+        {
+          "value": "Lean",
+          "count": 6211
+        },
+        {
+          "value": "Stocky",
+          "count": 1190
+        }
+      ]
+    },
+    {
+      "name": "real_face",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "flag",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 164,
+      "example_values": [
+        "https://cdn.sofifa.org/flags/38@3x.png",
+        "https://cdn.sofifa.org/flags/52@3x.png",
+        "https://cdn.sofifa.org/flags/54@3x.png"
+      ],
+      "text_len_min": 37,
+      "text_len_max": 39,
+      "top_values": [
+        {
+          "value": "https://cdn.sofifa.org/flags/14@3x.png",
+          "count": 1631
+        },
+        {
+          "value": "https://cdn.sofifa.org/flags/21@3x.png",
+          "count": 1147
+        },
+        {
+          "value": "https://cdn.sofifa.org/flags/45@3x.png",
+          "count": 1020
+        }
+      ]
+    },
+    {
+      "name": "nationality",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 164,
+      "example_values": [
+        "Portugal",
+        "Argentina",
+        "Brazil"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "England",
+          "count": 1631
+        },
+        {
+          "value": "Germany",
+          "count": 1147
+        },
+        {
+          "value": "Spain",
+          "count": 1020
+        }
+      ]
+    },
+    {
+      "name": "photo",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 17994,
+      "example_values": [
+        "https://cdn.sofifa.org/18/players/20801.png",
+        "https://cdn.sofifa.org/18/players/158023.png",
+        "https://cdn.sofifa.org/18/players/190871.png"
+      ],
+      "text_len_min": 40,
+      "text_len_max": 44,
+      "top_values": [
+        {
+          "value": "https://cdn.sofifa.org/18/players/20801.",
+          "count": 1
+        },
+        {
+          "value": "https://cdn.sofifa.org/18/players/158023",
+          "count": 1
+        },
+        {
+          "value": "https://cdn.sofifa.org/18/players/190871",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "eur_value",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 208,
+      "example_values": [
+        95500000.0,
+        105000000.0,
+        123000000.0
+      ],
+      "min": 0.0,
+      "max": 123000000.0,
+      "mean": 2370511.281538,
+      "std": 5347249.983106
+    },
+    {
+      "name": "eur_wage",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 142,
+      "example_values": [
+        565000.0,
+        565000.0,
+        280000.0
+      ],
+      "min": 0.0,
+      "max": 565000.0,
+      "mean": 11503.834612,
+      "std": 23050.661073
+    },
+    {
+      "name": "eur_release_clause",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 16500,
+      "null_count": 1494,
+      "null_rate": 0.083028,
+      "unique_count": 1200,
+      "example_values": [
+        195800000.0,
+        215300000.0,
+        236800000.0
+      ],
+      "min": 13000.0,
+      "max": 236800000.0,
+      "mean": 4449111.393939,
+      "std": 10559549.89324
+    },
+    {
+      "name": "overall",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 49,
+      "example_values": [
+        94,
+        93,
+        92
+      ],
+      "min": 46,
+      "max": 94,
+      "mean": 66.253029,
+      "std": 6.946729
+    },
+    {
+      "name": "potential",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 48,
+      "example_values": [
+        94,
+        93,
+        94
+      ],
+      "min": 46,
+      "max": 94,
+      "mean": 71.2004,
+      "std": 6.082015
+    },
+    {
+      "name": "pac",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 72,
+      "example_values": [
+        90,
+        89,
+        92
+      ],
+      "min": 21,
+      "max": 96,
+      "mean": 67.739969,
+      "std": 10.937646
+    },
+    {
+      "name": "sho",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 78,
+      "example_values": [
+        93,
+        90,
+        84
+      ],
+      "min": 14,
+      "max": 93,
+      "mean": 53.485217,
+      "std": 13.833779
+    },
+    {
+      "name": "pas",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 68,
+      "example_values": [
+        82,
+        86,
+        79
+      ],
+      "min": 24,
+      "max": 95,
+      "mean": 57.531177,
+      "std": 10.46681
+    },
+    {
+      "name": "dri",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 70,
+      "example_values": [
+        90,
+        96,
+        95
+      ],
+      "min": 24,
+      "max": 96,
+      "mean": 62.591308,
+      "std": 10.377375
+    },
+    {
+      "name": "def",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 79,
+      "example_values": [
+        33,
+        26,
+        30
+      ],
+      "min": 12,
+      "max": 90,
+      "mean": 49.404301,
+      "std": 17.120189
+    },
+    {
+      "name": "phy",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 64,
+      "example_values": [
+        80,
+        61,
+        60
+      ],
+      "min": 27,
+      "max": 92,
+      "mean": 64.767033,
+      "std": 9.657583
+    },
+    {
+      "name": "international_reputation",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        5,
+        5,
+        5
+      ],
+      "min": 1,
+      "max": 5,
+      "mean": 1.122374,
+      "std": 0.403297
+    },
+    {
+      "name": "skill_moves",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        5,
+        4,
+        5
+      ],
+      "min": 1,
+      "max": 5,
+      "mean": 2.318273,
+      "std": 0.746032
+    },
+    {
+      "name": "weak_foot",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        4,
+        4,
+        5
+      ],
+      "min": 1,
+      "max": 5,
+      "mean": 2.948927,
+      "std": 0.661107
+    },
+    {
+      "name": "work_rate_att",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        "High",
+        "Medium",
+        "High"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Medium",
+          "count": 12447
+        },
+        {
+          "value": "High",
+          "count": 4645
+        },
+        {
+          "value": "Low",
+          "count": 902
+        }
+      ]
+    },
+    {
+      "name": "work_rate_def",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        "Low",
+        "Medium",
+        "Medium"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Medium",
+          "count": 13560
+        },
+        {
+          "value": "High",
+          "count": 2860
+        },
+        {
+          "value": "Low",
+          "count": 1574
+        }
+      ]
+    },
+    {
+      "name": "preferred_foot",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "Right",
+        "Left",
+        "Right"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "Right",
+          "count": 13743
+        },
+        {
+          "value": "Left",
+          "count": 4251
+        }
+      ]
+    },
+    {
+      "name": "crossing",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 86,
+      "example_values": [
+        85,
+        77,
+        75
+      ],
+      "min": 5,
+      "max": 90,
+      "mean": 49.806046,
+      "std": 18.436764
+    },
+    {
+      "name": "finishing",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 92,
+      "example_values": [
+        94,
+        95,
+        89
+      ],
+      "min": 2,
+      "max": 95,
+      "mean": 45.330388,
+      "std": 19.47968
+    },
+    {
+      "name": "heading_accuracy",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 91,
+      "example_values": [
+        88,
+        71,
+        62
+      ],
+      "min": 4,
+      "max": 94,
+      "mean": 52.379293,
+      "std": 17.395498
+    },
+    {
+      "name": "short_passing",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 83,
+      "example_values": [
+        83,
+        88,
+        81
+      ],
+      "min": 10,
+      "max": 92,
+      "mean": 58.338891,
+      "std": 14.867599
+    },
+    {
+      "name": "volleys",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 88,
+      "example_values": [
+        88,
+        85,
+        83
+      ],
+      "min": 4,
+      "max": 91,
+      "mean": 43.225797,
+      "std": 17.730451
+    },
+    {
+      "name": "dribbling",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 93,
+      "example_values": [
+        91,
+        97,
+        96
+      ],
+      "min": 2,
+      "max": 97,
+      "mean": 55.113538,
+      "std": 18.95363
+    },
+    {
+      "name": "curve",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 86,
+      "example_values": [
+        81,
+        89,
+        81
+      ],
+      "min": 6,
+      "max": 92,
+      "mean": 47.327554,
+      "std": 18.451613
+    },
+    {
+      "name": "free_kick_accuracy",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 88,
+      "example_values": [
+        76,
+        90,
+        84
+      ],
+      "min": 4,
+      "max": 93,
+      "mean": 43.165777,
+      "std": 17.570869
+    },
+    {
+      "name": "long_passing",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 85,
+      "example_values": [
+        77,
+        87,
+        75
+      ],
+      "min": 7,
+      "max": 93,
+      "mean": 52.478937,
+      "std": 15.490338
+    },
+    {
+      "name": "ball_control",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 88,
+      "example_values": [
+        93,
+        95,
+        95
+      ],
+      "min": 8,
+      "max": 95,
+      "mean": 58.13988,
+      "std": 16.750302
+    },
+    {
+      "name": "acceleration",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 86,
+      "example_values": [
+        89,
+        92,
+        94
+      ],
+      "min": 11,
+      "max": 96,
+      "mean": 64.647827,
+      "std": 14.880575
+    },
+    {
+      "name": "sprint_speed",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 86,
+      "example_values": [
+        91,
+        87,
+        90
+      ],
+      "min": 11,
+      "max": 96,
+      "mean": 64.88724,
+      "std": 14.603506
+    },
+    {
+      "name": "agility",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 83,
+      "example_values": [
+        89,
+        90,
+        96
+      ],
+      "min": 14,
+      "max": 96,
+      "mean": 63.347838,
+      "std": 14.755063
+    },
+    {
+      "name": "reactions",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 67,
+      "example_values": [
+        96,
+        95,
+        88
+      ],
+      "min": 28,
+      "max": 96,
+      "mean": 61.897021,
+      "std": 9.139441
+    },
+    {
+      "name": "balance",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 83,
+      "example_values": [
+        63,
+        95,
+        82
+      ],
+      "min": 11,
+      "max": 96,
+      "mean": 63.807491,
+      "std": 14.093398
+    },
+    {
+      "name": "shot_power",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 88,
+      "example_values": [
+        94,
+        85,
+        80
+      ],
+      "min": 3,
+      "max": 94,
+      "mean": 55.672391,
+      "std": 17.379212
+    },
+    {
+      "name": "jumping",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 74,
+      "example_values": [
+        95,
+        68,
+        61
+      ],
+      "min": 13,
+      "max": 95,
+      "mean": 64.885351,
+      "std": 11.878768
+    },
+    {
+      "name": "stamina",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 84,
+      "example_values": [
+        92,
+        73,
+        78
+      ],
+      "min": 12,
+      "max": 95,
+      "mean": 63.297766,
+      "std": 15.87579
+    },
+    {
+      "name": "strength",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 79,
+      "example_values": [
+        80,
+        59,
+        53
+      ],
+      "min": 12,
+      "max": 98,
+      "mean": 65.289541,
+      "std": 12.628182
+    },
+    {
+      "name": "long_shots",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 89,
+      "example_values": [
+        92,
+        88,
+        77
+      ],
+      "min": 3,
+      "max": 92,
+      "mean": 47.238691,
+      "std": 19.267705
+    },
+    {
+      "name": "aggression",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 85,
+      "example_values": [
+        63,
+        48,
+        56
+      ],
+      "min": 11,
+      "max": 96,
+      "mean": 55.828109,
+      "std": 17.455601
+    },
+    {
+      "name": "interceptions",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 89,
+      "example_values": [
+        29,
+        22,
+        36
+      ],
+      "min": 4,
+      "max": 92,
+      "mean": 46.575247,
+      "std": 20.684196
+    },
+    {
+      "name": "positioning",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 93,
+      "example_values": [
+        95,
+        93,
+        90
+      ],
+      "min": 2,
+      "max": 95,
+      "mean": 49.68106,
+      "std": 19.413951
+    },
+    {
+      "name": "vision",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 84,
+      "example_values": [
+        85,
+        90,
+        80
+      ],
+      "min": 10,
+      "max": 94,
+      "mean": 53.030788,
+      "std": 14.358107
+    },
+    {
+      "name": "penalties",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 86,
+      "example_values": [
+        85,
+        78,
+        81
+      ],
+      "min": 5,
+      "max": 92,
+      "mean": 48.989163,
+      "std": 15.802867
+    },
+    {
+      "name": "composure",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 85,
+      "example_values": [
+        95,
+        96,
+        92
+      ],
+      "min": 5,
+      "max": 96,
+      "mean": 57.886684,
+      "std": 12.90505
+    },
+    {
+      "name": "marking",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 88,
+      "example_values": [
+        22,
+        13,
+        21
+      ],
+      "min": 4,
+      "max": 92,
+      "mean": 44.124986,
+      "std": 21.582512
+    },
+    {
+      "name": "standing_tackle",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 88,
+      "example_values": [
+        31,
+        28,
+        24
+      ],
+      "min": 4,
+      "max": 92,
+      "mean": 47.478937,
+      "std": 21.819514
+    },
+    {
+      "name": "sliding_tackle",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 88,
+      "example_values": [
+        23,
+        26,
+        33
+      ],
+      "min": 4,
+      "max": 91,
+      "mean": 45.592086,
+      "std": 21.477372
+    },
+    {
+      "name": "gk_diving",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 76,
+      "example_values": [
+        7,
+        6,
+        9
+      ],
+      "min": 1,
+      "max": 91,
+      "mean": 16.698844,
+      "std": 17.75477
+    },
+    {
+      "name": "gk_handling",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 73,
+      "example_values": [
+        11,
+        11,
+        9
+      ],
+      "min": 1,
+      "max": 91,
+      "mean": 16.479049,
+      "std": 16.980634
+    },
+    {
+      "name": "gk_kicking",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 84,
+      "example_values": [
+        15,
+        15,
+        15
+      ],
+      "min": 1,
+      "max": 95,
+      "mean": 16.356952,
+      "std": 16.576425
+    },
+    {
+      "name": "gk_positioning",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 77,
+      "example_values": [
+        14,
+        14,
+        15
+      ],
+      "min": 1,
+      "max": 91,
+      "mean": 16.470935,
+      "std": 17.088585
+    },
+    {
+      "name": "gk_reflexes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 75,
+      "example_values": [
+        11,
+        8,
+        11
+      ],
+      "min": 1,
+      "max": 90,
+      "mean": 16.833889,
+      "std": 18.049797
+    },
+    {
+      "name": "rs",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 59,
+      "example_values": [
+        92.0,
+        88.0,
+        84.0
+      ],
+      "min": 31.0,
+      "max": 92.0,
+      "mean": 58.216115,
+      "std": 9.162295
+    },
+    {
+      "name": "rw",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 64,
+      "example_values": [
+        91.0,
+        91.0,
+        89.0
+      ],
+      "min": 26.0,
+      "max": 91.0,
+      "mean": 59.375634,
+      "std": 9.946061
+    },
+    {
+      "name": "rf",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 64,
+      "example_values": [
+        91.0,
+        92.0,
+        88.0
+      ],
+      "min": 27.0,
+      "max": 92.0,
+      "mean": 59.042384,
+      "std": 9.898161
+    },
+    {
+      "name": "ram",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 64,
+      "example_values": [
+        89.0,
+        92.0,
+        88.0
+      ],
+      "min": 27.0,
+      "max": 92.0,
+      "mean": 59.262819,
+      "std": 9.845668
+    },
+    {
+      "name": "rcm",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 58,
+      "example_values": [
+        82.0,
+        84.0,
+        79.0
+      ],
+      "min": 30.0,
+      "max": 87.0,
+      "mean": 58.515244,
+      "std": 8.844482
+    },
+    {
+      "name": "rm",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 61,
+      "example_values": [
+        89.0,
+        90.0,
+        87.0
+      ],
+      "min": 28.0,
+      "max": 90.0,
+      "mean": 60.073249,
+      "std": 9.312083
+    },
+    {
+      "name": "rdm",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 59,
+      "example_values": [
+        62.0,
+        59.0,
+        59.0
+      ],
+      "min": 26.0,
+      "max": 85.0,
+      "mean": 56.87122,
+      "std": 10.285525
+    },
+    {
+      "name": "rcb",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 62,
+      "example_values": [
+        53.0,
+        45.0,
+        46.0
+      ],
+      "min": 25.0,
+      "max": 87.0,
+      "mean": 55.553747,
+      "std": 12.183008
+    },
+    {
+      "name": "rb",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 55,
+      "example_values": [
+        61.0,
+        57.0,
+        59.0
+      ],
+      "min": 30.0,
+      "max": 84.0,
+      "mean": 56.990985,
+      "std": 9.773546
+    },
+    {
+      "name": "rwb",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 55,
+      "example_values": [
+        66.0,
+        62.0,
+        64.0
+      ],
+      "min": 31.0,
+      "max": 85.0,
+      "mean": 57.710574,
+      "std": 9.11938
+    },
+    {
+      "name": "st",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 59,
+      "example_values": [
+        92.0,
+        88.0,
+        84.0
+      ],
+      "min": 31.0,
+      "max": 92.0,
+      "mean": 58.216115,
+      "std": 9.162295
+    },
+    {
+      "name": "lw",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 64,
+      "example_values": [
+        91.0,
+        91.0,
+        89.0
+      ],
+      "min": 26.0,
+      "max": 91.0,
+      "mean": 59.375634,
+      "std": 9.946061
+    },
+    {
+      "name": "cf",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 64,
+      "example_values": [
+        91.0,
+        92.0,
+        88.0
+      ],
+      "min": 27.0,
+      "max": 92.0,
+      "mean": 59.042384,
+      "std": 9.898161
+    },
+    {
+      "name": "cam",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 64,
+      "example_values": [
+        89.0,
+        92.0,
+        88.0
+      ],
+      "min": 27.0,
+      "max": 92.0,
+      "mean": 59.262819,
+      "std": 9.845668
+    },
+    {
+      "name": "cm",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 58,
+      "example_values": [
+        82.0,
+        84.0,
+        79.0
+      ],
+      "min": 30.0,
+      "max": 87.0,
+      "mean": 58.515244,
+      "std": 8.844482
+    },
+    {
+      "name": "lm",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 61,
+      "example_values": [
+        89.0,
+        90.0,
+        87.0
+      ],
+      "min": 28.0,
+      "max": 90.0,
+      "mean": 60.073249,
+      "std": 9.312083
+    },
+    {
+      "name": "cdm",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 59,
+      "example_values": [
+        62.0,
+        59.0,
+        59.0
+      ],
+      "min": 26.0,
+      "max": 85.0,
+      "mean": 56.87122,
+      "std": 10.285525
+    },
+    {
+      "name": "cb",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 62,
+      "example_values": [
+        53.0,
+        45.0,
+        46.0
+      ],
+      "min": 25.0,
+      "max": 87.0,
+      "mean": 55.553747,
+      "std": 12.183008
+    },
+    {
+      "name": "lb",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 55,
+      "example_values": [
+        61.0,
+        57.0,
+        59.0
+      ],
+      "min": 30.0,
+      "max": 84.0,
+      "mean": 56.990985,
+      "std": 9.773546
+    },
+    {
+      "name": "lwb",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 55,
+      "example_values": [
+        66.0,
+        62.0,
+        64.0
+      ],
+      "min": 31.0,
+      "max": 85.0,
+      "mean": 57.710574,
+      "std": 9.11938
+    },
+    {
+      "name": "ls",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 59,
+      "example_values": [
+        92.0,
+        88.0,
+        84.0
+      ],
+      "min": 31.0,
+      "max": 92.0,
+      "mean": 58.216115,
+      "std": 9.162295
+    },
+    {
+      "name": "lf",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 64,
+      "example_values": [
+        91.0,
+        92.0,
+        88.0
+      ],
+      "min": 27.0,
+      "max": 92.0,
+      "mean": 59.042384,
+      "std": 9.898161
+    },
+    {
+      "name": "lam",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 64,
+      "example_values": [
+        89.0,
+        92.0,
+        88.0
+      ],
+      "min": 27.0,
+      "max": 92.0,
+      "mean": 59.262819,
+      "std": 9.845668
+    },
+    {
+      "name": "lcm",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 58,
+      "example_values": [
+        82.0,
+        84.0,
+        79.0
+      ],
+      "min": 30.0,
+      "max": 87.0,
+      "mean": 58.515244,
+      "std": 8.844482
+    },
+    {
+      "name": "ldm",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 59,
+      "example_values": [
+        62.0,
+        59.0,
+        59.0
+      ],
+      "min": 26.0,
+      "max": 85.0,
+      "mean": 56.87122,
+      "std": 10.285525
+    },
+    {
+      "name": "lcb",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 15973,
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "unique_count": 62,
+      "example_values": [
+        53.0,
+        45.0,
+        46.0
+      ],
+      "min": 25.0,
+      "max": 87.0,
+      "mean": 55.553747,
+      "std": 12.183008
+    },
+    {
+      "name": "gk",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 2021,
+      "null_count": 15973,
+      "null_rate": 0.887685,
+      "unique_count": 46,
+      "example_values": [
+        92.0,
+        90.0,
+        89.0
+      ],
+      "min": 46.0,
+      "max": 92.0,
+      "mean": 64.714003,
+      "std": 7.661938
+    },
+    {
+      "name": "1_on_1_rush_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "acrobatic_clearance_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "argues_with_officials_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "avoids_using_weaker_foot_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "backs_into_player_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "bicycle_kicks_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "cautious_with_crosses_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "chip_shot_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "chipped_penalty_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "comes_for_crosses_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "corner_specialist_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "diver_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "dives_into_tackles_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "diving_header_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "driven_pass_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "early_crosser_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "fan's_favourite_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "fancy_flicks_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "finesse_shot_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "flair_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "flair_passes_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "gk_flat_kick_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "gk_long_throw_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "gk_up_for_corners_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "giant_throw_in_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "inflexible_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "injury_free_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "injury_prone_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "leadership_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "long_passer_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "long_shot_taker_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "long_throw_in_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "one_club_player_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "outside_foot_shot_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "playmaker_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "power_free_kick_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "power_header_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "puncher_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "rushes_out_of_goal_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "saves_with_feet_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "second_wind_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "selfish_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "skilled_dribbling_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "stutter_penalty_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "swerve_pass_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "takes_finesse_free_kicks_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "target_forward_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "team_player_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "technical_dribbler_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "tries_to_beat_defensive_line_trait",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "poacher_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "speedster_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "aerial_threat_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "dribbler_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "playmaker_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "engine_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "distance_shooter_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "crosser_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "free_kick_specialist_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "tackling_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "tactician_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "acrobat_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "strength_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "clinical_finisher_speciality",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "prefers_rs",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_rw",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "prefers_rf",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_ram",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_rcm",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_rm",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_rdm",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_rcb",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_rb",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_rwb",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_st",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "prefers_lw",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefers_cf",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "prefers_cam",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_cm",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_lm",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_cdm",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_cb",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_lb",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_lwb",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_ls",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_lf",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_lam",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_lcm",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_ldm",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_lcb",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prefers_gk",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 17994,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "missing_summary": {
+    "club": {
+      "null_count": 253,
+      "null_rate": 0.01406,
+      "row_ids_sample": [
+        164,
+        169,
+        272,
+        481,
+        495,
+        658,
+        857,
+        890,
+        911,
+        988,
+        1240,
+        1254,
+        1366,
+        1515,
+        1563,
+        1623,
+        1641,
+        1773,
+        1789,
+        1797
+      ]
+    },
+    "club_logo": {
+      "null_count": 253,
+      "null_rate": 0.01406,
+      "row_ids_sample": [
+        164,
+        169,
+        272,
+        481,
+        495,
+        658,
+        857,
+        890,
+        911,
+        988,
+        1240,
+        1254,
+        1366,
+        1515,
+        1563,
+        1623,
+        1641,
+        1773,
+        1789,
+        1797
+      ]
+    },
+    "league": {
+      "null_count": 253,
+      "null_rate": 0.01406,
+      "row_ids_sample": [
+        164,
+        169,
+        272,
+        481,
+        495,
+        658,
+        857,
+        890,
+        911,
+        988,
+        1240,
+        1254,
+        1366,
+        1515,
+        1563,
+        1623,
+        1641,
+        1773,
+        1789,
+        1797
+      ]
+    },
+    "eur_release_clause": {
+      "null_count": 1494,
+      "null_rate": 0.083028,
+      "row_ids_sample": [
+        48,
+        128,
+        149,
+        164,
+        169,
+        174,
+        193,
+        215,
+        246,
+        261,
+        272,
+        289,
+        330,
+        337,
+        358,
+        475,
+        481,
+        495,
+        543,
+        551
+      ]
+    },
+    "rs": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "rw": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "rf": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "ram": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "rcm": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "rm": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "rdm": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "rcb": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "rb": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "rwb": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "st": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "lw": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "cf": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "cam": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "cm": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "lm": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "cdm": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "cb": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "lb": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "lwb": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "ls": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "lf": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "lam": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "lcm": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "ldm": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "lcb": {
+      "null_count": 2021,
+      "null_rate": 0.112315,
+      "row_ids_sample": [
+        5,
+        7,
+        13,
+        19,
+        21,
+        30,
+        44,
+        69,
+        77,
+        79,
+        80,
+        81,
+        91,
+        105,
+        112,
+        118,
+        119,
+        132,
+        136,
+        150
+      ]
+    },
+    "gk": {
+      "null_count": 15973,
+      "null_rate": 0.887685,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        22,
+        23,
+        24,
+        25
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "ID": {
+      "count": 17994,
+      "min": 16,
+      "q1": 192621.25,
+      "median": 214186.0,
+      "q3": 231615.75,
+      "max": 241489,
+      "mean": 207791.796543,
+      "std": 32328.527723
+    },
+    "special": {
+      "count": 17994,
+      "min": 728,
+      "q1": 1450.25,
+      "median": 1634.0,
+      "q3": 1785.0,
+      "max": 2291,
+      "mean": 1594.417306,
+      "std": 271.587232
+    },
+    "age": {
+      "count": 17994,
+      "min": 16,
+      "q1": 21.0,
+      "median": 25.0,
+      "q3": 28.0,
+      "max": 47,
+      "mean": 25.120151,
+      "std": 4.617428
+    },
+    "height_cm": {
+      "count": 17994,
+      "min": 155.0,
+      "q1": 177.0,
+      "median": 181.0,
+      "q3": 186.0,
+      "max": 205.0,
+      "mean": 181.27198,
+      "std": 6.690392
+    },
+    "weight_kg": {
+      "count": 17994,
+      "min": 49.0,
+      "q1": 70.0,
+      "median": 75.0,
+      "q3": 80.0,
+      "max": 110.0,
+      "mean": 75.400856,
+      "std": 6.994824
+    },
+    "eur_value": {
+      "count": 17994,
+      "min": 0.0,
+      "q1": 300000.0,
+      "median": 700000.0,
+      "q3": 2000000.0,
+      "max": 123000000.0,
+      "mean": 2370511.281538,
+      "std": 5347249.983106
+    },
+    "eur_wage": {
+      "count": 17994,
+      "min": 0.0,
+      "q1": 2000.0,
+      "median": 4000.0,
+      "q3": 12000.0,
+      "max": 565000.0,
+      "mean": 11503.834612,
+      "std": 23050.661073
+    },
+    "eur_release_clause": {
+      "count": 16500,
+      "min": 13000.0,
+      "q1": 528000.0,
+      "median": 1200000.0,
+      "q3": 3600000.0,
+      "max": 236800000.0,
+      "mean": 4449111.393939,
+      "std": 10559549.89324
+    },
+    "overall": {
+      "count": 17994,
+      "min": 46,
+      "q1": 62.0,
+      "median": 66.0,
+      "q3": 71.0,
+      "max": 94,
+      "mean": 66.253029,
+      "std": 6.946729
+    },
+    "potential": {
+      "count": 17994,
+      "min": 46,
+      "q1": 67.0,
+      "median": 71.0,
+      "q3": 75.0,
+      "max": 94,
+      "mean": 71.2004,
+      "std": 6.082015
+    },
+    "pac": {
+      "count": 17994,
+      "min": 21,
+      "q1": 61.0,
+      "median": 68.0,
+      "q3": 75.0,
+      "max": 96,
+      "mean": 67.739969,
+      "std": 10.937646
+    },
+    "sho": {
+      "count": 17994,
+      "min": 14,
+      "q1": 44.0,
+      "median": 56.0,
+      "q3": 64.0,
+      "max": 93,
+      "mean": 53.485217,
+      "std": 13.833779
+    },
+    "pas": {
+      "count": 17994,
+      "min": 24,
+      "q1": 51.0,
+      "median": 58.0,
+      "q3": 65.0,
+      "max": 95,
+      "mean": 57.531177,
+      "std": 10.46681
+    },
+    "dri": {
+      "count": 17994,
+      "min": 24,
+      "q1": 57.0,
+      "median": 64.0,
+      "q3": 70.0,
+      "max": 96,
+      "mean": 62.591308,
+      "std": 10.377375
+    },
+    "def": {
+      "count": 17994,
+      "min": 12,
+      "q1": 34.0,
+      "median": 52.0,
+      "q3": 64.0,
+      "max": 90,
+      "mean": 49.404301,
+      "std": 17.120189
+    },
+    "phy": {
+      "count": 17994,
+      "min": 27,
+      "q1": 58.0,
+      "median": 66.0,
+      "q3": 72.0,
+      "max": 92,
+      "mean": 64.767033,
+      "std": 9.657583
+    },
+    "international_reputation": {
+      "count": 17994,
+      "min": 1,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 5,
+      "mean": 1.122374,
+      "std": 0.403297
+    },
+    "skill_moves": {
+      "count": 17994,
+      "min": 1,
+      "q1": 2.0,
+      "median": 2.0,
+      "q3": 3.0,
+      "max": 5,
+      "mean": 2.318273,
+      "std": 0.746032
+    },
+    "weak_foot": {
+      "count": 17994,
+      "min": 1,
+      "q1": 3.0,
+      "median": 3.0,
+      "q3": 3.0,
+      "max": 5,
+      "mean": 2.948927,
+      "std": 0.661107
+    },
+    "crossing": {
+      "count": 17994,
+      "min": 5,
+      "q1": 38.0,
+      "median": 54.0,
+      "q3": 64.0,
+      "max": 90,
+      "mean": 49.806046,
+      "std": 18.436764
+    },
+    "finishing": {
+      "count": 17994,
+      "min": 2,
+      "q1": 29.0,
+      "median": 48.0,
+      "q3": 61.75,
+      "max": 95,
+      "mean": 45.330388,
+      "std": 19.47968
+    },
+    "heading_accuracy": {
+      "count": 17994,
+      "min": 4,
+      "q1": 45.0,
+      "median": 56.0,
+      "q3": 64.0,
+      "max": 94,
+      "mean": 52.379293,
+      "std": 17.395498
+    },
+    "short_passing": {
+      "count": 17994,
+      "min": 10,
+      "q1": 53.0,
+      "median": 62.0,
+      "q3": 68.0,
+      "max": 92,
+      "mean": 58.338891,
+      "std": 14.867599
+    },
+    "volleys": {
+      "count": 17994,
+      "min": 4,
+      "q1": 30.0,
+      "median": 44.0,
+      "q3": 57.0,
+      "max": 91,
+      "mean": 43.225797,
+      "std": 17.730451
+    },
+    "dribbling": {
+      "count": 17994,
+      "min": 2,
+      "q1": 48.0,
+      "median": 61.0,
+      "q3": 68.0,
+      "max": 97,
+      "mean": 55.113538,
+      "std": 18.95363
+    },
+    "curve": {
+      "count": 17994,
+      "min": 6,
+      "q1": 34.0,
+      "median": 49.0,
+      "q3": 62.0,
+      "max": 92,
+      "mean": 47.327554,
+      "std": 18.451613
+    },
+    "free_kick_accuracy": {
+      "count": 17994,
+      "min": 4,
+      "q1": 31.0,
+      "median": 42.0,
+      "q3": 57.0,
+      "max": 93,
+      "mean": 43.165777,
+      "std": 17.570869
+    },
+    "long_passing": {
+      "count": 17994,
+      "min": 7,
+      "q1": 42.0,
+      "median": 56.0,
+      "q3": 64.0,
+      "max": 93,
+      "mean": 52.478937,
+      "std": 15.490338
+    },
+    "ball_control": {
+      "count": 17994,
+      "min": 8,
+      "q1": 53.0,
+      "median": 63.0,
+      "q3": 69.0,
+      "max": 95,
+      "mean": 58.13988,
+      "std": 16.750302
+    },
+    "acceleration": {
+      "count": 17994,
+      "min": 11,
+      "q1": 57.0,
+      "median": 67.0,
+      "q3": 75.0,
+      "max": 96,
+      "mean": 64.647827,
+      "std": 14.880575
+    },
+    "sprint_speed": {
+      "count": 17994,
+      "min": 11,
+      "q1": 57.0,
+      "median": 67.0,
+      "q3": 75.0,
+      "max": 96,
+      "mean": 64.88724,
+      "std": 14.603506
+    },
+    "agility": {
+      "count": 17994,
+      "min": 14,
+      "q1": 55.0,
+      "median": 65.0,
+      "q3": 74.0,
+      "max": 96,
+      "mean": 63.347838,
+      "std": 14.755063
+    },
+    "reactions": {
+      "count": 17994,
+      "min": 28,
+      "q1": 56.0,
+      "median": 62.0,
+      "q3": 68.0,
+      "max": 96,
+      "mean": 61.897021,
+      "std": 9.139441
+    },
+    "balance": {
+      "count": 17994,
+      "min": 11,
+      "q1": 56.0,
+      "median": 66.0,
+      "q3": 74.0,
+      "max": 96,
+      "mean": 63.807491,
+      "std": 14.093398
+    },
+    "shot_power": {
+      "count": 17994,
+      "min": 3,
+      "q1": 46.0,
+      "median": 59.0,
+      "q3": 69.0,
+      "max": 94,
+      "mean": 55.672391,
+      "std": 17.379212
+    },
+    "jumping": {
+      "count": 17994,
+      "min": 13,
+      "q1": 58.0,
+      "median": 66.0,
+      "q3": 73.0,
+      "max": 95,
+      "mean": 64.885351,
+      "std": 11.878768
+    },
+    "stamina": {
+      "count": 17994,
+      "min": 12,
+      "q1": 56.0,
+      "median": 66.0,
+      "q3": 74.0,
+      "max": 95,
+      "mean": 63.297766,
+      "std": 15.87579
+    },
+    "strength": {
+      "count": 17994,
+      "min": 12,
+      "q1": 58.0,
+      "median": 66.0,
+      "q3": 74.0,
+      "max": 98,
+      "mean": 65.289541,
+      "std": 12.628182
+    },
+    "long_shots": {
+      "count": 17994,
+      "min": 3,
+      "q1": 33.0,
+      "median": 51.0,
+      "q3": 63.0,
+      "max": 92,
+      "mean": 47.238691,
+      "std": 19.267705
+    },
+    "aggression": {
+      "count": 17994,
+      "min": 11,
+      "q1": 43.0,
+      "median": 59.0,
+      "q3": 69.0,
+      "max": 96,
+      "mean": 55.828109,
+      "std": 17.455601
+    },
+    "interceptions": {
+      "count": 17994,
+      "min": 4,
+      "q1": 26.0,
+      "median": 52.0,
+      "q3": 64.0,
+      "max": 92,
+      "mean": 46.575247,
+      "std": 20.684196
+    },
+    "positioning": {
+      "count": 17994,
+      "min": 2,
+      "q1": 38.0,
+      "median": 55.0,
+      "q3": 64.0,
+      "max": 95,
+      "mean": 49.68106,
+      "std": 19.413951
+    },
+    "vision": {
+      "count": 17994,
+      "min": 10,
+      "q1": 43.0,
+      "median": 55.0,
+      "q3": 64.0,
+      "max": 94,
+      "mean": 53.030788,
+      "std": 14.358107
+    },
+    "penalties": {
+      "count": 17994,
+      "min": 5,
+      "q1": 39.0,
+      "median": 50.0,
+      "q3": 61.0,
+      "max": 92,
+      "mean": 48.989163,
+      "std": 15.802867
+    },
+    "composure": {
+      "count": 17994,
+      "min": 5,
+      "q1": 51.0,
+      "median": 60.0,
+      "q3": 67.0,
+      "max": 96,
+      "mean": 57.886684,
+      "std": 12.90505
+    },
+    "marking": {
+      "count": 17994,
+      "min": 4,
+      "q1": 22.0,
+      "median": 48.0,
+      "q3": 63.0,
+      "max": 92,
+      "mean": 44.124986,
+      "std": 21.582512
+    },
+    "standing_tackle": {
+      "count": 17994,
+      "min": 4,
+      "q1": 26.0,
+      "median": 54.0,
+      "q3": 66.0,
+      "max": 92,
+      "mean": 47.478937,
+      "std": 21.819514
+    },
+    "sliding_tackle": {
+      "count": 17994,
+      "min": 4,
+      "q1": 24.0,
+      "median": 52.0,
+      "q3": 64.0,
+      "max": 91,
+      "mean": 45.592086,
+      "std": 21.477372
+    },
+    "gk_diving": {
+      "count": 17994,
+      "min": 1,
+      "q1": 8.0,
+      "median": 11.0,
+      "q3": 14.0,
+      "max": 91,
+      "mean": 16.698844,
+      "std": 17.75477
+    },
+    "gk_handling": {
+      "count": 17994,
+      "min": 1,
+      "q1": 8.0,
+      "median": 11.0,
+      "q3": 14.0,
+      "max": 91,
+      "mean": 16.479049,
+      "std": 16.980634
+    },
+    "gk_kicking": {
+      "count": 17994,
+      "min": 1,
+      "q1": 8.0,
+      "median": 11.0,
+      "q3": 14.0,
+      "max": 95,
+      "mean": 16.356952,
+      "std": 16.576425
+    },
+    "gk_positioning": {
+      "count": 17994,
+      "min": 1,
+      "q1": 8.0,
+      "median": 11.0,
+      "q3": 14.0,
+      "max": 91,
+      "mean": 16.470935,
+      "std": 17.088585
+    },
+    "gk_reflexes": {
+      "count": 17994,
+      "min": 1,
+      "q1": 8.0,
+      "median": 11.0,
+      "q3": 14.0,
+      "max": 90,
+      "mean": 16.833889,
+      "std": 18.049797
+    },
+    "rs": {
+      "count": 15973,
+      "min": 31.0,
+      "q1": 52.0,
+      "median": 59.0,
+      "q3": 65.0,
+      "max": 92.0,
+      "mean": 58.216115,
+      "std": 9.162295
+    },
+    "rw": {
+      "count": 15973,
+      "min": 26.0,
+      "q1": 53.0,
+      "median": 61.0,
+      "q3": 66.0,
+      "max": 91.0,
+      "mean": 59.375634,
+      "std": 9.946061
+    },
+    "rf": {
+      "count": 15973,
+      "min": 27.0,
+      "q1": 53.0,
+      "median": 60.0,
+      "q3": 66.0,
+      "max": 92.0,
+      "mean": 59.042384,
+      "std": 9.898161
+    },
+    "ram": {
+      "count": 15973,
+      "min": 27.0,
+      "q1": 53.0,
+      "median": 60.0,
+      "q3": 66.0,
+      "max": 92.0,
+      "mean": 59.262819,
+      "std": 9.845668
+    },
+    "rcm": {
+      "count": 15973,
+      "min": 30.0,
+      "q1": 53.0,
+      "median": 59.0,
+      "q3": 65.0,
+      "max": 87.0,
+      "mean": 58.515244,
+      "std": 8.844482
+    },
+    "rm": {
+      "count": 15973,
+      "min": 28.0,
+      "q1": 54.0,
+      "median": 61.0,
+      "q3": 67.0,
+      "max": 90.0,
+      "mean": 60.073249,
+      "std": 9.312083
+    },
+    "rdm": {
+      "count": 15973,
+      "min": 26.0,
+      "q1": 49.0,
+      "median": 58.0,
+      "q3": 65.0,
+      "max": 85.0,
+      "mean": 56.87122,
+      "std": 10.285525
+    },
+    "rcb": {
+      "count": 15973,
+      "min": 25.0,
+      "q1": 45.0,
+      "median": 57.0,
+      "q3": 65.0,
+      "max": 87.0,
+      "mean": 55.553747,
+      "std": 12.183008
+    },
+    "rb": {
+      "count": 15973,
+      "min": 30.0,
+      "q1": 50.0,
+      "median": 58.0,
+      "q3": 64.0,
+      "max": 84.0,
+      "mean": 56.990985,
+      "std": 9.773546
+    },
+    "rwb": {
+      "count": 15973,
+      "min": 31.0,
+      "q1": 51.0,
+      "median": 58.0,
+      "q3": 64.0,
+      "max": 85.0,
+      "mean": 57.710574,
+      "std": 9.11938
+    },
+    "st": {
+      "count": 15973,
+      "min": 31.0,
+      "q1": 52.0,
+      "median": 59.0,
+      "q3": 65.0,
+      "max": 92.0,
+      "mean": 58.216115,
+      "std": 9.162295
+    },
+    "lw": {
+      "count": 15973,
+      "min": 26.0,
+      "q1": 53.0,
+      "median": 61.0,
+      "q3": 66.0,
+      "max": 91.0,
+      "mean": 59.375634,
+      "std": 9.946061
+    },
+    "cf": {
+      "count": 15973,
+      "min": 27.0,
+      "q1": 53.0,
+      "median": 60.0,
+      "q3": 66.0,
+      "max": 92.0,
+      "mean": 59.042384,
+      "std": 9.898161
+    },
+    "cam": {
+      "count": 15973,
+      "min": 27.0,
+      "q1": 53.0,
+      "median": 60.0,
+      "q3": 66.0,
+      "max": 92.0,
+      "mean": 59.262819,
+      "std": 9.845668
+    },
+    "cm": {
+      "count": 15973,
+      "min": 30.0,
+      "q1": 53.0,
+      "median": 59.0,
+      "q3": 65.0,
+      "max": 87.0,
+      "mean": 58.515244,
+      "std": 8.844482
+    },
+    "lm": {
+      "count": 15973,
+      "min": 28.0,
+      "q1": 54.0,
+      "median": 61.0,
+      "q3": 67.0,
+      "max": 90.0,
+      "mean": 60.073249,
+      "std": 9.312083
+    },
+    "cdm": {
+      "count": 15973,
+      "min": 26.0,
+      "q1": 49.0,
+      "median": 58.0,
+      "q3": 65.0,
+      "max": 85.0,
+      "mean": 56.87122,
+      "std": 10.285525
+    },
+    "cb": {
+      "count": 15973,
+      "min": 25.0,
+      "q1": 45.0,
+      "median": 57.0,
+      "q3": 65.0,
+      "max": 87.0,
+      "mean": 55.553747,
+      "std": 12.183008
+    },
+    "lb": {
+      "count": 15973,
+      "min": 30.0,
+      "q1": 50.0,
+      "median": 58.0,
+      "q3": 64.0,
+      "max": 84.0,
+      "mean": 56.990985,
+      "std": 9.773546
+    },
+    "lwb": {
+      "count": 15973,
+      "min": 31.0,
+      "q1": 51.0,
+      "median": 58.0,
+      "q3": 64.0,
+      "max": 85.0,
+      "mean": 57.710574,
+      "std": 9.11938
+    },
+    "ls": {
+      "count": 15973,
+      "min": 31.0,
+      "q1": 52.0,
+      "median": 59.0,
+      "q3": 65.0,
+      "max": 92.0,
+      "mean": 58.216115,
+      "std": 9.162295
+    },
+    "lf": {
+      "count": 15973,
+      "min": 27.0,
+      "q1": 53.0,
+      "median": 60.0,
+      "q3": 66.0,
+      "max": 92.0,
+      "mean": 59.042384,
+      "std": 9.898161
+    },
+    "lam": {
+      "count": 15973,
+      "min": 27.0,
+      "q1": 53.0,
+      "median": 60.0,
+      "q3": 66.0,
+      "max": 92.0,
+      "mean": 59.262819,
+      "std": 9.845668
+    },
+    "lcm": {
+      "count": 15973,
+      "min": 30.0,
+      "q1": 53.0,
+      "median": 59.0,
+      "q3": 65.0,
+      "max": 87.0,
+      "mean": 58.515244,
+      "std": 8.844482
+    },
+    "ldm": {
+      "count": 15973,
+      "min": 26.0,
+      "q1": 49.0,
+      "median": 58.0,
+      "q3": 65.0,
+      "max": 85.0,
+      "mean": 56.87122,
+      "std": 10.285525
+    },
+    "lcb": {
+      "count": 15973,
+      "min": 25.0,
+      "q1": 45.0,
+      "median": 57.0,
+      "q3": 65.0,
+      "max": 87.0,
+      "mean": 55.553747,
+      "std": 12.183008
+    },
+    "gk": {
+      "count": 2021,
+      "min": 46.0,
+      "q1": 59.0,
+      "median": 65.0,
+      "q3": 70.0,
+      "max": 92.0,
+      "mean": 64.714003,
+      "std": 7.661938
+    }
+  },
+  "size_bytes": 19505033,
+  "sha256": "0920dfaf0760e1113eed7a1cad7568da263342290045054a168fc3ba282b55fb",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "The pictures disappeared",
+  "profile_scope": "full",
+  "source_row_count": 17994,
+  "generated_by": "scripts/profile_all_cases.py"
+}

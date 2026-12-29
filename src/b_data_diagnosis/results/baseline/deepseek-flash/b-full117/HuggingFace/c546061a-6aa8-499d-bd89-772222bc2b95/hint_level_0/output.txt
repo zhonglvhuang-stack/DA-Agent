@@ -1,0 +1,16 @@
+I found the following potential file-naming-convention issues:
+
+```json
+[
+  {
+    "issue": "Generic uploaded filename `load.py` does not follow dataset-script naming convention",
+    "evidence": "Uploaded file path: `files/load.py`; file content begins with `\"\"\"Access datasets.\"\"\"` and defines generic library functions such as `load_dataset_builder`, `load_dataset`, `load_metric`, and `load_from_disk`. The file also contains: `filename = list(filter(lambda x: x, path.replace(os.sep, \"/\").split(\"/\")))[-1]`; `if not filename.endswith(\".py\"): filename = filename + \".py\"`; `combined_path = os.path.join(path, filename)`",
+    "description": "If this file is intended to be a HuggingFace dataset loading script, the filename `load.py` is too generic and does not follow the expected convention that a local dataset script be named after its dataset directory/repository, e.g. `<dataset_name>.py`. The code in `dataset_module_factory` checks for `combined_path = os.path.join(path, filename)` where `filename` is derived from the directory name. A script named `load.py` inside a dataset directory would not be auto-discovered when loading that directory; it must be renamed to match the dataset name or explicitly referenced."
+  },
+  {
+    "issue": "Metadata sidecar filename is derived with a fragile `split(\".py\")` instead of proper suffix handling",
+    "evidence": "`meta_path = importable_local_file.split(\".py\")[0] + \".json\"`",
+    "description": "The metadata `.json` filename is created by splitting the full path on the first occurrence of `.py`. This is not a safe file-naming convention because if any parent directory in `importable_local_file` contains `.py`, the wrong path/filename will be produced. It should use `os.path.splitext(importable_local_file)[0] + \".json\"` or `Path(importable_local_file).with_suffix(\".json\")` to remove only the final `.py` suffix."
+  }
+]
+```

@@ -1,0 +1,5 @@
+{
+  "issue": "Missing team/team_id field in historical_RAPTOR_by_player.csv",
+  "evidence": "Header line: \"player_name, player_id, season, poss, mp, raptor_offense, raptor_defense, raptor_total, war_total, war_reg_season, war_playoffs, predator_offense, predator_defense, predator_total, pace_impact\"",
+  "description": "The player-level dataset includes player_id and season but no team or team_id column. This is a missing field because each player-season row lacks team context and cannot be directly joined to the team-level RAPTOR datasets. If team attribution is required by the dataset schema, historical_RAPTOR_by_player.csv is incomplete."
+}

@@ -1,0 +1,289 @@
+{
+  "profile_version": "1.0",
+  "case_id": "627cf022-29b7-46d5-ac2f-1fea4d54ed72",
+  "file": "Test Data.parquet",
+  "generated_at": "2026-12-29T22:30:39+08:00",
+  "row_count": 11873,
+  "column_count": 8,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "question_id",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 11873,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 11873,
+      "example_values": [
+        70,
+        71,
+        72
+      ],
+      "min": 70,
+      "max": 12256,
+      "mean": 6192.171313,
+      "std": 3525.648706
+    },
+    {
+      "name": "question",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11873,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 11642,
+      "example_values": [
+        "Typical advertising regulatory bodies suggest, for example t",
+        "Managers are entrusted to run the company in the best intere",
+        "There are two main issues associated with _____ sizing. ____"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 4671,
+      "top_values": [
+        {
+          "value": "Which of the following is true?",
+          "count": 5
+        },
+        {
+          "value": "A biologist deals with things on a micro",
+          "count": 3
+        },
+        {
+          "value": "During the courtship of the common tern,",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "options",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 11873,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 11868,
+      "example_values": [
+        [
+          "Safe practices, Fear, Jealousy, Trivial",
+          "Unsafe practices, Distress, Joy, Trivial",
+          "Safe practices, Wants, Jealousy, Trivial",
+          "Safe practices, Distress, Fear, Trivial",
+          "Unsafe practices, Wants, Jealousy, Serious",
+          "Safe practices, Distress, Jealousy, Serious",
+          "Safe practices, Wants, Fear, Serious",
+          "Unsafe practices, Wants, Fear, Trivial",
+          "Unsafe practices, Distress, Fear, Serious"
+        ],
+        [
+          "Shareholders, Diligence, Self-interest",
+          "Shareholders, Self-interest, Care and Skill",
+          "Stakeholders, Care and skill, Self-interest",
+          "Stakeholders, Diligence, Care and Skill",
+          "Customers, Care and Skill, Diligence",
+          "Shareholders, Care and Skill, Diligence",
+          "Shareholders, Self-interest, Diligence",
+          "Employees, Care and Skill, Diligence",
+          "Stakeholders, Self-interest, Diligence",
+          "Stakeholder, Care and Skill, Diligence"
+        ],
+        [
+          "Down, Autonomy, Remuneration, Benefit",
+          "Down, Involvement, Independence, Benefit",
+          "Up, Independence, Involvement, Benefit",
+          "Down, Privacy, Autonomy, Benefit",
+          "Up, Involvement, Autonomy, Compensation",
+          "Down, Independence, Autonomy, Compensation",
+          "Up, Involvement, Remuneration, Severance",
+          "Up, Privacy, Remuneration, Severance",
+          "Up, Autonomy, Remuneration, Compensation",
+          "Down, Involvement, Remuneration, Compensation"
+        ]
+      ],
+      "text_len_min": 17,
+      "text_len_max": 3289,
+      "top_values": [
+        {
+          "value": "['True, True' 'False, False' 'True, Fals",
+          "count": 4
+        },
+        {
+          "value": "['False, True' 'False, False' 'True, Tru",
+          "count": 2
+        },
+        {
+          "value": "['True, True' 'True, False' 'False, Fals",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "answer",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11873,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 10,
+      "example_values": [
+        "I",
+        "F",
+        "J"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "A",
+          "count": 1388
+        },
+        {
+          "value": "B",
+          "count": 1332
+        },
+        {
+          "value": "D",
+          "count": 1325
+        }
+      ]
+    },
+    {
+      "name": "answer_index",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 11873,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 10,
+      "example_values": [
+        8,
+        5,
+        9
+      ],
+      "min": 0,
+      "max": 9,
+      "mean": 4.191948,
+      "std": 2.853651
+    },
+    {
+      "name": "cot_content",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11873,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "",
+        "",
+        ""
+      ],
+      "text_len_min": 0,
+      "text_len_max": 0,
+      "top_values": [
+        {
+          "value": "",
+          "count": 11873
+        }
+      ]
+    },
+    {
+      "name": "category",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11873,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 14,
+      "example_values": [
+        "business",
+        "business",
+        "business"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 16,
+      "top_values": [
+        {
+          "value": "math",
+          "count": 1351
+        },
+        {
+          "value": "physics",
+          "count": 1299
+        },
+        {
+          "value": "chemistry",
+          "count": 1132
+        }
+      ]
+    },
+    {
+      "name": "src",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11873,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 91,
+      "example_values": [
+        "ori_mmlu-business_ethics",
+        "ori_mmlu-business_ethics",
+        "ori_mmlu-business_ethics"
+      ],
+      "text_len_min": 13,
+      "text_len_max": 44,
+      "top_values": [
+        {
+          "value": "ori_mmlu-professional_law",
+          "count": 949
+        },
+        {
+          "value": "stemez-Business",
+          "count": 560
+        },
+        {
+          "value": "stemez-Chemistry",
+          "count": 508
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "question_id": {
+      "count": 11873,
+      "min": 70,
+      "q1": 3152.0,
+      "median": 6175.0,
+      "q3": 9252.0,
+      "max": 12256,
+      "mean": 6192.171313,
+      "std": 3525.648706
+    },
+    "answer_index": {
+      "count": 11873,
+      "min": 0,
+      "q1": 2.0,
+      "median": 4.0,
+      "q3": 7.0,
+      "max": 9,
+      "mean": 4.191948,
+      "std": 2.853651
+    }
+  },
+  "size_bytes": 4150004,
+  "sha256": "32b4cca7fb7a86d74e1c16df9b6bd418e04d082becb9981ab073e5399ba1c5bc",
+  "format": "parquet",
+  "encoding": "binary",
+  "platform": "HuggingFace",
+  "case_title": "Question 6392",
+  "profile_scope": "full",
+  "source_row_count": 11873,
+  "generated_by": "scripts/profile_all_cases.py"
+}

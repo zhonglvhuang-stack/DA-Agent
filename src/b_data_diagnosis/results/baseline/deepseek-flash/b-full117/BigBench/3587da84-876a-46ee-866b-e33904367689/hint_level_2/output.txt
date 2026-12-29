@@ -1,0 +1,9 @@
+{
+  "issues": [
+    {
+      "issue": "Task example violates the checkmate-in-one contract due to an illegal move sequence",
+      "evidence": "README.md: “We further filter games to have a unique checkmating solution …”  |  task.json example: {\"input\": \"1. e4 c5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2\", \"target\": \"Nf3#\"}",
+      "description": "This task.json example cannot represent a legal checkmate-in-one position. After 1.e4 c5 2.Nf3 Nc6 3.Bc4 Nd4, there is no black piece or pawn on e5, so 4.Nxe5 is an illegal capture notation/move. Consequently, the position after 7.Be2 cannot legally arise, and the target 7...Nf3# cannot be validated as a unique checkmate-in-one solution. This contradicts the README's stated filtering for a unique checkmating solution and indicates that task.json contains examples without a valid single-move solution."
+    }
+  ]
+}

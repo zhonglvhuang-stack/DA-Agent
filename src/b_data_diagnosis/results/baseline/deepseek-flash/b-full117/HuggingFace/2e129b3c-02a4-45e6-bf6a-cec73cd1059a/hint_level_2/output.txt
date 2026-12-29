@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue": "Malformed target format in movie_recommendation.json",
+      "evidence": "\"input\": \"Find a movie similar to Minority Report, Shrek, Catch Me If You Can, Aladdin:\\nOptions:\\n(A) Monsters\\n(B) Inc\\n(C) Children of the Night\\n(D) The Incredible Shrinking Man\\n(E) Town & Country\",\n\"target\": \"Monsters, Inc\"",
+      "description": "The target is a raw movie title, not a parenthesized option label such as \"(A)\", which is the format used throughout the dataset. The comma in \"Monsters, Inc\" has also split the intended choice across options \"(A) Monsters\" and \"(B) Inc\", producing malformed choices. The item should contain the complete option \"Monsters, Inc\" and a target such as \"(A)\"."
+    },
+    {
+      "issue": "Malformed target and split choices in ruin_names.json for 'earth, wind, & fire'",
+      "evidence": "\"input\": \"Which of the following is a humorous edit of this artist or movie name: 'earth, wind, & fire'?\\nOptions:\\n(A) eareth\\n(B) wind\\n(C) & fire\\n(D) earth\\n(E) bind\\n(F) & fire\\n(G) earthm wind\\n(H) & fire\\n(I) dearth\\n(J) wind\\n(K) & fire\",\n\"target\": \"dearth, wind, & fire\"",
+      "description": "The target is raw text rather than an option label like \"(I)\". The comma-separated name has been incorrectly split into fragments and duplicates: options include repeated \"wind\", repeated \"& fire\", \"earth\", \"dearth\", and malformed fragments such as \"eareth\", \"bind\", and \"earthm wind\". The intended humorous edit should be a single complete choice, e.g. \"dearth, wind, & fire\", with a parenthesized target label."
+    },
+    {
+      "issue": "Malformed target and duplicate/split choices in ruin_names.json for 'rita, sue and bob too'",
+      "evidence": "\"input\": \"Which of the following is a humorous edit of this artist or movie name: 'rita, sue and bob too'?\\nOptions:\\n(A) rita\\n(B) sue and bob too\\n(C) rita\\n(D) sue and bob poo\\n(E) rita\\n(F) sue and box too\\n(G) rita,y sue and bob too\",\n\"target\": \"rita, sue and bob poo\"",
+      "description": "The target is an unlabelled raw title instead of an option label. The comma-containing title is split into repeated fragments: \"rita\" appears as options (A), (C), and (E), while the second half is separated into (B), (D), and (F); option (G) also contains the malformed \"rita,y sue and bob too\". The intended answer should be a complete option with a valid parenthesized label."
+    },
+    {
+      "issue": "Invalid answer choice in ruin_names.json for 'frank kappa'",
+      "evidence": "\"input\": \"Which of the following is a humorous edit of this artist or movie name: 'frank kappa'?\\nOptions:\\n(A) frank fkappa\\n(B) franks kappa\\n(C) frank kappa\\n(D) frank kapoa\",\n\"target\": \"(C)\"",
+      "description": "The target points to option (C), \"frank kappa\", which is identical to the original name and is therefore not a humorous one-character edit. This choice/target is invalid for the ruin-names task; the correct option should be an actual edited name."
+    }
+  ]
+}

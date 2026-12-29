@@ -1,0 +1,10 @@
+[
+  {"id": "S001", "name": "alpha", "score": 78, "date": "2024-01-01"},
+  {"id": "S002", "name": "bravo", "score": 82, "date": "2024-01-02"},
+  {"id": "S003", "name": "charlie", "score": 75, "date": "2024-01-03"},
+  {"id": "S004", "name": "delta", "score": 88, "date": "2024-01-04"},
+  {"id": "S005", "name": "echo", "score": 91, "date": "2024-01-05"},
+  {"id": "S006", "name": "foxtrot", "score": 79, "date": "2024-01-06"},
+  {"id": "S007", "name": "golf", "score": 84, "date": "2024-01-07"},
+  {"id": "S008", "name": "hotel", "score": 86, "date": "2024-01-08"}
+]

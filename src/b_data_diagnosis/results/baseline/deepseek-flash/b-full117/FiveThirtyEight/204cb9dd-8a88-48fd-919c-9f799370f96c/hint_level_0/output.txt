@@ -1,0 +1,19 @@
+{
+  "issues": [
+    {
+      "issue": "CSV text field is not quoted/escaped despite containing commas",
+      "evidence": "Header: `Castle 1, Castle 2, Castle 3, Castle 4, Castle 5, Castle 6, Castle 7, Castle 8, Castle 9, Castle 10, Why did you choose your troop deployment?`; row: `0, 3, 4, 14, 15, 5, 5, 5, 33, 16, I figure most people will use strategies that are either close to the winning submission, would outperform that submission head-to-head, follow your advice from the column after the last time this challenge was submitted, or follow a pretty similar strategy as they did last time.`",
+      "description": "The free-text `Why did you choose your troop deployment?` field contains unquoted commas. In `castle-solutions-2.csv`, this causes rows to parse into more than 11 columns, misaligning the comment text into extra columns and breaking reliable CSV loading. The comment field should be enclosed in double quotes and internal quotes escaped."
+    },
+    {
+      "issue": "Encoding corruption / mojibake in comment field",
+      "evidence": "`3, 3, 14, 20, 20, 20, 0, 0, 10, 10, _™_àŠ—ŠÈä´Ù` and `4, 16, 4, 16, 16, 4, 16, 4, 4, 16, Based on the previous results, ... I donŠ—Èt think putting an even distribution of straight 10s is going to work ...`",
+      "description": "Some comment values contain corrupted characters such as `_™_àŠ—ŠÈä´Ù` and `donŠ—Èt`, indicating a character-encoding problem (likely UTF-8 text read/written with a different encoding). This damages text integrity and makes comments unreadable or unusable for analysis."
+    },
+    {
+      "issue": "Repeated identical deployment vectors may double-count strategies",
+      "evidence": "`0, 6, 7, 12, 12, 21, 3, 31, 3, 5, For the first game, this is the optimal strategy (one of the three, but against each other, this is the best).` and `0, 6, 7, 12, 12, 21, 3, 31, 3, 5, This is the best deployment I could find for the first battle. I'm hoping not much will really change. I found ti using an evolutionary algorithm where I \"mutated\" my best guess repeatedly.`",
+      "description": "The same 10-castle deployment vector appears multiple times with different comments. If the dataset is intended to represent unique strategies or contributors, these duplicates will inflate frequency/count analyses and win-rate calculations. They should be deduplicated or explicitly marked as separate submissions."
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "case_id": "40c5354a-bfa4-4ea4-a21b-0ad676278821",
+    "priority": "main",
+    "case_name": "typo at rows 17, 18",
+    "file": "FIFA_2018_Stats.csv",
+    "rows": 128,
+    "cols": 27,
+    "encoding": "utf-8-sig",
+    "issues": 12,
+    "by_type": {
+      "missing_values": 3,
+      "numeric_outlier": 9
+    }
+  },
+  {
+    "case_id": "11697dfd-7492-4635-aee2-43ce574009d1",
+    "priority": "backup",
+    "case_name": "Duplicate values",
+    "file": "survey_lung_cancer.csv",
+    "rows": 309,
+    "cols": 16,
+    "encoding": "utf-8-sig",
+    "issues": 2,
+    "by_type": {
+      "duplicate_rows": 1,
+      "numeric_outlier": 1
+    }
+  },
+  {
+    "case_id": "278a2859-e31e-4e98-98d7-b13a22680e9d",
+    "priority": "candidate",
+    "case_name": "Some values are missing in sym_t.csv",
+    "file": "sym_t.csv",
+    "rows": 272,
+    "cols": 2,
+    "encoding": "utf-8-sig",
+    "issues": 1,
+    "by_type": {
+      "missing_values": 1
+    }
+  },
+  {
+    "case_id": "485ca8a2-9738-408b-bbea-c6704c8538fb",
+    "priority": "candidate",
+    "case_name": "Duplicate Rows",
+    "file": "HeartDiseaseDataset.csv",
+    "rows": 1025,
+    "cols": 14,
+    "encoding": "utf-8-sig",
+    "issues": 7,
+    "by_type": {
+      "duplicate_rows": 1,
+      "numeric_outlier": 6
+    }
+  },
+  {
+    "case_id": "2219cd0b-4260-4c14-8739-f1cf09ff9cb7",
+    "priority": "candidate",
+    "case_name": "The csv file has two problem entries (typos)",
+    "file": "SMSSpamCollection.csv",
+    "rows": 5572,
+    "cols": 5,
+    "encoding": "cp1252",
+    "issues": 8,
+    "by_type": {
+      "missing_values": 3,
+      "duplicate_rows": 1,
+      "type_or_format_error": 4
+    }
+  },
+  {
+    "case_id": "416122b4-c66e-40eb-a329-19a7799c5bda",
+    "priority": "candidate",
+    "case_name": "check data",
+    "file": "confirmed_acc.csv",
+    "rows": 80,
+    "cols": 2,
+    "encoding": "utf-8-sig",
+    "issues": 1,
+    "by_type": {
+      "numeric_outlier": 1
+    }
+  },
+  {
+    "case_id": "5c1af0c8-56ef-495b-b137-15c7531270b9",
+    "priority": "candidate",
+    "case_name": "Wrong color code",
+    "file": "classes.json",
+    "rows": 6,
+    "cols": 3,
+    "encoding": "utf-8-sig",
+    "issues": 0,
+    "by_type": {}
+  },
+  {
+    "case_id": "242d31e3-417d-485e-873c-7cd99ff9b3d3",
+    "priority": "candidate",
+    "case_name": "Inconsistent data",
+    "file": "2016_School_Explorer.csv",
+    "rows": 1272,
+    "cols": 161,
+    "encoding": "utf-8-sig",
+    "issues": 75,
+    "by_type": {
+      "missing_values": 22,
+      "type_or_format_error": 2,
+      "numeric_outlier": 51
+    }
+  },
+  {
+    "case_id": "3ba7445d-e4bf-48a3-9bf4-cd5538532f48",
+    "priority": "candidate",
+    "case_name": "21 phones in the very high price range with no camera?",
+    "file": "test.csv",
+    "rows": 1000,
+    "cols": 21,
+    "encoding": "utf-8-sig",
+    "issues": 3,
+    "by_type": {
+      "numeric_outlier": 3
+    }
+  },
+  {
+    "case_id": "3ba7445d-e4bf-48a3-9bf4-cd5538532f48",
+    "priority": "candidate",
+    "case_name": "21 phones in the very high price range with no camera?",
+    "file": "train.csv",
+    "rows": 2000,
+    "cols": 21,
+    "encoding": "utf-8-sig",
+    "issues": 2,
+    "by_type": {
+      "numeric_outlier": 2
+    }
+  },
+  {
+    "case_id": "21ca944c-cf82-4764-bb2c-4c8db0cee950",
+    "priority": "candidate",
+    "case_name": "Missing values on 'einstein' dataset",
+    "file": "diagnosis-of-covid-19-and-its-clinical-spectrum.csv",
+    "rows": 5644,
+    "cols": 111,
+    "encoding": "utf-8-sig",
+    "issues": 162,
+    "by_type": {
+      "missing_values": 105,
+      "type_or_format_error": 2,
+      "numeric_outlier": 55
+    }
+  }
+]

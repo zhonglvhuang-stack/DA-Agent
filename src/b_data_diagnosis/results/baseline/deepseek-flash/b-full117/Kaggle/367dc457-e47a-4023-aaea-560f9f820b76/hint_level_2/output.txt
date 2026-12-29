@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Negative TOUCH_TIME values in shot_logs.csv",
+    "evidence": "Header context: `..., DRIBBLES, TOUCH_TIME, SHOT_DIST, ...`\nRow: `21400625, JAN 21, 2015 - CHA vs. MIA, H, W, 2, 7, 4, 7:55, 9.0, 0, -4.3, 7.5, 2, made, Napier, Shabazz, 203894, 3.9, 1, 2, al jefferson, 2744`\nRow: `21400459, DEC 29, 2014 - CHA vs. MIL, H, L, -10, 12, 4, 7:34, 6.3, 0, -0.4, 4.1, 2, missed, Henson, John, 203089, 0.1, 0, 0, al jefferson, 2744`",
+    "description": "TOUCH_TIME is a duration and should not be negative. The file contains at least two negative values: `-4.3` and `-0.4`. These are impossible duration values and indicate a data-quality issue in shot_logs.csv."
+  },
+  {
+    "issue": "Unrealistic TOUCH_TIME values inconsistent with SHOT_CLOCK in shot_logs.csv",
+    "evidence": "Row: `21400130, NOV 14, 2014 - CHA @ PHX, A, W, 8, 8, 3, 0:05, 3.6, 23, 20.4, 19.3, 2, made, Thomas, Isaiah, 202738, 2.8, 1, 2, brian roberts, 203148`\nRow: `21400140, NOV 15, 2014 - CHA @ GSW, A, L, -25, 1, 1, 0:09, 4.5, 18, 17.1, 20.6, 2, missed, Livingston, Shaun, 2733, 4.5, 0, 0, brian roberts, 203148`",
+    "description": "These rows contain TOUCH_TIME values that are unrealistically high and inconsistent with the same row's SHOT_CLOCK: `TOUCH_TIME=20.4` with `SHOT_CLOCK=3.6`, and `TOUCH_TIME=17.1` with `SHOT_CLOCK=4.5`. A player cannot hold the ball for 20.4 seconds while the shot clock shows 3.6 seconds remaining in the same recorded possession context. This suggests erroneous or uncleaned TOUCH_TIME values in shot_logs.csv."
+  }
+]

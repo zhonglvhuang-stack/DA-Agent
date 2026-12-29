@@ -1,0 +1,31 @@
+Potential issues found:
+
+```json
+[
+  {
+    "issue": "README example contradicts checkmate-in-one task definition",
+    "evidence": "12. h5 Nh8              ----------->   Bxh7#\n13. Be3 Qxb2+ 14. Kg3 Qxa1 15. Bd3 Qxa2 16. Rh2 Qa1\n17. Qc2 Nb4 18.",
+    "description": "The README shows Bxh7# as a checkmate-in-one move after 12...Nh8, but then lists further moves 13-17 and an incomplete 18. A checkmate ends the game, so this sample is internally inconsistent and does not represent a valid checkmate-in-one instance. The arrow or the continuation is misplaced/misleading."
+  },
+  {
+    "issue": "Duplicated word in task description",
+    "evidence": "\"description\": \"A task to predict predict the next move in chess that results in checkmate.\"",
+    "description": "The task.json description contains the duplicated word 'predict'. It should read 'A task to predict the next move in chess that results in checkmate.'"
+  },
+  {
+    "issue": "Task prefix refers to a 'position' but input is a move sequence",
+    "evidence": "\"task_prefix\": \"In the following chess position, find a checkmate-in-one move.\" ... \"input\": \"1. d4 d5 2. Nf3 Nf6 ...\"",
+    "description": "The prompt asks about a 'chess position', which normally implies a FEN/board snapshot, but the examples provide SAN move history only. This mismatch may confuse models and reviewers. The prefix should say 'move sequence/game' or a FEN should be provided."
+  },
+  {
+    "issue": "Potential exact-match mismatch between stop_string and target",
+    "evidence": "\"stop_string\": \"#\" ... \"target\": \"Rg5#\"",
+    "description": "Targets include the trailing '#' checkmate marker, while stop_string is also '#'. If the evaluation harness excludes the stop string from generated output, even a correct answer may become 'Rg5' and fail exact_str_match against 'Rg5#'. Verify harness behavior or normalize targets/outputs."
+  },
+  {
+    "issue": "task.json appears truncated/incomplete in provided content",
+    "evidence": "\"input\": \"1. d4 d5 2. e3 e6 3. Bd3 c5 4. c3 Nc6 5. Nd2 c",
+    "description": "The visible task.json content ends mid-string without closing quote, target, or JSON structure. If this reflects the actual uploaded file, the file is invalid JSON and contains an incomplete example. If it is only a display truncation, this issue can be ignored."
+  }
+]
+```

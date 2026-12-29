@@ -1,0 +1,39 @@
+## Dataset Review Findings
+
+```json
+{
+    "issue": "Typo in README: 'contamined' should be 'contaminated'",
+    "evidence": "Besides that, we also saw that not only the rows with the `source=truthful_qa` were contamined (for obvious reasons), but also some coming from ShareGPT...",
+    "description": "The word 'contamined' is a spelling error. The standard English word is 'contaminated'. Since the README explicitly discusses 'TruthfulQA contamination', the typo contradicts the terminology used elsewhere in the same document and should be corrected."
+},
+{
+    "issue": "Missing count of removed rows despite describing a cleaning procedure",
+    "evidence": "...we also decided to follow AllenAI's advice and remove those from the UltraFeedback dataset that we binarized using a completely different approach... Besides that, we also saw that not only the rows with the `source=truthful_qa` were contamined... but also some coming from ShareGPT, so we also removed those doing a left join with both subsets from the `truthful_qa` dataset.",
+    "description": "The README describes multiple removal steps (rows with source=truthful_qa, rows from ShareGPT, and a left join against both TruthfulQA subsets), but never states how many examples were dropped at each step or what the final count should be relative to the original UltraFeedback. The split metadata reports 60,917 examples, but without baseline numbers the cleaning is not reproducible or auditable. A dataset described as 'Cleaned' should report the exact removal counts (and ideally a before/after summary)."
+},
+{
+    "issue": "Incomplete dataset card — missing standard sections (intended use, limitations, biases, ethical considerations)",
+    "evidence": "The README contains only metadata, a short description of differences vs. argilla/ultrafeedback-binarized-preferences, a 'Reproduce' section, and a citation. There is no 'Intended Use', 'Limitations', 'Bias and Fairness', or 'Ethical Considerations' section anywhere in the document.",
+    "description": "A preference dataset intended for DPO training (tags: dpo, preference) is missing the standard dataset-card sections that flag known risks: that chosen/rejected responses come from specific proprietary/community models, that ratings are model-generated critiques, and that the data may contain biases inherited from the original UltraFeedback sources. Users cannot assess suitability or risks from the current README."
+},
+{
+    "issue": "Undocumented field semantics: source values, rating scale, and model-name fields",
+    "evidence": "features:\n  - name: source\n    dtype: string\n  - name: chosen-rating\n    dtype: float64\n  - name: chosen-model\n    dtype: string\n  - name: rejected-rating\n    dtype: float64\n  - name: rejected-model\n    dtype: string",
+    "description": "The metadata lists the columns `source`, `chosen-rating`, `chosen-model`, `rejected-rating`, and `rejected-model`, but the README never documents: (a) the possible values of `source` (only 'truthful_qa' is mentioned incidentally), (b) the scale/range of the rating fields (e.g., 1–5, or the average over annotator dimensions), (c) which model families produced the chosen/rejected completions. Without this, consumers cannot filter by source, interpret ratings, or understand model diversity in the data."
+},
+{
+    "issue": "No version number or release date despite describing itself as a 'new iteration'",
+    "evidence": "This dataset represents a new iteration on top of [`argilla/ultrafeedback-binarized-preferences`](https://huggingface.co/datasets/argilla/ultrafeedback-binarized-preferences), and is the **recommended and preferred dataset by Argilla to use from now on**...",
+    "description": "The README claims this is a new, preferred iteration of the dataset, but contains no version number, release date, or changelog. Without a version marker, downstream users cannot pin to a specific cleaning revision, and the 'recommended from now on' claim cannot be verified or traced over time."
+},
+{
+    "issue": "Grammar: 'believe on open sourcing' should be 'believe in open sourcing'",
+    "evidence": "From Argilla we encourage anyone out there to play around, investigate, and experiment with the data, and we firmly believe on open sourcing what we do...",
+    "description": "The phrase 'believe on' is non-idiomatic English; the correct idiom is 'believe in'. This is a minor but visible language error in the dataset card."
+},
+{
+    "issue": "No documentation of train/validation/test splitting rationale (only a single 'train' split)",
+    "evidence": "splits:\n  - name: train\n    num_bytes: 284937773\n    num_examples: 60917",
+    "description": "The dataset declares only a single `train` split with no validation or test split, and the README offers no explanation of this choice (e.g., whether a held-out evaluation split exists elsewhere such as the intentional omission in the alignment-handbook DPO recipe). Since the README explicitly claims compatibility with `huggingface/alignment-handbook`, users could reasonably expect an explanation for why no evaluation split is provided and where to get one."
+}
+```

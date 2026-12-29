@@ -1,0 +1,5 @@
+{
+  "issue": "Dataset file unreadable/corrupt",
+  "evidence": "Error reading E:\\deepseek-harness\\data-governance-agent\\dca-bench\\benchmark\\platforms\\HuggingFace\\files\\79ddf1bc-51ea-42de-a4a4-d0475ad8755e\\train-00000-of-00001.parquet:",
+  "description": "The uploaded Parquet file could not be read successfully. This indicates the file may be corrupted, truncated, invalid Parquet, or otherwise inaccessible to the review environment. Because the file contents could not be parsed, no dataset-specific issues can be verified from the provided context."
+}

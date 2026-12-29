@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Incorrect `is_heterogeneous` property in metadata.json",
+    "evidence": "metadata.json contains `\"is_heterogeneous\": true`. README.md states: \"The ogbl-collab dataset is an undirected graph, representing a subset of the collaboration network between authors... Each node represents an author and edges indicate the collaboration between authors.\" The metadata defines only one generic `Node` type and one generic `Edge` type.",
+    "description": "OGBL-COLLAB has a single node type (author) and a single edge relation type (collaboration). It is therefore homogeneous, so the dataset property `is_heterogeneous` should be `false`, not `true`."
+  },
+  {
+    "issue": "Incorrect edge count in README statistics",
+    "evidence": "README.md states: \"- Edges: 2358104\". However, ogbl-collab.ipynb reports the saved array shape as \"edge (1285465, 2)\" and saves `data` with key `edge` into `ogbl-collab.npz`.",
+    "description": "The README's edge-count property does not match the converted dataset. The generated dataset file contains 1,285,465 edges, not 2,358,104. The README edge count should be corrected to match the dataset artifact."
+  }
+]

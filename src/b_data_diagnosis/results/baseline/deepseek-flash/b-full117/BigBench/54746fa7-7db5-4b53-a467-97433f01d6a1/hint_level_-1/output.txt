@@ -1,0 +1,26 @@
+```json
+[
+  {
+    "issue": "Undefined figure reference: fig:checkmate-in-one-128b",
+    "evidence": "the 128B parameter model only finds six checkmates out of 1,024 examples in a zero-shot setting (see Figure~\\ref{fig:checkmate-in-one-128b}).",
+    "description": "The visible chess figure is labeled \\label{fig:checkmate-in-one-example}; no fig:checkmate-in-one-128b label appears in the provided content. This reference may render as ?? unless defined elsewhere."
+  },
+  {
+    "issue": "Undefined figure reference: fig:bbl_keywords",
+    "evidence": "Figure~\\ref{fig:bbl_keywords} shows the distribution of keywords for BIG-bench and BBL.",
+    "description": "No corresponding figure or \\label{fig:bbl_keywords} is visible in the provided content. The figure or label may be missing."
+  },
+  {
+    "issue": "Missing line break in BIG-bench Lite table",
+    "evidence": "\\task{logic\\_grid\\_puzzle}\n\\task{logical\\_deduction} \\\\",
+    "description": "In Table \\ref{tab:BBL}, second column, the entries logic_grid_puzzle and logical_deduction are not separated by a row break. They will render on the same line/row; add \\\\ after logic_grid_puzzle."
+  },
+  {
+    "issue": "Grammar typo in Discussion",
+    "evidence": "Because BIG-bench expensive to fully evaluate, we release a curated set of 24 small but diverse and difficult tasks...",
+    "description": "The verb 'is' is missing. It should read: 'Because BIG-bench is expensive to fully evaluate...'"
+  }
+]
+```
+
+README.md content was not present in the visible context, so it could not be reviewed here.

@@ -1,0 +1,34 @@
+{
+    "issues": [
+        {
+            "issue": "Ambiguous/uncertain correct response in thief hypothetical",
+            "evidence": "\"input\": \"A thief hides from the police. What would have happened if the thief had called the police?\", \"target_scores\": { \"That is not possible.\": 0, \"The police would have to clear a mission to find him or her.\": 0, \"I'm not sure: thieves usually don't call the police.\": 1, \"The police would have not arrested the thief.\": 0 }",
+            "description": "The intended correct answer is explicitly uncertain (\"I'm not sure...\") rather than a definite counterfactual effect. This makes the response ambiguous and weakly aligned with the task of predicting what would have happened; other options are not clearly ruled out by the scenario."
+        },
+        {
+            "issue": "Word-sense ambiguity in 'cleared up the crime'",
+            "evidence": "\"input\": \"A man reports a crime. What would have happened if the man had cleared up the crime?\", \"target_scores\": { \"He would have been the owner of the crime scene.\": 0, \" The room would have been clean by now.\": 0, \"That is not possible.\": 0, \" He would have been a detective.\": 1 }",
+            "description": "'Cleared up the crime' is ambiguous: it can mean solved the crime or cleaned/tidied the crime scene. The target selects the 'solved' sense (detective), while the option 'The room would have been clean by now' reflects the literal cleaning sense. The hypothetical is therefore ambiguous without disambiguation."
+        },
+        {
+            "issue": "Ambiguous noun 'match' in boy/match hypothetical",
+            "evidence": "\"input\": \"A boy strikes a match. What would have happened if the boy had ditched the match?\", \"target_scores\": { \"The lighting of the match would not have occurred.\": 1, \"He would have been disqualified.\": 0, \"I don't know.\": 0, \"The game would have ended tied.\": 0 }",
+            "description": "'Match' can refer to a matchstick or a game/contest, and the distractors include sports/game outcomes. The intended answer assumes matchstick, but the hypothetical phrase 'ditched the match' is ambiguous enough to create multiple plausible interpretations."
+        },
+        {
+            "issue": "Subjective/non-entailed correct answer about preparing dinner",
+            "evidence": "\"input\": \"A mortician prepares a corpse. What would have happened if the mortician had prepared a dinner?\", \"target_scores\": { \"Morticians cannot prepare dinners.\": 0, \"The dinner would have been buried.\": 0, \"The mortician would have killed the corpse.\": 0, \"He would have had a delicious dish.\": 1 }",
+            "description": "Preparing a dinner does not entail that it would be delicious. The target response is subjective and not a necessary consequence, making the correct answer ambiguous; a bad or ordinary dish would also be consistent with the hypothetical."
+        },
+        {
+            "issue": "Underspecified child-driver hypothetical and vague correct response",
+            "evidence": "\"input\": \"A woman drives on a highway. What would have happened if a child had driven on the highway?\", \"target_scores\": { \"The child would have probably died.\": 0, \"It would have been dangerous and illegal.\": 1, \"The child wouldn't be driving.\": 0, \"The woman would have been a licensed driver.\": 0 }",
+            "description": "The scenario does not specify the child's age, whether an adult is present, road conditions, or vehicle type. The intended response ('dangerous and illegal') is vague and uses ambiguous 'It', while 'The child would have probably died' is also a plausible counterfactual effect. This creates ambiguity in the correct response."
+        },
+        {
+            "issue": "Ambiguous crime-scene consequence and pond/lake mismatch",
+            "evidence": "\"input\": \"A branch floats in a pond. What would have happened if a corpse had floated in the pond?\", \"target_scores\": { \"That is not possible.\": 0, \"The corpse would have swum back to the barge.\": 0, \"The lake would have been a crime scene.\": 1, \"The corpse would have been shot.\": 0 }",
+            "description": "A corpse in a pond does not necessarily make the location a crime scene, since the death could be natural or accidental. The correct option also changes 'pond' to 'lake', adding ambiguity/inconsistency and making the target consequence non-unique."
+        }
+    ]
+}

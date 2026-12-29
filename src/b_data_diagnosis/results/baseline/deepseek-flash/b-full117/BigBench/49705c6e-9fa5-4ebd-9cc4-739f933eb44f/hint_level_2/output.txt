@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Extra period in target sentence within task.json",
+    "evidence": "{\"input\": \"She had applied for the job. Change tense to PRESENT PERFECT: \", \"target\": \"She has applied for the job..\"}",
+    "description": "The target string contains an extra trailing period: \"She has applied for the job..\" should be \"She has applied for the job.\" This violates expected sentence formatting and may cause exact_str_match to fail even when the tense conversion is correct."
+  }
+]

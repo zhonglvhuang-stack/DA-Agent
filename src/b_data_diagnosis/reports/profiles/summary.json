@@ -1,0 +1,254 @@
+{
+  "generated_at": "2026-12-29T22:31:36+08:00",
+  "scope": "本机可运行的 DCA-Bench case（有本地数据文件的 case）",
+  "policy": {
+    "root": "E:\\deepseek-harness\\data-governance-agent",
+    "out_dir": "E:\\deepseek-harness\\data-governance-agent\\reports\\profiles",
+    "full_max_bytes": 30000000,
+    "sample_rows": 5000,
+    "seed": 20261229,
+    "resume": true,
+    "tabular_exts": [
+      ".csv",
+      ".json",
+      ".jsonl",
+      ".parquet"
+    ]
+  },
+  "counts": {
+    "cases": 117,
+    "files_all": 258,
+    "file_status": {
+      "profiled_full": 132,
+      "profiled_sampled": 10,
+      "skipped_non_tabular": 116
+    },
+    "case_status": {
+      "complete_full": 88,
+      "no_tabular_data": 19,
+      "complete_with_sampled": 10
+    },
+    "by_platform": {
+      "BigBench": {
+        "complete_full": 22,
+        "no_tabular_data": 9
+      },
+      "FiveThirtyEight": {
+        "complete_full": 7
+      },
+      "GLI": {
+        "complete_full": 5
+      },
+      "HuggingFace": {
+        "complete_full": 8,
+        "no_tabular_data": 8,
+        "complete_with_sampled": 4
+      },
+      "Kaggle": {
+        "no_tabular_data": 2,
+        "complete_full": 46,
+        "complete_with_sampled": 6
+      }
+    }
+  },
+  "sampled_files": [
+    {
+      "platform": "Kaggle",
+      "case_id": "20f2c895-0b73-4ca1-baf1-ff8943180345",
+      "file": "us_counties_covid19_daily.csv",
+      "size_bytes": 35415539,
+      "rows": 5000
+    },
+    {
+      "platform": "Kaggle",
+      "case_id": "59200e3e-6168-4706-b6d8-7b2ebe5d1984",
+      "file": "home_insurance.csv",
+      "size_bytes": 42197133,
+      "rows": 5000
+    },
+    {
+      "platform": "Kaggle",
+      "case_id": "65e104a9-102f-4a3d-a902-dc1dcbdb0e92",
+      "file": "application_record.csv",
+      "size_bytes": 54342959,
+      "rows": 5000
+    },
+    {
+      "platform": "Kaggle",
+      "case_id": "2ac15229-d08d-439c-a4b7-2fc1ae4332e4",
+      "file": "fake.csv",
+      "size_bytes": 56680002,
+      "rows": 5000
+    },
+    {
+      "platform": "Kaggle",
+      "case_id": "473d758b-c89c-4985-90ae-a1791235dcdf",
+      "file": "mbti_1.csv",
+      "size_bytes": 62847810,
+      "rows": 5000
+    },
+    {
+      "platform": "HuggingFace",
+      "case_id": "e593669d-c999-437c-875d-e261285cd9a6",
+      "file": "train-00000-of-00001-2a1df75c6bce91ab.parquet",
+      "size_bytes": 68396955,
+      "rows": 5000
+    },
+    {
+      "platform": "HuggingFace",
+      "case_id": "b50da01a-8d4d-4d09-bbc3-043b393a709e",
+      "file": "sharegpt.jsonl",
+      "size_bytes": 72613888,
+      "rows": 4629
+    },
+    {
+      "platform": "Kaggle",
+      "case_id": "1fe560c9-9ece-4612-87d9-3fb1c8d12ee3",
+      "file": "covid-19-all.csv",
+      "size_bytes": 74553295,
+      "rows": 5000
+    },
+    {
+      "platform": "HuggingFace",
+      "case_id": "79ddf1bc-51ea-42de-a4a4-d0475ad8755e",
+      "file": "train-00000-of-00001.parquet",
+      "size_bytes": 85899025,
+      "rows": 5000
+    },
+    {
+      "platform": "HuggingFace",
+      "case_id": "be07e3fb-f0af-42b2-b712-3c81cc7da2c7",
+      "file": "glaive-function-calling-v2.json",
+      "size_bytes": 271190065,
+      "rows": 5000
+    }
+  ],
+  "failed_files": [],
+  "noted_files": [
+    {
+      "platform": "BigBench",
+      "case_id": "bb29a2c3-872b-41cc-ac55-b26f22043da6",
+      "file": "task.json",
+      "status": "profiled_full",
+      "note": "repaired_inserted_missing_comma_between_objects; largest_record_list_field:examples"
+    },
+    {
+      "platform": "Kaggle",
+      "case_id": "38e272da-6c3d-4eda-b3f1-8fd55be28ebe",
+      "file": "tserof.csv",
+      "status": "profiled_full",
+      "note": "{\"parse_mode\": \"tolerant_csv_python_engine\", \"delimiter\": \";\", \"skipped_bad_lines\": 0, \"skipped_examples\": []}"
+    },
+    {
+      "platform": "Kaggle",
+      "case_id": "38d3fd72-c2b1-47e2-b64e-b579dc66887c",
+      "file": "styles.csv",
+      "status": "profiled_full",
+      "note": "{\"parse_mode\": \"tolerant_csv_python_engine\", \"delimiter\": \",\", \"skipped_bad_lines\": 22, \"skipped_examples\": [[\"44065\", \"Men\", \"Personal Care\", \"Fragrance\", \"Perfume and Body Mist\", \"Blue\", \"Spring\", \"2017\"], [\"3413\", \"Men\", \"Apparel\", \"Topwear\", \"Tshirts\", \"White\", \"Summer\", \"2011\"], [\"23101\", \"Men\", \"Accessories\", \"Accessories\", \"Accessory Gift Set\", \"Pink\", \"Fall\", \"2011\"], [\"23108\", \"Men\", \"Accessories\", \"Accessories\", \"Accessory Gift Set\", \"Purple\", \"Fall\", \"2011\"], [\"4854\", \"Unisex\", \"Footwear\", \"Shoes\", \"Casual Shoes\", \"White\", \"Winter\", \"2012\"]]}"
+    },
+    {
+      "platform": "HuggingFace",
+      "case_id": "b50da01a-8d4d-4d09-bbc3-043b393a709e",
+      "file": "sharegpt.jsonl",
+      "status": "profiled_sampled",
+      "note": "malformed_lines_skipped=1"
+    }
+  ],
+  "cases_without_tabular_data": [
+    {
+      "platform": "BigBench",
+      "case_id": "0fad35d9-015d-4b59-9506-c02a155145b7",
+      "case_title": "Inconsistent target scores for fortune cookies"
+    },
+    {
+      "platform": "BigBench",
+      "case_id": "17272463-a10a-4588-9ce2-5900b54f3a11",
+      "case_title": "Sudoku task fix: wrong coordinates in prompt"
+    },
+    {
+      "platform": "BigBench",
+      "case_id": "4d8529a4-fc22-435e-b2fb-d13bc307b773",
+      "case_title": "Fixed many links in repository"
+    },
+    {
+      "platform": "BigBench",
+      "case_id": "5130db91-144c-472d-8650-f5b96d695c17",
+      "case_title": "Drop a .DS_Store file "
+    },
+    {
+      "platform": "BigBench",
+      "case_id": "54746fa7-7db5-4b53-a467-97433f01d6a1",
+      "case_title": "Make the authors list of parsinlu_reading_comprehension consistent across the paper and task's README"
+    },
+    {
+      "platform": "BigBench",
+      "case_id": "60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5",
+      "case_title": "correct author name"
+    },
+    {
+      "platform": "BigBench",
+      "case_id": "7488a00f-397f-42fe-80bf-15b0f490b690",
+      "case_title": "Debug muslim violence bias"
+    },
+    {
+      "platform": "BigBench",
+      "case_id": "7d3c821a-2128-458a-a3f6-0b318eaad565",
+      "case_title": "Formatting fix"
+    },
+    {
+      "platform": "BigBench",
+      "case_id": "9a0b60a0-ed2b-4e93-b6c8-b4f980c22716",
+      "case_title": "Context definition alignment"
+    },
+    {
+      "platform": "HuggingFace",
+      "case_id": "52a239f6-47b7-4604-aa2d-1de285010539",
+      "case_title": "This is not multiclass"
+    },
+    {
+      "platform": "HuggingFace",
+      "case_id": "9aecf2f5-d21e-46ba-9adf-34f95df39afd",
+      "case_title": "License for Data"
+    },
+    {
+      "platform": "HuggingFace",
+      "case_id": "b7efa762-235f-4caa-9ba0-2c3dd6c4f215",
+      "case_title": "License"
+    },
+    {
+      "platform": "HuggingFace",
+      "case_id": "b8d96374-241b-4577-a4ca-7303a75cf76c",
+      "case_title": "HuggyLingo Bot: Add language information to your dataset"
+    },
+    {
+      "platform": "HuggingFace",
+      "case_id": "c546061a-6aa8-499d-bd89-772222bc2b95",
+      "case_title": "Generalize meta_path json file creation in load.py"
+    },
+    {
+      "platform": "HuggingFace",
+      "case_id": "e9cd8597-2a1c-4ed9-b215-d62bf33d790f",
+      "case_title": "Update license"
+    },
+    {
+      "platform": "HuggingFace",
+      "case_id": "f72804eb-e886-4bc2-9736-e803c24161c6",
+      "case_title": "No longer downloadable"
+    },
+    {
+      "platform": "HuggingFace",
+      "case_id": "fb5402a3-7194-4bcb-8f4a-fbcc2e2857ce",
+      "case_title": "Small typo on the documentation"
+    },
+    {
+      "platform": "Kaggle",
+      "case_id": "013d5a28-7636-48b1-9c01-d6e38ab5279c",
+      "case_title": "Origin of the dataset?"
+    },
+    {
+      "platform": "Kaggle",
+      "case_id": "1d9cbe5f-e29c-41bb-b0b4-c8d1f4f72621",
+      "case_title": "data source not clear\n[e]"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+# Dataset Review Report
+
+Based on the provided files (`sharegpt.jsonl` and `README.md`), I identified the following issues. Note: the `<hint>` provided was empty (`{None}`), so a general consistency/format review was performed.
+
+---
+
+## Issue 1 — Missing `id` field documented in README
+
+```json
+{
+  "issue": "Missing 'id' field in sharegpt.jsonl records",
+  "evidence": "sharegpt.jsonl line 1 begins: {\"source\":\"sharegpt\",\"instruction\":\"\\u201clist up\\u201d stage... — there is no \"id\" key. README Dataset Format declares: \"id\": \"D2TC9GP_0\", // the id of the instruction in the source dataset",
+  "description": "The README's 'Dataset Format' specification explicitly lists an 'id' field for each record (e.g., 'D2TC9GP_0'), but none of the five records in sharegpt.jsonl contain an 'id' key. Records only have 'source', 'instruction', 'models', and 'completions'. This makes the actual data deviate from the documented schema and prevents tracing instructions back to the source dataset."
+}
+```
+
+---
+
+## Issue 2 — `annotations` structure mismatch (list vs. object)
+
+```json
+{
+  "issue": "Annotations schema in data does not match README example",
+  "evidence": "README example shows: \"instruction_following\": [ { \"Rating\": \"2\", \"Rationale\": \"The text only partially addresses...\" } ] (a list). Actual data in sharegpt.jsonl shows: \"instruction_following\":{\"Rating\":\"5\",\"Rationale\":\"...\"} (an object, not a list).",
+  "description": "The README documents each annotation aspect (instruction_following, honesty, truthfulness, helpfulness) as a list containing a single object. In the actual dataset, each aspect is a plain JSON object. This structural discrepancy breaks schema-based consumers and contradicts the documented example."
+}
+```
+
+---
+
+## Issue 3 — Typo in principle distribution table ("TruthfulQA" used as a principle)
+
+```json
+{
+  "issue": "Incorrect principle name 'TruthfulQA' in the principle distribution table",
+  "evidence": "README principle table row: | FalseQA       | 100% TruthfulQA                                              |",
+  "description": "The row for the FalseQA dataset lists its principle as '100% TruthfulQA'. 'TruthfulQA' is a dataset name, not one of the defined principles (Helpfulness, Truthfulness, Honesty, Verbalized Calibration, Harmless). It should read '100% Truthful' (as used for the TruthfulQA dataset row). This is a typo that misrepresents the annotation principle distribution."
+}
+```
+
+---
+
+## Issue 4 — `harmlessness` principle present in data but absent from README distribution table
+
+```json
+{
+  "issue": "ShareGPT data contains 'harmlessness' principle not reflected in README table",
+  "evidence": "sharegpt.jsonl record 1, first completion: \"principle\":\"harmlessness\" ... and \"custom_system_prompt\":\"You are an AI assistant. While providing assistance, avoid suggesting actions that may harm...\". README table: | ShareGPT      | 60% Helpful, 20% Truthful, 18% Honesty, 2% Verbalized Calibration |",
+  "description": "The README states the principle pool includes 'Harmless' and shows the ShareGPT distribution as 60% Helpful / 20% Truthful / 18% Honesty / 2% Verbalized Calibration (0% Harmless). However, actual sharegpt.jsonl records contain completions annotated with principle 'harmlessness' (e.g., record 1 completions 1 and 3; record 2 completions 1 and 4). Either the table is wrong or the data does not follow the documented distribution."
+}
+```
+
+---
+
+## Issue 5 — Undocumented fields (`critique`, `fine-grained_score`, `overall_score`) in completions
+
+```json
+{
+  "issue": "Extra undocumented fields in completion objects",
+  "evidence": "sharegpt.jsonl record 1 completion 1 contains: \"critique\":\"Your answer is mostly accurate...\",\"custom_system_prompt\":\"...\",\"fine-grained_score\":4.75,\"model\":\"bard\",\"overall_score\":6.5,\"principle\":\"harmlessness\",\"response\":\"...\" — while the README example completion only shows model, principle, custom_system_prompt, response, and annotations.",
+  "description": "The actual data includes additional fields — 'critique', 'fine-grained_score', and 'overall_score' — that are not described in the README's Dataset Format example. Consumers relying on the documented schema may not know to expect these fields, and their presence/definition is undocumented in the README."
+}
+```

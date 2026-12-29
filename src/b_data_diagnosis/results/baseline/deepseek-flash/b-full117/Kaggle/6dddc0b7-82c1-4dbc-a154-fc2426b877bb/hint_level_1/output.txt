@@ -1,0 +1,15 @@
+{
+    "issue": "Unrealistic zero crime counts / missing values encoded as 0 in SouthAfricaCrimeStats.csv",
+    "evidence": "50758, Lentegeur 17 Community Reported Crimes, Western Cape, Mitchells Plain Cluster, Lentegeur, Station, 17 Community Reported Crimes, 0, 0, 0, 0, 0, 0, 0, 0, 3624, 6508...; 17623, Moffatview 17 Community Reported Crimes, Gauteng, Jhb Central Cluster, Moffatview, Station, 17 Community Reported Crimes, 0, 0, 0, 0, 0, 0, 0, 4284, 4499, 4752...; 21242, Tembisa South 17 Community Reported Crimes, Gauteng, Tembisa Cluster, Tembisa South, Station, 17 Community Reported Crimes, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1980...",
+    "description": "Several station/crime-category series contain long runs of exact zeros followed by large non-zero counts. This is unlikely to represent real reported community crimes for existing stations and appears to be missing data encoded as 0. The README does not document zeros as a missing-value sentinel, so these entries are unrealistic and could bias rankings/statistics."
+},
+{
+    "issue": "Unexplained abrupt discontinuities and resets in crime-count series",
+    "evidence": "24344, Kwamashu E 17 Community Reported Crimes... 125, 147, 83, 0, 0, 2523, 4208, 4403, 3638, 3696...; 7424, Mthatha 17 Community Reported Crimes... 8334, 6964, 7165, 6250, 7275, 8529, 8329, 7804, 2221, 3389...; 17388, Booysens 17 Community Reported Crimes... 16387, 15446, 13959, 12380, 12267, 12281, 9858, 5570, 5435, 4999...; 37222, Kanyamazane 17 Community Reported Crimes... 4402, 4637, 4405, 4236, 4270, 3879, 1634, 1701, 1241, 1162...",
+    "description": "Multiple series show very large year-to-year drops or jumps without any documented explanation, e.g. Kwamashu E going from 0 to 2523, Mthatha dropping from 7804 to 2221, Booysens from 16387 to 5570 over several years, and Kanyamazane from 3879 to 1634. These entries appear unrealistic or inconsistent unless caused by station boundary changes/splits, which are not recorded in the CSV or README."
+},
+{
+    "issue": "New-station rows start with zeros and then jump sharply, with no station-open/change metadata",
+    "evidence": "7377, Madeira 17 Community Reported Crimes, Eastern Cape, Mthatha Cluster, Madeira, Station, 17 Community Reported Crimes, 0, 0, 0, 0, 0, 0, 0, 0, 1357, 3410...; 49019, Belhar 17 Community Reported Crimes, Western Cape, Delft Cluster, Belhar, Station, 17 Community Reported Crimes, 0, 0, 791, 2638, 2807, 2717, 2583, 2530, 2719, 3081...",
+    "description": "Some stations have zeros for many years and then immediately large counts (Madeira: 1357 then 3410; Belhar: 791 then 2638). This may reflect station openings or data collection changes, but the dataset has no field explaining that. As provided, the entries are unrealistic/ambiguous and can mislead trend analysis."
+}

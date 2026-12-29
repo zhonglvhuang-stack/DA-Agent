@@ -1,0 +1,451 @@
+{
+  "profile_version": "1.0",
+  "case_id": "607fb6b6-ce53-492e-887c-7d0660c732d3",
+  "file": "dailyActivity_merged.csv",
+  "generated_at": "2026-12-29T22:27:29+08:00",
+  "row_count": 457,
+  "column_count": 15,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "Id",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 35,
+      "example_values": [
+        1503960366,
+        1503960366,
+        1503960366
+      ],
+      "min": 1503960366,
+      "max": 8877689391,
+      "mean": 4628594643.415755,
+      "std": 2293781429.648696
+    },
+    {
+      "name": "ActivityDate",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 32,
+      "example_values": [
+        "3/25/2016",
+        "3/26/2016",
+        "3/27/2016"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "4/2/2016",
+          "count": 35
+        },
+        {
+          "value": "4/3/2016",
+          "count": 35
+        },
+        {
+          "value": "4/4/2016",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "name": "TotalSteps",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 389,
+      "example_values": [
+        11004,
+        17609,
+        12736
+      ],
+      "min": 0,
+      "max": 28497,
+      "mean": 6546.562363,
+      "std": 5398.493064
+    },
+    {
+      "name": "TotalDistance",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 334,
+      "example_values": [
+        7.11,
+        11.55,
+        8.53
+      ],
+      "min": 0.0,
+      "max": 27.530001,
+      "mean": 4.663523,
+      "std": 4.082072
+    },
+    {
+      "name": "TrackerDistance",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 336,
+      "example_values": [
+        7.11,
+        11.55,
+        8.53
+      ],
+      "min": 0.0,
+      "max": 27.530001,
+      "mean": 4.609847,
+      "std": 4.06854
+    },
+    {
+      "name": "LoggedActivitiesDistance",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 20,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 6.727057,
+      "mean": 0.179427,
+      "std": 0.849232
+    },
+    {
+      "name": "VeryActiveDistance",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 170,
+      "example_values": [
+        2.57,
+        6.92,
+        4.66
+      ],
+      "min": 0.0,
+      "max": 21.92,
+      "mean": 1.180897,
+      "std": 2.487159
+    },
+    {
+      "name": "ModeratelyActiveDistance",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 140,
+      "example_values": [
+        0.46,
+        0.73,
+        0.16
+      ],
+      "min": 0.0,
+      "max": 6.4,
+      "mean": 0.478643,
+      "std": 0.830995
+    },
+    {
+      "name": "LightActiveDistance",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 295,
+      "example_values": [
+        4.07,
+        3.91,
+        3.71
+      ],
+      "min": 0.0,
+      "max": 12.51,
+      "mean": 2.890197,
+      "std": 2.237523
+    },
+    {
+      "name": "SedentaryActiveDistance",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 8,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 0.1,
+      "mean": 0.001904,
+      "std": 0.008487
+    },
+    {
+      "name": "VeryActiveMinutes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 85,
+      "example_values": [
+        33,
+        89,
+        56
+      ],
+      "min": 0,
+      "max": 202,
+      "mean": 16.623632,
+      "std": 28.919704
+    },
+    {
+      "name": "FairlyActiveMinutes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 62,
+      "example_values": [
+        12,
+        17,
+        5
+      ],
+      "min": 0,
+      "max": 660,
+      "mean": 13.070022,
+      "std": 36.208635
+    },
+    {
+      "name": "LightlyActiveMinutes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 251,
+      "example_values": [
+        205,
+        274,
+        268
+      ],
+      "min": 0,
+      "max": 720,
+      "mean": 170.070022,
+      "std": 122.205372
+    },
+    {
+      "name": "SedentaryMinutes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 315,
+      "example_values": [
+        804,
+        588,
+        605
+      ],
+      "min": 32,
+      "max": 1440,
+      "mean": 995.282276,
+      "std": 337.021404
+    },
+    {
+      "name": "Calories",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 457,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 383,
+      "example_values": [
+        1819,
+        2154,
+        1944
+      ],
+      "min": 0,
+      "max": 4562,
+      "mean": 2189.452954,
+      "std": 815.484523
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "Id": {
+      "count": 457,
+      "min": 1503960366,
+      "q1": 2347167796.0,
+      "median": 4057192912.0,
+      "q3": 6391747486.0,
+      "max": 8877689391,
+      "mean": 4628594643.415755,
+      "std": 2293781429.648696
+    },
+    "TotalSteps": {
+      "count": 457,
+      "min": 0,
+      "q1": 1988.0,
+      "median": 5986.0,
+      "q3": 10198.0,
+      "max": 28497,
+      "mean": 6546.562363,
+      "std": 5398.493064
+    },
+    "TotalDistance": {
+      "count": 457,
+      "min": 0.0,
+      "q1": 1.41,
+      "median": 4.09,
+      "q3": 7.16,
+      "max": 27.530001,
+      "mean": 4.663523,
+      "std": 4.082072
+    },
+    "TrackerDistance": {
+      "count": 457,
+      "min": 0.0,
+      "q1": 1.28,
+      "median": 4.09,
+      "q3": 7.11,
+      "max": 27.530001,
+      "mean": 4.609847,
+      "std": 4.06854
+    },
+    "LoggedActivitiesDistance": {
+      "count": 457,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 6.727057,
+      "mean": 0.179427,
+      "std": 0.849232
+    },
+    "VeryActiveDistance": {
+      "count": 457,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.31,
+      "max": 21.92,
+      "mean": 1.180897,
+      "std": 2.487159
+    },
+    "ModeratelyActiveDistance": {
+      "count": 457,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.02,
+      "q3": 0.67,
+      "max": 6.4,
+      "mean": 0.478643,
+      "std": 0.830995
+    },
+    "LightActiveDistance": {
+      "count": 457,
+      "min": 0.0,
+      "q1": 0.87,
+      "median": 2.93,
+      "q3": 4.46,
+      "max": 12.51,
+      "mean": 2.890197,
+      "std": 2.237523
+    },
+    "SedentaryActiveDistance": {
+      "count": 457,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0.1,
+      "mean": 0.001904,
+      "std": 0.008487
+    },
+    "VeryActiveMinutes": {
+      "count": 457,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 25.0,
+      "max": 202,
+      "mean": 16.623632,
+      "std": 28.919704
+    },
+    "FairlyActiveMinutes": {
+      "count": 457,
+      "min": 0,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 16.0,
+      "max": 660,
+      "mean": 13.070022,
+      "std": 36.208635
+    },
+    "LightlyActiveMinutes": {
+      "count": 457,
+      "min": 0,
+      "q1": 64.0,
+      "median": 181.0,
+      "q3": 257.0,
+      "max": 720,
+      "mean": 170.070022,
+      "std": 122.205372
+    },
+    "SedentaryMinutes": {
+      "count": 457,
+      "min": 32,
+      "q1": 728.0,
+      "median": 1057.0,
+      "q3": 1285.0,
+      "max": 1440,
+      "mean": 995.282276,
+      "std": 337.021404
+    },
+    "Calories": {
+      "count": 457,
+      "min": 0,
+      "q1": 1776.0,
+      "median": 2062.0,
+      "q3": 2667.0,
+      "max": 4562,
+      "mean": 2189.452954,
+      "std": 815.484523
+    }
+  },
+  "size_bytes": 50802,
+  "sha256": "23ddd82c7a7049f0affe8e76dfd0ecb1070ef70337b555c12f553c183a4ae9fe",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Data is not consistency",
+  "profile_scope": "full",
+  "source_row_count": 457,
+  "generated_by": "scripts/profile_all_cases.py"
+}

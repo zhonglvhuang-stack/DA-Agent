@@ -1,0 +1,36 @@
+Potential issues found:
+
+```json
+[
+  {
+    "issue": "README description does not match task.json content",
+    "evidence": "README.md: \"# Understanding Persian idioms\" and \"This tasks measures the understanding of common Persian idioms...\"; task.json: \"name\": \"persian_json_multiple_choice\", \"description\": \"Answer multiple-choice questions in Persian\", with first example input \"تفاوت سن علیرضا و خواهرش A سال است...\" and math target_scores.",
+    "description": "README presents an idiom-understanding dataset and gives idiom examples such as \"بخت خواب الود\", but task.json contains mostly arithmetic, sequence, geometry, logic, and other non-idiom questions. The documentation and dataset content are inconsistent."
+  },
+  {
+    "issue": "README question count is inconsistent with task.json",
+    "evidence": "README.md: \"The current version contains 66 questions.\" and header: \"66 multiple choice and 0 free text queries\"; task.json contains a long examples array with far more than 66 entries, including repeated questions such as the 5400-liter gasoline problem and restaurant-worker problem.",
+    "description": "The README reports 66 questions, but task.json appears to contain many more than 66 examples, including duplicates. The stated dataset size is inaccurate."
+  },
+  {
+    "issue": "Incorrect subtraction answers in target_scores",
+    "evidence": "task.json: input \"حاصل عبارت ۵ - ۳ برابر است با ؟\" target_scores {\"-2\": 1, \"2\": 0, ...}; input \"حاصل عبارت ۷۶ - ۲۳ برابر است با ؟\" target_scores {\"43\": 0, \"-43\": 0, \"53\": 0, \"-53\": 1}; input \"حاصل عبارت ۱۳۴ - ۱۲۰ برابر است با ؟\" target_scores {\"-14\": 1, \"14\": 0, ...}.",
+    "description": "Several subtraction questions mark the wrong sign/value as correct. 5-3=2, 76-23=53, and 134-120=14, but the target scores select -2, -53, and -14 respectively."
+  },
+  {
+    "issue": "Incorrect percentage answer",
+    "evidence": "task.json: input \"%90 عدد 70 برابر است با ....\" target_scores {\"54\": 1, \"60\": 0, \"7\": 0, \"14\": 0}.",
+    "description": "90% of 70 is 63, not 54. The correct option is absent, making the item invalid."
+  },
+  {
+    "issue": "Incorrect combinatorics answer",
+    "evidence": "task.json: input \"با اعداد ۵،۳،۲،۱ چند عدد سه رقمی بدون تکرار اعداد می توان نوشت؟\" target_scores {\"۶\": 1, \"۴\": 0, \"۱۲\": 0, \"۹\": 0}.",
+    "description": "Using four nonzero digits to form three-digit numbers without repetition gives 4P3 = 24 possibilities, not 6. The marked answer is incorrect and 24 is missing from the options."
+  },
+  {
+    "issue": "Incorrect minimum-weighing answer",
+    "evidence": "task.json: \"خانمی ۸سکه نقره داشت که یکی ازآنها بدون اینکه قابل تشخیص باشد تقلبی بود... حداقل تعداد دفعات توزینی که او بایستی انجام دهد تا سکه راپیداکند چقدراست.(فرض کنید از ترازوی کفه ای استفاده می کنیم)؟\" target_scores {\"۳\": 1, \"۴\": 0, \"۶\": 0, \"7\": 0}.",
+    "description": "With a two-pan balance and one known-lighter fake among 8 coins, the fake can be found in 2 weighings: weigh 3 vs 3, then resolve the lighter group of 3 or the remaining 2. Marking 3 as the minimum is incorrect."
+  }
+]
+```

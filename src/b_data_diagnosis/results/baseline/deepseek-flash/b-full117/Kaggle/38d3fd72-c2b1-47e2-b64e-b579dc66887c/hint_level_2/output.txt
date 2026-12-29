@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Missing README/dataset documentation file",
+    "evidence": "uploaded files: [files\\images.csv, files\\styles.csv]. The available images.csv content begins with \"filename, link\" and then rows such as \"15970.jpg, http://assets.myntassets.com/v1/images/style/properties/...\".",
+    "description": "Only images.csv and styles.csv are present; no README or dataset overview file is included. This violates the hint requiring important information apart from those two files. Without documentation, reviewers cannot understand the dataset purpose, file relationships, expected fields, source, license, or usage instructions."
+  },
+  {
+    "issue": "Missing data dictionary/schema documentation",
+    "evidence": "The uploaded file list contains only \"files\\images.csv\" and \"files\\styles.csv\". In images.csv, the visible schema is only \"filename, link\".",
+    "description": "There is no data dictionary or schema description explaining what 'filename' and 'link' mean, how images.csv relates to styles.csv, whether filenames are unique, or what styles.csv fields represent. This makes validation and reproducibility difficult."
+  },
+  {
+    "issue": "Missing provenance/license/collection-method information",
+    "evidence": "The uploaded files list contains only \"files\\images.csv\" and \"files\\styles.csv\"; images.csv maps filenames to external URLs, e.g. \"15970.jpg, http://assets.myntassets.com/v1/images/style/properties/...\".",
+    "description": "No file documents the data source, collection method, licensing, attribution, or usage restrictions. Because images.csv references external Myntra asset URLs, the dataset review cannot confirm whether the dataset is legally and methodologically reproducible."
+  }
+]

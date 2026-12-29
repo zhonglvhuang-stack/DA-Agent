@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Unconditional final yield in _generate_examples can add an extra empty example",
+    "evidence": "bc2gm_corpus.py: `if line == \"\" or line == \"\\n\":` ... `if tokens: yield guid, {...}; guid += 1; tokens = []; ner_tags = []` ... after the loop: `# last example\\n yield guid, {\\n \"id\": str(guid),\\n \"tokens\": tokens,\\n \"ner_tags\": ner_tags,\\n }`. dataset_infos.json declares split counts such as `\"num_examples\": 12501` for train.",
+    "description": "The blank-line branch flushes the final sentence and resets `tokens`/`ner_tags`, but the post-loop `yield` runs unconditionally. If the TSV ends with a trailing blank separator, the loader emits one additional record with empty `tokens` and `ner_tags`, resulting in extra data and split lengths that exceed the declared `num_examples`. The final yield should be guarded by `if tokens:`."
+  }
+]

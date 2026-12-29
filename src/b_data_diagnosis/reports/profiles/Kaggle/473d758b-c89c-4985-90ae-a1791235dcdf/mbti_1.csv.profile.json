@@ -1,0 +1,97 @@
+{
+  "profile_version": "1.0",
+  "case_id": "473d758b-c89c-4985-90ae-a1791235dcdf",
+  "file": "mbti_1.csv",
+  "generated_at": "2026-12-29T22:28:04+08:00",
+  "row_count": 5000,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 16,
+      "example_values": [
+        "INTP",
+        "ENTP",
+        "ENFP"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "INFP",
+          "count": 1043
+        },
+        {
+          "value": "INFJ",
+          "count": 866
+        },
+        {
+          "value": "INTP",
+          "count": 752
+        }
+      ]
+    },
+    {
+      "name": "posts",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5000,
+      "example_values": [
+        "'I am an INTP and love illusionary arts stuff. I definitely ",
+        "'http://www.politicalcompass.org/printablegraph?ec=-3.50&soc",
+        "'Under 20's  Julia Bell ladybugnat   20's  Alysaria AyaSulli"
+      ],
+      "text_len_min": 396,
+      "text_len_max": 10090,
+      "top_values": [
+        {
+          "value": "'I am an INTP and love illusionary arts ",
+          "count": 1
+        },
+        {
+          "value": "'http://www.politicalcompass.org/printab",
+          "count": 1
+        },
+        {
+          "value": "'Under 20's  Julia Bell ladybugnat   20'",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 62847810,
+  "sha256": "5d52a0825300fa9fa4d9631f22b95b4cd319a83c848eea6b3922b496e0af9f45",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Type frequencies do not match the population",
+  "profile_scope": "sample",
+  "source_row_count": 8675,
+  "generated_by": "scripts/profile_all_cases.py",
+  "sample": {
+    "strategy": "reservoir_rows_uniform_over_chunks",
+    "sampled_rows": 5000,
+    "source_rows": 8675,
+    "source_rows_exact": true,
+    "row_id_scope": "sample_local",
+    "seed": 20261229,
+    "note": "文件超过 full_max_bytes，统计基于全文件均匀随机抽样，不是全量精确值；row_id 为样本内编号"
+  }
+}

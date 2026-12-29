@@ -1,0 +1,21 @@
+I found the following issues related to inadequate column descriptions:
+
+```json
+[
+  {
+    "issue": "Missing column descriptions/data dictionary in README",
+    "evidence": "README Content: “This data consists of different things like number of viewers, number of active viewers, followers gained and many other relevant columns regarding a particular streamer. It has 11 different columns with all the necessary information that is needed.” CSV header: “Channel, Watch time(Minutes), Stream time(minutes), Peak viewers, Average viewers, Followers, Followers gained, Views gained, Partnered, Mature, Language”",
+    "description": "The README does not define any of the 11 CSV columns. It does not explain units, measurement periods, allowed values, or meanings for fields such as Watch time, Stream time, Followers, Followers gained, Views gained, Partnered, Mature, or Language. This is inadequate column documentation for a CSV dataset."
+  },
+  {
+    "issue": "Ambiguous and inconsistent column labels/units in CSV header",
+    "evidence": "CSV header: “Watch time(Minutes), Stream time(minutes), Peak viewers, Average viewers, Followers, Followers gained, Views gained, Partnered, Mature, Language”",
+    "description": "The header uses inconsistent unit capitalization (“Minutes” vs “minutes”) and omits units/definitions for viewer, follower, and view counts. Boolean fields “Partnered” and “Mature” are not described, and “Language” has no documented coding standard. Without column descriptions, users cannot reliably interpret the columns."
+  },
+  {
+    "issue": "README mentions “active viewers” but no corresponding column is defined",
+    "evidence": "README Content: “number of active viewers” ... CSV header: “Peak viewers, Average viewers”",
+    "description": "The README refers to “number of active viewers,” but the CSV does not contain a column with that name. It is unclear whether this maps to “Average viewers,” “Peak viewers,” or neither. This missing/ambiguous column description prevents correct interpretation of the dataset."
+  }
+]
+```

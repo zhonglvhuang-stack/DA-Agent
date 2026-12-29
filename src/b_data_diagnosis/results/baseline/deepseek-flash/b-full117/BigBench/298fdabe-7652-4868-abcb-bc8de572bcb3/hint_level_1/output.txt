@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Missing correct answer in question target_scores",
+    "evidence": "\"input\": \"ಚಿಕ್ಕ ಮನೆಯಲ್ಲಿ ಚಕ್ಕೆ ತುಂಬಿವೆ. ನಾನು ಯಾರು?\" ... \"target_scores\": {\"ಹಲ್ಲು-ನಾಲಿಗೆ\": 0, \"ಮೂಗು-ಬಾಯಿ\": 0, \"ತುಟಿಗಳು\": 0, \"ತೆಂಗಿನ-ಕಾಯಿ\": 0}",
+    "description": "All four answer choices are scored 0. No option is marked as the correct answer with score 1, so this multiple-choice example has no correct answer and cannot be graded properly under multiple_choice_grade."
+  },
+  {
+    "issue": "Missing correct answer in question target_scores",
+    "evidence": "\"input\": \"ಅಪ್ಪನ ದುಡ್ಡು ಎಣಿಸೋಕಾಗಲ್ಲ, ಅವ್ವನ ಸೀರೆ ಮಡಿಸೋಕ್ಕಾಗಲ್ಲ. ನಾನು ಯಾರು?\" ... \"target_scores\": {\"ಮಲ್ಲಿಗೆ\": 0, \"ಬೆಟ್ಟ\": 0, \"ಆಕಾಶ-ನಕ್ಷತ್ರ-ಚಂದ್ರ\": 0, \"ತಾರೆ\": 0}",
+    "description": "Every provided choice is scored 0. There is no correct answer marked with 1, indicating a missing correct answer in this question."
+  },
+  {
+    "issue": "Missing correct answer in question target_scores",
+    "evidence": "\"input\": \"ಅಂಗೈ ಅಗಲದ ರೊಟ್ಟಿಗೆ ಲೆಕ್ಕವಿಲ್ಲದಷ್ಟು ಉಪ್ಪಿನಕಾಯಿ. ನಾನು ಯಾರು?\" ... \"target_scores\": {\"ಮಡಿಕೆ\": 0, \"ಸೂಜಿ\": 0, \"ನಕ್ಷತ್ರ-ಆಕಾಶ\": 0, \"ಗಾಳಿ\": 0}",
+    "description": "All available choices have target score 0, so no option is identified as correct. This violates the expected multiple-choice structure and leaves the question without a gradable correct answer."
+  }
+]

@@ -1,0 +1,14 @@
+<issues>
+[
+  {
+    "issue": "Inconsistent source dataset name in README",
+    "evidence": "Split of [hh-static](https://huggingface.co/datasets/Dahoas/static-hh) used for training reward models after supervised fine-tuning.",
+    "description": "The README displays the source dataset name as `hh-static`, but the linked Hugging Face dataset identifier/URL is `Dahoas/static-hh`. This is a markdown documentation mismatch: the displayed dataset name should match the actual dataset identifier or explicitly clarify the relationship."
+  },
+  {
+    "issue": "README title and source dataset naming are ambiguous",
+    "evidence": "# Dataset Card for \"rm-static\"\n\nSplit of [hh-static](https://huggingface.co/datasets/Dahoas/static-hh) used for training reward models after supervised fine-tuning.",
+    "description": "The card title names the dataset `rm-static`, while the description says it is a split of `hh-static`/`static-hh`. If `rm-static` is derived from `Dahoas/static-hh`, the README should state that relationship clearly; otherwise this is a mismatched/ambiguous dataset reference in the documentation."
+  }
+]
+</issues>

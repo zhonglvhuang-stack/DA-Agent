@@ -1,0 +1,19 @@
+{
+  "issues": [
+    {
+      "issue": "License metadata conflicts with README license text",
+      "evidence": "YAML metadata: `license: cc-by-3.0`; README text: “under the terms of the [Creative Commons Attribution-ShareAlike 3.0 Unported License](https://creativecommons.org/licenses/by-sa/3.0/legalcode)” and “its use is subject to the CC BY-SA 3.0 license.”",
+      "description": "The dataset card declares `cc-by-3.0` in the structured metadata, but the body states the dataset is licensed under CC BY-SA 3.0. These are different licenses because CC BY-SA includes a ShareAlike requirement. The metadata should match the textual license and the attribution section."
+    },
+    {
+      "issue": "Feature schema does not declare the `context` field referenced in README",
+      "evidence": "YAML features list: `category`, `instruction`, `input`, `output`; README text: “Reference text (indicated by the `context` field in the actual dataset) may contain bracketed Wikipedia citation numbers...”",
+      "description": "The structured `dataset_info.features` section lists `input` and `output`, but the README body explicitly refers to a `context` field. This creates an internal schema inconsistency and makes it unclear whether the reference-text field is named `context`, `input`, or something else. The feature names should align with the documented dataset schema."
+    },
+    {
+      "issue": "Category documentation is inconsistent: eight categories claimed but seven guideline sections listed",
+      "evidence": "README text: “eight different instruction categories, including the seven outlined in the InstructGPT paper, as well as an open-ended free-form category.” The annotation guidelines then list: Creative Writing, Closed QA, Open QA, Summarization, Information Extraction, Classification, and Brainstorming.",
+      "description": "The README claims eight categories and mentions an open-ended free-form category, but the annotation guidelines provide only seven bullet sections and do not include a free-form category. Additionally, the summary mentions “generation” while the guidelines use “Creative Writing.” The category documentation should be made consistent."
+    }
+  ]
+}

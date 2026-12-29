@@ -1,0 +1,5 @@
+{
+  "issue": "Missing Party column in dem_candidates.csv",
+  "evidence": "Header line: \"Candidate, State, District, Office Type, Race Type, Race Primary Election Date, Primary Status, Primary Runoff Status, General Status, Partisan Lean, Primary %, Won Primary, Race, Veteran?, LGBTQ?, Elected Official?, Self-Funder?, STEM?, Obama Alum?, Party Support?, Emily Endorsed?, Guns Sense Candidate?, Biden Endorsed?, Warren Endorsed? , Sanders Endorsed?, Our Revolution Endorsed?, Justice Dems Endorsed?, PCCC Endorsed?, Indivisible Endorsed?, WFP Endorsed?, VoteVets Endorsed?, No Labels Support?\"",
+  "description": "The CSV header includes endorsement/support fields such as \"Party Support?\" and \"No Labels Support?\" but no explicit \"Party\" or party-affiliation column. If the expected CSV schema/README requires a Party column, it is missing. Downstream checks cannot determine party from the row fields except by inferring it from the filename."
+}

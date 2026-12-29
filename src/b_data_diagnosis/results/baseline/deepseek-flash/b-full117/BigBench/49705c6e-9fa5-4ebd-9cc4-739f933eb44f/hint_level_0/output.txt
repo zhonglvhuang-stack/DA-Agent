@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue": "Double period in target sentence in task.json",
+      "evidence": "\"input\": \"She had applied for the job. Change tense to PRESENT PERFECT: \",\n\"target\": \"She has applied for the job..\"",
+      "description": "The target sentence ends with two periods (`job..`). It should end with a single period: `She has applied for the job.`"
+    },
+    {
+      "issue": "Missing sentence-ending punctuation in task.json target",
+      "evidence": "\"input\": \"They have watched Change tense to FUTURE PERFECT: \",\n\"target\": \"They will have watched\"",
+      "description": "The target sentence lacks terminal punctuation. It should be `They will have watched.` Additionally, the input sentence lacks punctuation before the instruction `Change tense...`."
+    },
+    {
+      "issue": "Malformed punctuation in task.json input",
+      "evidence": "\"input\": \"He is riding a horse.: \",\n\"task_prefix\": \"FUTURE CONTINUOUS\",\n\"target\": \"He will be riding a horse.\"",
+      "description": "The input contains `horse.: ` — a period immediately followed by a colon. This is malformed punctuation. Similar patterns appear in `He has just returned.: ` and `I ran as fast as I could.: `."
+    },
+    {
+      "issue": "Missing terminal period in task.json target",
+      "evidence": "\"input\": \"He has remembered everything. Change tense to FUTURE PERFECT: \",\n\"target\": \"He will have remembered everything\"",
+      "description": "The target sentence is missing its final period. It should be `He will have remembered everything.`"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "issue": "Malformed CSV rows caused by unquoted commas in title values",
+  "evidence": "games_old.csv row: `287070, Battle, Academy, 2014-04-16, true, false, false, Very Positive, 86, 189, 14.99, 14.99, 0.0, true`",
+  "description": "The title `Battle, Academy` contains a comma but is not enclosed in quotes. This splits the title into two CSV fields, shifting `2014-04-16` and subsequent values into the wrong columns. Similar unquoted-comma titles exist, e.g. `SoulSe,t`, `Twinse,n's Little Big Adventure 2 Classic`, `Ceress and O,rea`, `Aim, Hero`, and `Jewel Matc,h Twilight Solitaire`. The file is therefore not reliably parseable as a standard CSV."
+}
+{
+  "issue": "Paid items have price_original set to 0.0 while price_final is positive",
+  "evidence": "games_old.csv row: `371970, Barony, 2015-06-23, true, true, true, Very Positive, 92, 3713, 20.0, 0.0, 0.0, true`; row: `552520, Far Cry® 5, 2018-03-26, true, false, false, Very Positive, 80, 129943, 60.0, 0.0, 0.0, true`",
+  "description": "For paid records, `price_original` should not be 0.0 when `price_final` is greater than 0. The listed rows have `price_final` values of 20.0 and 60.0 but `price_original` 0.0 and `discount` 0.0, which is internally inconsistent and suggests missing or corrupted price data. Other examples include `Pool Nation FX Lite`, `Steel Division 2`, `Crash Bandicoot™ 4: It’s About Time`, `New Tales from the Borderlands`, and `The Surge - Cutting Edge Pack`."
+}
+{
+  "issue": "File named games_old.csv contains non-game items such as soundtracks, DLC, and software tools",
+  "evidence": "games_old.csv row: `610070, Rain World - Soundtrack, 2017-03-27, false, false, false, Positive, 80, 30, 9.99, 9.99, 0.0, true`; row: `554820, VideoPad Video Editor, 2016-12-01, true, true, false, Very Positive, 80, 51, 99.99, 99.99, 0.0, true`",
+  "description": "The dataset is named `games_old.csv`, but it includes soundtracks, DLC/packs, and non-game software such as `Rain World - Soundtrack` and `VideoPad Video Editor`. If the dataset is intended to represent games only, these records violate the dataset scope and should be removed, flagged, or separated into a different category."
+}

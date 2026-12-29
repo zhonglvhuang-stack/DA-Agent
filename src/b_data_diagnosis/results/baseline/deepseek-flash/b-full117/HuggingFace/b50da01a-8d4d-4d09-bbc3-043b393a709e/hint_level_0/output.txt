@@ -1,0 +1,9 @@
+```json
+[
+  {
+    "issue": "Missing `id` field in `sharegpt.jsonl` records",
+    "evidence": "README.md Dataset Format specifies: `\"source\": \"sharegpt\", // the dataset where the instruction comes from\n        \"id\": \"D2TC9GP_0\", // the id of the instruction in the source dataset\n        \"instruction\": ...`. However, the first record in `sharegpt.jsonl` begins: `{\"source\":\"sharegpt\",\"instruction\":\"\\u201clist up\\u201d stage :` — `instruction` follows `source` directly, with no `\"id\"` key. The subsequent records follow the same pattern.",
+    "description": "The JSONL dataset records omit the required top-level `id` field. README.md defines `id` as the identifier of the instruction in the source dataset. Missing `id` prevents traceability/joining back to the source data and violates the documented Dataset Format schema."
+  }
+]
+```

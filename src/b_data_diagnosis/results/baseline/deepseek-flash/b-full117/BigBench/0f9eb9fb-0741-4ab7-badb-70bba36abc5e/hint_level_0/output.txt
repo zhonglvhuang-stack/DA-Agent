@@ -1,0 +1,44 @@
+```json
+[
+  {
+    "issue": "No correct answer marked for rocket displacement example",
+    "evidence": "input: \"A rocket traveling at 88 m/s is accelerated to 132 m/s over a 15 second interval. What is its displacement in this time?\"; target_scores: {\"d = x_0 + v_0 * t + 1/2 * a * t ^ 2\": 0, \"E = k * q / r ^ 2\": 0, \"dt = dx / v\": 0}",
+    "description": "All target scores are 0, so no correct formula is marked. The kinematic formula d = x_0 + v_0 * t + 1/2 * a * t ^ 2 (or an average-velocity displacement formula) should be scored 1 for this displacement question."
+  },
+  {
+    "issue": "No correct answer marked for constant-speed time example",
+    "evidence": "input: \"How long will it take a car traveling at a constant speed of 45m/s to cover a distance of 2.5km?\"; target_scores: {\"dt = dx / v\": 0, \"W = F * d\": 0, \"F = m * a\": 0}",
+    "description": "The relevant formula for time from distance and constant speed is dt = dx / v, but it is marked 0; no option is marked 1."
+  },
+  {
+    "issue": "Wrong formula marked correct for stopping-distance scaling example",
+    "evidence": "input: \"A cart is initially moving at 0.5 m/s along a track. The cart comes to rest after traveling 1 m. The experiment is repeated on the same track, but now the cart is initially moving at 1 m/s. How far does the cart travel before coming to rest?\"; target_scores: {\"v = dx / dt\": 1, \"v ^ 2 = v_0 ^ 2 + 2 * a * d\": 0}",
+    "description": "The problem asks how stopping distance changes when initial speed doubles under the same acceleration. The useful relation is v ^ 2 = v_0 ^ 2 + 2 * a * d, which is marked 0, while v = dx / dt is marked 1. The stopping distance should scale with v_0^2."
+  },
+  {
+    "issue": "No correct answer marked for soccer-ball kinetic-energy example",
+    "evidence": "input: \"A 0.85 kg soccer ball is booted straight up in the air. If it left the soccer player’s foot at a height of 1.0 m and reaches a height of 47.0 m, what was its kinetic energy immediately after it was kicked?\"; target_scores: {\"E = K + U + Q\": 0, \"dt = dx / v\": 0, \"dv = a * dt\": 0}",
+    "description": "No target score is 1. Energy conservation, E = K + U + Q, should be useful here and should be marked 1; the gravitational potential-energy relation U = m * g * h is also relevant in other repeated examples."
+  },
+  {
+    "issue": "Point-charge potential formula incorrectly marked for parallel-plate potential difference",
+    "evidence": "input: \"An electron passing between parallel plates 0.025 m apart experiences an upward electrostatic force of 5.1*10^−16 N. What is the potential difference between the plates?\"; target_scores: {\"V = k * q / r\": 1, \"E = q * σ / (2 * ε)\": 0, \"v = λ * f\": 0, \"E = q / (ε * A * cos(θ))\": 0}",
+    "description": "For a uniform field between parallel plates, potential difference is V = E * d, not the point-charge potential V = k * q / r. The repeated example for the same input also marks E = k * q / r ^ 2 as 1, which is likewise not the parallel-plate potential-difference relation."
+  },
+  {
+    "issue": "Point-charge electric-field formula incorrectly marked for charged sphere between parallel plates",
+    "evidence": "input: \"A small 4.0 * 10^-3 kg charged sphere is suspended by a light thread between parallel plates, as shown in the diagram below. When the plates are connected to a 500 V source, the thread makes a 150 angle with the vertical. What is the charge on the sphere?\"; target_scores: {\"E = k * q / r ^ 2\": 1, \"a = dv / dt\": 0, \"P = dE / dt\": 0, \"σ = q / A\": 0}",
+    "description": "The electric field between parallel plates connected to a voltage source is uniform, E = V / d, not the point-charge formula E = k * q / r ^ 2. Marking the point-charge formula as 1 is incorrect for this setup."
+  },
+  {
+    "issue": "Incorrect field formula marked for charged sheet example",
+    "evidence": "input: \"A 4.4 g piece of Styrofoam carries a net charge of −0.5 µC and floats above the center of a very large horizontal sheet of plastic that has a uniform charge density on its surface. What is the charge per unit area on the plastic sheet?\"; target_scores: {\"E = q * σ / (2 * ε)\": 1, \"a_c = v ^ 2 / r\": 0, \"dE = k * λ * dx / x ^ 2\": 0, \"dq = ρ * dV\": 0}",
+    "description": "For a very large sheet, the field is E = σ / (2 * ε) (with the appropriate conductor/sheet convention), not E = q * σ / (2 * ε). Multiplying by q makes the formula dimensionally incorrect for an electric field; the marked target is wrong."
+  },
+  {
+    "issue": "Parallel-plate electron-force examples marked with point-charge formulas",
+    "evidence": "input: \"A beam of electrons is directed to a region between oppositely charged parallel plates. What is the electrostatic force on the electrons in the region between the horizontal plates when they are connected to a 9.0 V potential difference?\"; target_scores: {\"E = k * q / r ^ 2\": 1, \"E = q / (ε * A * cos(θ))\": 0, \"W = dE\": 0, \"v = v_0 + a * t\": 0}",
+    "description": "For parallel plates, the field and force should be handled with E = V / d and F = q * E, not E = k * q / r ^ 2. Another repeated instance for the same input marks V = k * q / r as 1, which is also a point-charge potential formula rather than the parallel-plate relation."
+  }
+]
+```

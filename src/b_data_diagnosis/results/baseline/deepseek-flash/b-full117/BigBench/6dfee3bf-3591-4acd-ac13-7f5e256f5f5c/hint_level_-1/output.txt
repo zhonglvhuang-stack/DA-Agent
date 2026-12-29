@@ -1,0 +1,49 @@
+Since `<hint>` is `None`, this is a general dataset review.
+
+[
+  {
+    "issue": "Incorrect lexical change in target sentence",
+    "evidence": "task.json: input: \"They will be playing football in the playground. Change tense to PAST CONTINUOUS: \"; target: \"They were playing football in the background.\"",
+    "description": "The tense conversion incorrectly changes the noun \"playground\" to \"background\", altering the meaning beyond the requested tense change."
+  },
+  {
+    "issue": "Ungrammatical target sentence",
+    "evidence": "task.json: input: \"Jack and Jill are always fighting. Change tense to FUTURE CONTINUOUS: \"; target: \"Jack and Jill will always fighting.\"",
+    "description": "The target is missing \"be\" and is ungrammatical. It should be closer to \"Jack and Jill will always be fighting.\""
+  },
+  {
+    "issue": "Partial/mixed tense conversion",
+    "evidence": "task.json: input: \"Ram went home early because it was snowing. Change tense to FUTURE CONTINUOUS: \"; target: \"Ram went home early because it will be snowing.\"",
+    "description": "Only the subordinate clause is converted; the main clause remains past tense (\"went\"), producing a mixed-tense and semantically odd target for a FUTURE CONTINUOUS request."
+  },
+  {
+    "issue": "Target does not match requested tense for SIMPLE PAST",
+    "evidence": "task.json: input: \"Rover had eaten the pie before we got home. Change tense to SIMPLE PAST: \"; target: \"Rover had eaten the pie before we got home.\"",
+    "description": "The target is identical to the input and still contains past perfect \"had eaten\". For SIMPLE PAST, it should not retain the past perfect construction."
+  },
+  {
+    "issue": "Target does not match requested tense for SIMPLE FUTURE",
+    "evidence": "task.json: input: \"The Moscow State Circus will be performing in Cheltenham for the next 3 weeks. Change tense to SIMPLE FUTURE: \"; target: \"The Moscow State Circus will be performing in Cheltenham for the next 3 weeks.\"",
+    "description": "The target remains future continuous (\"will be performing\") rather than SIMPLE FUTURE. A similar issue appears with \"By the time you arrive, we will have finished the meal and the speeches.\" targeting SIMPLE FUTURE but retaining future perfect \"will have finished\"."
+  },
+  {
+    "issue": "Inconsistent JSON schema for final examples",
+    "evidence": "task.json: {\"input\": \"He is riding a horse.: \", \"task_prefix\": \"FUTURE CONTINUOUS\", \"target\": \"He will be riding a horse.\"}",
+    "description": "Most examples embed the target tense in the input as \"Change tense to ...\", but the last three examples use a separate \"task_prefix\" field. This may break uniform input construction/evaluation."
+  },
+  {
+    "issue": "Sample count mismatch between README and task/header",
+    "evidence": "README.md: \"This amounts to a total size of 287 samples.\"; README header: \"0 multiple choice and 286 free text queries of dummy model\"; task.json contains 286 examples.",
+    "description": "The documented dataset size is inconsistent: README says 287 samples, while the generated header and task.json indicate 286 examples."
+  },
+  {
+    "issue": "Trailing whitespace in exact-match targets",
+    "evidence": "task.json: target: \"Tamara will have completed her Bachelor’s Degree by June. \"; target: \"Donna had dreamt about frogs sitting in trees every night this week. \"",
+    "description": "Several targets contain trailing spaces while the metric is \"exact_str_match\". If whitespace is not normalized, otherwise correct predictions may be penalized."
+  },
+  {
+    "issue": "Typographical errors in inputs/targets",
+    "evidence": "task.json: \"The teacher sometimes arriveed late. Change tense to SIMPLE PRESENT: \"; \"The raccon hid during the day. Change tense to SIMPLE FUTURE: \"; \"I had been writting articles on different topics before you came.\"",
+    "description": "The dataset contains spelling errors such as \"arriveed\", \"raccon\", and \"writting\". Some are preserved in targets, which weakens data quality and may create inconsistent exact-match expectations."
+  }
+]

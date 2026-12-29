@@ -1,0 +1,629 @@
+{
+  "profile_version": "1.0",
+  "case_id": "4a8089e2-7793-4943-bf52-629f07c5734b",
+  "file": "recent-grads.csv",
+  "generated_at": "2026-12-29T22:27:26+08:00",
+  "row_count": 173,
+  "column_count": 21,
+  "missing_cells": 1,
+  "columns": [
+    {
+      "name": "Rank",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        1,
+        2,
+        3
+      ],
+      "min": 1,
+      "max": 173,
+      "mean": 87.0,
+      "std": 50.084928
+    },
+    {
+      "name": "Major_code",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        2419,
+        2416,
+        2415
+      ],
+      "min": 1100,
+      "max": 6403,
+      "mean": 3879.815029,
+      "std": 1687.75314
+    },
+    {
+      "name": "Major",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        "PETROLEUM ENGINEERING",
+        "MINING AND MINERAL ENGINEERING",
+        "METALLURGICAL ENGINEERING"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 65,
+      "top_values": [
+        {
+          "value": "PETROLEUM ENGINEERING",
+          "count": 1
+        },
+        {
+          "value": "MINING AND MINERAL ENGINEERING",
+          "count": 1
+        },
+        {
+          "value": "METALLURGICAL ENGINEERING",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Major_category",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 16,
+      "example_values": [
+        "Engineering",
+        "Engineering",
+        "Engineering"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 35,
+      "top_values": [
+        {
+          "value": "Engineering",
+          "count": 29
+        },
+        {
+          "value": "Education",
+          "count": 16
+        },
+        {
+          "value": "Humanities & Liberal Arts",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "name": "Total",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        2339,
+        756,
+        856
+      ],
+      "min": 124,
+      "max": 393735,
+      "mean": 39167.716763,
+      "std": 63354.613919
+    },
+    {
+      "name": "Sample_size",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 147,
+      "example_values": [
+        36,
+        7,
+        3
+      ],
+      "min": 2,
+      "max": 4212,
+      "mean": 356.080925,
+      "std": 618.361022
+    },
+    {
+      "name": "Men",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        2057,
+        679,
+        725
+      ],
+      "min": 119,
+      "max": 173809,
+      "mean": 16637.358382,
+      "std": 28063.394844
+    },
+    {
+      "name": "Women",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 172,
+      "example_values": [
+        282,
+        77,
+        131
+      ],
+      "min": 0,
+      "max": 307087,
+      "mean": 22530.358382,
+      "std": 40966.381219
+    },
+    {
+      "name": "ShareWomen",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        0.120564,
+        0.101852,
+        0.153037
+      ],
+      "min": 0.0,
+      "max": 0.968954,
+      "mean": 0.52255,
+      "std": 0.230572
+    },
+    {
+      "name": "Employed",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 171,
+      "example_values": [
+        1976,
+        640,
+        648
+      ],
+      "min": 0,
+      "max": 307933,
+      "mean": 31192.763006,
+      "std": 50675.002241
+    },
+    {
+      "name": "Full_time",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        1849,
+        556,
+        558
+      ],
+      "min": 111,
+      "max": 251540,
+      "mean": 26029.306358,
+      "std": 42869.655092
+    },
+    {
+      "name": "Part_time",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 170,
+      "example_values": [
+        270,
+        170,
+        133
+      ],
+      "min": 0,
+      "max": 115172,
+      "mean": 8832.398844,
+      "std": 14648.179473
+    },
+    {
+      "name": "Full_time_year_round",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        1207,
+        388,
+        340
+      ],
+      "min": 111,
+      "max": 199897,
+      "mean": 19694.427746,
+      "std": 33160.941514
+    },
+    {
+      "name": "Unemployed",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 161,
+      "example_values": [
+        37,
+        85,
+        16
+      ],
+      "min": 0,
+      "max": 28169,
+      "mean": 2416.32948,
+      "std": 4112.803148
+    },
+    {
+      "name": "Unemployment_rate",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 172,
+      "null_count": 1,
+      "null_rate": 0.00578,
+      "unique_count": 169,
+      "example_values": [
+        0.018381,
+        0.117241,
+        0.024096
+      ],
+      "min": 0.0,
+      "max": 0.177226,
+      "mean": 0.068587,
+      "std": 0.029967
+    },
+    {
+      "name": "Median",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 59,
+      "example_values": [
+        110000,
+        75000,
+        73000
+      ],
+      "min": 22000,
+      "max": 110000,
+      "mean": 40151.445087,
+      "std": 11470.181802
+    },
+    {
+      "name": "P25th",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 48,
+      "example_values": [
+        95000,
+        55000,
+        50000
+      ],
+      "min": 18500,
+      "max": 95000,
+      "mean": 29501.445087,
+      "std": 9166.005235
+    },
+    {
+      "name": "P75th",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 54,
+      "example_values": [
+        125000,
+        90000,
+        105000
+      ],
+      "min": 22000,
+      "max": 125000,
+      "mean": 51494.219653,
+      "std": 14906.27974
+    },
+    {
+      "name": "College_jobs",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        1534,
+        350,
+        456
+      ],
+      "min": 0,
+      "max": 151643,
+      "mean": 12322.635838,
+      "std": 21299.868863
+    },
+    {
+      "name": "Non_college_jobs",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 173,
+      "example_values": [
+        364,
+        257,
+        176
+      ],
+      "min": 0,
+      "max": 148395,
+      "mean": 13284.49711,
+      "std": 23789.655363
+    },
+    {
+      "name": "Low_wage_jobs",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 173,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 166,
+      "example_values": [
+        193,
+        50,
+        0
+      ],
+      "min": 0,
+      "max": 48207,
+      "mean": 3859.017341,
+      "std": 6944.998579
+    }
+  ],
+  "missing_summary": {
+    "Unemployment_rate": {
+      "null_count": 1,
+      "null_rate": 0.00578,
+      "row_ids_sample": [
+        74
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "Rank": {
+      "count": 173,
+      "min": 1,
+      "q1": 44.0,
+      "median": 87.0,
+      "q3": 130.0,
+      "max": 173,
+      "mean": 87.0,
+      "std": 50.084928
+    },
+    "Major_code": {
+      "count": 173,
+      "min": 1100,
+      "q1": 2403.0,
+      "median": 3608.0,
+      "q3": 5503.0,
+      "max": 6403,
+      "mean": 3879.815029,
+      "std": 1687.75314
+    },
+    "Total": {
+      "count": 173,
+      "min": 124,
+      "q1": 4361.0,
+      "median": 15058.0,
+      "q3": 38844.0,
+      "max": 393735,
+      "mean": 39167.716763,
+      "std": 63354.613919
+    },
+    "Sample_size": {
+      "count": 173,
+      "min": 2,
+      "q1": 39.0,
+      "median": 130.0,
+      "q3": 338.0,
+      "max": 4212,
+      "mean": 356.080925,
+      "std": 618.361022
+    },
+    "Men": {
+      "count": 173,
+      "min": 119,
+      "q1": 2110.0,
+      "median": 5347.0,
+      "q3": 14440.0,
+      "max": 173809,
+      "mean": 16637.358382,
+      "std": 28063.394844
+    },
+    "Women": {
+      "count": 173,
+      "min": 0,
+      "q1": 1784.0,
+      "median": 8284.0,
+      "q3": 22456.0,
+      "max": 307087,
+      "mean": 22530.358382,
+      "std": 40966.381219
+    },
+    "ShareWomen": {
+      "count": 173,
+      "min": 0.0,
+      "q1": 0.339671,
+      "median": 0.535714,
+      "q3": 0.70202,
+      "max": 0.968954,
+      "mean": 0.52255,
+      "std": 0.230572
+    },
+    "Employed": {
+      "count": 173,
+      "min": 0,
+      "q1": 3608.0,
+      "median": 11797.0,
+      "q3": 31433.0,
+      "max": 307933,
+      "mean": 31192.763006,
+      "std": 50675.002241
+    },
+    "Full_time": {
+      "count": 173,
+      "min": 111,
+      "q1": 3154.0,
+      "median": 10048.0,
+      "q3": 25147.0,
+      "max": 251540,
+      "mean": 26029.306358,
+      "std": 42869.655092
+    },
+    "Part_time": {
+      "count": 173,
+      "min": 0,
+      "q1": 1030.0,
+      "median": 3299.0,
+      "q3": 9948.0,
+      "max": 115172,
+      "mean": 8832.398844,
+      "std": 14648.179473
+    },
+    "Full_time_year_round": {
+      "count": 173,
+      "min": 111,
+      "q1": 2453.0,
+      "median": 7413.0,
+      "q3": 16891.0,
+      "max": 199897,
+      "mean": 19694.427746,
+      "std": 33160.941514
+    },
+    "Unemployed": {
+      "count": 173,
+      "min": 0,
+      "q1": 304.0,
+      "median": 893.0,
+      "q3": 2393.0,
+      "max": 28169,
+      "mean": 2416.32948,
+      "std": 4112.803148
+    },
+    "Unemployment_rate": {
+      "count": 172,
+      "min": 0.0,
+      "q1": 0.050723,
+      "median": 0.068272,
+      "q3": 0.087599,
+      "max": 0.177226,
+      "mean": 0.068587,
+      "std": 0.029967
+    },
+    "Median": {
+      "count": 173,
+      "min": 22000,
+      "q1": 33000.0,
+      "median": 36000.0,
+      "q3": 45000.0,
+      "max": 110000,
+      "mean": 40151.445087,
+      "std": 11470.181802
+    },
+    "P25th": {
+      "count": 173,
+      "min": 18500,
+      "q1": 24000.0,
+      "median": 27000.0,
+      "q3": 33000.0,
+      "max": 95000,
+      "mean": 29501.445087,
+      "std": 9166.005235
+    },
+    "P75th": {
+      "count": 173,
+      "min": 22000,
+      "q1": 42000.0,
+      "median": 47000.0,
+      "q3": 60000.0,
+      "max": 125000,
+      "mean": 51494.219653,
+      "std": 14906.27974
+    },
+    "College_jobs": {
+      "count": 173,
+      "min": 0,
+      "q1": 1675.0,
+      "median": 4390.0,
+      "q3": 14444.0,
+      "max": 151643,
+      "mean": 12322.635838,
+      "std": 21299.868863
+    },
+    "Non_college_jobs": {
+      "count": 173,
+      "min": 0,
+      "q1": 1591.0,
+      "median": 4595.0,
+      "q3": 11783.0,
+      "max": 148395,
+      "mean": 13284.49711,
+      "std": 23789.655363
+    },
+    "Low_wage_jobs": {
+      "count": 173,
+      "min": 0,
+      "q1": 340.0,
+      "median": 1231.0,
+      "q3": 3466.0,
+      "max": 48207,
+      "mean": 3859.017341,
+      "std": 6944.998579
+    }
+  },
+  "size_bytes": 26896,
+  "sha256": "87ac14a86b12d3cf050ed6e7df4f630248f5c88ab21bedf915f22a884a23be87",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "FiveThirtyEight",
+  "case_title": "Issues with data in the college-majors repo",
+  "profile_scope": "full",
+  "source_row_count": 173,
+  "generated_by": "scripts/profile_all_cases.py"
+}

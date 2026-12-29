@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Incorrect answer label in Test Data.parquet for question_id 6392",
+    "evidence": "Test Data.parquet, row with question_id = 6392: answer = \"D\"; answer_index = 3. The hint states the correct answer is \"B\".",
+    "description": "The dataset entry for question_id 6392 is mislabeled. The stored answer is 'D' with answer_index 3, but the correct option is 'B'. This will cause incorrect scoring for that question. The `answer` field should be corrected to 'B' and `answer_index` should be updated to the index corresponding to option B."
+  }
+]

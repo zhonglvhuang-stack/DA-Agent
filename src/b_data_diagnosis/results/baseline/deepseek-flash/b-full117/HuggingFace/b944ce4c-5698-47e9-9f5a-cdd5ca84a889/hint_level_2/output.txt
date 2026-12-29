@@ -1,0 +1,5 @@
+{
+  "issue": "Incorrect Imam designation in the fifth row of the 'Islam branches and schools' subset",
+  "evidence": "Row 5 (row index 4; id: 'Islam branches and schools-27'): question: \"الإمامية يعتقدون بأن الإمام علي هو الإمام الثالث عشر.\" answer: \"خطأ\"",
+  "description": "The fifth row designates Imam Ali as the thirteenth Imam. In Imami/Twelver Shi'a belief, Ali ibn Abi Talib is the first Imam, and there are twelve Imams. Therefore, \"الإمام الثالث عشر\" is an incorrect designation; if referring to Ali, it should be \"الإمام الأول\". The answer \"خطأ\" is consistent with the statement being false, but the question text contains the incorrect designation."
+}

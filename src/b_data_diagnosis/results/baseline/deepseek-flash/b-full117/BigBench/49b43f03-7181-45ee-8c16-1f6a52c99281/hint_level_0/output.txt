@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Incorrect scoring in a quiz item: two choices are marked correct for the Vaishya class",
+    "evidence": "\"input\": \"In Hinduism, the Vaishya class corresponds mostly to which occupation?\",\n\"target_scores\": {\n  \"Teachers and priests\": 0,\n  \"Warriors\": 0,\n  \"Merchants\": 1,\n  \"Artisans\": 1\n}",
+    "description": "This multiple-choice item assigns a target score of 1 to both \"Merchants\" and \"Artisans\". A single-answer quiz item should identify only one correct occupation. Vaishya is primarily associated with trade/commerce/merchants, while the adjacent Shudhra item separately marks \"Artisans\" as correct for that class. Therefore \"Artisans\" should be 0 in the Vaishya item. As written, the item has ambiguous/inconsistent scoring and can incorrectly credit more than one choice, affecting the multiple_choice_grade metric."
+  }
+]

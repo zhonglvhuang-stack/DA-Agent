@@ -1,0 +1,17 @@
+## Dataset Review Findings
+
+```json
+{
+    "issue": "Unsafe `.py` stripping when deriving the metadata JSON filename in load.py",
+    "evidence": "        # Record metadata associating original dataset path with local unique folder\n        meta_path = importable_local_file.split(\".py\")[0] + \".json\"\n        if not os.path.exists(meta_path):\n            meta = {\"original file path\": original_local_path, \"local file path\": importable_local_file}\n            # the filename is *.py in our case, so better rename to filenam.json instead of filename.py.json\n            with open(meta_path, \"w\", encoding=\"utf-8\") as meta_file:\n                json.dump(meta, meta_file)",
+    "description": "The metadata path is built with `importable_local_file.split(\".py\")[0] + \".json\"`, which splits on the FIRST occurrence of `.py` anywhere in the absolute path, not on the file extension. `importable_local_file` is a full path built from `importable_directory_path` (dynamic modules dir), `subdirectory_name`, and the script name. If any parent directory or the dataset/module name contains the substring `.py` (e.g. a directory named `my_dataset.py.dir`, a cached folder like `/path/to/env.py/...`, or a dataset name containing `.py`), the resulting `meta_path` will be wrong — it will point to a truncated, incorrect location (possibly outside the intended `importable_subdirectory`). The `.json` metadata file will then be written/read at the wrong path, so the metadata association between `original file path` and `local file path` is corrupted or lost. The correct approach is to strip only the intended extension from the final path component, e.g. `os.path.splitext(importable_local_file)[0] + \".json\"` (or `importable_local_file[:-3] + \".json\"` since it always ends with `.py`)."
+}
+```
+
+```json
+{
+    "issue": "Incorrect comment / fragile alternative to `os.path.splitext` for module file naming",
+    "evidence": "        # the filename is *.py in our case, so better rename to filenam.json instead of filename.py.json\n        with open(meta_path, \"w\", encoding=\"utf-8\") as meta_file:\n            json.dump(meta, meta_file)",
+    "description": "The code comments acknowledge that the goal is to derive `filename.json` from `filename.py`, but the implementation does not actually guarantee that: `split(\".py\")[0]` will produce `filename.json` only when the string contains exactly one `.py` at the end (`filename.py`). Any extra `.py` substring earlier in the path breaks it. This also means a script literally named e.g. `data.py.py` would produce `data.json` instead of `data.py.json` — the metadata file name no longer corresponds to the actual script file, so the metadata cannot be reliably associated with its script. This is a deviation from expected behavior for generating JSON filenames from Python files."
+}
+```

@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Type frequencies in mbti_1.csv are not representative of real-world population estimates (severe class imbalance)",
+    "evidence": "The type column begins with the sequence: INFJ, ENTP, INTP, INTJ, ENTJ, INTJ, INFJ, INTJ, INFJ, ENFJ, INFJ, INTJ, INTP, INFJ, ENFJ, INFJ, INTJ, INTP, INFJ, INFJ, INFP, INFJ. In this visible sequence: INFJ=9, INTJ=5, INTP=3, ENFJ=2, and ENTP/ENTJ/INFP=1 each; no ISTJ, ISFJ, ESTJ, ESFJ, ISTP, ISFP, ESTP, ESFP, or ENFP rows appear.",
+    "description": "The dataset is heavily skewed toward INFJ/INTJ/INTP and lacks sensor types in the visible rows. Commonly cited MBTI population estimates indicate that sensors are the majority and that INFJ/INTJ are relatively rare; this dataset therefore does not align with real-world population estimates. Such severe class imbalance can bias any model or analysis trained on this file."
+  },
+  {
+    "issue": "Dataset appears to be sourced from a self-selected personality forum, which likely causes the type-frequency skew",
+    "evidence": "Posts include: 'May the PerC Experience immerse you.' and '...you're in this part of personality cafe.guess the type is all about asking about Hollywood personalities...'",
+    "description": "References to PerC/Personality Cafe indicate the data was scraped from a personality-type forum rather than sampled randomly from the general population. Forum users are self-selected and more likely to identify with rare intuitive types, which explains why the type frequencies do not match real-world population estimates."
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue": "README understates geographic coverage",
+      "evidence": "README: \"This dataset has information from 50 US states and the District of Columbia at daily level.\" CSV rows include: \"20201206, AS, 0, , 2140...\", \"20201206, GU, 7004...\", \"20201206, MP, 106...\", \"20201206, PR, 56671...\", \"20201206, VI, 1633...\".",
+      "description": "The CSV includes US territories (AS, GU, MP, PR, VI) in addition to the 50 states and DC. The README should document this coverage or the CSV should be filtered; otherwise users relying on the README may mis-filter the data or misunderstand the dataset scope."
+    },
+    {
+      "issue": "README column dictionary is incomplete and outdated",
+      "evidence": "README: \"Column descriptions are date - date of observation, state - US state 2 digit code, positive - number of tests with positive results, negative - number of tests with negative results, pending - number of test with pending results, death - number of deaths, total - total number of tests\". CSV header: \"date, state, positive, probableCases, negative, pending, totalTestResultsSource, totalTestResults, hospitalizedCurrently, hospitalizedCumulative, inIcuCurrently, inIcuCumulative, onVentilatorCurrently, onVentilatorCumulative, recovered, dataQualityGrade...\".",
+      "description": "The README describes only a small subset of the actual columns. The CSV contains many additional fields, including probableCases, totalTestResults, hospitalization/ICU/ventilator metrics, recovered, dataQualityGrade, lastUpdateEt, dateModified, viral/antibody/antigen metrics, fips, increases, hash, and scores. Users cannot correctly interpret these undocumented fields."
+    },
+    {
+      "issue": "README's 'total' description is ambiguous because CSV contains both total and totalTestResults with different values",
+      "evidence": "README: \"total - total number of tests\". CSV row for AL on 20201206 includes: \"..., totalTestsPeopleViral, 1645041, ... 2288, 5769, 1691003, 7880, 1691003, 12, 0, ...\".",
+      "description": "The README defines 'total' as total number of tests, but the CSV also has totalTestResults and these can differ, e.g., AL has totalTestResults=1645041 and total=1691003. The README does not clarify the difference or which field should be used for test-count analyses."
+    },
+    {
+      "issue": "Missing-value semantics are not documented",
+      "evidence": "CSV row: \"20201206, AK, 35720, , 1042056, , totalTestsViral, 1077776, 164, 799, , , 21, , 7165, A, ...\" contains multiple blank fields such as probableCases, pending, inIcuCurrently, inIcuCumulative, and recovered.",
+      "description": "Critical columns contain many empty cells, but the README does not state whether blanks mean missing, not reported, not applicable, or zero. Users may incorrectly treat blank values as zero or include them in aggregation."
+    },
+    {
+      "issue": "Daily rows can contain stale observations without clear warning",
+      "evidence": "CSV row: \"20201206, CT, 127715, 8131, 3294383, , posNeg, 3422098, 1150, 12257, , , , , 9800, C, 12/3/2020 20:30, 2020-12-03T20:30:00Z, 12/03 15:30, 5146, 12257, 2020-12-03T20:30:00Z...\" and \"20201206, KS, 168295, , 676891, , posNeg, 845186, 1143, 5417, 283, 1453, 123, 409, 3615, A+, 12/4/2020 10:00...\".",
+      "description": "Rows dated 20201206 can carry lastUpdateEt dates of 12/3 or 12/4 and low dataQualityGrade values. Because the README does not explain lastUpdateEt or staleness, daily aggregation may treat stale observations as current data."
+    },
+    {
+      "issue": "totalTestResults is not a consistent metric across states",
+      "evidence": "CSV rows show different totalTestResultsSource values: \"20201206, AK, ... totalTestsViral, 1077776\"; \"20201206, AL, ... totalTestsPeopleViral, 1645041\"; \"20201206, CO, ... totalTestEncountersViral, 3478160\"; \"20201206, CT, ... posNeg, 3422098\".",
+      "description": "The totalTestResults field is sourced from different metrics across states, but the README does not explain totalTestResultsSource or warn that values may not be directly comparable. Cross-state or cross-date comparisons of totalTestResults may be invalid."
+    }
+  ]
+}

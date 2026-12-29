@@ -1,0 +1,22 @@
+[
+  {
+    "issue": "Emissions columns lack explicit metric units in the CSV header",
+    "evidence": "GCB2022v27_MtCO2_flat.csv header: \"Country, ISO 3166-1 alpha-3, Year, Total, Coal, Oil, Gas, Cement, Flaring, Other, Per Capita\"",
+    "description": "The main emissions columns (Total, Coal, Oil, Gas, Cement, Flaring, Other) do not state their unit in the header or field name. A user cannot determine from the CSV alone whether values such as Afghanistan 2021 Total = 11.874211 are in MtCO2, ktCO2, tCO2, or CO2-equivalent. The filename abbreviation 'MtCO2' is not a field-level unit declaration. The metadata/data dictionary should explicitly map each column to a unit."
+  },
+  {
+    "issue": "Per Capita column has no unit or denominator definition",
+    "evidence": "Header field: \"Per Capita\"; example row: \"Afghanistan, AFG, 2021, 11.874211, ..., 0.296119\"",
+    "description": "The Per Capita field does not specify whether values are tonnes CO2 per person per year, kg CO2 per person, MtCO2 per person, or another basis. The denominator population year/definition is also not stated. The value 0.296119 is therefore unit-ambiguous and cannot be compared safely with other datasets."
+  },
+  {
+    "issue": "Cross-file unit notation 'MtCO2' is ambiguous and not formally defined across CSV, metadata JSON, and PDF",
+    "evidence": "Filename: \"GCB2022v27_MtCO2_flat.csv\"; metadata/background files referenced as \"GCB2022v27_MtCO2_flat_metadata.json\" and \"GCPfossilCO2_2022v27.pdf\"",
+    "description": "The abbreviation 'MtCO2' appears in file naming/metadata/background context but is not consistently defined at field level. It should be explicit whether this means million metric tonnes of CO2, megatonnes of CO2, or another convention, and whether emissions are CO2-only or CO2-equivalent. The metadata and PDF should align with the CSV column definitions rather than relying on filename notation."
+  },
+  {
+    "issue": "Component columns 'Cement', 'Flaring', and 'Other' are not unit- or scope-qualified",
+    "evidence": "Header fields: \"Cement, Flaring, Other\"",
+    "description": "These columns are not explicitly labeled as MtCO2 or as CO2-only process/fugitive emissions. 'Other' is especially undefined, and blank/empty cells appear for some rows. Users cannot determine whether these components use the same unit as Total/Coal/Oil/Gas or whether they include non-CO2 gases. The metadata should define each component and its unit/scope."
+  }
+]

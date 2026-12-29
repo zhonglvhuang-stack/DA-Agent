@@ -1,0 +1,288 @@
+{
+  "profile_version": "1.0",
+  "case_id": "593fdcd3-3130-4570-9041-d161001bc465",
+  "file": "classic-rock-song-list.csv",
+  "generated_at": "2026-12-29T22:27:33+08:00",
+  "row_count": 2230,
+  "column_count": 8,
+  "missing_cells": 577,
+  "columns": [
+    {
+      "name": "Song Clean",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2230,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2158,
+      "example_values": [
+        "Caught Up in You",
+        "Fantasy Girl",
+        "Hold On Loosely"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 59,
+      "top_values": [
+        {
+          "value": "Loser",
+          "count": 3
+        },
+        {
+          "value": "Don't Bring Me Down",
+          "count": 3
+        },
+        {
+          "value": "Summertime Blues",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "ARTIST CLEAN",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2230,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 475,
+      "example_values": [
+        ".38 Special",
+        ".38 Special",
+        ".38 Special"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 47,
+      "top_values": [
+        {
+          "value": "The Beatles",
+          "count": 100
+        },
+        {
+          "value": "Led Zeppelin",
+          "count": 69
+        },
+        {
+          "value": "Rolling Stones",
+          "count": 55
+        }
+      ]
+    },
+    {
+      "name": "Release Year",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1653,
+      "null_count": 577,
+      "null_rate": 0.258744,
+      "unique_count": 56,
+      "example_values": [
+        "1982",
+        "1981",
+        "1980"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 13,
+      "top_values": [
+        {
+          "value": "1973",
+          "count": 104
+        },
+        {
+          "value": "1975",
+          "count": 83
+        },
+        {
+          "value": "1977",
+          "count": 83
+        }
+      ]
+    },
+    {
+      "name": "COMBINED",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2230,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2230,
+      "example_values": [
+        "Caught Up in You by .38 Special",
+        "Fantasy Girl by .38 Special",
+        "Hold On Loosely by .38 Special"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 80,
+      "top_values": [
+        {
+          "value": "Caught Up in You by .38 Special",
+          "count": 1
+        },
+        {
+          "value": "Fantasy Girl by .38 Special",
+          "count": 1
+        },
+        {
+          "value": "Hold On Loosely by .38 Special",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "First?",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2230,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        1,
+        1,
+        1
+      ],
+      "min": 1,
+      "max": 1,
+      "mean": 1.0,
+      "std": 0.0
+    },
+    {
+      "name": "Year?",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2230,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        1,
+        0,
+        1
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.741256,
+      "std": 0.438043
+    },
+    {
+      "name": "PlayCount",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2230,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 120,
+      "example_values": [
+        82,
+        3,
+        85
+      ],
+      "min": 0,
+      "max": 142,
+      "mean": 16.872646,
+      "std": 25.302972
+    },
+    {
+      "name": "F*G",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 2230,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 120,
+      "example_values": [
+        82,
+        0,
+        85
+      ],
+      "min": 0,
+      "max": 142,
+      "mean": 15.04843,
+      "std": 25.288366
+    }
+  ],
+  "missing_summary": {
+    "Release Year": {
+      "null_count": 577,
+      "null_rate": 0.258744,
+      "row_ids_sample": [
+        2,
+        11,
+        14,
+        17,
+        25,
+        26,
+        27,
+        30,
+        32,
+        36,
+        43,
+        46,
+        54,
+        61,
+        67,
+        72,
+        76,
+        77,
+        81,
+        101
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "First?": {
+      "count": 2230,
+      "min": 1,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "Year?": {
+      "count": 2230,
+      "min": 0,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 0.741256,
+      "std": 0.438043
+    },
+    "PlayCount": {
+      "count": 2230,
+      "min": 0,
+      "q1": 1.0,
+      "median": 4.0,
+      "q3": 21.0,
+      "max": 142,
+      "mean": 16.872646,
+      "std": 25.302972
+    },
+    "F*G": {
+      "count": 2230,
+      "min": 0,
+      "q1": 0.0,
+      "median": 3.0,
+      "q3": 18.0,
+      "max": 142,
+      "mean": 15.04843,
+      "std": 25.288366
+    }
+  },
+  "size_bytes": 164958,
+  "sha256": "ea71e81fef455a617a1e531ce03b3ca4636b84a8b24353531470aed54ea53ae8",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "FiveThirtyEight",
+  "case_title": "Duplicate in CSV File",
+  "profile_scope": "full",
+  "source_row_count": 2230,
+  "generated_by": "scripts/profile_all_cases.py"
+}

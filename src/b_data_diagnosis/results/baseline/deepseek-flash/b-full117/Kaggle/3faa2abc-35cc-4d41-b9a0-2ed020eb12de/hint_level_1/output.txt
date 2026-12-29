@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Missing medal_code in medals.csv for Gregoria Mariska TUNJUNG",
+    "evidence": "Bronze Medal, , 2024-08-04, Gregoria Mariska TUNJUNG, W, Badminton, Women's Singles, HATH, /en/paris-2024/results/badminton/women-s-singles/sfnl000100--, 1926315, INA, Indonesia, Indonesia",
+    "description": "The medal_code field is empty immediately after the medal_type. Since the medal_type is 'Bronze Medal' and comparable bronze-medal rows use medal_code '3', this is a missing data entry that should likely be populated as '3'."
+  },
+  {
+    "issue": "Incomplete/truncated country_long value in the final visible row of medals.csv",
+    "evidence": "Silver Medal, 2, 2024-08-07, Demeu ZHADRAYEV, M, Wrestling, Men's Greco-Roman 77kg, HATH, /en/paris-2024/results/wrestling/men-s-greco-roman-77kg/fnl-000100--, 1958652, KAZ, Kaza",
+    "description": "The country_long field is incomplete ('Kaza') instead of the full country name 'Kazakhstan'. Other rows with country_code 'KAZ' use 'Kazakhstan', so this appears to be a truncated/missing data entry."
+  }
+]

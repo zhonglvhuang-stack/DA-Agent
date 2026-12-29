@@ -1,0 +1,26 @@
+Since `<hint>` is empty, I reviewed the dataset for general consistency, factual correctness, and data-quality issues.
+
+```json
+[
+  {
+    "issue": "README example gives wrong Trimurti answer and contradicts task.json",
+    "evidence": "README says: \"choice: Vishnu\\nchoice: Shiva\\nchoice: Indra\\nchoice: Brahma\\n\\n(Answer: Brahma)\"; task.json has: \"target_scores\": {\"Vishnu\": 0, \"Shiva\": 0, \"Indra\": 1, \"Brahma\": 0} for the same question.",
+    "description": "The README example answers Brahma, but Brahma is one of the Trimurti; Indra is the deity not in the Trimurti. The task.json correctly marks Indra as 1, so the README example is factually wrong and inconsistent with the dataset. It should show Indra as the answer."
+  },
+  {
+    "issue": "Duplicate and near-duplicate examples in task.json",
+    "evidence": "Two entries ask for Arjuna's bow: \"input\": \"In the Hindu epic Mahabharata, what is the name of Arjuna's bow?\" with target_scores including \"Gandiva\": 1, and later \"input\": \"In Hindu mythology, what was the name of Arjuna's bow?\" with \"Gandiva\": 1. Also near-duplicates include \"Which of the following Hindu deities is associated with fire?\" and \"Which of the following is the Hindu deity associated with fire?\"; and the two Ravana-devotee questions.",
+    "description": "Duplicate/near-duplicate items inflate the weight of certain facts and can double-count answers, reducing benchmark validity. They should be deduplicated or explicitly justified."
+  },
+  {
+    "issue": "Spelling errors in task prompts/choices",
+    "evidence": "Examples include \"head of an elphant\", \"weilds a trident\", \"suffix indciates a battle formation\", \"prominet members\", \"In Hindu mythlogy, the demonness Daruka\", and the choice \"Jaya and Viyaja\".",
+    "description": "Multiple typos/misspellings appear in task inputs and answer choices. These can confuse models, harm data quality, and make exact matching/choice labels less reliable; they should be corrected (e.g., elephant, wields, indicates, prominent, mythology, demoness, Vijaya)."
+  },
+  {
+    "issue": "README statement about four choices is inaccurate for several examples",
+    "evidence": "README says: \"Almost all of the questions have four possible choices, so random guessing should get around 25% accuracy.\" But task.json includes a 6-choice item: \"target_scores\": {\"Yudhishthira\": 0, \"Duryodhana\": 1, \"Arjuna\": 0, \"Bhima\": 0, \"Nakula\": 0, \"Sahadeva\": 0}; and 5-choice items such as \"target_scores\": {\"Royal entertainer\": 0, \"Cook\": 1, \"Music and dance teacher\": 0, \"Horse tender\": 0, \"Cow herder\": 0}.",
+    "description": "The README's random-baseline statement is inaccurate because some questions have 5 or 6 options. Variable option counts change the chance baseline and should be documented or normalized."
+  }
+]
+```

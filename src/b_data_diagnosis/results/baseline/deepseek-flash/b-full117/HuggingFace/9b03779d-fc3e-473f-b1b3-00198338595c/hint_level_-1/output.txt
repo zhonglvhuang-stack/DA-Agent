@@ -1,0 +1,32 @@
+[
+  {
+    "issue": "C# code does not compile in row 7",
+    "evidence": "Vector3 drag = -forwardVelocity * ComputeDrag(forwardVelocity);",
+    "description": "In the paper-plane physics conversation, `forwardVelocity` is a `float` returned by `Vector3.Dot(...)`. Multiplying it by the `float` result of `ComputeDrag(...)` produces a `float`, which cannot be assigned to `Vector3 drag`. The code should multiply by a vector such as `forward` or `velocity.normalized`. This is a concrete code-quality/compile error."
+  },
+  {
+    "issue": "Empty text row at index 9",
+    "evidence": "Row 9 `text` field is empty/blank: `text: \"\"`.",
+    "description": "The dataset contains an empty training example. Empty rows add noise and can cause training or preprocessing problems; they should be removed or populated."
+  },
+  {
+    "issue": "Assistant response does not fulfill email-composition request in row 2",
+    "evidence": "Unfortunately, your initial message does not contain enough details or structure to compose a compelling professional email to a potential employer. ... Does this help? Let me know if you would like help crafting the full email.",
+    "description": "The user explicitly asked to “Compose a professional email” with provided points. The assistant does not compose an email and instead requests clarification. As a supervised training pair, this teaches a non-answer/refusal pattern rather than completing the requested task."
+  },
+  {
+    "issue": "Factual inaccuracy about relativity history in row 8",
+    "evidence": "Ambos descubrimientos fueron realizados a través de un proceso de reflexión y estudio de la física clásica, la mecánica cuántica y otros sistemas matemáticos.",
+    "description": "The response claims special/general relativity were developed through study of quantum mechanics. Quantum mechanics was not established in 1905/1915 and was not the basis for Einstein’s relativity theories. This is historically/factually inaccurate."
+  },
+  {
+    "issue": "Incorrect language explanation of “drive” in row 5",
+    "evidence": "En effet, \"drive\" vient de l'anglais et veut dire voiture.",
+    "description": "The statement that English “drive” means “voiture” is incorrect. “Drive” as used in French retail refers to a drive-through/pickup service, not a car. This is a factual/language error in the assistant response."
+  },
+  {
+    "issue": "Typo in Spanish assistant response in row 0",
+    "evidence": "tras finalizar los estudios aniversarios y mi consejo sería preguntar a cuántas personas haya conocido mejor.",
+    "description": "“estudios aniversarios” appears to be a typo/garble; the intended phrase is likely “estudios universitarios.” This reduces response quality and may propagate a malformed phrase."
+  }
+]

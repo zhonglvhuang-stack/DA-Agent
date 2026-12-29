@@ -1,0 +1,29 @@
+{
+  "issues": [
+    {
+      "issue": "Stop string conflicts with checkmate target notation",
+      "evidence": "README: \"The input to the model is a sequence of moves such that a next possible move is a checkmate.\" and \"target is the move that ultimately results in the checkmate.\" task.json: `\"stop_string\": \"#\"`; examples: `\"target\": \"Rg5#\"`, `\"target\": \"Qxe7#\"`, `\"target\": \"Qxe7#\"`.",
+      "description": "The README describes the target as the checkmating move and the example targets use SAN checkmate notation ending in `#`. However task.json sets `stop_string` to `#`. Under standard generation-stop handling, generation will stop at `#` and may exclude it from the returned string, making exact-string matching against targets that include `#` inconsistent or impossible. This is a discrepancy between the described target format and the actual evaluation configuration/data."
+    },
+    {
+      "issue": "Task prefix calls the input a chess position, but actual inputs are move sequences",
+      "evidence": "README: \"The input to the model is a sequence of moves such that a next possible move is a checkmate.\" task.json: `\"task_prefix\": \"In the following chess position, find a checkmate-in-one move.\"`; example input: `\"1. d4 d5 2. Nf3 Nf6 3. e3 a6 ... 31. Kf5\"`.",
+      "description": "The README says the model receives a sequence of moves, and the actual example inputs are PGN-style move histories. The task prefix instead calls this a \"chess position,\" which usually implies a board-state representation such as FEN. This is a description/data mismatch that could mislead interpretation of the input format."
+    },
+    {
+      "issue": "Description typo and duplicated word in task.json",
+      "evidence": "task.json: `\"description\": \"A task to predict predict the next move in chess that results in checkmate.\"`",
+      "description": "The task description contains a duplicated word: \"predict predict.\" This is a clear text-quality issue in the dataset metadata and should be corrected to \"A task to predict the next move in chess that results in checkmate.\""
+    },
+    {
+      "issue": "README says SAN notation, but inputs include PGN move numbers and periods",
+      "evidence": "README: \"The goal of this task is to probe the ability of language models to play chess in standard algebraic notation (SAN).\" task.json example input: `\"1. d4 d5 2. Nf3 Nf6 3. e3 a6 4. Nc3 e6 ...\"`.",
+      "description": "The README describes the task as using SAN, but the actual input strings are PGN movetext containing move numbers and periods, not pure SAN tokens. While SAN moves appear inside the strings, this is a discrepancy between the stated notation and the actual data format."
+    },
+    {
+      "issue": "Ambiguity between unique checkmating solution and 'one of many possible moves'",
+      "evidence": "README: \"We further filter games to have a unique checkmating solution\" and \"target move is one of many possible moves (in most cases); just because a checkmate opportunity exists doesn't mean that a player will necessarily play it\".",
+      "description": "The README states that games are filtered to have a unique checkmating solution, but also says the target move is one of many possible moves. If \"many possible moves\" includes multiple checkmating moves, this contradicts the unique-solution filtering claim. The description should clarify whether uniqueness applies only to checkmating moves or to all legal moves."
+    }
+  ]
+}

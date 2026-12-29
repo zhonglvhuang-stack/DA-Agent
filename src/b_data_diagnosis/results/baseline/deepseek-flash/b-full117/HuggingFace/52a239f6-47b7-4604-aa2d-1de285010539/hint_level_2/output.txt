@@ -1,0 +1,10 @@
+{
+  "issue": "README metadata advertises `multi-class-classification` while most configs are binary and the scope is unclear",
+  "evidence": "README.md: `task_ids:\n- natural-language-inference\n- multi-class-classification`; `dataset_info` shows `lidirus` label names `'0': entailment`, `'1': not_entailment`; `terra` also `'0': entailment`, `'1': not_entailment`; `parus` `'0': choice1`, `'1': choice2`; `muserc` `'0': 'False'`, `'1': 'True'`.",
+  "description": "README lists `multi-class-classification` as a task ID, but most label schemas contain exactly two classes. Only `rcb` defines a third class (`'2': neutral`). Because the metadata does not scope `multi-class-classification` to `rcb`, it can misrepresent the benchmark as multi-class overall."
+},
+{
+  "issue": "`_cast_label` rejects RCB's third class label despite README/code declaring a 3-class RCB schema",
+  "evidence": "russian_super_glue.py: `elif isinstance(label, int):\n        assert label in (0, 1)\n        return str(label)`; README.md RCB: `'0': entailment\n'1': contradiction\n'2': neutral`; russian_super_glue.py RCB config: `label_classes=[\"entailment\", \"contradiction\", \"neutral\"]`; generator call: `example[\"label\"] = _cast_label(row[\"label\"])`.",
+  "description": "RCB has a 3-class label schema including neutral = 2, and README lists `multi-class-classification`. However `_cast_label` only permits integer labels 0 and 1. For an RCB neutral example with integer label 2, `_cast_label(row[\"label\"])` will raise `AssertionError` instead of encoding the third class."
+}

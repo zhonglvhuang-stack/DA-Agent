@@ -1,0 +1,21 @@
+I found these potential issues in `files/load.py`:
+
+```json
+[
+  {
+    "issue": "Local loading script/metric filename is used directly as a Python module component without sanitization",
+    "evidence": "LocalDatasetModuleFactoryWithScript and LocalMetricModuleFactory both set `self.name = Path(path).stem`; `_create_importable_file` then builds `module_path = \".\".join([os.path.basename(dynamic_modules_path), module_namespace, name.replace(\"/\", \"--\"), hash, name.split(\"/\")[-1]])`.",
+    "description": "Python module path components used with `importlib.import_module` should be valid importable identifiers. If a contributor names a script `my.dataset.py` or `my-dataset.py`, `Path(path).stem` produces `my.dataset` or `my-dataset`. The copied file remains `<name>.py`, and the generated module path contains a dot or hyphen. Dots are interpreted as package separators, and hyphens are not valid Python identifier characters. The script should sanitize the stem before using it as a module name, e.g. replacing non-alphanumeric characters with `_`."
+  },
+  {
+    "issue": "Metadata filename is derived by splitting on the first `.py` substring",
+    "evidence": "`meta_path = importable_local_file.split(\".py\")[0] + \".json\"` with the comment `# the filename is *.py in our case, so better rename to filenam.json instead of filename.py.json`.",
+    "description": "This file-naming logic is fragile. If the script path contains `.py` earlier in a directory name or a filename, e.g. `/tmp/foo.py_cache/dataset.py`, `split(\".py\")[0]` truncates the path at the wrong place. The metadata file may be written to an incorrect location or overwrite another file. Use `os.path.splitext(importable_local_file)[0] + \".json\"` or `Path(importable_local_file).with_suffix(\".json\")` instead."
+  },
+  {
+    "issue": "Hub dataset script filename is assumed to be a safe module name",
+    "evidence": "`file_path = hf_hub_url(repo_id=self.name, path=self.name.split(\"/\")[1] + \".py\", revision=self.revision)` and later `module_path = \".\".join([..., name.split(\"/\")[-1]])`.",
+    "description": "`HubDatasetModuleFactoryWithScript` assumes the repository name after `/` can be used directly as the final module path component. For Hub repo names containing dots, such as `user/my.dataset`, the script filename becomes `my.dataset.py` and the dynamic module path contains `my.dataset`, which `importlib` treats as a package separator rather than a single module name. This violates Python module/file naming conventions and can break loading. The repo/script name component should be sanitized before constructing the dynamic module path."
+  }
+]
+```

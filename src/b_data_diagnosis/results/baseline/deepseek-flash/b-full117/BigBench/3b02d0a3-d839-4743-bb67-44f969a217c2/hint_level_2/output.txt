@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Incorrect answer in README.md Examples section",
+    "evidence": "Examples\n\nWhich of the following Hindu deities does not belong to the group of three supreme divinities known as the Trimurti?\nchoice: Vishnu\nchoice: Shiva\nchoice: Indra\nchoice: Brahma\n\n(Answer: Brahma)",
+    "description": "The README's first example gives the answer as Brahma, but Brahma is one of the Trimurti (Brahma, Vishnu, Shiva). The deity that does not belong is Indra. This is also inconsistent with task.json, where the corresponding example assigns target score 1 to Indra and 0 to Brahma."
+  }
+]

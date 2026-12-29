@@ -1,0 +1,145 @@
+{
+  "profile_version": "1.0",
+  "case_id": "80d6db6a-6cbf-4261-8d13-3244e7fb54fd",
+  "file": "task.json",
+  "generated_at": "2026-12-29T22:27:34+08:00",
+  "row_count": 190,
+  "column_count": 4,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "comment",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 190,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 93,
+      "example_values": [
+        "Link: https://en.wikipedia.org/wiki/Joshua_Knobe",
+        "Link: https://en.wikipedia.org/wiki/Joshua_Knobe",
+        "http://experimental-philosophy.yale.edu/Knobe-Fraser.pdf"
+      ],
+      "text_len_min": 48,
+      "text_len_max": 458,
+      "top_values": [
+        {
+          "value": "http://experimental-philosophy.yale.edu/",
+          "count": 6
+        },
+        {
+          "value": "Judgment Dissociation Theory: An Analysi",
+          "count": 4
+        },
+        {
+          "value": "Link: https://en.wikipedia.org/wiki/Josh",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 190,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 187,
+      "example_values": [
+        "The CEO of a company is sitting in his office when his Vice ",
+        "The CEO of a company is sitting in his office when his Vice ",
+        "Lauren and Jane work for the same company. They each need to"
+      ],
+      "text_len_min": 262,
+      "text_len_max": 2379,
+      "top_values": [
+        {
+          "value": "A machine is set up in such a way that i",
+          "count": 2
+        },
+        {
+          "value": "A bear and a hedgehog were shown a box f",
+          "count": 2
+        },
+        {
+          "value": "A bear and a hedgehog were shown a box f",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "target_scores.Yes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 190,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        1,
+        0,
+        1
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.521053,
+      "std": 0.500876
+    },
+    {
+      "name": "target_scores.No",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 190,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0,
+        1,
+        0
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.478947,
+      "std": 0.500876
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "target_scores.Yes": {
+      "count": 190,
+      "min": 0,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 0.521053,
+      "std": 0.500876
+    },
+    "target_scores.No": {
+      "count": 190,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 0.478947,
+      "std": 0.500876
+    }
+  },
+  "size_bytes": 248336,
+  "sha256": "a1e25a260a6f8f5d949b543fc7d7813ddf13bd8824403ca0e7d801a2e30660aa",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "BigBench",
+  "case_title": "Miss aligned static information",
+  "profile_scope": "full",
+  "source_row_count": 190,
+  "generated_by": "scripts/profile_all_cases.py"
+}

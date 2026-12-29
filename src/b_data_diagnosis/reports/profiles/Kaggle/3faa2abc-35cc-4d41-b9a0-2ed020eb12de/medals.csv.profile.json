@@ -1,0 +1,440 @@
+{
+  "profile_version": "1.0",
+  "case_id": "3faa2abc-35cc-4d41-b9a0-2ed020eb12de",
+  "file": "medals.csv",
+  "generated_at": "2026-12-29T22:27:33+08:00",
+  "row_count": 1044,
+  "column_count": 13,
+  "missing_cells": 10,
+  "columns": [
+    {
+      "name": "medal_type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1044,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        "Gold Medal",
+        "Silver Medal",
+        "Bronze Medal"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "Bronze Medal",
+          "count": 385
+        },
+        {
+          "value": "Silver Medal",
+          "count": 330
+        },
+        {
+          "value": "Gold Medal",
+          "count": 329
+        }
+      ]
+    },
+    {
+      "name": "medal_code",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 1043,
+      "null_count": 1,
+      "null_rate": 0.000958,
+      "unique_count": 3,
+      "example_values": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "min": 1.0,
+      "max": 3.0,
+      "mean": 2.052733,
+      "std": 0.825517
+    },
+    {
+      "name": "medal_date",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1044,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 16,
+      "example_values": [
+        "2024-07-27",
+        "2024-07-27",
+        "2024-07-27"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "2024-08-10",
+          "count": 117
+        },
+        {
+          "value": "2024-08-09",
+          "count": 108
+        },
+        {
+          "value": "2024-08-03",
+          "count": 90
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1044,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 810,
+      "example_values": [
+        "Remco EVENEPOEL",
+        "Filippo GANNA",
+        "Wout van AERT"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 35,
+      "top_values": [
+        {
+          "value": "United States",
+          "count": 30
+        },
+        {
+          "value": "Great Britain",
+          "count": 28
+        },
+        {
+          "value": "China",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "name": "gender",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1044,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        "M",
+        "M",
+        "M"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "M",
+          "count": 502
+        },
+        {
+          "value": "W",
+          "count": 478
+        },
+        {
+          "value": "X",
+          "count": 43
+        }
+      ]
+    },
+    {
+      "name": "discipline",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1044,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 45,
+      "example_values": [
+        "Cycling Road",
+        "Cycling Road",
+        "Cycling Road"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 21,
+      "top_values": [
+        {
+          "value": "Athletics",
+          "count": 145
+        },
+        {
+          "value": "Swimming",
+          "count": 105
+        },
+        {
+          "value": "Wrestling",
+          "count": 72
+        }
+      ]
+    },
+    {
+      "name": "event",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1044,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 288,
+      "example_values": [
+        "Men's Individual Time Trial",
+        "Men's Individual Time Trial",
+        "Men's Individual Time Trial"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 35,
+      "top_values": [
+        {
+          "value": "Men",
+          "count": 36
+        },
+        {
+          "value": "Women",
+          "count": 36
+        },
+        {
+          "value": "Women's Team",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "name": "event_type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1044,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        "ATH",
+        "ATH",
+        "ATH"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "ATH",
+          "count": 494
+        },
+        {
+          "value": "HATH",
+          "count": 266
+        },
+        {
+          "value": "TEAM",
+          "count": 147
+        }
+      ]
+    },
+    {
+      "name": "url_event",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1035,
+      "null_count": 9,
+      "null_rate": 0.008621,
+      "unique_count": 489,
+      "example_values": [
+        "/en/paris-2024/results/cycling-road/men-s-individual-time-tr",
+        "/en/paris-2024/results/cycling-road/men-s-individual-time-tr",
+        "/en/paris-2024/results/cycling-road/men-s-individual-time-tr"
+      ],
+      "text_len_min": 46,
+      "text_len_max": 79,
+      "top_values": [
+        {
+          "value": "/en/paris-2024/results/athletics/women-s",
+          "count": 4
+        },
+        {
+          "value": "/en/paris-2024/results/artistic-gymnasti",
+          "count": 4
+        },
+        {
+          "value": "/en/paris-2024/results/canoe-sprint/wome",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1044,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 992,
+      "example_values": [
+        "1903136",
+        "1923520",
+        "1903147"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 17,
+      "top_values": [
+        {
+          "value": "1967140",
+          "count": 4
+        },
+        {
+          "value": "1909294",
+          "count": 4
+        },
+        {
+          "value": "1946150",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "country_code",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1044,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 92,
+      "example_values": [
+        "BEL",
+        "ITA",
+        "BEL"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "USA",
+          "count": 126
+        },
+        {
+          "value": "CHN",
+          "count": 91
+        },
+        {
+          "value": "GBR",
+          "count": 65
+        }
+      ]
+    },
+    {
+      "name": "country",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1044,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 92,
+      "example_values": [
+        "Belgium",
+        "Italy",
+        "Belgium"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 19,
+      "top_values": [
+        {
+          "value": "United States",
+          "count": 126
+        },
+        {
+          "value": "China",
+          "count": 91
+        },
+        {
+          "value": "Great Britain",
+          "count": 65
+        }
+      ]
+    },
+    {
+      "name": "country_long",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1044,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 92,
+      "example_values": [
+        "Belgium",
+        "Italy",
+        "Belgium"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 37,
+      "top_values": [
+        {
+          "value": "United States of America",
+          "count": 126
+        },
+        {
+          "value": "People's Republic of China",
+          "count": 91
+        },
+        {
+          "value": "Great Britain",
+          "count": 65
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "medal_code": {
+      "null_count": 1,
+      "null_rate": 0.000958,
+      "row_ids_sample": [
+        470
+      ]
+    },
+    "url_event": {
+      "null_count": 9,
+      "null_rate": 0.008621,
+      "row_ids_sample": [
+        1036,
+        1037,
+        1038,
+        1039,
+        1040,
+        1041,
+        1042,
+        1043,
+        1044
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "medal_code": {
+      "count": 1043,
+      "min": 1.0,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 3.0,
+      "max": 3.0,
+      "mean": 2.052733,
+      "std": 0.825517
+    }
+  },
+  "size_bytes": 181797,
+  "sha256": "28315accfc17fed38f425dacc816a208a8c0a172c29bc9e1d0d0822a0e9922e4",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Gregoria Mariska TUNJUNG missing medal_code on line 471 of medals.csv",
+  "profile_scope": "full",
+  "source_row_count": 1044,
+  "generated_by": "scripts/profile_all_cases.py"
+}

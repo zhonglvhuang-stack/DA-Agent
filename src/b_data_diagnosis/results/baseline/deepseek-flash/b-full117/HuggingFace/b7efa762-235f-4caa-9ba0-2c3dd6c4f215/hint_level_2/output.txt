@@ -1,0 +1,9 @@
+```json
+[
+  {
+    "issue": "License information mismatch between README.md (cc-by-nc-4.0) and tags.html (mit)",
+    "evidence": "README.md YAML metadata states: `license: cc-by-nc-4.0`; README.md Licensing Information states: `The dataset is available under the [Creative Commons NonCommercial (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/legalcode).` tags.html dataset metadata contains: `&quot;license&quot;:&quot;mit&quot;`, the tag object includes `&quot;id&quot;:&quot;license:mit&quot;,&quot;label&quot;:&quot;mit&quot;,&quot;type&quot;:&quot;license&quot;`, and the visible license field shows `<span>mit</span>`. tags.html also contains the discussion quote: `Hi, the license in the tags and the readme doesnt match. Can you please correct the license tag or readme. Thanks.` followed by `Thanks! Fixed in the tag`.",
+    "description": "The dataset card declares a non-commercial Creative Commons license (CC BY-NC 4.0), while the supplied tags.html metadata and visible license tag declare MIT. This is a direct license metadata inconsistency matching the hint: users may be misled about permitted use, redistribution, and commercial restrictions. The README and platform/tag license metadata should be aligned to the same license; if CC BY-NC 4.0 is intended, the MIT tag should be corrected. The discussion reply says it was fixed in the tag, but the supplied tags.html still shows MIT."
+  }
+]
+```

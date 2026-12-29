@@ -1,0 +1,69 @@
+{
+  "profile_version": "1.0",
+  "case_id": "eae9b302-d9cd-458e-8c13-4ca87b6e162f",
+  "file": "urls.json",
+  "generated_at": "2026-12-29T22:27:24+08:00",
+  "row_count": 1,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "FB15K237.npz"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "FB15K237.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "https://www.dropbox.com/s/jemi2m6wju0a38g/FB15K237.npz"
+      ],
+      "text_len_min": 54,
+      "text_len_max": 54,
+      "top_values": [
+        {
+          "value": "https://www.dropbox.com/s/jemi2m6wju0a38",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 81,
+  "sha256": "927780e1a12dacdefca89877b92c89e5450154708d0d9269ae072946aaea5267",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "GLI",
+  "case_title": "misaligned statistic information",
+  "profile_scope": "full",
+  "source_row_count": 1,
+  "generated_by": "scripts/profile_all_cases.py",
+  "json_shape_adapter": "mapping_key_value"
+}

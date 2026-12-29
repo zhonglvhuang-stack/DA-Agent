@@ -1,0 +1,476 @@
+{
+  "profile_version": "1.0",
+  "case_id": "38d3fd72-c2b1-47e2-b64e-b579dc66887c",
+  "file": "styles.csv",
+  "generated_at": "2026-12-29T22:30:40+08:00",
+  "row_count": 44424,
+  "column_count": 10,
+  "missing_cells": 361,
+  "columns": [
+    {
+      "name": "id",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 44424,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 44424,
+      "example_values": [
+        15970,
+        39386,
+        59263
+      ],
+      "min": 1163,
+      "max": 60000,
+      "mean": 29696.334301,
+      "std": 17049.490518
+    },
+    {
+      "name": "gender",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 44424,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        "Men",
+        "Men",
+        "Women"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Men",
+          "count": 22147
+        },
+        {
+          "value": "Women",
+          "count": 18631
+        },
+        {
+          "value": "Unisex",
+          "count": 2161
+        }
+      ]
+    },
+    {
+      "name": "masterCategory",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 44424,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 7,
+      "example_values": [
+        "Apparel",
+        "Apparel",
+        "Accessories"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 14,
+      "top_values": [
+        {
+          "value": "Apparel",
+          "count": 21397
+        },
+        {
+          "value": "Accessories",
+          "count": 11274
+        },
+        {
+          "value": "Footwear",
+          "count": 9219
+        }
+      ]
+    },
+    {
+      "name": "subCategory",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 44424,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 45,
+      "example_values": [
+        "Topwear",
+        "Bottomwear",
+        "Watches"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 24,
+      "top_values": [
+        {
+          "value": "Topwear",
+          "count": 15402
+        },
+        {
+          "value": "Shoes",
+          "count": 7343
+        },
+        {
+          "value": "Bags",
+          "count": 3055
+        }
+      ]
+    },
+    {
+      "name": "articleType",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 44424,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 143,
+      "example_values": [
+        "Shirts",
+        "Jeans",
+        "Watches"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 25,
+      "top_values": [
+        {
+          "value": "Tshirts",
+          "count": 7067
+        },
+        {
+          "value": "Shirts",
+          "count": 3217
+        },
+        {
+          "value": "Casual Shoes",
+          "count": 2845
+        }
+      ]
+    },
+    {
+      "name": "baseColour",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 44409,
+      "null_count": 15,
+      "null_rate": 0.000338,
+      "unique_count": 46,
+      "example_values": [
+        "Navy Blue",
+        "Blue",
+        "Silver"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 17,
+      "top_values": [
+        {
+          "value": "Black",
+          "count": 9728
+        },
+        {
+          "value": "White",
+          "count": 5538
+        },
+        {
+          "value": "Blue",
+          "count": 4918
+        }
+      ]
+    },
+    {
+      "name": "season",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 44403,
+      "null_count": 21,
+      "null_rate": 0.000473,
+      "unique_count": 4,
+      "example_values": [
+        "Fall",
+        "Summer",
+        "Winter"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Summer",
+          "count": 21472
+        },
+        {
+          "value": "Fall",
+          "count": 11431
+        },
+        {
+          "value": "Winter",
+          "count": 8517
+        }
+      ]
+    },
+    {
+      "name": "year",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 44423,
+      "null_count": 1,
+      "null_rate": 2.3e-05,
+      "unique_count": 13,
+      "example_values": [
+        2011.0,
+        2012.0,
+        2016.0
+      ],
+      "min": 2007.0,
+      "max": 2019.0,
+      "mean": 2012.806497,
+      "std": 2.12648
+    },
+    {
+      "name": "usage",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 44107,
+      "null_count": 317,
+      "null_rate": 0.007136,
+      "unique_count": 8,
+      "example_values": [
+        "Casual",
+        "Casual",
+        "Casual"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "Casual",
+          "count": 34406
+        },
+        {
+          "value": "Sports",
+          "count": 4025
+        },
+        {
+          "value": "Ethnic",
+          "count": 3208
+        }
+      ]
+    },
+    {
+      "name": "productDisplayName",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 44417,
+      "null_count": 7,
+      "null_rate": 0.000158,
+      "unique_count": 31121,
+      "example_values": [
+        "Turtle Check Men Navy Blue Shirt",
+        "Peter England Men Party Blue Jeans",
+        "Titan Women Silver Watch"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 88,
+      "top_values": [
+        {
+          "value": "Lucera Women Silver Earrings",
+          "count": 82
+        },
+        {
+          "value": "Lucera Women Silver Pendant",
+          "count": 56
+        },
+        {
+          "value": "Lucera Women Silver Ring",
+          "count": 50
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "baseColour": {
+      "null_count": 15,
+      "null_rate": 0.000338,
+      "row_ids_sample": [
+        6207,
+        9517,
+        12764,
+        14292,
+        15527,
+        15709,
+        17269,
+        17640,
+        20210,
+        23485,
+        34554,
+        37532,
+        40676,
+        43261,
+        44225
+      ]
+    },
+    "season": {
+      "null_count": 21,
+      "null_rate": 0.000473,
+      "row_ids_sample": [
+        283,
+        5998,
+        6511,
+        12659,
+        12995,
+        13524,
+        16043,
+        21273,
+        23836,
+        24199,
+        27726,
+        30114,
+        30446,
+        32247,
+        32616,
+        33692,
+        33853,
+        34358,
+        34520,
+        36122
+      ]
+    },
+    "year": {
+      "null_count": 1,
+      "null_rate": 2.3e-05,
+      "row_ids_sample": [
+        21273
+      ]
+    },
+    "usage": {
+      "null_count": 317,
+      "null_rate": 0.007136,
+      "row_ids_sample": [
+        88,
+        93,
+        293,
+        480,
+        512,
+        560,
+        700,
+        900,
+        901,
+        913,
+        956,
+        1167,
+        1185,
+        1273,
+        1287,
+        1495,
+        1530,
+        1549,
+        1800,
+        1817
+      ]
+    },
+    "productDisplayName": {
+      "null_count": 7,
+      "null_rate": 0.000158,
+      "row_ids_sample": [
+        3678,
+        14292,
+        17640,
+        22090,
+        23485,
+        37532,
+        40676
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "id": {
+      "count": 44424,
+      "min": 1163,
+      "q1": 14768.75,
+      "median": 28618.5,
+      "q3": 44683.25,
+      "max": 60000,
+      "mean": 29696.334301,
+      "std": 17049.490518
+    },
+    "year": {
+      "count": 44423,
+      "min": 2007.0,
+      "q1": 2011.0,
+      "median": 2012.0,
+      "q3": 2015.0,
+      "max": 2019.0,
+      "mean": 2012.806497,
+      "std": 2.12648
+    }
+  },
+  "size_bytes": 4332000,
+  "sha256": "cd86bd2d71b4065ed91786a52aa6ccc0eed343949791c663be9af35f105a128c",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "License is missing",
+  "profile_scope": "full",
+  "source_row_count": 44446,
+  "generated_by": "scripts/profile_all_cases.py",
+  "parse_note": {
+    "parse_mode": "tolerant_csv_python_engine",
+    "delimiter": ",",
+    "skipped_bad_lines": 22,
+    "skipped_examples": [
+      [
+        "44065",
+        "Men",
+        "Personal Care",
+        "Fragrance",
+        "Perfume and Body Mist",
+        "Blue",
+        "Spring",
+        "2017"
+      ],
+      [
+        "3413",
+        "Men",
+        "Apparel",
+        "Topwear",
+        "Tshirts",
+        "White",
+        "Summer",
+        "2011"
+      ],
+      [
+        "23101",
+        "Men",
+        "Accessories",
+        "Accessories",
+        "Accessory Gift Set",
+        "Pink",
+        "Fall",
+        "2011"
+      ],
+      [
+        "23108",
+        "Men",
+        "Accessories",
+        "Accessories",
+        "Accessory Gift Set",
+        "Purple",
+        "Fall",
+        "2011"
+      ],
+      [
+        "4854",
+        "Unisex",
+        "Footwear",
+        "Shoes",
+        "Casual Shoes",
+        "White",
+        "Winter",
+        "2012"
+      ]
+    ]
+  }
+}

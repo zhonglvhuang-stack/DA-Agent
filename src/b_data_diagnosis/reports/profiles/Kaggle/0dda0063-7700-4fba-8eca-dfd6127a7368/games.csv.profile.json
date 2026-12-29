@@ -1,0 +1,739 @@
+{
+  "profile_version": "1.0",
+  "case_id": "0dda0063-7700-4fba-8eca-dfd6127a7368",
+  "file": "games.csv",
+  "generated_at": "2026-12-29T22:27:59+08:00",
+  "row_count": 20058,
+  "column_count": 16,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "id",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 19113,
+      "example_values": [
+        "TZJHLljE",
+        "l1NXvwaE",
+        "mIICvQHh"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "XRuQPSzH",
+          "count": 5
+        },
+        {
+          "value": "0gTDO6Av",
+          "count": 4
+        },
+        {
+          "value": "t7vvcwqO",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "rated",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "created_at",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 13151,
+      "example_values": [
+        1504210000000.0,
+        1504130000000.0,
+        1504130000000.0
+      ],
+      "min": 1376771633173.0,
+      "max": 1504493143790.0,
+      "mean": 1483616852629.0925,
+      "std": 28501509421.00479
+    },
+    {
+      "name": "last_move_at",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 13186,
+      "example_values": [
+        1504210000000.0,
+        1504130000000.0,
+        1504130000000.0
+      ],
+      "min": 1376771863841.0,
+      "max": 1504493827262.0,
+      "mean": 1483617722336.142,
+      "std": 28501400588.89002
+    },
+    {
+      "name": "turns",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 211,
+      "example_values": [
+        13,
+        16,
+        61
+      ],
+      "min": 1,
+      "max": 349,
+      "mean": 60.465999,
+      "std": 33.570585
+    },
+    {
+      "name": "victory_status",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        "outoftime",
+        "resign",
+        "mate"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "resign",
+          "count": 11147
+        },
+        {
+          "value": "mate",
+          "count": 6325
+        },
+        {
+          "value": "outoftime",
+          "count": 1680
+        }
+      ]
+    },
+    {
+      "name": "winner",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        "white",
+        "black",
+        "white"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "white",
+          "count": 10001
+        },
+        {
+          "value": "black",
+          "count": 9107
+        },
+        {
+          "value": "draw",
+          "count": 950
+        }
+      ]
+    },
+    {
+      "name": "increment_code",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 400,
+      "example_values": [
+        "15+2",
+        "5+10",
+        "5+10"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 7,
+      "top_values": [
+        {
+          "value": "10+0",
+          "count": 7721
+        },
+        {
+          "value": "15+0",
+          "count": 1311
+        },
+        {
+          "value": "15+15",
+          "count": 850
+        }
+      ]
+    },
+    {
+      "name": "white_id",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9438,
+      "example_values": [
+        "bourgris",
+        "a-00",
+        "ischia"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "taranga",
+          "count": 72
+        },
+        {
+          "value": "chess-brahs",
+          "count": 53
+        },
+        {
+          "value": "a_p_t_e_m_u_u",
+          "count": 49
+        }
+      ]
+    },
+    {
+      "name": "white_rating",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1516,
+      "example_values": [
+        1500,
+        1322,
+        1496
+      ],
+      "min": 784,
+      "max": 2700,
+      "mean": 1596.631868,
+      "std": 291.253376
+    },
+    {
+      "name": "black_id",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9331,
+      "example_values": [
+        "a-00",
+        "skinnerua",
+        "a-00"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "taranga",
+          "count": 82
+        },
+        {
+          "value": "vladimir-kramnik-1",
+          "count": 60
+        },
+        {
+          "value": "a_p_t_e_m_u_u",
+          "count": 47
+        }
+      ]
+    },
+    {
+      "name": "black_rating",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1521,
+      "example_values": [
+        1191,
+        1261,
+        1500
+      ],
+      "min": 789,
+      "max": 2723,
+      "mean": 1588.831987,
+      "std": 291.036126
+    },
+    {
+      "name": "moves",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 18920,
+      "example_values": [
+        "d4 d5 c4 c6 cxd5 e6 dxe6 fxe6 Nf3 Bb4+ Nc3 Ba5 Bf4",
+        "d4 Nc6 e4 e5 f4 f6 dxe5 fxe5 fxe5 Nxe5 Qd4 Nc6 Qe5+ Nxe5 c4 ",
+        "e4 e5 d3 d6 Be3 c6 Be2 b5 Nd2 a5 a4 c5 axb5 Nc6 bxc6 Ra6 Nc4"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 1413,
+      "top_values": [
+        {
+          "value": "e4 e5",
+          "count": 27
+        },
+        {
+          "value": "e4 d5",
+          "count": 21
+        },
+        {
+          "value": "d4 d5",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "name": "opening_eco",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 365,
+      "example_values": [
+        "D10",
+        "B00",
+        "C20"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "A00",
+          "count": 1007
+        },
+        {
+          "value": "C00",
+          "count": 844
+        },
+        {
+          "value": "D00",
+          "count": 739
+        }
+      ]
+    },
+    {
+      "name": "opening_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1477,
+      "example_values": [
+        "Slav Defense: Exchange Variation",
+        "Nimzowitsch Defense: Kennedy Variation",
+        "King's Pawn Game: Leonardis Variation"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 91,
+      "top_values": [
+        {
+          "value": "Van't Kruijs Opening",
+          "count": 368
+        },
+        {
+          "value": "Sicilian Defense",
+          "count": 358
+        },
+        {
+          "value": "Sicilian Defense: Bowdler Attack",
+          "count": 296
+        }
+      ]
+    },
+    {
+      "name": "opening_ply",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 20058,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 23,
+      "example_values": [
+        5,
+        4,
+        3
+      ],
+      "min": 1,
+      "max": 28,
+      "mean": 4.816981,
+      "std": 2.797152
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 816,
+    "duplicate_groups": 50,
+    "row_ids": [
+      121,
+      951,
+      1444,
+      1795,
+      1796,
+      1831,
+      1979,
+      1980,
+      1981,
+      1982,
+      1983,
+      1984,
+      1985,
+      1986,
+      1987,
+      2540,
+      2541,
+      2543,
+      2555,
+      2557,
+      2559,
+      2700,
+      2701,
+      2702,
+      2703,
+      2704,
+      2705,
+      2706,
+      2707,
+      2708,
+      4242,
+      4272,
+      6082,
+      6453,
+      9679,
+      9917,
+      10504,
+      10505,
+      10506,
+      10507,
+      10508,
+      10509,
+      10510,
+      10511,
+      10512,
+      10513,
+      10514,
+      10515,
+      10516,
+      10517
+    ],
+    "groups": [
+      [
+        10571,
+        11280
+      ],
+      [
+        11388,
+        13479
+      ],
+      [
+        11557,
+        13862
+      ],
+      [
+        11420,
+        13747,
+        19068
+      ],
+      [
+        12407,
+        14398
+      ],
+      [
+        11338,
+        13609
+      ],
+      [
+        11412,
+        13739,
+        19060
+      ],
+      [
+        11430,
+        13757,
+        19078
+      ],
+      [
+        11413,
+        13740,
+        19061
+      ],
+      [
+        11367,
+        13458
+      ],
+      [
+        10573,
+        11282
+      ],
+      [
+        11720,
+        19343
+      ],
+      [
+        11374,
+        13465
+      ],
+      [
+        1983,
+        2704
+      ],
+      [
+        12301,
+        14310
+      ],
+      [
+        11342,
+        13613
+      ],
+      [
+        11501,
+        19249
+      ],
+      [
+        12652,
+        14519
+      ],
+      [
+        10578,
+        11287
+      ],
+      [
+        11715,
+        19338
+      ],
+      [
+        10507,
+        11216
+      ],
+      [
+        11357,
+        13664
+      ],
+      [
+        11559,
+        13864
+      ],
+      [
+        13149,
+        14767
+      ],
+      [
+        11928,
+        13436
+      ],
+      [
+        11341,
+        13612
+      ],
+      [
+        10594,
+        11303
+      ],
+      [
+        10563,
+        11272
+      ],
+      [
+        18467,
+        19890
+      ],
+      [
+        12408,
+        14399
+      ],
+      [
+        10529,
+        11238
+      ],
+      [
+        12423,
+        14414
+      ],
+      [
+        10537,
+        11246
+      ],
+      [
+        10590,
+        11299
+      ],
+      [
+        13169,
+        14787
+      ],
+      [
+        11387,
+        13478
+      ],
+      [
+        12421,
+        14412
+      ],
+      [
+        10548,
+        11257
+      ],
+      [
+        12653,
+        14520
+      ],
+      [
+        15026,
+        20010
+      ],
+      [
+        13155,
+        14773
+      ],
+      [
+        11415,
+        13742,
+        19063
+      ],
+      [
+        12667,
+        14544
+      ],
+      [
+        11717,
+        19340
+      ],
+      [
+        12416,
+        14407
+      ],
+      [
+        10586,
+        11295
+      ],
+      [
+        13160,
+        14778
+      ],
+      [
+        11417,
+        13744,
+        19065
+      ],
+      [
+        10510,
+        11219
+      ],
+      [
+        11709,
+        19332
+      ]
+    ]
+  },
+  "numeric_summary": {
+    "created_at": {
+      "count": 20058,
+      "min": 1376771633173.0,
+      "q1": 1477547500000.0,
+      "median": 1496010000000.0,
+      "q3": 1503170000000.0,
+      "max": 1504493143790.0,
+      "mean": 1483616852629.0925,
+      "std": 28501509421.00479
+    },
+    "last_move_at": {
+      "count": 20058,
+      "min": 1376771863841.0,
+      "q1": 1477547500000.0,
+      "median": 1496010000000.0,
+      "q3": 1503170000000.0,
+      "max": 1504493827262.0,
+      "mean": 1483617722336.142,
+      "std": 28501400588.89002
+    },
+    "turns": {
+      "count": 20058,
+      "min": 1,
+      "q1": 37.0,
+      "median": 55.0,
+      "q3": 79.0,
+      "max": 349,
+      "mean": 60.465999,
+      "std": 33.570585
+    },
+    "white_rating": {
+      "count": 20058,
+      "min": 784,
+      "q1": 1398.0,
+      "median": 1567.0,
+      "q3": 1793.0,
+      "max": 2700,
+      "mean": 1596.631868,
+      "std": 291.253376
+    },
+    "black_rating": {
+      "count": 20058,
+      "min": 789,
+      "q1": 1391.0,
+      "median": 1562.0,
+      "q3": 1784.0,
+      "max": 2723,
+      "mean": 1588.831987,
+      "std": 291.036126
+    },
+    "opening_ply": {
+      "count": 20058,
+      "min": 1,
+      "q1": 3.0,
+      "median": 4.0,
+      "q3": 6.0,
+      "max": 28,
+      "mean": 4.816981,
+      "std": 2.797152
+    }
+  },
+  "size_bytes": 7672655,
+  "sha256": "e7aadff104a610afb5403caf81c1461babecb0dc87760ff5eea7dc0e7a4a8129",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Reading the Time Stamps?",
+  "profile_scope": "full",
+  "source_row_count": 20058,
+  "generated_by": "scripts/profile_all_cases.py"
+}

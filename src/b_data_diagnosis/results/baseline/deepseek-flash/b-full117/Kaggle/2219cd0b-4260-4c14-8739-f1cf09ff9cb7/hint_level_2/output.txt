@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Formatting error in SMSSpamCollection.csv: stray CR/duplicate label embedded in a ham message",
+    "evidence": "ham, Hi. Wk been ok - on hols now! Yes on for a bit of a run. Forgot that i have hairdressers appointment at four so need to get home n shower beforehand. Does that cause prob for u?\"\rham\", , , ",
+    "description": "The v2 text field contains an unexpected carriage return and an extra `ham` label/quote (`?\"\rham\"`) before the trailing empty columns. This malforms the CSV row and is inconsistent with the normal `label, text, , , ` structure. The message should end at `Does that cause prob for u?` and the row should be properly delimited/quoted."
+  },
+  {
+    "issue": "Formatting/typo error in SMSSpamCollection.csv: missing trailing delimiters and stray quote/backslash",
+    "evidence": "ham, \\Wen u miss someone,  the person is definitely special for u..... But if the person is so special,  why to miss them,  just Keep-in-touch\\\" gdeve..\"\nham, Ok. I asked for money how far, , , ",
+    "description": "This row does not end with the standard `, , , ` trailing empty columns used by other rows. It also contains a stray backslash/quote (`\\\"`) before `gdeve..`, and `gdeve..` appears to be a typo/nonstandard token. The row should be normalized as a properly quoted single text field with consistent CSV delimiters."
+  }
+]

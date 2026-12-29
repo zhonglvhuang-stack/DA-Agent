@@ -1,0 +1,22 @@
+[
+  {
+    "issue": "current_votes exceeds total_votes in governors_county.csv",
+    "evidence": "Indiana, Decatur County, 12260, 12235, 95; Indiana, Decatur County, Eric Holcomb, REP, 7911, True; Indiana, Decatur County, Donald Rainwater, LIB, 2787, False; Indiana, Decatur County, Woody Myers, DEM, 1562, False",
+    "description": "For Indiana/Decatur County, current_votes (12,260) is greater than total_votes (12,235). The candidate rows for the same county sum to 12,260 (7,911 + 2,787 + 1,562), confirming an inconsistent total_votes representation. Similar patterns appear in rows such as 'New Hampshire, Jackson, 785, 760, 95' and 'Vermont, Shaftsbury, 2196, 2139, 95'."
+  },
+  {
+    "issue": "County column contains town/municipality names for New Hampshire and Vermont",
+    "evidence": "New Hampshire, Alton, 3886, 3903, 100; New Hampshire, Barnstead, 2904, 2922, 100; Vermont, Jamaica, 574, 581, 100; Vermont, Jay, 293, 294, 100",
+    "description": "The file is named governors_county.csv and uses a 'county' column, but for New Hampshire and Vermont the values shown are towns/municipalities rather than counties. This misrepresents the geographic level of the data; the field should either be labeled as town/municipality or aggregated to county level."
+  },
+  {
+    "issue": "Identical values duplicated across different states for Fairfax",
+    "evidence": "New Hampshire, Fairfax, 2977, 2694, 95; Vermont, Fairfax, 2977, 2694, 95",
+    "description": "Two different jurisdictions in different states have exactly identical current_votes, total_votes, and percent values. This is a potential copy/paste or cross-state data representation error and should be verified against the source."
+  },
+  {
+    "issue": "Leading whitespace in candidate name for write-ins",
+    "evidence": "New Hampshire, Alton,  Write-ins, WRI, 0, False",
+    "description": "The candidate value contains a leading space (' Write-ins'), which is an inconsistent representation of the same candidate label used elsewhere. Candidate names should be normalized, e.g. 'Write-ins'."
+  }
+]

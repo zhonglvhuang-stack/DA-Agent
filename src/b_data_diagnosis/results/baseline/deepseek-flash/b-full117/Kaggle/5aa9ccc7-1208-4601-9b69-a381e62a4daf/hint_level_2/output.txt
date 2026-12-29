@@ -1,0 +1,19 @@
+Findings:
+
+[
+  {
+    "issue": "Ambiguous definition of 'Followers gained' and negative values in the CSV",
+    "evidence": "README: 'This data consists of different things like number of viewers, number of active viewers, followers gained and many other relevant columns regarding a particular streamer... It has 11 different columns with all the necessary information that is needed.' CSV header: 'Channel, Watch time(Minutes), Stream time(minutes), Peak viewers, Average viewers, Followers, Followers gained, Views gained, Partnered, Mature, Language'; example row: 'Amaz, 235255500, 84525, 12652, 2764, 915023, -5405, 4237993, True, False, English'",
+    "description": "The README mentions 'followers gained' but does not define whether it means gross followers gained, net follower change over a period, or whether follower losses are included. The CSV contains negative 'Followers gained' values, e.g. -5405 and -15772. If the column is intended as gross gained followers, negative values are invalid; if it is intended as net change, the column name and README wording are misleading. The period and calculation method are also unspecified."
+  },
+  {
+    "issue": "Undefined/ambiguous 'Mature' column semantics",
+    "evidence": "README: 'It has 11 different columns with all the necessary information that is needed.' CSV header includes 'Mature'; example rows: 'xQcOW, 6196161750, 215250, 222720, 27716, 3246298, 1734810, 93036735, True, False, English' and 'Gaules, 5644590915, 515280, 387315, 10976, 1767635, 1023779, 102611607, True, True, Portuguese'",
+    "description": "The README never defines the 'Mature' column. The CSV uses Boolean values, but it is unclear whether True means the channel is marked mature/NSFW, the stream content is age-restricted, the streamer is classified as mature, or some other Twitch flag. No value mapping or definition is provided, so the column is ambiguous."
+  },
+  {
+    "issue": "README lacks a column dictionary for the 11 CSV columns",
+    "evidence": "README: 'This data consists of different things like number of viewers, number of active viewers, followers gained and many other relevant columns regarding a particular streamer. It has 11 different columns with all the necessary information that is needed.'",
+    "description": "The README only provides a general narrative and does not enumerate or define the 11 CSV columns. This omission directly creates ambiguity around column meanings, units, Boolean mappings, and calculation periods, especially for 'Followers gained' and 'Mature'."
+  }
+]

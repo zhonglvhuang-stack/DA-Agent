@@ -1,0 +1,14 @@
+```json
+[
+  {
+    "issue": "Sales fields have no documented unit of measurement in datacard.md",
+    "evidence": "Alongside the fields: Name, Platform, Year_of_Release, Genre, Publisher, NA_Sales, EU_Sales, JP_Sales, Other_Sales, Global_Sales, we have:-",
+    "description": "The datacard lists the regional and global sales variables but never states their unit of measurement, such as millions of units/copies or monetary currency. This prevents users from correctly interpreting or comparing sales figures and fails to clarify expected dataset documentation."
+  },
+  {
+    "issue": "CSV sales columns contain bare numeric values without unit metadata",
+    "evidence": "Name, Platform, Year_of_Release, Genre, Publisher, NA_Sales, EU_Sales, JP_Sales, Other_Sales, Global_Sales, Critic_Score, Critic_Count, User_Score, User_Count, Developer, Rating\nWii Sports, Wii, 2006, Sports, Nintendo, 41.36, 28.96, 3.77, 8.45, 82.53, 76, 51, 8, 322, Nintendo, E",
+    "description": "The CSV header and sample row expose sales fields as numeric values such as NA_Sales=41.36 and Global_Sales=82.53, but provide no unit label or schema note. Because datacard.md also omits the unit, users cannot know whether these figures are units, millions of units, currency, or another scale."
+  }
+]
+```

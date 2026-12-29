@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Undocumented 'Apps' and 'Caps' columns in datacard.md",
+    "evidence": "datacard.md: \"## About Dataset\\n\\nWages are up to date as of 2022. Data was extracted from the game FM22. It contains data for 3900 players in the top 6 leagues. If anyone has a way of extracting data from FM24 without it being a tedious job, a huge dataset can be created.\" | SalaryPrediction.csv header: \"Wage, Age, Club, League, Nation, Position, Apps, Caps\" and first row: \"46,427,000, 23, PSG, Ligue 1 Uber Eats, FRA, Forward, 190, 57\".",
+    "description": "The CSV contains 'Apps' and 'Caps' columns with numeric values (e.g., 190 and 57), but datacard.md does not describe either column, define their meaning/units/source, or clarify whether 'Apps' means club appearances and 'Caps' means international appearances. This makes two present columns ambiguous and undocumented, reducing dataset interpretability and data-governance quality."
+  }
+]

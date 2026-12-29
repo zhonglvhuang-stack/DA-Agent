@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Node count mismatch between README.md and FB15K237.npz",
+    "evidence": "README.md states: \"Statistics:\n- Nodes: 14530\n- Edges: 310116\". However, FB15K237.ipynb contains the output: \"40943 93003\" from the cell `print(num_nodes, num_edges)`, where `num_nodes` is read from `raw/entity2id.txt` and used to build `node_list` and `node_name` before saving `FB15K237.npz`.",
+    "description": "README.md reports 14,530 nodes, but the notebook execution that generates FB15K237.npz reports `num_nodes = 40943`. Since `node_list = np.ones((1, num_nodes))` and `node_name` are saved into FB15K237.npz, the documented node count does not match the generated dataset. README.md should be corrected to reflect the actual node count in FB15K237.npz, or the preprocessing/data source should be corrected if 14,530 is intended."
+  },
+  {
+    "issue": "Edge/triplet count mismatch between README.md and FB15K237.npz",
+    "evidence": "README.md states: \"It has a total of 310,116 triplets with 14530 entities and 237 unique relationships.\" and \"- Edges: 310116\". FB15K237.ipynb reports: `print(num_nodes, num_edges)` output \"40943 93003\", where `num_edges = len(edge)` is used for `edge_list` and saved in FB15K237.npz.",
+    "description": "README.md reports 310,116 edges/triplets, while the notebook output for the generated FB15K237.npz reports `num_edges = 93003`. This is an edge-count discrepancy in the same documentation/data-generation context as the node-count issue. The README statistics should be aligned with the actual FB15K237.npz contents, or the preprocessing should be fixed if 310,116 is expected."
+  }
+]

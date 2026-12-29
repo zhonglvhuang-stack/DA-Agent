@@ -1,0 +1,255 @@
+{
+  "profile_version": "1.0",
+  "case_id": "eae9b302-d9cd-458e-8c13-4ca87b6e162f",
+  "file": "task_kg_relation_prediction_1.json",
+  "generated_at": "2026-12-29T22:27:24+08:00",
+  "row_count": 1,
+  "column_count": 11,
+  "missing_cells": 1,
+  "columns": [
+    {
+      "name": "description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "The task is to predict a valid relation given (head, tail) t"
+      ],
+      "text_len_min": 83,
+      "text_len_max": 83,
+      "top_values": [
+        {
+          "value": "The task is to predict a valid relation ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "KGRelationPrediction"
+      ],
+      "text_len_min": 20,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "KGRelationPrediction",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "feature",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "num_relations",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        237
+      ],
+      "min": 237,
+      "max": 237,
+      "mean": 237.0,
+      "std": null
+    },
+    {
+      "name": "target",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Edge/EdgeClass"
+      ],
+      "text_len_min": 14,
+      "text_len_max": 14,
+      "top_values": [
+        {
+          "value": "Edge/EdgeClass",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "train_triplet_set.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "FB15K237.npz"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "FB15K237.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "train_triplet_set.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "TrainEdge_id"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "TrainEdge_id",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "val_triplet_set.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "FB15K237.npz"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "FB15K237.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "val_triplet_set.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ValidEdge_id"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "ValidEdge_id",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "test_triplet_set.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "FB15K237.npz"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "FB15K237.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "test_triplet_set.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "TestEdge_id"
+      ],
+      "text_len_min": 11,
+      "text_len_max": 11,
+      "top_values": [
+        {
+          "value": "TestEdge_id",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "feature": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "num_relations": {
+      "count": 1,
+      "min": 237,
+      "q1": 237.0,
+      "median": 237.0,
+      "q3": 237.0,
+      "max": 237,
+      "mean": 237.0,
+      "std": null
+    }
+  },
+  "size_bytes": 508,
+  "sha256": "2dddcdb188e6c64b29eb33e2772735c888e4e663288a5eb4051db0acc6f4bf3a",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "GLI",
+  "case_title": "misaligned statistic information",
+  "profile_scope": "full",
+  "source_row_count": 1,
+  "generated_by": "scripts/profile_all_cases.py",
+  "json_shape_adapter": "single_record_object"
+}

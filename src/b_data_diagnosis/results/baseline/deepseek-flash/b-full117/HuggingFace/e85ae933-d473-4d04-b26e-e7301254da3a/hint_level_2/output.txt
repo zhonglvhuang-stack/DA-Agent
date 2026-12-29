@@ -1,0 +1,5 @@
+{
+    "issue": "Incorrect/off-by-one final mathematical answer in 'test-00000-of-00001.parquet' (row 12)",
+    "evidence": "\"It will take 12 years to earn enough to pay off the tree because 90 / 7.5 = <<90/7.5=12>>12\\nHe will make money in year 13 because 12 + 1 = <<12+1=13>>13\\n#### 13\"",
+    "description": "The question asks how many years it will take before Carlos starts earning money. The solution’s own calculation shows that the $90 cost is recovered after 12 years at $7.50 net per year. Therefore he begins earning a positive return after 12 years, i.e., during year 13; the number of elapsed years before earning starts is 12, not 13. The final answer conflates 'year 13' with '13 years'."
+}

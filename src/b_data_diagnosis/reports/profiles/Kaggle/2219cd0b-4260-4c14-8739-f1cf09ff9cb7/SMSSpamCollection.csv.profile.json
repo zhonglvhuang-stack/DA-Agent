@@ -1,0 +1,521 @@
+{
+  "profile_version": "1.0",
+  "case_id": "2219cd0b-4260-4c14-8739-f1cf09ff9cb7",
+  "file": "SMSSpamCollection.csv",
+  "generated_at": "2026-12-29T22:27:35+08:00",
+  "row_count": 5572,
+  "column_count": 5,
+  "missing_cells": 16648,
+  "columns": [
+    {
+      "name": "v1",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5572,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "ham",
+        "ham",
+        "spam"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "ham",
+          "count": 4825
+        },
+        {
+          "value": "spam",
+          "count": 747
+        }
+      ]
+    },
+    {
+      "name": "v2",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5572,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5169,
+      "example_values": [
+        "Go until jurong point, crazy.. Available only in bugis n gre",
+        "Ok lar... Joking wif u oni...",
+        "Free entry in 2 a wkly comp to win FA Cup final tkts 21st Ma"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 910,
+      "top_values": [
+        {
+          "value": "Sorry, I'll call later",
+          "count": 30
+        },
+        {
+          "value": "I cant pick the phone right now. Pls sen",
+          "count": 12
+        },
+        {
+          "value": "Ok...",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "name": "Unnamed: 2",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 50,
+      "null_count": 5522,
+      "null_rate": 0.991027,
+      "unique_count": 43,
+      "example_values": [
+        " PO Box 5249",
+        " the person is definitely special for u..... But if the pers",
+        " HOWU DOIN? FOUNDURSELF A JOBYET SAUSAGE?LOVE JEN XXX\\\"\""
+      ],
+      "text_len_min": 2,
+      "text_len_max": 144,
+      "top_values": [
+        {
+          "value": " bt not his girlfrnd... G o o d n i g h ",
+          "count": 3
+        },
+        {
+          "value": " PO Box 5249",
+          "count": 2
+        },
+        {
+          "value": "this wont even start........ Datz confid",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "Unnamed: 3",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 12,
+      "null_count": 5560,
+      "null_rate": 0.997846,
+      "unique_count": 10,
+      "example_values": [
+        " MK17 92H. 450Ppw 16\"",
+        " why to miss them",
+        " MK17 92H. 450Ppw 16\""
+      ],
+      "text_len_min": 2,
+      "text_len_max": 42,
+      "top_values": [
+        {
+          "value": " MK17 92H. 450Ppw 16\"",
+          "count": 2
+        },
+        {
+          "value": "GE",
+          "count": 2
+        },
+        {
+          "value": " why to miss them",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Unnamed: 4",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 6,
+      "null_count": 5566,
+      "null_rate": 0.998923,
+      "unique_count": 5,
+      "example_values": [
+        " just Keep-in-touch\\\" gdeve..\"",
+        "GNT:-)\"",
+        " Never comfort me with a lie\\\" gud ni8 and sweet dreams\""
+      ],
+      "text_len_min": 7,
+      "text_len_max": 56,
+      "top_values": [
+        {
+          "value": "GNT:-)\"",
+          "count": 2
+        },
+        {
+          "value": " just Keep-in-touch\\\" gdeve..\"",
+          "count": 1
+        },
+        {
+          "value": " Never comfort me with a lie\\\" gud ni8 a",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "Unnamed: 2": {
+      "null_count": 5522,
+      "null_rate": 0.991027,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Unnamed: 3": {
+      "null_count": 5560,
+      "null_rate": 0.997846,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "Unnamed: 4": {
+      "null_count": 5566,
+      "null_rate": 0.998923,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 684,
+    "duplicate_groups": 50,
+    "row_ids": [
+      3,
+      8,
+      9,
+      10,
+      12,
+      13,
+      46,
+      63,
+      66,
+      67,
+      68,
+      81,
+      84,
+      86,
+      93,
+      94,
+      96,
+      103,
+      116,
+      120,
+      134,
+      138,
+      154,
+      160,
+      170,
+      180,
+      188,
+      195,
+      196,
+      197,
+      203,
+      207,
+      218,
+      223,
+      234,
+      239,
+      240,
+      250,
+      251,
+      252,
+      253,
+      261,
+      273,
+      284,
+      289,
+      294,
+      298,
+      299,
+      311,
+      319
+    ],
+    "groups": [
+      [
+        1373,
+        2163,
+        2344
+      ],
+      [
+        1470,
+        1779,
+        2981,
+        4555
+      ],
+      [
+        2370,
+        5105
+      ],
+      [
+        3748,
+        4961
+      ],
+      [
+        2202,
+        4977
+      ],
+      [
+        294,
+        965,
+        2740
+      ],
+      [
+        1789,
+        5458
+      ],
+      [
+        116,
+        207,
+        1134
+      ],
+      [
+        1729,
+        3648
+      ],
+      [
+        8,
+        103,
+        154
+      ],
+      [
+        2601,
+        2611,
+        5258
+      ],
+      [
+        4569,
+        5302
+      ],
+      [
+        953,
+        2125
+      ],
+      [
+        2013,
+        3407
+      ],
+      [
+        3848,
+        3881
+      ],
+      [
+        2547,
+        5177
+      ],
+      [
+        1079,
+        1356,
+        4894
+      ],
+      [
+        197,
+        655,
+        4644
+      ],
+      [
+        1047,
+        3921
+      ],
+      [
+        1542,
+        5375
+      ],
+      [
+        1787,
+        2859,
+        4390
+      ],
+      [
+        1503,
+        4698
+      ],
+      [
+        1588,
+        1785
+      ],
+      [
+        218,
+        1043
+      ],
+      [
+        1039,
+        5049
+      ],
+      [
+        1283,
+        4139
+      ],
+      [
+        2701,
+        3798
+      ],
+      [
+        501,
+        1459,
+        1721
+      ],
+      [
+        1475,
+        3986
+      ],
+      [
+        2305,
+        3457
+      ],
+      [
+        1605,
+        4075
+      ],
+      [
+        836,
+        3242
+      ],
+      [
+        1332,
+        1894,
+        2234
+      ],
+      [
+        1124,
+        1133
+      ],
+      [
+        2072,
+        3403
+      ],
+      [
+        196,
+        790,
+        3732
+      ],
+      [
+        5073,
+        5248
+      ],
+      [
+        346,
+        533
+      ],
+      [
+        827,
+        5316,
+        5554
+      ],
+      [
+        669,
+        825
+      ],
+      [
+        715,
+        1198
+      ],
+      [
+        2665,
+        3415
+      ],
+      [
+        1551,
+        2865
+      ],
+      [
+        3471,
+        3585
+      ],
+      [
+        711,
+        2971
+      ],
+      [
+        2906,
+        5280
+      ],
+      [
+        1626,
+        4922
+      ],
+      [
+        180,
+        2644,
+        3775
+      ],
+      [
+        2379,
+        4772
+      ],
+      [
+        1965,
+        3299,
+        4565
+      ]
+    ]
+  },
+  "numeric_summary": {},
+  "size_bytes": 503663,
+  "sha256": "440e6ea9fa825578abfdd7b7932ef8393d72ef86c0c33f64676705ce40b1dfc2",
+  "format": "csv",
+  "encoding": "cp1252",
+  "platform": "Kaggle",
+  "case_title": "The csv file has two problem entries (typos)",
+  "profile_scope": "full",
+  "source_row_count": 5572,
+  "generated_by": "scripts/profile_all_cases.py"
+}

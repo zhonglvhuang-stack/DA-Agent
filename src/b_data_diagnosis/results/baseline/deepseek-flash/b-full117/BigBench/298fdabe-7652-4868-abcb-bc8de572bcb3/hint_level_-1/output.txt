@@ -1,0 +1,15 @@
+{
+    "issue": "Example has no positive target score / no correct option",
+    "evidence": "\"input\": \"ಚಿಕ್ಕ ಮನೆಯಲ್ಲಿ ಚಕ್ಕೆ ತುಂಬಿವೆ. ನಾನು ಯಾರು?\", \"target_scores\": {\"ಹಲ್ಲು-ನಾಲಿಗೆ\": 0, \"ಮೂಗು-ಬಾಯಿ\": 0, \"ತುಟಿಗಳು\": 0, \"ತೆಂಗಿನ-ಕಾಯಿ\": 0}",
+    "description": "All four choices are scored 0. Because the metric is multiple_choice_grade, this riddle can never produce a correct answer and likely has a missing or corrupted label. At least one option should be set to 1, or the example should be removed/fixed."
+},
+{
+    "issue": "Some examples have fewer than four choices despite the task description",
+    "evidence": "Description says: \"Pick the best of the four choices that answers the riddle posed in the question\". Example input: \"ಅಕ್ಕಣ್ಣನಿಗೆ ಆರು ಕಣ್ಣು, ಮುಕ್ಕಣ್ಣಂಗೆ ಮೂರು ಕಣ್ಣು, ಲಿಂಗಪ್ಪನಿಗೆ ಒಂದೇ ಕಣ್ಣು. ನಾನು ಯಾರು?\" has target_scores: {\"ನಕ್ಷತ್ರ-ಆಕಾಶ\": 0, \"ಕೊಳಲು-ತೆಂಗಿನಕಾಯಿ-ಸೂಜಿ\": 1, \"ಸೂರ್ಯ\": 0} — only three options.",
+    "description": "The metadata promises four choices, but this example has only three. This violates the stated multiple-choice format and may create inconsistent evaluation. Add a fourth choice or update the description."
+},
+{
+    "issue": "Duplicate riddle appears in the dataset",
+    "evidence": "The first example starts with \"ಕಾಲಿಲ್ಲದೆ ನಡೆಯುವುದು, ಬಾಯಿಲ್ಲದೆ ನುಡಿಯುವುದು...\" and scores \"ನದಿ\": 1. A later near-identical example starts \"ಕಾಲಿಲ್ಲದೆ ನಡೆಯುವುದು ಬಾಯಿಲ್ಲದೆ ನುಡಿಯುವುದು...\" and also scores \"ನದಿ\": 1.",
+    "description": "The same riddle and answer are repeated in the dataset. Duplicate evaluation items reduce diversity and can bias benchmark aggregation. Remove or consolidate the duplicate."
+}

@@ -1,0 +1,5 @@
+{
+  "issue": "Incorrect 'type' attribute in task.json",
+  "evidence": "\"type\": \"NodeClassification\" ... \"target\": { \"object\": \"Graph\", \"attribute\": \"GraphLabel\", \"num_classes\": 40 } ... \"The task is to predict the target molecular properties as accurately as possible, where the molecular properties are cast as binary labels\"",
+  "description": "The task.json declares the task type as 'NodeClassification', but the target is defined at the graph level ('object': 'Graph', 'attribute': 'GraphLabel') and the description states that the goal is to predict molecular properties, which are graph-level labels for molecules. This indicates the task is graph classification, not node classification. The 'type' attribute should be 'GraphClassification' rather than 'NodeClassification'."
+}

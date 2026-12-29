@@ -1,0 +1,58 @@
+{
+  "profile_version": "1.0",
+  "case_id": "6f9ccb09-044d-4379-8e0e-93f2c70dab21",
+  "file": "marketing_campaign.csv",
+  "generated_at": "2026-12-29T22:27:33+08:00",
+  "row_count": 2240,
+  "column_count": 1,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "ID\tYear_Birth\tEducation\tMarital_Status\tIncome\tKidhome\tTeenhome\tDt_Customer\tRecency\tMntWines\tMntFruits\tMntMeatProducts\tMntFishProducts\tMntSweetProducts\tMntGoldProds\tNumDealsPurchases\tNumWebPurchases\tNumCatalogPurchases\tNumStorePurchases\tNumWebVisitsMonth\tAcceptedCmp3\tAcceptedCmp4\tAcceptedCmp5\tAcceptedCmp1\tAcceptedCmp2\tComplain\tZ_CostContact\tZ_Revenue\tResponse",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2240,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2240,
+      "example_values": [
+        "5524\t1957\tGraduation\tSingle\t58138\t0\t0\t04-09-2012\t58\t635\t88\t5",
+        "2174\t1954\tGraduation\tSingle\t46344\t1\t1\t08-03-2014\t38\t11\t1\t6\t2",
+        "4141\t1965\tGraduation\tTogether\t71613\t0\t0\t21-08-2013\t26\t426\t49"
+      ],
+      "text_len_min": 82,
+      "text_len_max": 109,
+      "top_values": [
+        {
+          "value": "5524\t1957\tGraduation\tSingle\t58138\t0\t0\t04",
+          "count": 1
+        },
+        {
+          "value": "2174\t1954\tGraduation\tSingle\t46344\t1\t1\t08",
+          "count": 1
+        },
+        {
+          "value": "4141\t1965\tGraduation\tTogether\t71613\t0\t0\t",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 220188,
+  "sha256": "cd0affa36b1b981e80ba0e27767e9b3ab723f7a3dba948f722af81abc6b990ea",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Missing column descriptions for Z columns",
+  "profile_scope": "full",
+  "source_row_count": 2240,
+  "generated_by": "scripts/profile_all_cases.py"
+}

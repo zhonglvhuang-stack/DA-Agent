@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Ambiguous category labels for Tumor and non-tumor",
+    "evidence": "\"categories\": [{\"id\": 0, \"name\": \"Tumor\", \"supercategory\": \"none\"}, {\"id\": 1, \"name\": \"0\", \"supercategory\": \"Tumor\"}, {\"id\": 2, \"name\": \"1\", \"supercategory\": \"Tumor\"}]",
+    "description": "The category list contains one descriptive label, \"Tumor\", and two numeric labels, \"0\" and \"1\", both nested under supercategory \"Tumor\". There is no explicit \"non-tumor\" category and no mapping explaining whether \"0\" or \"1\" means tumor vs non-tumor. This makes the Tumor/non-tumor labels ambiguous and prevents reliable interpretation of annotation category_id values."
+  },
+  {
+    "issue": "Category hierarchy conflates a class label with a parent category",
+    "evidence": "\"categories\": [{\"id\": 0, \"name\": \"Tumor\", \"supercategory\": \"none\"}, {\"id\": 1, \"name\": \"0\", \"supercategory\": \"Tumor\"}, {\"id\": 2, \"name\": \"1\", \"supercategory\": \"Tumor\"}]",
+    "description": "\"Tumor\" is defined as category id 0 with supercategory \"none\", while categories 1 and 2 use \"Tumor\" as their supercategory. This makes \"Tumor\" both a possible class label and a parent grouping, while annotations reference child categories such as category_id 1 and 2. The semantic role of id 0 versus ids 1 and 2 is therefore unclear and may cause incorrect class interpretation."
+  }
+]

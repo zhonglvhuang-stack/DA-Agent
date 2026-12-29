@@ -1,0 +1,33 @@
+Since the `<hint>` is `None`, I reviewed the files for general documentation/schema/data-integrity issues.
+
+Potential issues:
+
+```json
+[
+  {
+    "issue": "CSV ends with an incomplete/malformed record",
+    "evidence": "At the end of NetflixUserbase.csv: `1662, Premium`",
+    "description": "The final row contains only User ID and Subscription Type; all remaining expected columns are missing. This indicates the CSV is truncated or corrupted and would break parsing or analysis."
+  },
+  {
+    "issue": "CSV header contains leading spaces in column names",
+    "evidence": "CSV header: `User ID, Subscription Type, Monthly Revenue, Join Date, Last Payment Date, Country, Age, Gender, Device, Plan Duration`",
+    "description": "Several header fields after the first contain a leading space, e.g. ` Subscription Type` and ` Monthly Revenue`. This can cause column-name mismatches and parsing/query errors."
+  },
+  {
+    "issue": "Datacard documents columns that are absent from the CSV",
+    "evidence": "Datacard: `Additional columns have been included ... Device Type ... Account Status ... Total Watch Time is also included.` CSV header: `User ID, Subscription Type, Monthly Revenue, Join Date, Last Payment Date, Country, Age, Gender, Device, Plan Duration`",
+    "description": "The datacard states that Account Status and Total Watch Time are included, but neither column appears in the CSV header. The documented schema does not match the actual dataset."
+  },
+  {
+    "issue": "Device field name and categories do not match the datacard",
+    "evidence": "Datacard: `Device Type (e.g., Smart TV, Mobile, Desktop, Tablet)`; CSV header: `Device`; CSV values include `Smartphone, Tablet, Smart TV, Laptop`",
+    "description": "The datacard refers to a `Device Type` column with categories such as Mobile and Desktop, while the CSV uses `Device` and values such as Smartphone and Laptop. This documentation/schema mismatch may mislead users."
+  },
+  {
+    "issue": "Monthly Revenue is inconsistent with Subscription Type",
+    "evidence": "Row 81: `81, Premium, 10, 11-01-23, 24-06-23, United States, 37, Male, Tablet, 1 Month`; Row 89: `89, Basic, 15, 20-10-22, 26-06-23, Spain, 39, Male, Smartphone, 1 Month`",
+    "description": "A Premium subscription has Monthly Revenue 10 while a Basic subscription has Monthly Revenue 15. Unless discounts or other pricing factors are documented, this contradicts the expected tier-based revenue relationship described in the datacard."
+  }
+]
+```

@@ -1,0 +1,22 @@
+[
+  {
+    "issue": "Multiple correct labels conflict with singular 'best proverb' framing",
+    "evidence": "task.json example: \"Which of the following proverbs best apply to this situation?\" ... target_scores includes \"It is better to be safe than sorry.\": 1, \"Hope for the best, prepare for the worst.\": 1, \"An ounce of protection is worth a pound of cure.\": 1. Similar multi-1 target_scores appear in examples for healthcare/taxes, Saul's job offer, the one-job gamble, the duplicate resume story, and the parents' fighting story.",
+    "description": "The prompt and README ask for the proverb that 'best applies'/'best corresponds' (singular), but several examples mark two or three options as correct. This creates inconsistent scoring semantics: either the task should explicitly allow multiple correct proverbs, or each example should have a unique best answer."
+  },
+  {
+    "issue": "Duplicate input with differing answer keys",
+    "evidence": "task.json contains twice: \"His resume was really impressive. He had had jobs at very important companies and many years experience. But when he started here his skills were not as good as we expected.\" In one example, target_scores marks \"The proof of the pudding is in the eating.\": 1. In the other, target_scores marks \"Do not judge a book by its cover.\": 1 and \"Appearances can be deceptive.\": 1.",
+    "description": "The identical story is assigned different 'best' proverbs in different records. Even with different option sets, this shows the dataset does not enforce a consistent preferred answer for the same situation and indicates ambiguity in ground-truth construction."
+  },
+  {
+    "issue": "Likely mislabeled proverb answer",
+    "evidence": "Input: \"Ben did not fancy to work much when he was young. He didn't save money or make payments for his pension. Now that he's retired he has almost no income.\" target_scores: \"Every man is the architect of his destiny.\": 0, \"Beggars cannot be choosers.\": 1.",
+    "description": "The story describes consequences of not saving/working, not a destitute person being forced to accept limited choices. 'Beggars cannot be choosers' does not match as the best proverb; 'Every man is the architect of his destiny' or a sowing/reaping proverb is semantically closer. This suggests an incorrect or highly questionable ground-truth label."
+  },
+  {
+    "issue": "Empty Data source section",
+    "evidence": "README.md: \"## Data source\n\n## References\"",
+    "description": "The README leaves the Data source section blank. No origin, collection method, licensing, or provenance is documented for the proverb/story examples, reducing reproducibility and attribution/compliance reviewability."
+  }
+]

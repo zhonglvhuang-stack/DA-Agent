@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Incorrect answer stated in README example",
+    "evidence": "README.md: 'Which of the following Hindu deities does not belong to the group of three supreme divinities known as the Trimurti? choice: Vishnu choice: Shiva choice: Indra choice: Brahma (Answer: Brahma)'",
+    "description": "The README example gives 'Brahma' as the deity who does not belong to the Trimurti. The Trimurti consists of Brahma, Vishnu, and Shiva; Indra is the non-member. This also contradicts task.json, where the first example has target_scores with 'Indra': 1 and 'Brahma': 0. Thus the README contains misinformation about the answer."
+  },
+  {
+    "issue": "README scope description is incomplete/misleading",
+    "evidence": "README.md: '# Hindu Mythology Trivia' and 'This task asks models to answer questions about Hindu mythology.'; task.json includes 'Which of the following is not a Hindu religious text?', 'In Hinduism, the Kshatriya class corresponds mostly to which occupation?', and 'In Hinduism, the saptapadi is a ritual which occurs during what type of ceremony?'",
+    "description": "The README describes the dataset as questions about Hindu mythology, but the task includes broader Hindu religious and cultural knowledge, such as religious texts, caste occupations, rituals, and chants. This documentation is incomplete and may mislead readers about the dataset's actual scope."
+  }
+]

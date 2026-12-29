@@ -1,0 +1,14 @@
+{
+  "issues": [
+    {
+      "issue": "Incorrect geographic keyword: 'India' used instead of 'USA' in metadata.json",
+      "evidence": "\"keywords\": [ ... \"geography and places > asia > india\", ... ]",
+      "description": "The metadata classifies the dataset geography as Asia > India. This is incorrect for the Pima Indians Diabetes Database: the Pima Indian population referenced is a Native American community in the southwestern United States, and the dataset originates from the National Institute of Diabetes and Digestive and Kidney Diseases in the USA. The keyword should reflect USA/North America, not India/Asia."
+    },
+    {
+      "issue": "Contextual misunderstanding/ambiguity in datacard.md about 'Pima Indian heritage'",
+      "evidence": "\"all patients here are females at least 21 years old of Pima Indian heritage.\"",
+      "description": "The datacard mentions 'Pima Indian heritage' without clarifying that this refers to Native American Pima people in the USA, not to India. This missing geographic/ethnic context can lead to misinterpretation, as seen in the metadata keyword incorrectly placing the dataset under Asia > India. The datacard should explicitly state the US/Arizona context."
+    }
+  ]
+}

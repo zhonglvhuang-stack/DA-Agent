@@ -1,0 +1,22 @@
+Hint is `None`, so I performed a general dataset review. Note: `readme.md` content was not included in the supplied context, so I could not verify it.
+
+{
+    “issue”: “Inconsistent and ambiguous date formats”,
+    “evidence”: “Row 1: `11/22/2007, 22/11/2007, ... 15/06/1939, ...` — QUOTE_DATE is `11/22/2007`, COVER_START is `22/11/2007`, and P1_DOB is `15/06/1939`.”,
+    “description”: “Date columns use conflicting conventions: QUOTE_DATE appears MM/DD/YYYY, while COVER_START and P1_DOB appear DD/MM/YYYY. Some dates are also non-zero-padded (e.g., `12/6/2007`). This can cause month/day swaps during parsing and invalid date-derived features.”
+},
+{
+    “issue”: “Rows with only identifier/quote date and all other fields blank”,
+    “evidence”: “Row 82: `11/27/2007, , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , 82, P000082`”,
+    “description”: “Several rows contain only QUOTE_DATE, `i`, and `Police`; all policy/risk fields are blank. These look like placeholder or import-artifact rows and should be removed or documented, otherwise they create large amounts of artificially missing data.”
+},
+{
+    “issue”: “COVER_START precedes QUOTE_DATE by years”,
+    “evidence”: “Row 363: `10/11/2007, 01/03/2005, N, E, ... 440.31, Live, 363, P000363`”,
+    “description”: “COVER_START is `01/03/2005` while QUOTE_DATE is `10/11/2007`, roughly 2.5 years earlier. Similar rows exist. This is suspicious unless the dataset intentionally represents renewals/backdated policies; it should be clarified or corrected.”
+},
+{
+    “issue”: “MTA-only rows lack core policy fields and status”,
+    “evidence”: “Row 19: `11/15/2007, , N, , ... Y, 216.95, 216.95, 02/02/2009, 216.95, , 19, P000019`”,
+    “description”: “This row contains MTA_FLAG, MTA_FAP, MTA_APRP, MTA_DATE, and LAST_ANN_PREM_GROSS, but COVER_START, POL_STATUS, and most policy attributes are blank. Such incomplete reconciliation/MTA records may break policy-level joins and status analysis.”
+}

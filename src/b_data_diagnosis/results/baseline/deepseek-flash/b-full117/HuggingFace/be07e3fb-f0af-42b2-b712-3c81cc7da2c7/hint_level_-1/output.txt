@@ -1,0 +1,22 @@
+[
+  {
+    "issue": "Malformed/truncated get_lyrics record",
+    "evidence": "FUNCTION RESPONSE: {\"lyrics\": \"The  (followed immediately by the next object; the chat string is not closed and the lyrics JSON is incomplete)",
+    "description": "The get_lyrics example cuts off mid-function-response. The chat field string is not terminated and the function response JSON is incomplete, so the dataset file is invalid JSON and this example cannot be parsed or used reliably."
+  },
+  {
+    "issue": "File content ends mid-record",
+    "evidence": "\"name\": \"calculate_discount\", ... \"required\": [\n        ",
+    "description": "The supplied file content ends while still inside the final calculate_discount function schema. The required array, parameters object, function schema, system string, record object, and top-level array are not closed; the final record also has no chat field. This makes the file incomplete/invalid JSON."
+  },
+  {
+    "issue": "Undefined function call in movie search example",
+    "evidence": "ASSISTANT: <functioncall> {\"name\": \"get_movie_details\", \"arguments\": '{\"title\": \"The Holiday\"}'}",
+    "description": "In this record the system prompt defines only search_movies and calculate_gpa, but the assistant calls get_movie_details. This function is not available in the provided function list, so the example contains an invalid/hallucinated function call and a function response for an undefined function."
+  },
+  {
+    "issue": "Generated password does not meet requested length",
+    "evidence": "USER: I would like it to be 12 characters long ... FUNCTION RESPONSE: {\"password\": \"4&7j#9@1Q6*\"}",
+    "description": "The user requested a 12-character password, but the returned password \"4&7j#9@1Q6*\" contains only 11 characters. The assistant then presents it as the generated password without noting the mismatch."
+  }
+]

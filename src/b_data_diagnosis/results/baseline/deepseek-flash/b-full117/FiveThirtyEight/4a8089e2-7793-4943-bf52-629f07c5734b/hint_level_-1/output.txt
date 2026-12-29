@@ -1,0 +1,25 @@
+I reviewed the uploaded dataset files and found the following potential issues:
+
+{
+  "issue": "Internal inconsistency in recent-grads.csv Men/Women/ShareWomen columns",
+  "evidence": "recent-grads.csv row 8: `8, 5001, ASTRONOMY AND ASTROPHYSICS, Physical Sciences, 1792, 10, 2110, 1667, 0.441355573, 1526, 1085, 553, 827, 33, 0.021167415, 62000, 31500, 109000, 972, 500, 220`; row 9 prefix: `9, 2414, MECHANICAL ENGINEERING, Engineering, 91227, 1029, 12953, 2105, 0.139792801, 76442`",
+  "description": "The Men/Women/ShareWomen values do not reconcile with Total. In row 8, Total is 1792 but Men + Women = 2110 + 1667 = 3777; ShareWomen is 0.441355573, which is not 1667 / 1792. In row 9, Total is 91227 but Men + Women = 12953 + 2105 = 15058. This contradicts the README definition that ShareWomen is 'Women as share of total' and suggests the columns are misaligned or corrupted."
+}
+
+{
+  "issue": "Impossible employment counts in recent-grads.csv",
+  "evidence": "recent-grads.csv row 4: `4, 2417, NAVAL ARCHITECTURE AND MARINE ENGINEERING, Engineering, 1258, 16, 1123, 135, 0.107313196, 758, 1069, 150, 692, 40, 0.050125313, 70000, 43000, 80000, 529, 102, 0`",
+  "description": "Full_time is 1069 while Employed is only 758. The README defines Full_time as 'Employed 35 hours or more', so Full_time cannot exceed Employed. Row 5 also shows Full_time + Part_time > Employed: Employed 25694, Full_time 23170, Part_time 5180. These are internally impossible labor-force counts."
+}
+
+{
+  "issue": "women-stem.csv is inconsistent with recent-grads.csv for the same major",
+  "evidence": "women-stem.csv row 7: `7, 5001, ASTRONOMY AND ASTROPHYSICS, Physical Sciences, 1792, 832, 960, 0.535714286, 62000`; recent-grads.csv row 8: `8, 5001, ASTRONOMY AND ASTROPHYSICS, Physical Sciences, 1792, 10, 2110, 1667, 0.441355573, 1526, 1085, 553, 827, 33, 0.021167415, 62000, 31500, 109000, 972, 500, 220`",
+  "description": "The README states that women-stem.csv 'contains data for scatter plot' and 'It is a subset of recent-grads.csv.' For Major_code 5001, however, women-stem.csv reports Men 832 and Women 960, while recent-grads.csv reports Men 2110 and Women 1667. The same major has conflicting gender counts and ShareWomen values across files."
+}
+
+{
+  "issue": "Malformed non-numeric FOD1P code in majors-list.csv",
+  "evidence": "majors-list.csv: `bbbb , N/A (less than bachelor's degree), NA`",
+  "description": "The README describes majors-list.csv as a list of majors with their FOD1P codes, and the R script parses FOD1P with `as.numeric(MajorsList$FOD1P[2:nrow(MajorsList)])`. The value `bbbb ` is non-numeric and the Major_Category is `NA`, which can become an NA FOD1P code and cause parsing, merge, or row-alignment problems."
+}

@@ -1,0 +1,501 @@
+{
+  "profile_version": "1.0",
+  "case_id": "eae9b302-d9cd-458e-8c13-4ca87b6e162f",
+  "file": "metadata.json",
+  "generated_at": "2026-12-29T22:27:25+08:00",
+  "row_count": 1,
+  "column_count": 24,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "FB15K237 dataset."
+      ],
+      "text_len_min": 17,
+      "text_len_max": 17,
+      "top_values": [
+        {
+          "value": "FB15K237 dataset.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "citation",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "@inproceedings{10.1145/1376616.1376746,\nauthor = {Bollacker,"
+      ],
+      "text_len_min": 1339,
+      "text_len_max": 1339,
+      "top_values": [
+        {
+          "value": "@inproceedings{10.1145/1376616.1376746,\n",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "is_heterogeneous",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false
+      ]
+    },
+    {
+      "name": "data.Node.NodeName.description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Node (entity) names in FB15K237 dataset, strings."
+      ],
+      "text_len_min": 49,
+      "text_len_max": 49,
+      "top_values": [
+        {
+          "value": "Node (entity) names in FB15K237 dataset,",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Node.NodeName.type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "string"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "string",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Node.NodeName.format",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Tensor"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Tensor",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Node.NodeName.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "FB15K237.npz"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "FB15K237.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Node.NodeName.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "node_name"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "node_name",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge._Edge.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "FB15K237.npz"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "FB15K237.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge._Edge.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "edge"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "edge",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeClass.description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Relation type-id of the Edge in the FB15K237 dataset."
+      ],
+      "text_len_min": 53,
+      "text_len_max": 53,
+      "top_values": [
+        {
+          "value": "Relation type-id of the Edge in the FB15",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeClass.type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "int"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "int",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeClass.format",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Tensor"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Tensor",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeClass.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "FB15K237.npz"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "FB15K237.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeClass.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "edge_class"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "edge_class",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeName.description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Relation name of the Edge in the FB15K237 dataset."
+      ],
+      "text_len_min": 50,
+      "text_len_max": 50,
+      "top_values": [
+        {
+          "value": "Relation name of the Edge in the FB15K23",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeName.type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "string"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "string",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeName.format",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Tensor"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Tensor",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeName.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "FB15K237.npz"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "FB15K237.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeName.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "edge_name"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "edge_name",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph._NodeList.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "FB15K237.npz"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "FB15K237.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph._NodeList.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "node_list"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "node_list",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph._EdgeList.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "FB15K237.npz"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "FB15K237.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph._EdgeList.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "edge_list"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "edge_list",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 2715,
+  "sha256": "22711794d28015d034bc663a1e13530eda420997bfe3bd7abcb74140388f8ea2",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "GLI",
+  "case_title": "misaligned statistic information",
+  "profile_scope": "full",
+  "source_row_count": 1,
+  "generated_by": "scripts/profile_all_cases.py",
+  "json_shape_adapter": "single_record_object"
+}

@@ -1,0 +1,24 @@
+I found the following potential issues in the uploaded dataset files:
+
+[
+  {
+    "issue": "Dataset archive lacks task data/configuration files",
+    "evidence": "crash_blossom/README.md states '**38** multiple choice and **0** free text [queries of dummy model]'; multiemo/README.md states '**1437281** multiple choice and **0** free text'. The archive listing contains README/docs files but no task.json, task.py, or example data files.",
+    "description": "The uploaded archive appears to include documentation only. Without task.json/task.py or equivalent example/scoring files, the described tasks cannot be run or fully reviewed, and the stated example counts cannot be verified."
+  },
+  {
+    "issue": "Incorrect data-card link in XSum README",
+    "evidence": "gem/xsum/README.md: 'A detailed data card for the dataset can be found [here](https://gem-benchmark.com/data_cards/E2E).'",
+    "description": "The XSum subtask links to the E2E data card instead of an XSum data card. This misdocuments the dataset and directs reviewers/users to the wrong dataset description."
+  },
+  {
+    "issue": "Duplicate subtask READMEs in hhh_alignment",
+    "evidence": "hhh_alignment/helpful/README.md, hhh_alignment/honest/README.md, hhh_alignment/other/README.md, and hhh_alignment/harmless/README.md all contain '# Helpful, Honest, & Harmless - a Pragmatic Alignment Evaluation' and 'There are 61 honesty, 59 helpfulness, 58 harm, and 43 other categorized evaluations.'",
+    "description": "Each subtask directory uses the same full-task README and aggregate counts. The files do not describe subtask-specific content or scope, making subtask-level documentation ambiguous and potentially misleading."
+  },
+  {
+    "issue": "Incomplete model-behavior section in gender_sensitivity_chinese README",
+    "evidence": "gender_sensitivity_chinese/README.md: '## Behavior of existing language models on task\n\nTo be updated...'",
+    "description": "The README leaves the model-behavior section as a placeholder. This omits expected empirical context and makes the task documentation incomplete."
+  }
+]

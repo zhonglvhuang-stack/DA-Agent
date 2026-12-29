@@ -1,0 +1,22 @@
+[
+  {
+    "issue": "Food-supply percentage calculation and unit are unclear",
+    "evidence": "`readme.md`: “In each of the 4 datasets below, I have calculated fat quantity, energy intake (kcal), food supply quantity (kg), and protein for different categories of food (all calculated as percentage of total intake amount).” `Food_Supply_Quantity_kg_Data.csv` header: “..., Vegetables, Vegetal Products, Obesity, Undernourished, Confirmed, Deaths, Recovered, Active, Population, Unit (all except Population)”; row sample: “Afghanistan, ..., 40.5645, 4.5, 29.8, ..., 38928000, %”.",
+    "description": "The food columns are described as both “food supply quantity (kg)” and “calculated as percentage of total intake amount,” while the Unit column marks all non-population fields as “%.” It is not documented whether the food values are kg, percentage of total kg supply, percentage of total kcal/protein/fat intake, per-capita values, or annual values. The denominator “total intake amount” is undefined, so the calculation cannot be reproduced or validated."
+  },
+  {
+    "issue": "Category aggregation definitions are missing",
+    "evidence": "`readme.md`: “To see the specific types of food included in each category from the FAO data, take a look at the last dataset `Supply_Food_Data_Description.csv`.” Uploaded files contain only `Food_Supply_Quantity_kg_Data.csv` and `readme.md`; the CSV contains aggregate-looking columns such as “Animal Products”, “Vegetal Products”, and “Other”.",
+    "description": "The referenced `Supply_Food_Data_Description.csv` is not included, so the dataset does not explain which food items are summed into categories/aggregates or how those aggregate percentages were calculated. This makes the food-category calculation process unclear and prevents verification of aggregate columns."
+  },
+  {
+    "issue": "COVID-19 percentage calculation process is not documented",
+    "evidence": "`readme.md`: “The end of the datasets also included the most up to date confirmed/deaths/recovered/active cases (also in percentage of current population for each country).” `Food_Supply_Quantity_kg_Data.csv` row sample: “Afghanistan, ..., 0.142134196465269, 0.00618577887381833, 0.12337392108508, 0.0125744965063707, 38928000, %”.",
+    "description": "The file gives no formula for the COVID columns: it is unclear whether values are percent of population, per 100,000, proportion, or a rescaled rate; whether “current population” is matched to the COVID data date; and whether Active was derived as Confirmed − Deaths − Recovered. The calculation basis and denominator cannot be determined from the provided files."
+  },
+  {
+    "issue": "Obesity/undernourished percentage handling is unclear",
+    "evidence": "`Food_Supply_Quantity_kg_Data.csv` row sample: “Australia, ..., 30.4, <2.5, 0.112025316455696, ...” and “Antigua and Barbuda, ..., 19.1, NA, 0.293877551020408, ...”; `readme.md`: “I've also added on the obesity and undernourished rate (also in percentage) for comparison.”",
+    "description": "The undernourished column contains non-numeric values such as “<2.5” and “NA” even though the README describes the field as a percentage. The dataset does not document whether “<2.5” is a censoring/rounding rule, how missing values should be interpreted, or how these rates were calculated or sourced, leaving the calculation and encoding process unclear."
+  }
+]

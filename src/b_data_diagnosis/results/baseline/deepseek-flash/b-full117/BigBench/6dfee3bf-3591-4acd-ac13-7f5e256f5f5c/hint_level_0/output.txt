@@ -1,0 +1,5 @@
+{
+  "issue": "Unreachable author email address in README",
+  "evidence": "**Authors:** Diganta Misra (diganta.misra@wandb.com), Mukund Varma T (mukundvarmat@gmail.com)",
+  "description": "The README lists author contact email addresses. The address 'diganta.misra@wandb.com' appears to be unreachable/inactive (e.g., the mailbox cannot be contacted or the author is no longer reachable at the wandb.com domain). This prevents dataset users from contacting the listed task author, matching the hint about an unreachable email address."
+}

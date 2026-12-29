@@ -1,0 +1,25 @@
+Potential issues found in `files\SouthAfricaCrimeStats.csv`:
+
+{
+  "issue": "Unrealistic zero crime counts followed by sudden high counts for Lentegeur",
+  "evidence": "SouthAfricaCrimeStats.csv row: `50758, Lentegeur 17 Community Reported Crimes, Western Cape, Mitchells Plain Cluster, Lentegeur, Station, 17 Community Reported Crimes, 0, 0, 0, 0, 0, 0, 0, 0, 3624, 6508, 34, 34 Station 17 Community Reported Crimes, Lentegeur, Western Cape`",
+  "description": "The row records zero community-reported crimes for eight consecutive years (2005-2006 through 2012-2013) and then suddenly records 3,624 and 6,508. A station having exactly zero crimes for eight years and then thousands is unrealistic unless the station was newly created or data were missing. If this is a new station, the earlier values should be missing/NA rather than zero, and station start dates or boundary changes should be documented."
+}
+
+{
+  "issue": "Unrealistic zero crime counts followed by sudden high counts for Moffatview",
+  "evidence": "SouthAfricaCrimeStats.csv row: `17623, Moffatview 17 Community Reported Crimes, Gauteng, Jhb Central Cluster, Moffatview, Station, 17 Community Reported Crimes, 0, 0, 0, 0, 0, 0, 0, 4284, 4499, 4752, 99, 99 Station 17 Community Reported Crimes, Moffatview, Gauteng`",
+  "description": "Moffatview has seven consecutive zero values before jumping to 4,284, 4,499, and 4,752. This pattern is unrealistic for an existing station and appears to use zero as a placeholder for missing or pre-establishment years. The dataset should distinguish missing values from genuine zero counts and document any station creation or boundary change."
+}
+
+{
+  "issue": "Implausibly abrupt drop in Mthatha crime counts",
+  "evidence": "SouthAfricaCrimeStats.csv row: `7424, Mthatha 17 Community Reported Crimes, Eastern Cape, Mthatha Cluster, Mthatha, Station, 17 Community Reported Crimes, 8334, 6964, 7165, 6250, 7275, 8529, 8329, 7804, 2221, 3389, 164, 164 Station 17 Community Reported Crimes, Mthatha, Eastern Cape`",
+  "description": "Mthatha drops from 7,804 in 2012-2013 to 2,221 in 2013-2014 and 3,389 in 2014-2015. A 71.5% one-year decrease is not plausible as a normal crime-count change and suggests a station boundary change, data definition change, or data entry/aggregation error. Such a change should be documented or corrected."
+}
+
+{
+  "issue": "Implausibly abrupt drop in Booysens crime counts",
+  "evidence": "SouthAfricaCrimeStats.csv row: `17388, Booysens 17 Community Reported Crimes, Gauteng, Jhb Central Cluster, Booysens, Station, 17 Community Reported Crimes, 16387, 15446, 13959, 12380, 12267, 12281, 9858, 5570, 5435, 4999, 89, 89 Station 17 Community Reported Crimes, Booysens, Gauteng`",
+  "description": "Booysens falls from 9,858 in 2011-2012 to 5,570 in 2012-2013, a 43.5% one-year decrease. This is potentially unrealistic unless explained by a station split, boundary change, or reporting change; the dataset does not document such an explanation."
+}

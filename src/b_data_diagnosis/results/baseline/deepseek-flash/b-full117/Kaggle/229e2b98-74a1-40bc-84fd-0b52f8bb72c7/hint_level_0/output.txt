@@ -1,0 +1,7 @@
+{
+  “issue”: “Cross-file inconsistency cannot be verified because recommendations.csv_small.csv content is missing from the provided context”,
+  “evidence”: “uploaded files: [files\\games.csv, files\\recommendations.csv_small.csv] ... [Contents of E:\\deepseek-harness\\data-governance-agent\\dca-bench\\benchmark\\platforms\\Kaggle\\files\\229e2b98-74a1-40bc-84fd-0b52f8bb72c7\\games.csv]: app_id, title, date_release, ... (no contents for recommendations.csv_small.csv are included)”,
+  “description”: “The hint asks for a data inconsistency between two files. Only games.csv content was supplied; recommendations.csv_small.csv is listed as uploaded but its rows/columns are not present. Therefore any app_id/title/date mismatch between games.csv and recommendations.csv_small.csv cannot be confirmed without hallucinating evidence. Please provide recommendations.csv_small.csv content or a machine-readable extract to complete the cross-file review.”
+}
+
+Potential issue to check once recommendations.csv_small.csv is available: mismatched `app_id` ↔ `title` pairs, recommendation `app_id` values absent from games.csv, or date/rating fields differing for the same `app_id`.

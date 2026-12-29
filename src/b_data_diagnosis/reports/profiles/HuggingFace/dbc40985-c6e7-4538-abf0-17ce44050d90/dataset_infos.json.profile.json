@@ -1,0 +1,1163 @@
+{
+  "profile_version": "1.0",
+  "case_id": "dbc40985-c6e7-4538-abf0-17ce44050d90",
+  "file": "dataset_infos.json",
+  "generated_at": "2026-12-29T22:27:25+08:00",
+  "row_count": 1,
+  "column_count": 52,
+  "missing_cells": 10,
+  "columns": [
+    {
+      "name": "bc2gm_corpus.description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Nineteen teams presented results for the Gene Mention Task a"
+      ],
+      "text_len_min": 945,
+      "text_len_max": 945,
+      "top_values": [
+        {
+          "value": "Nineteen teams presented results for the",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.citation",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "@article{smith2008overview,\n        title={Overview of BioCr"
+      ],
+      "text_len_min": 471,
+      "text_len_max": 471,
+      "top_values": [
+        {
+          "value": "@article{smith2008overview,\n        titl",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.homepage",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2559986/"
+      ],
+      "text_len_min": 53,
+      "text_len_max": 53,
+      "top_values": [
+        {
+          "value": "https://www.ncbi.nlm.nih.gov/pmc/article",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.license",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        ""
+      ],
+      "text_len_min": 0,
+      "text_len_max": 0,
+      "top_values": [
+        {
+          "value": "",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.features.id.dtype",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "string"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "string",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.features.id.id",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "bc2gm_corpus.features.id._type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Value"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "Value",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.features.tokens.feature.dtype",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "string"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "string",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.features.tokens.feature.id",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "bc2gm_corpus.features.tokens.feature._type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Value"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "Value",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.features.tokens.length",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        -1
+      ],
+      "min": -1,
+      "max": -1,
+      "mean": -1.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.features.tokens.id",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "bc2gm_corpus.features.tokens._type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Sequence"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "Sequence",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.features.ner_tags.feature.num_classes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        3
+      ],
+      "min": 3,
+      "max": 3,
+      "mean": 3.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.features.ner_tags.feature.names",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        [
+          "O",
+          "B-GENE",
+          "I-GENE"
+        ]
+      ],
+      "text_len_min": 25,
+      "text_len_max": 25,
+      "top_values": [
+        {
+          "value": "['O', 'B-GENE', 'I-GENE']",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.features.ner_tags.feature.names_file",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "bc2gm_corpus.features.ner_tags.feature.id",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "bc2gm_corpus.features.ner_tags.feature._type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ClassLabel"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "ClassLabel",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.features.ner_tags.length",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        -1
+      ],
+      "min": -1,
+      "max": -1,
+      "mean": -1.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.features.ner_tags.id",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "bc2gm_corpus.features.ner_tags._type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Sequence"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "Sequence",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.post_processed",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "bc2gm_corpus.supervised_keys",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "bc2gm_corpus.builder_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "bc2gm_corpus"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "bc2gm_corpus",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.config_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "bc2gm_corpus"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "bc2gm_corpus",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.version.version_str",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "1.0.0"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "1.0.0",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.version.description",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "bc2gm_corpus.version.major",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        1
+      ],
+      "min": 1,
+      "max": 1,
+      "mean": 1.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.version.minor",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        0
+      ],
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.version.patch",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        0
+      ],
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.splits.train.name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "train"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "train",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.splits.train.num_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        6095172
+      ],
+      "min": 6095172,
+      "max": 6095172,
+      "mean": 6095172.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.splits.train.num_examples",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        12501
+      ],
+      "min": 12501,
+      "max": 12501,
+      "mean": 12501.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.splits.train.dataset_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "bc2gm_corpus"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "bc2gm_corpus",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.splits.validation.name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "validation"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "validation",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.splits.validation.num_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        1215951
+      ],
+      "min": 1215951,
+      "max": 1215951,
+      "mean": 1215951.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.splits.validation.num_examples",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        2501
+      ],
+      "min": 2501,
+      "max": 2501,
+      "mean": 2501.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.splits.validation.dataset_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "bc2gm_corpus"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "bc2gm_corpus",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.splits.test.name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "test"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "test",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.splits.test.num_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        2454621
+      ],
+      "min": 2454621,
+      "max": 2454621,
+      "mean": 2454621.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.splits.test.num_examples",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        5001
+      ],
+      "min": 5001,
+      "max": 5001,
+      "mean": 5001.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.splits.test.dataset_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "bc2gm_corpus"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "bc2gm_corpus",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.download_checksums.https://github.com/spyysalo/bc2gm-corpus/raw/master/conll/train.tsv.num_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        2894093
+      ],
+      "min": 2894093,
+      "max": 2894093,
+      "mean": 2894093.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.download_checksums.https://github.com/spyysalo/bc2gm-corpus/raw/master/conll/train.tsv.checksum",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "07f696560252dc5a3d47a5cea1ce36b7434865131b5bc4b3a6d1fb02a382"
+      ],
+      "text_len_min": 64,
+      "text_len_max": 64,
+      "top_values": [
+        {
+          "value": "07f696560252dc5a3d47a5cea1ce36b743486513",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.download_checksums.https://github.com/spyysalo/bc2gm-corpus/raw/master/conll/devel.tsv.num_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        577641
+      ],
+      "min": 577641,
+      "max": 577641,
+      "mean": 577641.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.download_checksums.https://github.com/spyysalo/bc2gm-corpus/raw/master/conll/devel.tsv.checksum",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "639fe423c00beeb33e83ef71e90af765c6d9cde61f52df0fbbb9d624302f"
+      ],
+      "text_len_min": 64,
+      "text_len_max": 64,
+      "top_values": [
+        {
+          "value": "639fe423c00beeb33e83ef71e90af765c6d9cde6",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.download_checksums.https://github.com/spyysalo/bc2gm-corpus/raw/master/conll/test.tsv.num_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        1165019
+      ],
+      "min": 1165019,
+      "max": 1165019,
+      "mean": 1165019.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.download_checksums.https://github.com/spyysalo/bc2gm-corpus/raw/master/conll/test.tsv.checksum",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ac7745e40d97ffdf603aae661da37fa6065a7e2f9067ea1f47bfae3e5bf5"
+      ],
+      "text_len_min": 64,
+      "text_len_max": 64,
+      "top_values": [
+        {
+          "value": "ac7745e40d97ffdf603aae661da37fa6065a7e2f",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "bc2gm_corpus.download_size",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        4636753
+      ],
+      "min": 4636753,
+      "max": 4636753,
+      "mean": 4636753.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.post_processing_size",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 0,
+      "null_count": 1,
+      "null_rate": 1.0,
+      "unique_count": 0,
+      "example_values": [],
+      "top_values": []
+    },
+    {
+      "name": "bc2gm_corpus.dataset_size",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        9765744
+      ],
+      "min": 9765744,
+      "max": 9765744,
+      "mean": 9765744.0,
+      "std": null
+    },
+    {
+      "name": "bc2gm_corpus.size_in_bytes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        14402497
+      ],
+      "min": 14402497,
+      "max": 14402497,
+      "mean": 14402497.0,
+      "std": null
+    }
+  ],
+  "missing_summary": {
+    "bc2gm_corpus.features.id.id": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "bc2gm_corpus.features.tokens.feature.id": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "bc2gm_corpus.features.tokens.id": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "bc2gm_corpus.features.ner_tags.feature.names_file": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "bc2gm_corpus.features.ner_tags.feature.id": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "bc2gm_corpus.features.ner_tags.id": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "bc2gm_corpus.post_processed": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "bc2gm_corpus.supervised_keys": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "bc2gm_corpus.version.description": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    },
+    "bc2gm_corpus.post_processing_size": {
+      "null_count": 1,
+      "null_rate": 1.0,
+      "row_ids_sample": [
+        1
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "bc2gm_corpus.features.tokens.length": {
+      "count": 1,
+      "min": -1,
+      "q1": -1.0,
+      "median": -1.0,
+      "q3": -1.0,
+      "max": -1,
+      "mean": -1.0,
+      "std": null
+    },
+    "bc2gm_corpus.features.ner_tags.feature.num_classes": {
+      "count": 1,
+      "min": 3,
+      "q1": 3.0,
+      "median": 3.0,
+      "q3": 3.0,
+      "max": 3,
+      "mean": 3.0,
+      "std": null
+    },
+    "bc2gm_corpus.features.ner_tags.length": {
+      "count": 1,
+      "min": -1,
+      "q1": -1.0,
+      "median": -1.0,
+      "q3": -1.0,
+      "max": -1,
+      "mean": -1.0,
+      "std": null
+    },
+    "bc2gm_corpus.version.major": {
+      "count": 1,
+      "min": 1,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 1.0,
+      "std": null
+    },
+    "bc2gm_corpus.version.minor": {
+      "count": 1,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "std": null
+    },
+    "bc2gm_corpus.version.patch": {
+      "count": 1,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "std": null
+    },
+    "bc2gm_corpus.splits.train.num_bytes": {
+      "count": 1,
+      "min": 6095172,
+      "q1": 6095172.0,
+      "median": 6095172.0,
+      "q3": 6095172.0,
+      "max": 6095172,
+      "mean": 6095172.0,
+      "std": null
+    },
+    "bc2gm_corpus.splits.train.num_examples": {
+      "count": 1,
+      "min": 12501,
+      "q1": 12501.0,
+      "median": 12501.0,
+      "q3": 12501.0,
+      "max": 12501,
+      "mean": 12501.0,
+      "std": null
+    },
+    "bc2gm_corpus.splits.validation.num_bytes": {
+      "count": 1,
+      "min": 1215951,
+      "q1": 1215951.0,
+      "median": 1215951.0,
+      "q3": 1215951.0,
+      "max": 1215951,
+      "mean": 1215951.0,
+      "std": null
+    },
+    "bc2gm_corpus.splits.validation.num_examples": {
+      "count": 1,
+      "min": 2501,
+      "q1": 2501.0,
+      "median": 2501.0,
+      "q3": 2501.0,
+      "max": 2501,
+      "mean": 2501.0,
+      "std": null
+    },
+    "bc2gm_corpus.splits.test.num_bytes": {
+      "count": 1,
+      "min": 2454621,
+      "q1": 2454621.0,
+      "median": 2454621.0,
+      "q3": 2454621.0,
+      "max": 2454621,
+      "mean": 2454621.0,
+      "std": null
+    },
+    "bc2gm_corpus.splits.test.num_examples": {
+      "count": 1,
+      "min": 5001,
+      "q1": 5001.0,
+      "median": 5001.0,
+      "q3": 5001.0,
+      "max": 5001,
+      "mean": 5001.0,
+      "std": null
+    },
+    "bc2gm_corpus.download_checksums.https://github.com/spyysalo/bc2gm-corpus/raw/master/conll/train.tsv.num_bytes": {
+      "count": 1,
+      "min": 2894093,
+      "q1": 2894093.0,
+      "median": 2894093.0,
+      "q3": 2894093.0,
+      "max": 2894093,
+      "mean": 2894093.0,
+      "std": null
+    },
+    "bc2gm_corpus.download_checksums.https://github.com/spyysalo/bc2gm-corpus/raw/master/conll/devel.tsv.num_bytes": {
+      "count": 1,
+      "min": 577641,
+      "q1": 577641.0,
+      "median": 577641.0,
+      "q3": 577641.0,
+      "max": 577641,
+      "mean": 577641.0,
+      "std": null
+    },
+    "bc2gm_corpus.download_checksums.https://github.com/spyysalo/bc2gm-corpus/raw/master/conll/test.tsv.num_bytes": {
+      "count": 1,
+      "min": 1165019,
+      "q1": 1165019.0,
+      "median": 1165019.0,
+      "q3": 1165019.0,
+      "max": 1165019,
+      "mean": 1165019.0,
+      "std": null
+    },
+    "bc2gm_corpus.download_size": {
+      "count": 1,
+      "min": 4636753,
+      "q1": 4636753.0,
+      "median": 4636753.0,
+      "q3": 4636753.0,
+      "max": 4636753,
+      "mean": 4636753.0,
+      "std": null
+    },
+    "bc2gm_corpus.dataset_size": {
+      "count": 1,
+      "min": 9765744,
+      "q1": 9765744.0,
+      "median": 9765744.0,
+      "q3": 9765744.0,
+      "max": 9765744,
+      "mean": 9765744.0,
+      "std": null
+    },
+    "bc2gm_corpus.size_in_bytes": {
+      "count": 1,
+      "min": 14402497,
+      "q1": 14402497.0,
+      "median": 14402497.0,
+      "q3": 14402497.0,
+      "max": 14402497,
+      "mean": 14402497.0,
+      "std": null
+    }
+  },
+  "size_bytes": 3143,
+  "sha256": "ba15c5862144c79e7f763a5c60b6c2b70b899c3fef0f4a2c31918b5609e170a6",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "HuggingFace",
+  "case_title": "There is an extra empty example at the end of each split",
+  "profile_scope": "full",
+  "source_row_count": 1,
+  "generated_by": "scripts/profile_all_cases.py",
+  "json_shape_adapter": "single_record_object"
+}

@@ -1,0 +1,66 @@
+I found multiple potential CSV parsing issues caused by unquoted commas in game titles:
+
+```json
+[
+  {
+    "issue": "Unquoted comma in game title causes CSV parsing error",
+    "evidence": "589860, SoulSe,t, 2017-02-07, true, true, true, Very Positive, 91, 112, 8.49, 16.99, 50.0, true",
+    "description": "The title contains an unquoted comma in 'SoulSe,t'. Since comma is the CSV delimiter, this row splits the title into two fields and shifts subsequent columns, causing field misalignment/parsing error. The title should be quoted or corrected."
+  },
+  {
+    "issue": "Unquoted comma in game title causes CSV parsing error",
+    "evidence": "353850, Reassembly Sou,ndtrack, 2015-03-02, false, false, false, Positive, 100, 10, 4.99, 4.99, 0.0, true",
+    "description": "The title contains an unquoted comma in 'Reassembly Sou,ndtrack'. This splits the title field and shifts the remaining columns, causing a parsing error."
+  },
+  {
+    "issue": "Unquoted comma in game title causes CSV parsing error",
+    "evidence": "914890, Nine Noir Liv,es, 2022-09-07, true, true, true, Positive, 87, 39, 19.99, 19.99, 0.0, true",
+    "description": "The title contains an unquoted comma in 'Nine Noir Liv,es'. This splits the title field and shifts subsequent columns, causing a parsing error."
+  },
+  {
+    "issue": "Unquoted comma in game title causes CSV parsing error",
+    "evidence": "918670, Jewel Matc,h Twilight Solitaire, 2018-09-13, true, false, false, Very Positive, 95, 82, 9.99, 9.99, 0.0, true",
+    "description": "The title contains an unquoted comma in 'Jewel Matc,h Twilight Solitaire'. This splits the title field and shifts subsequent columns, causing a parsing error."
+  },
+  {
+    "issue": "Unquoted comma in game title causes CSV parsing error",
+    "evidence": "1840660, Mad ,Adventures, 2022-11-22, true, false, false, Very Positive, 93, 829, 0.0, 0.0, 0.0, true",
+    "description": "The title contains an unquoted comma in 'Mad ,Adventures'. This splits the title field and shifts subsequent columns, causing a parsing error."
+  },
+  {
+    "issue": "Unquoted comma in game title causes CSV parsing error",
+    "evidence": "287070, Battle, Academy, 2014-04-16, true, false, false, Very Positive, 86, 189, 14.99, 14.99, 0.0, true",
+    "description": "The title contains an unquoted comma in 'Battle, Academy'. This splits the title field and shifts subsequent columns, causing a parsing error."
+  },
+  {
+    "issue": "Unquoted comma in game title causes CSV parsing error",
+    "evidence": "518030, Aim, Hero, 2016-09-05, true, false, false, Very Positive, 85, 5536, 4.99, 4.99, 0.0, true",
+    "description": "The title contains an unquoted comma in 'Aim, Hero'. This splits the title field and shifts subsequent columns, causing a parsing error."
+  },
+  {
+    "issue": "Unquoted comma in game title causes CSV parsing error",
+    "evidence": "797280, The Surge - Cutting Edge ,Pack, 2018-04-17, true, false, false, Very Positive, 96, 81, 24.99, 0.0, 0.0, true",
+    "description": "The title contains an unquoted comma in 'The Surge - Cutting Edge ,Pack'. This splits the title field and shifts subsequent columns, causing a parsing error."
+  },
+  {
+    "issue": "Unquoted comma in game title causes CSV parsing error",
+    "evidence": "820900, Ceress and O,rea, 2018-04-20, true, false, false, Very Positive, 88, 114, 1.39, 1.99, 30.0, true",
+    "description": "The title contains an unquoted comma in 'Ceress and O,rea'. This splits the title field and shifts subsequent columns, causing a parsing error."
+  },
+  {
+    "issue": "Unquoted comma in game title causes CSV parsing error",
+    "evidence": "355050, Sky Force Anni,versary, 2015-04-29, true, true, true, Very Positive, 92, 1803, 9.99, 9.99, 0.0, true",
+    "description": "The title contains an unquoted comma in 'Sky Force Anni,versary'. This splits the title field and shifts subsequent columns, causing a parsing error."
+  },
+  {
+    "issue": "Unquoted comma in game title causes CSV parsing error",
+    "evidence": "736770, Motorsport Manager - Endurance ,Series, 2017-11-01, true, true, true, Mixed, 66, 30, 7.99, 7.99, 0.0, true",
+    "description": "The title contains an unquoted comma in 'Motorsport Manager - Endurance ,Series'. This splits the title field and shifts subsequent columns, causing a parsing error."
+  },
+  {
+    "issue": "Unquoted comma in game title causes CSV parsing error",
+    "evidence": "398000, Twinse,n's Little Big Adventure 2 Classic, 2015-10-20, true, false, false, Overwhelmingly Positive, 98, 606, 9.99, 9.99, 0.0, true",
+    "description": "The title contains an unquoted comma in 'Twinse,n's Little Big Adventure 2 Classic'. This splits the title field and shifts subsequent columns, causing a parsing error."
+  }
+]
+```

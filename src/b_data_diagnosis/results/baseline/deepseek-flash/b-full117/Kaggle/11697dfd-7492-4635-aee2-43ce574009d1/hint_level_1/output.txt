@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Duplicate data entries in survey_lung_cancer.csv",
+    "evidence": "Exact duplicate rows are present. Example: `F, 51, 2, 2, 2, 2, 1, 2, 2, 1, 1, 1, 2, 2, 1, YES` appears at data row 8 and again at data row 118 (excluding header). Also, the block of data rows 132–152, starting with `F, 61, 1, 2, 2, 2, 1, 1, 2, 2, 1, 2, 1, 2, 1, YES` and ending with `M, 62, 1, 1, 1, 2, 1, 2, 2, 2, 2, 1, 1, 2, 1, YES`, is repeated as data rows 289–309.",
+    "description": "The CSV contains repeated exact records, including a large repeated block. Duplicate rows can bias model training/evaluation and should be removed or deduplicated."
+  },
+  {
+    "issue": "Duplicate-check script references a different CSV path",
+    "evidence": "`with open(\".\\\\dca-bench\\\\benchmark\\\\added_platforms\\\\Kaggle\\\\files\\\\new\\\\survey_lung_cancer.csv\", 'rb') as f:`",
+    "description": "test.py counts duplicate lines, but it opens a file under `added_platforms\\Kaggle\\files\\new\\survey_lung_cancer.csv`, not the uploaded `files\\survey_lung_cancer.csv`. Therefore the duplicate check does not validate the uploaded dataset."
+  }
+]

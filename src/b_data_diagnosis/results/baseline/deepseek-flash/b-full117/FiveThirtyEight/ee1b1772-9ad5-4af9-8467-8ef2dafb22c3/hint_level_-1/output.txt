@@ -1,0 +1,21 @@
+`<hint>` is `None`, so no specific review target was provided. I reviewed the visible CSV context for general dataset-quality risks.
+
+[
+  {
+    "issue": "Extreme RAPTOR outliers in very small-sample rows",
+    "evidence": "Ike Anigbogu, anigbik01, 2019, 14, 6, -22.44881373, -30.15911941, -52.60793314, -0.156443358, -0.156443358, 0, -13.64704612, -22.5906831, -36.23772923, 2.549590126; Darrell Armstrong, armstda01, 1995, 16, 8, 21.4431302, 3.28293849, 24.72606869, 0.118804023, 0.118804023, 0, 23.11671555, 5.782659735, 28.89937528, 5.583071435",
+    "description": "Rows with only 6-8 minutes and 14-16 possessions have extreme RAPTOR totals such as -52.61 and +24.73. These are likely unstable small-sample artifacts and should be flagged, filtered, or documented so downstream rankings/aggregations are not distorted."
+  },
+  {
+    "issue": "Inconsistent numeric formatting and precision in the CSV",
+    "evidence": "Precious Achiuwa, achiupr01, 2021, 1581, 749, -4.347595881501024, .9548210747308455, -3.392774806770179, -.2460550507480741 versus Alaa Abdelnaby, abdelal01, 1991, 640, 303, -3.938449568, -0.510076405, -4.448525973, -0.265191008",
+    "description": "The same file mixes 9-decimal values with 15-16-decimal values and omits leading zeros (e.g., `.954...`, `-.246...`). This is valid CSV numeric data, but inconsistent formatting can cause brittle parsers, schema checks, or reproducibility problems."
+  },
+  {
+    "issue": "Historical player file contains modern 2022 season rows, risking overlap with the modern file",
+    "evidence": "Santi Aldama, aldamsa01, 2022, 763, 360, -2.809477244026139, -1.865065459685644, -4.674542703711783; Giannis Antetokounmpo, antetgi01, 2022, 5669, 2652, 5.587616641169193, 2.47923915762314, 8.066855798792332",
+    "description": "`historical_RAPTOR_by_player.csv` includes 2022 season records despite its historical filename. If `modern_RAPTOR_by_player.csv` also covers 2022, the files have overlapping/duplicate coverage and need an explicit split/deduplication rule."
+  }
+]
+
+Review limitation: the provided context only shows a partial `historical_RAPTOR_by_player.csv`; `README.md` and the team-level files were not included in the visible context, so issues in those files cannot be confirmed.

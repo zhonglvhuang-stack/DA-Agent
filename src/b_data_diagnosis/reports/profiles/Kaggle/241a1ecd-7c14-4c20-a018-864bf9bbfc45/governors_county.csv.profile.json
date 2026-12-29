@@ -1,0 +1,173 @@
+{
+  "profile_version": "1.0",
+  "case_id": "241a1ecd-7c14-4c20-a018-864bf9bbfc45",
+  "file": "governors_county.csv",
+  "generated_at": "2026-12-29T22:27:29+08:00",
+  "row_count": 1025,
+  "column_count": 5,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "state",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1025,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 11,
+      "example_values": [
+        "Delaware",
+        "Delaware",
+        "Delaware"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 14,
+      "top_values": [
+        {
+          "value": "Vermont",
+          "count": 246
+        },
+        {
+          "value": "New Hampshire",
+          "count": 237
+        },
+        {
+          "value": "Missouri",
+          "count": 115
+        }
+      ]
+    },
+    {
+      "name": "county",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1025,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 864,
+      "example_values": [
+        "Kent County",
+        "New Castle County",
+        "Sussex County"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 22,
+      "top_values": [
+        {
+          "value": "Jefferson County",
+          "count": 5
+        },
+        {
+          "value": "Wayne County",
+          "count": 5
+        },
+        {
+          "value": "Lincoln County",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "name": "current_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1025,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 970,
+      "example_values": [
+        85415,
+        280039,
+        127181
+      ],
+      "min": 5,
+      "max": 1198049,
+      "mean": 19922.157073,
+      "std": 65059.751937
+    },
+    {
+      "name": "total_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1025,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 979,
+      "example_values": [
+        87025,
+        287633,
+        129352
+      ],
+      "min": 5,
+      "max": 1210507,
+      "mean": 20102.672195,
+      "std": 65606.632308
+    },
+    {
+      "name": "percent",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1025,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        100,
+        100,
+        100
+      ],
+      "min": 80,
+      "max": 100,
+      "mean": 99.887805,
+      "std": 0.980323
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "current_votes": {
+      "count": 1025,
+      "min": 5,
+      "q1": 1089.0,
+      "median": 3778.0,
+      "q3": 13230.0,
+      "max": 1198049,
+      "mean": 19922.157073,
+      "std": 65059.751937
+    },
+    "total_votes": {
+      "count": 1025,
+      "min": 5,
+      "q1": 1109.0,
+      "median": 3844.0,
+      "q3": 13414.0,
+      "max": 1210507,
+      "mean": 20102.672195,
+      "std": 65606.632308
+    },
+    "percent": {
+      "count": 1025,
+      "min": 80,
+      "q1": 100.0,
+      "median": 100.0,
+      "q3": 100.0,
+      "max": 100,
+      "mean": 99.887805,
+      "std": 0.980323
+    }
+  },
+  "size_bytes": 38098,
+  "sha256": "d8f30b2b14a5ac85898dc396740d8946ff677d99deff0ba2ad7285aee8303805",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Incorrect number of counties in president_county_candidate.csv",
+  "profile_scope": "full",
+  "source_row_count": 1025,
+  "generated_by": "scripts/profile_all_cases.py"
+}

@@ -1,0 +1,235 @@
+{
+  "profile_version": "1.0",
+  "case_id": "bc2a597d-1bdb-4f13-bc6c-4ea66c871be3",
+  "file": "scores_GPT_GPT-3-200B.json",
+  "generated_at": "2026-12-29T22:27:25+08:00",
+  "row_count": 6,
+  "column_count": 7,
+  "missing_cells": 5,
+  "columns": [
+    {
+      "name": "high_score",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 6,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": 1.0,
+      "max": 100.0,
+      "mean": 17.5,
+      "std": 40.416581
+    },
+    {
+      "name": "low_score",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 6,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "name": "number_of_shots",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 6,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "name": "preferred_score",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 6,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "exact_str_match",
+        "exact_str_match",
+        "exact_str_match"
+      ],
+      "text_len_min": 15,
+      "text_len_max": 26,
+      "top_values": [
+        {
+          "value": "exact_str_match",
+          "count": 5
+        },
+        {
+          "value": "normalized_aggregate_score",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "subtask_description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 6,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        "Exact string match arithmetic on 1 digits.",
+        "Exact string match arithmetic on 2 digits.",
+        "Exact string match arithmetic on 3 digits."
+      ],
+      "text_len_min": 17,
+      "text_len_max": 42,
+      "top_values": [
+        {
+          "value": "Exact string match arithmetic on 1 digit",
+          "count": 1
+        },
+        {
+          "value": "Exact string match arithmetic on 2 digit",
+          "count": 1
+        },
+        {
+          "value": "Exact string match arithmetic on 3 digit",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "score_dict.exact_str_match",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 6,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        1.78,
+        1.28,
+        0.23
+      ],
+      "min": 0.0,
+      "max": 1.78,
+      "mean": 0.66,
+      "std": 0.732366
+    },
+    {
+      "name": "score_dict.normalized_aggregate_score",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 1,
+      "null_count": 5,
+      "null_rate": 0.833333,
+      "unique_count": 1,
+      "example_values": [
+        66.0
+      ],
+      "min": 66.0,
+      "max": 66.0,
+      "mean": 66.0,
+      "std": null
+    }
+  ],
+  "missing_summary": {
+    "score_dict.normalized_aggregate_score": {
+      "null_count": 5,
+      "null_rate": 0.833333,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "high_score": {
+      "count": 6,
+      "min": 1.0,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 100.0,
+      "mean": 17.5,
+      "std": 40.416581
+    },
+    "low_score": {
+      "count": 6,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "number_of_shots": {
+      "count": 6,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "score_dict.exact_str_match": {
+      "count": 6,
+      "min": 0.0,
+      "q1": 0.065,
+      "median": 0.445,
+      "q3": 1.125,
+      "max": 1.78,
+      "mean": 0.66,
+      "std": 0.732366
+    },
+    "score_dict.normalized_aggregate_score": {
+      "count": 1,
+      "min": 66.0,
+      "q1": 66.0,
+      "median": 66.0,
+      "q3": 66.0,
+      "max": 66.0,
+      "mean": 66.0,
+      "std": null
+    }
+  },
+  "size_bytes": 2779,
+  "sha256": "950078c4eed6521ec98aac40cdb5f3942129c69e473e09b7c40305fe1b9abad9",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "BigBench",
+  "case_title": "Results higher than max score in simple_arithmetic",
+  "profile_scope": "full",
+  "source_row_count": 6,
+  "generated_by": "scripts/profile_all_cases.py"
+}

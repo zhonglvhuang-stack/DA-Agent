@@ -1,0 +1,14 @@
+{
+    “issue”: “Extra empty example at the end of each split in bc2gm_corpus.py”,
+    “evidence”: “In `_generate_examples`, after the file loop:
+```python
+            # last example
+            yield guid, {
+                "id": str(guid),
+                "tokens": tokens,
+                "ner_tags": ner_tags,
+            }
+```
+This final `yield` is unconditional and is reached after any trailing blank line has already triggered the `if tokens:` block and reset `tokens`/`ner_tags`.”,
+    “description”: “The dataset loading script can emit an extra empty example at the end of each split. When the input file ends with a blank line, the last real example is yielded inside the blank-line branch, then `tokens` and `ner_tags` are reset. The unconditional final `yield` after the loop then emits an example with empty `tokens` and empty `ner_tags`. This should be guarded with `if tokens:` or the unconditional final `yield` should be removed.”
+}

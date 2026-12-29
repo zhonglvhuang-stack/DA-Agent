@@ -1,0 +1,31 @@
+Since the `<hint>` is `None`, I reviewed the datacard for general completeness, licensing, and metadata consistency issues.
+
+```json
+[
+  {
+    "issue": "License/reuse terms are unspecified",
+    "evidence": "YAML metadata: `license:\n- unknown`; Licensing section: `### Licensing Information\n\n[More Information Needed]...`",
+    "description": "The dataset card does not state an actual license or link to licensing terms. `unknown` plus `More Information Needed` leaves users unable to determine permitted reuse, redistribution, or attribution requirements."
+  },
+  {
+    "issue": "Dataset card is missing key provenance and contact information",
+    "evidence": "`- **Repository:** [More Information Needed]...`; `- **Paper:** [More Information Needed]...`; `- **Point of Contact:** [More Information Needed]...`; `### Curation Rationale\n\n[More Information Needed]...`",
+    "description": "The card omits repository, paper link, point of contact, and curation rationale. This reduces traceability and makes it harder to verify the dataset's origin or ask questions about it."
+  },
+  {
+    "issue": "Language documentation contradicts/omits existing metadata",
+    "evidence": "YAML metadata: `language:\n- en` and `multilinguality:\n- monolingual`; Languages section: `### Languages\n\n[More Information Needed]...`",
+    "description": "The metadata declares English and monolingual content, but the Languages section says information is needed. The section should at least confirm English/monolingual and any relevant language notes."
+  },
+  {
+    "issue": "Dataset size metadata is inconsistent",
+    "evidence": "Top-level text: `- **Size of downloaded dataset files:** 2.89 MB`; YAML: `download_size: 609613` and `download_size: 783789`; per-config text: `**Size of downloaded dataset files:** 1.45 MB`",
+    "description": "The reported download sizes do not agree. The two YAML `download_size` values total about 1.39 MB, while the card text reports 2.89 MB overall and 1.45 MB for each config. This can mislead users about storage requirements."
+  },
+  {
+    "issue": "Supported tasks/leaderboards section is empty despite task metadata",
+    "evidence": "YAML metadata: `task_categories:\n- question-answering` and `task_ids:\n- open-domain-qa`; section: `### Supported Tasks and Leaderboards\n\n[More Information Needed]...`",
+    "description": "The card declares question-answering/open-domain-qa metadata but does not document supported tasks or leaderboards. The section should describe the task setup and any evaluation/leaderboard information."
+  }
+]
+```

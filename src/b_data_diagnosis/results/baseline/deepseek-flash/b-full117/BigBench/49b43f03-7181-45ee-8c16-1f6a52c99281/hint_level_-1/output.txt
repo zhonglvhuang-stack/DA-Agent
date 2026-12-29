@@ -1,0 +1,26 @@
+Hint is `None`, so no specific hinted defect was supplied; I reviewed general dataset integrity. Potential issues found:
+
+```json
+[
+  {
+    "issue": "Multiple correct target_scores in Vaishya occupation question",
+    "evidence": "task.json: \"input\": \"In Hinduism, the Vaishya class corresponds mostly to which occupation?\", \"target_scores\": {\"Teachers and priests\": 0, \"Warriors\": 0, \"Merchants\": 1, \"Artisans\": 1}",
+    "description": "This is a single-answer multiple-choice item, but target_scores assigns score 1 to both 'Merchants' and 'Artisans'. This makes the gold answer ambiguous and can distort multiple_choice_grade; only one option should be marked 1 unless multi-answer scoring is explicitly intended."
+  },
+  {
+    "issue": "README example wording does not match task.json",
+    "evidence": "README.md: \"Which of the following Hindu deities does not belong to the group of three supreme divinities known as the Trimurti?\" vs task.json: \"Which of the following Hindu deities do not belong to the group of three supreme divinities known as the Trimurti?\"",
+    "description": "The README example uses singular 'does not', while the actual task.json input uses 'do not'. The example should match the dataset text or be explicitly marked as a paraphrase."
+  },
+  {
+    "issue": "Multiple typographical errors in question text",
+    "evidence": "task.json: \"Which of the following Hindu deities is depicted having the head of an elphant?\"; \"In Hindu mythology, the younger brother of Hiranakashipu was killed by an avatar of whom?\"; \"In Hindu mythology, the burning of which demonness is celebrated as the festival of Holi?\"; \"Which Hindu deity weilds a trident?\"",
+    "description": "Several inputs contain spelling errors: 'elphant' should be 'elephant', 'Hiranakashipu' should be 'Hiranyakashipu', 'demonness' should be 'demoness', and 'weilds' should be 'wields'. These reduce data quality and may affect model evaluation."
+  },
+  {
+    "issue": "Ambiguous wording in Lakshmana twin question",
+    "evidence": "task.json: \"input\": \"In Hindu mythology, Lakshmana's brother had a twin named what?\", \"target_scores\": {\"Shatrughna\": 1, \"Rama\": 0, \"Bharata\": 0, \"Dasharatha\": 0}",
+    "description": "As written, 'Lakshmana's brother' could refer to Shatrughna, whose twin is Lakshmana, not an option. The intended wording is likely 'Lakshmana had a twin brother named what?' so that Shatrughna is clearly correct."
+  }
+]
+```

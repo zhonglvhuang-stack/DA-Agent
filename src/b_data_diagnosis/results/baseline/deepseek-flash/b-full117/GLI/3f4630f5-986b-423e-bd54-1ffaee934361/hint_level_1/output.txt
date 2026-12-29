@@ -1,0 +1,5 @@
+{
+  "issue": "Incorrect dataset property value in metadata.json: is_heterogeneous",
+  "evidence": "metadata.json contains: \"is_heterogeneous\": true. README.md states: \"The ogbl-collab dataset is an undirected graph, representing a subset of the collaboration network between authors indexed by MAG[1]. Each node represents an author and edges indicate the collaboration between authors.\" It also says: \"The graph can be viewed as a dynamic multi-graph since there can be multiple edges between two nodes if they collaborate in more than one year.\"",
+  "description": "The metadata marks the dataset as heterogeneous, but the README describes a single node type (authors) and a single edge type (author collaborations). A dynamic multi-graph with multiple edges between the same node pair over time is not heterogeneous. Therefore, `is_heterogeneous` should be false, not true."
+}

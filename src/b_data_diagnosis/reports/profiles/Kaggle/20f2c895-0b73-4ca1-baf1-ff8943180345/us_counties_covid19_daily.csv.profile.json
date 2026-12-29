@@ -1,0 +1,265 @@
+{
+  "profile_version": "1.0",
+  "case_id": "20f2c895-0b73-4ca1-baf1-ff8943180345",
+  "file": "us_counties_covid19_daily.csv",
+  "generated_at": "2026-12-29T22:28:01+08:00",
+  "row_count": 5000,
+  "column_count": 6,
+  "missing_cells": 147,
+  "columns": [
+    {
+      "name": "date",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 275,
+      "example_values": [
+        "2020-08-06",
+        "2020-06-27",
+        "2020-09-25"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "2020-08-25",
+          "count": 33
+        },
+        {
+          "value": "2020-10-05",
+          "count": 30
+        },
+        {
+          "value": "2020-08-27",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "name": "county",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1574,
+      "example_values": [
+        "Greene",
+        "Jones",
+        "Lee"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 31,
+      "top_values": [
+        {
+          "value": "Washington",
+          "count": 50
+        },
+        {
+          "value": "Jefferson",
+          "count": 45
+        },
+        {
+          "value": "Unknown",
+          "count": 43
+        }
+      ]
+    },
+    {
+      "name": "state",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 55,
+      "example_values": [
+        "Illinois",
+        "Mississippi",
+        "Kentucky"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 24,
+      "top_values": [
+        {
+          "value": "Texas",
+          "count": 378
+        },
+        {
+          "value": "Georgia",
+          "count": 265
+        },
+        {
+          "value": "Virginia",
+          "count": 196
+        }
+      ]
+    },
+    {
+      "name": "fips",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 4951,
+      "null_count": 49,
+      "null_rate": 0.0098,
+      "unique_count": 2514,
+      "example_values": [
+        17061.0,
+        28067.0,
+        21129.0
+      ],
+      "min": 1001.0,
+      "max": 78030.0,
+      "mean": 30909.320743,
+      "std": 16276.132555
+    },
+    {
+      "name": "cases",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1792,
+      "example_values": [
+        33,
+        1014,
+        17
+      ],
+      "min": 0,
+      "max": 139051,
+      "mean": 1559.551,
+      "std": 5853.118222
+    },
+    {
+      "name": "deaths",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 4902,
+      "null_count": 98,
+      "null_rate": 0.0196,
+      "unique_count": 368,
+      "example_values": [
+        0.0,
+        48.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 3210.0,
+      "mean": 45.068747,
+      "std": 191.321933
+    }
+  ],
+  "missing_summary": {
+    "fips": {
+      "null_count": 49,
+      "null_rate": 0.0098,
+      "row_ids_sample": [
+        23,
+        154,
+        288,
+        379,
+        383,
+        388,
+        468,
+        529,
+        574,
+        768,
+        832,
+        888,
+        968,
+        1056,
+        1292,
+        1680,
+        1708,
+        2086,
+        2160,
+        2392
+      ]
+    },
+    "deaths": {
+      "null_count": 98,
+      "null_rate": 0.0196,
+      "row_ids_sample": [
+        5,
+        26,
+        49,
+        290,
+        300,
+        331,
+        453,
+        705,
+        736,
+        764,
+        772,
+        808,
+        863,
+        927,
+        955,
+        1030,
+        1033,
+        1040,
+        1078,
+        1194
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "fips": {
+      "count": 4951,
+      "min": 1001.0,
+      "q1": 18146.0,
+      "median": 29187.0,
+      "q3": 46065.0,
+      "max": 78030.0,
+      "mean": 30909.320743,
+      "std": 16276.132555
+    },
+    "cases": {
+      "count": 5000,
+      "min": 0,
+      "q1": 29.0,
+      "median": 178.0,
+      "q3": 813.75,
+      "max": 139051,
+      "mean": 1559.551,
+      "std": 5853.118222
+    },
+    "deaths": {
+      "count": 4902,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 3.0,
+      "q3": 18.0,
+      "max": 3210.0,
+      "mean": 45.068747,
+      "std": 191.321933
+    }
+  },
+  "size_bytes": 35415539,
+  "sha256": "a8cebe3e0dc382942293b0873d365ee34b532d27a89785b8e937471138e1e29e",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "meaning of deaths column is not clear",
+  "profile_scope": "sample",
+  "source_row_count": 800437,
+  "generated_by": "scripts/profile_all_cases.py",
+  "sample": {
+    "strategy": "reservoir_rows_uniform_over_chunks",
+    "sampled_rows": 5000,
+    "source_rows": 800437,
+    "source_rows_exact": true,
+    "row_id_scope": "sample_local",
+    "seed": 20261229,
+    "note": "文件超过 full_max_bytes，统计基于全文件均匀随机抽样，不是全量精确值；row_id 为样本内编号"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "issue": "Missing required `num_classes` attribute in `ogbg-molpcba_task.json`",
+  "evidence": "\"type\": \"GraphClassification\",\n  \"feature\": [\n    \"Node/NodeFeature\",\n    \"Edge/EdgeFeature\"\n  ],\n  \"target\": \"Graph/GraphLabel\",\n  \"train_set\": {...},\n  \"val_set\": {...},\n  \"test_set\": {...}",
+  "description": "The task configuration declares `type` as `GraphClassification`, but it does not include the required `num_classes` field. According to `FORMAT.md`, for `GraphClassification`, `num_classes` is required: \"`num_classes`: the number of classes. (required for `GraphClassification`, not for `GraphRegression`)\". The task file should specify `num_classes` to satisfy the GLI task format."
+}

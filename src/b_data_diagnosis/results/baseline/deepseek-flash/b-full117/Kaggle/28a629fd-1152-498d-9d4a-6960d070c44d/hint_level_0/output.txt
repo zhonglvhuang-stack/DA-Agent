@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "Ambiguous maintenance-type classification in documentation vs. PdM_maint.csv schema",
+    "evidence": "readme_past.md: \"Components are replaced under two situations: 1. During the regular scheduled visit, the technician replaced it (Proactive Maintenance) 2. A component breaks down and then the technician does an unscheduled maintenance to replace the component (Reactive Maintenance). This is considered as a failure and corresponding data is captured under Failures.\" PdM_maint.csv header: \"datetime, machineID, comp\"",
+    "description": "The README says PdM_maint.csv contains both proactive and reactive maintenance and implies reactive maintenance corresponds to failures. However, PdM_maint.csv has only datetime, machineID, and comp, with no maintenance-type flag or failure linkage. Users cannot determine which maintenance records are proactive versus reactive, so the relationship between PdM_maint.csv and PdM_failures.csv is ambiguous."
+  },
+  {
+    "issue": "Undefined meaning of 'subset' between failures and maintenance data",
+    "evidence": "readme_past.md: \"Maintenance data has both 2014 and 2015 records.\" and \"Failures (PdM_failures.csv): Each record represents replacement of a component due to failure. This data is a subset of Maintenance data.\"",
+    "description": "The documentation does not clarify whether 'subset' means exact row-level inclusion, same machine/component/date matching, or only reactive-maintenance records. This is further ambiguous because PdM_maint.csv includes 2014 and 2015 records while PdM_failures.csv appears to contain only 2015 records; the README does not explain whether pre-2015 failure records are intentionally omitted or absent."
+  },
+  {
+    "issue": "Ambiguous timestamp semantics for failure records",
+    "evidence": "readme_past.md: \"Failures (PdM_failures.csv): Each record represents replacement of a component due to failure.\" and \"A component breaks down and then the technician does an unscheduled maintenance to replace the component. This is considered as a failure and corresponding data is captured under Failures.\"",
+    "description": "The README describes a failure both as a component breakdown and as a replacement record, but it does not state whether the datetime in PdM_failures.csv is the failure/breakdown time or the maintenance/replacement time. Because maintenance and failure records are rounded to the closest hour, this ambiguity can affect temporal joins and failure labeling."
+  }
+]

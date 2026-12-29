@@ -1,0 +1,21 @@
+Identified potential download issues:
+
+```json
+[
+  {
+    "issue": "Hardcoded single external host (`the-eye.eu`) for main Pile downloads",
+    "evidence": "_HOST_URL = \"https://the-eye.eu\"\n_DATA_URLS = {\n    \"all\": {\n        \"train\": [f\"{_HOST_URL}/public/AI/pile/train/{i:0>2}.jsonl.zst\" for i in range(30)],\n        \"validation\": [f\"{_HOST_URL}/public/AI/pile/val.jsonl.zst\"],\n        \"test\": [f\"{_HOST_URL}/public/AI/pile/test.jsonl.zst\"],\n    },",
+    "description": "All default `all` split downloads and most preliminary component URLs depend on a single third-party host, `the-eye.eu`. If that host is unavailable, blocks automated downloads, changes paths, or stops hosting `/public/AI/pile/`, `dl_manager.download(...)` will fail for the default dataset config and several subset configs. There is no fallback mirror or alternate URL handling in this file."
+  },
+  {
+    "issue": "Enron emails subset uses a separate external URL with no fallback mirror",
+    "evidence": "\"enron_emails\": \"https://www.cs.cmu.edu/~enron/enron_mail_20150507.tar.gz\",",
+    "description": "The `enron_emails` subset is downloaded from a separate CMU host rather than the main Pile host. If this specific URL is unavailable, blocked, moved, or rate-limited, the `enron_emails` config cannot download its archive. The file provides no alternate URL or mirror for this download."
+  },
+  {
+    "issue": "No checksum or integrity validation after downloading dataset archives",
+    "evidence": "archive = dl_manager.download(data_urls)",
+    "description": "The code downloads archives directly with `dl_manager.download(data_urls)` but does not verify checksums or file integrity. A truncated, corrupted, or unexpectedly changed download would not be detected at download time and would instead fail later during archive iteration or zstd/JSON parsing."
+  }
+]
+```

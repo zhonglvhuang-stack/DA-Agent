@@ -1,0 +1,19 @@
+```json
+[
+  {
+    "issue": "Missing referenced dataset CSV files",
+    "evidence": "“Data: There are two CSV files uploaded, 1. Raw-Data: This file contains all the possible labels of variables, this file is used to generate the cleaned data. 2. Cleaned-Data: This file contains all possible combinations of data from Raw-Data.csv, can be used for analysis.”",
+    "description": "The README states that Raw-Data and Cleaned-Data CSV files were uploaded, but the uploaded files list contains only readme.md. The actual data files are absent, preventing dataset verification, analysis, or review."
+  },
+  {
+    "issue": "Unsafe medical advice disclaimer",
+    "evidence": "“***Disclaimer: The results or analysis of these data should be taken as medical advice.***”",
+    "description": "For a health-related dataset, the disclaimer should state that results/analysis should not be taken as medical advice. The current wording instructs users to treat analysis as medical advice, which is misleading and potentially unsafe."
+  },
+  {
+    "issue": "Variable count mismatch in README",
+    "evidence": "“The dataset contains seven major variables...” followed by the listed variables: “Country”, “Age”, “Symptoms”, “Experience any other symptoms”, “Severity”, and “Contact”.",
+    "description": "The README claims there are seven major variables, but only six variables are enumerated. This inconsistency may confuse users about the dataset schema."
+  }
+]
+```

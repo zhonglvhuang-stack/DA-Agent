@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Truncated/broken photo URL in final dataset row",
+    "evidence": "208722, S. Mané, Sadio Mané, Liverpool, https://cdn.sofifa.org/18/teams/9.png, 2046, 25, English Premier League, 1992-04-10, 175.0, 69.0, Normal, True, https://cdn.sofifa.org/flags/136@3x.png, Senegal, https://cdn.sofifa.org/18/players/2",
+    "description": "The photo field for Sadio Mané (ID 208722) is incomplete: it ends at `https://cdn.sofifa.org/18/players/2` and the CSV record stops immediately afterward. Comparable rows use the full pattern `https://cdn.sofifa.org/18/players/<player_id>.png`, e.g. `https://cdn.sofifa.org/18/players/20801.png`. The expected URL would be `https://cdn.sofifa.org/18/players/208722.png`. The current URL is malformed and will not resolve to the intended player image, indicating a broken link and a truncated final record."
+  }
+]

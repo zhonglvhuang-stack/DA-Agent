@@ -1,0 +1,14 @@
+```json
+[
+  {
+    "issue": "Team incorrectly listed as its own opponent (Costa Rica)",
+    "evidence": "17-06-2018, Costa Rica, Costa Rica, 0, 50, 10, 3, 3, 4, 5, 1, 18, 2, 83, 428, 107, 18, 2, 0, 0, No, , Group Stage, No, 0, , ",
+    "description": "In FIFA_2018_Stats.csv data row 17, the Team and Opponent fields are both 'Costa Rica'. The datacard defines Opponent as 'Opponent Team', so a team being listed as its own opponent is invalid for this 17-06-2018 group-stage match. The opponent should be Serbia, and this record should pair with the Serbia record."
+  },
+  {
+    "issue": "Team incorrectly listed as its own opponent (Serbia)",
+    "evidence": "17-06-2018, Serbia, Serbia, 1, 50, 10, 3, 5, 2, 4, 3, 19, 3, 83, 392, 109, 15, 2, 0, 0, Yes, 56, Group Stage, No, 0, , ",
+    "description": "In FIFA_2018_Stats.csv data row 18, the Team and Opponent fields are both 'Serbia'. For the 17-06-2018 group-stage match, Serbia's opponent should be Costa Rica. This self-opponent entry is inconsistent with the datacard and breaks correct match pairing; it appears to be the paired record for the Costa Rica row and likely should be cross-filled."
+  }
+]
+```

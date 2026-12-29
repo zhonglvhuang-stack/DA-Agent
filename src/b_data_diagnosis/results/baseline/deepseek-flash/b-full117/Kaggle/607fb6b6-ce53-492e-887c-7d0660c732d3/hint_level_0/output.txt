@@ -1,0 +1,24 @@
+```json
+[
+  {
+    "issue": "Nonzero LoggedActivitiesDistance with zero TotalDistance in dailyActivity_merged.csv",
+    "evidence": "\"2891001357, 4/1/2016, 0, 0, 0, 4.82803201675415, 0, 0, 0, 0, 0, 660, 0, 780, 4562\"",
+    "description": "This row reports LoggedActivitiesDistance=4.828032 and FairlyActiveMinutes=660, but TotalDistance=0 and TrackerDistance=0. Other rows include logged distance in TotalDistance, e.g. 6391747486 on 4/5/2016 reports TotalDistance 7.51, TrackerDistance 0.78, and LoggedActivitiesDistance 6.72705698013306. The 2891001357 row is therefore internally inconsistent."
+  },
+  {
+    "issue": "Hourly step totals do not reconcile with daily TotalSteps for 1624580081 on 4/12/2016",
+    "evidence": "Daily row: \"1624580081, 4/12/2016, 6627, 4.30999994277954, 4.30999994277954, 0, 0, 0, 4.30999994277954, 0, 0, 0, 89, 604, 706\". Hourly rows include \"1624580081, 4/12/2016 12:00:00 AM, 31\", \"1624580081, 4/12/2016 3:00:00 AM, 7\", \"1624580081, 4/12/2016 9:00:00 AM, 1085\", \"1624580081, 4/12/2016 10:00:00 AM, 5375\", followed by \"1644430081, 3/12/2016 12:00:00 AM, 38\".",
+    "description": "The visible hourly records for 1624580081 on 4/12/2016 sum to 31 + 7 + 1085 + 5375 = 6498 steps, while the daily file reports 6627 steps. The hourly file stops at 10:00 AM for that user, so at least 129 steps are missing or the files are inconsistent."
+  },
+  {
+    "issue": "Daily row exists but hourly records are missing for 1503960366 on 4/12/2016",
+    "evidence": "Daily row: \"1503960366, 4/12/2016, 224, 0.140000000596046, 0.140000000596046, 0, 0, 0, 0.129999995231628, 0, 0, 0, 9, 32, 50\". The last hourly row for this user is \"1503960366, 4/11/2016 11:00:00 PM, 346\", followed by \"1624580081, 3/12/2016 12:00:00 AM, 231\".",
+    "description": "The daily file contains a 4/12/2016 record with 224 steps for 1503960366, but the hourly file has no 4/12/2016 rows for that user. The two files cannot be reconciled for this date."
+  },
+  {
+    "issue": "Temporal coverage mismatch between dailyActivity_merged.csv and hourlySteps_merged.csv",
+    "evidence": "Hourly file starts with \"1503960366, 3/12/2016 12:00:00 AM, 0\" and also includes \"1644430081, 3/12/2016 12:00:00 AM, 38\". The daily file begins for 1503960366 with \"1503960366, 3/25/2016, 11004, 7.1100001335144, ...\" and for 1644430081 with \"1644430081, 4/1/2016, 4636, 3.41000008583069, ...\".",
+    "description": "Hourly data includes 3/12/2016 onward for users such as 1503960366 and 1644430081, while daily summaries are absent for those earlier dates. This coverage mismatch prevents cross-file validation of daily totals against hourly step records for the March period."
+  }
+]
+```

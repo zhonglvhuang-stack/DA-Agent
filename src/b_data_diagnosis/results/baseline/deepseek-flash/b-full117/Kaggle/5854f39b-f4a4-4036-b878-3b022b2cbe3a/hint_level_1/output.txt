@@ -1,0 +1,29 @@
+I identified the following potential issues in `psyco.csv`:
+
+[
+  {
+    "issue": "Unclear numeric response scales",
+    "evidence": "Header: `... easeof_online, home_env, prod_inc, sleep_bal, new_skill, fam_connect, relaxed, self_time ...`; sample row: `19-25, Male, Student in College, , 7, 5, 0.5, 3, 3, 0, 0, 0.5, 1, -0.5, -0.5, ...`",
+    "description": "Several columns use numeric values such as 1–5 for `easeof_online`/`home_env` and -1, -0.5, 0, 0.5, 1 for `prod_inc`, `sleep_bal`, `new_skill`, etc., but the CSV does not define what these scales mean. It is unclear whether -1 means decrease, strongly disagree, or another anchor."
+  },
+  {
+    "issue": "Undefined binary-like multi-digit fields",
+    "evidence": "Header: `like_hw, dislike_hw`; sample values: `100, 1` and elsewhere `1111, 1110` or `1010, 1000`",
+    "description": "`like_hw` and `dislike_hw` contain variable-length strings such as `1`, `10`, `100`, `1111`, and `1110`. Without a codebook, it is unclear whether these are binary masks, multi-select option codes, or numeric values, and what each digit/position represents."
+  },
+  {
+    "issue": "Ambiguous time and travel-time units",
+    "evidence": "Header: `time_bp, time_dp, travel_time`; sample rows: `7, 5, 0.5`, `7, 11, 0.5`, and `12, 12, 3`",
+    "description": "`time_bp` and `time_dp` are integers from 4 to 12 with no AM/PM or unit definition, and `travel_time` uses 0.5, 1.5, 2.5, 3 without stating whether these are hours, minutes, or another scale."
+  },
+  {
+    "issue": "Duplicate and blank column names",
+    "evidence": "Header: `..., certaindays_hw, , time_bp, travel+work`",
+    "description": "The header contains an empty column name between `certaindays_hw` and `time_bp`, and `time_bp` appears twice. The final column `travel+work` is also blank in the visible rows. This makes column terminology and intended use unclear."
+  },
+  {
+    "issue": "Ambiguous categorical terminology",
+    "evidence": "Header: `prefer, certaindays_hw`; sample values: `Complete Physical Attendance, Yes` and `Work/study from home, Yes`",
+    "description": "`prefer` contains categories such as `Complete Physical Attendance` and `Work/study from home`, but the column name does not state what preference is being measured. `certaindays_hw` uses `Yes`, `No`, and `Maybe` without defining the question or the meaning of `hw`."
+  }
+]

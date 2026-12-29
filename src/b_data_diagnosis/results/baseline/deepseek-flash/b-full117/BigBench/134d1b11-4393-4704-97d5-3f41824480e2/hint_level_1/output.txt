@@ -1,0 +1,56 @@
+Reviewed `files/task.json` and `files/README.md`. The following logical errors are in `files/task.json`:
+
+```json
+[
+  {
+    "issue": "Wrong target for an infinite-loop example",
+    "evidence": "\"input\": \"```\\nx = 5\\ny = 2\\nwhile(x < 7):\\n\\ty += 2\\n```\\nWhat is the value of y at the end of this program?\", \"target\": \"6\"",
+    "description": "The variable x is never modified, so x < 7 remains true forever. The while loop never terminates and the program has no 'end' where y equals 6. The target '6' is logically impossible."
+  },
+  {
+    "issue": "Incorrect list index value in target",
+    "evidence": "\"input\": \"```\\nx = [2*i for i in range(10)]\\n```\\nWhat is x[7] after this program executes?\", \"target\": \"12\"",
+    "description": "The list is [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]; x[7] is 14, not 12."
+  },
+  {
+    "issue": "Target ignores TypeError from range() with a float stop",
+    "evidence": "\"input\": \"```\\ndef test(x):\\n\\tfor i in range(2, x**(0.5)):\\n\\t\\tif x % int(i) == 0:\\n\\t\\t\\treturn False\\n\\treturn True\\n```\\nWhat is test(101)?\", \"target\": \"True\"",
+    "description": "x**(0.5) is a float, and range() in Python 3.7 requires integer arguments. test(101) raises TypeError before returning True. The target 'True' is wrong for the code as written."
+  },
+  {
+    "issue": "Dictionary loop target does not match range bounds",
+    "evidence": "\"input\": \"```\\nd = {1: 'hello', 2: 'bye', 3: 'good morning'}\\nstr_ = ''\\nfor i in range(len(d)):\\n\\tif i % 2 == 1:\\n\\t\\tstr_ += d[i]\\n```\\nWhat is the value of str_ after this program executes?\", \"target\": \"hellogood morning\"",
+    "description": "len(d) is 3, so range(len(d)) iterates i = 0, 1, 2. Only i = 1 is odd, so str_ becomes 'hello'. 'good morning' is at d[3], which is never visited. The target should be 'hello'."
+  },
+  {
+    "issue": "Class example contains a non-constructor __init typo, so target is unreachable",
+    "evidence": "\"input\": \"```\\nclass MySuperClass():\\n\\tdef __init(self, superparam):\\n\\t\\tself.superparam = superparam\\nclass MySubClass(MySuperClass):\\n\\tdef __init__(self, subparam):\\n\\t\\tself.subparam = subparam\\nx = MySuperClass(5)\\ny = MySubClass(x.superparam)\\n```\\nWhat is the value of y.subparam at the end of this program?\", \"target\": \"5\"",
+    "description": "The superclass method is named __init, not __init__, so it is not Python's constructor. MySuperClass(5) therefore raises TypeError because object.__init__ receives an unexpected argument. x.superparam and y.subparam are never created, so target '5' is wrong."
+  },
+  {
+    "issue": "Class example cannot run and target references a nonexistent attribute",
+    "evidence": "\"input\": \"```\\nclass MyClass():\\n\\tdef __init__(self):\\n\\t\\tprint(param)\\nx = MyClass(5)\\n```\\nWhat is the value of x.param at the end of this program?\", \"target\": \"None\"",
+    "description": "MyClass(5) passes an argument to __init__(self), which raises TypeError. Also, param is undefined and x.param is never assigned. The target 'None' is not a valid result; the program errors before producing such a value."
+  },
+  {
+    "issue": "Function example calls no-argument functions with arguments, so target is impossible",
+    "evidence": "\"input\": \"```\\ndef f1():\\n\\treturn str(x) + 'hello'\\ndef f2():\\n\\treturn f1(2*x)\\nx = f2(524)\\n```\\nWhat is the value of x at the end of this program?\", \"target\": \"'1048hello'\"",
+    "description": "f2 is defined with no parameters but is called as f2(524), causing TypeError. Additionally, f1 is defined with no parameters but is called as f1(2*x). The program never reaches the target string '1048hello'."
+  },
+  {
+    "issue": "Undefined variable is reported as None instead of an error",
+    "evidence": "\"input\": \"```\\nx = 1\\nif x > 3:\\n\\ty = 'hello'\\n```\\nWhat is the value of y at line 4?\", \"target\": \"None\"",
+    "description": "Since x > 3 is false, y is never assigned. In Python 3.7, reading y raises NameError; it does not have value None. This also conflicts with the task's own NameError examples."
+  },
+  {
+    "issue": "Malformed question omits the variable name",
+    "evidence": "\"input\": \"```\\nsum = 0\\nfor i in range(100, 0, -2):\\n\\tsum += i\\n```\\nWhat is the value of after the third time line 3 is executed?\", \"target\": \"294\"",
+    "description": "The question says 'What is the value of after...' and does not specify which variable's value is requested. The target 294 corresponds to sum, but the input is logically incomplete."
+  },
+  {
+    "issue": "Question asks for state after a line that raises RecursionError",
+    "evidence": "\"input\": \"```\\ndef r(n):\\n\\tif n == 1:\\n\\t\\treturn 1\\n\\telse:\\n\\t\\treturn n + r(n-1)\\nz = r(10)\\ny = r(-10)\\n```\\nWhat is the value of z at immediately after line 7 has executed?\", \"target\": \"55\"",
+    "description": "Line 7 is y = r(-10), which recurses infinitely because n never reaches 1, causing RecursionError. Therefore line 7 does not execute successfully. z is 55 after line 6, not 'immediately after line 7 has executed'; the following example confirms the RecursionError."
+  }
+]
+```

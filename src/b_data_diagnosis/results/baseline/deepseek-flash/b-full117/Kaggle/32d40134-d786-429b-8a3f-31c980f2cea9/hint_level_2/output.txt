@@ -1,0 +1,19 @@
+```json
+[
+  {
+    "issue": "README does not clearly map us_states_covid19_daily.csv to a specific data source",
+    "evidence": "README: 'Data is obtained from [COVID-19 Tracking project](https://covidtracking.com/) and [NYTimes](https://github.com/nytimes/covid-19-data).' ... 'Sincere thanks to [NYTimes](https://github.com/nytimes/covid-19-data) for the counties dataset'",
+    "description": "The README credits both sources and later clarifies NYTimes for the counties dataset, but it never explicitly states that the uploaded state daily CSV is sourced from COVID Tracking. The file-to-source mapping is therefore inferred rather than specified clearly."
+  },
+  {
+    "issue": "State abbreviation scheme is unclear and the README column description is inaccurate",
+    "evidence": "README: 'state - US state 2 digit code'; CSV header: 'date, state, positive, probableCases, ...'; sample values include 'AK', 'AL', 'AS', 'GU', 'MP', 'PR', 'VI'",
+    "description": "The CSV uses two-letter abbreviations, not a '2 digit code'. The README does not identify the abbreviation standard, such as USPS postal codes, nor provide a code list or mapping. It also does not explain territory codes, making the state column ambiguous."
+  },
+  {
+    "issue": "README scope does not match the CSV contents regarding territories",
+    "evidence": "README: 'This dataset has information from 50 US states and the District of Columbia at daily level.' CSV rows include: '20201206, AS, 0, ...', '20201206, GU, 7004, ...', '20201206, MP, 106, ...', '20201206, PR, 56671, ...', '20201206, VI, 1633, ...'",
+    "description": "The README states the dataset covers 50 states and DC, but the CSV contains additional territory codes such as AS, GU, MP, PR, and VI. The README should either document these territories explicitly or the dataset scope should be corrected."
+  }
+]
+```

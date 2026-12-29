@@ -1,0 +1,5 @@
+{
+  "issue": "Undocumented columns in CSV/datacard schema",
+  "evidence": "datacard.md Attributes sections end with: \u201cPlace ... NumWebVisitsMonth: Number of visits to company\u2019s website in the last month ... Target ... Need to perform clustering to summarize customer segments.\u201d It does not define Z_CostContact or Z_Revenue. However, marketing_campaign.csv header includes: \u201c... Complain\\tZ_CostContact\\tZ_Revenue\\tResponse\u201d.",
+  "description": "The CSV contains two columns, Z_CostContact and Z_Revenue, that are missing from the datacard\u2019s column documentation. Users cannot determine their meaning, units, allowed values, or whether they should be used/excluded in clustering. The datacard should add descriptions for these fields, or the CSV should remove them if they are unintended."
+}

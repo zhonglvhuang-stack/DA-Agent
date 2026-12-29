@@ -1,0 +1,281 @@
+{
+  "profile_version": "1.0",
+  "case_id": "3964ccf8-a1fa-4a66-bf1f-caf7d6f9e406",
+  "file": "diabetes.csv",
+  "generated_at": "2026-12-29T22:27:26+08:00",
+  "row_count": 768,
+  "column_count": 9,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "Pregnancies",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 768,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 17,
+      "example_values": [
+        6,
+        1,
+        8
+      ],
+      "min": 0,
+      "max": 17,
+      "mean": 3.845052,
+      "std": 3.369578
+    },
+    {
+      "name": "Glucose",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 768,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 136,
+      "example_values": [
+        148,
+        85,
+        183
+      ],
+      "min": 0,
+      "max": 199,
+      "mean": 120.894531,
+      "std": 31.972618
+    },
+    {
+      "name": "BloodPressure",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 768,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 47,
+      "example_values": [
+        72,
+        66,
+        64
+      ],
+      "min": 0,
+      "max": 122,
+      "mean": 69.105469,
+      "std": 19.355807
+    },
+    {
+      "name": "SkinThickness",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 768,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 51,
+      "example_values": [
+        35,
+        29,
+        0
+      ],
+      "min": 0,
+      "max": 99,
+      "mean": 20.536458,
+      "std": 15.952218
+    },
+    {
+      "name": "Insulin",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 768,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 186,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 846,
+      "mean": 79.799479,
+      "std": 115.244002
+    },
+    {
+      "name": "BMI",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 768,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 248,
+      "example_values": [
+        33.6,
+        26.6,
+        23.3
+      ],
+      "min": 0.0,
+      "max": 67.1,
+      "mean": 31.992578,
+      "std": 7.88416
+    },
+    {
+      "name": "DiabetesPedigreeFunction",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 768,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 517,
+      "example_values": [
+        0.627,
+        0.351,
+        0.672
+      ],
+      "min": 0.078,
+      "max": 2.42,
+      "mean": 0.471876,
+      "std": 0.331329
+    },
+    {
+      "name": "Age",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 768,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 52,
+      "example_values": [
+        50,
+        31,
+        32
+      ],
+      "min": 21,
+      "max": 81,
+      "mean": 33.240885,
+      "std": 11.760232
+    },
+    {
+      "name": "Outcome",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 768,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        1,
+        0,
+        1
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.348958,
+      "std": 0.476951
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "Pregnancies": {
+      "count": 768,
+      "min": 0,
+      "q1": 1.0,
+      "median": 3.0,
+      "q3": 6.0,
+      "max": 17,
+      "mean": 3.845052,
+      "std": 3.369578
+    },
+    "Glucose": {
+      "count": 768,
+      "min": 0,
+      "q1": 99.0,
+      "median": 117.0,
+      "q3": 140.25,
+      "max": 199,
+      "mean": 120.894531,
+      "std": 31.972618
+    },
+    "BloodPressure": {
+      "count": 768,
+      "min": 0,
+      "q1": 62.0,
+      "median": 72.0,
+      "q3": 80.0,
+      "max": 122,
+      "mean": 69.105469,
+      "std": 19.355807
+    },
+    "SkinThickness": {
+      "count": 768,
+      "min": 0,
+      "q1": 0.0,
+      "median": 23.0,
+      "q3": 32.0,
+      "max": 99,
+      "mean": 20.536458,
+      "std": 15.952218
+    },
+    "Insulin": {
+      "count": 768,
+      "min": 0,
+      "q1": 0.0,
+      "median": 30.5,
+      "q3": 127.25,
+      "max": 846,
+      "mean": 79.799479,
+      "std": 115.244002
+    },
+    "BMI": {
+      "count": 768,
+      "min": 0.0,
+      "q1": 27.3,
+      "median": 32.0,
+      "q3": 36.6,
+      "max": 67.1,
+      "mean": 31.992578,
+      "std": 7.88416
+    },
+    "DiabetesPedigreeFunction": {
+      "count": 768,
+      "min": 0.078,
+      "q1": 0.24375,
+      "median": 0.3725,
+      "q3": 0.62625,
+      "max": 2.42,
+      "mean": 0.471876,
+      "std": 0.331329
+    },
+    "Age": {
+      "count": 768,
+      "min": 21,
+      "q1": 24.0,
+      "median": 29.0,
+      "q3": 41.0,
+      "max": 81,
+      "mean": 33.240885,
+      "std": 11.760232
+    },
+    "Outcome": {
+      "count": 768,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "max": 1,
+      "mean": 0.348958,
+      "std": 0.476951
+    }
+  },
+  "size_bytes": 23873,
+  "sha256": "698c203a14aa31941d2251175330c9199f3ccdb31597abbba2a3e35416257a72",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Please tag the dataset with \"USA\" instead of \"India\"",
+  "profile_scope": "full",
+  "source_row_count": 768,
+  "generated_by": "scripts/profile_all_cases.py"
+}

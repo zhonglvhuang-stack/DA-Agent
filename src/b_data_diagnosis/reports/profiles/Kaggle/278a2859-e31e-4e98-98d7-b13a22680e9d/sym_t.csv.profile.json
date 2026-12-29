@@ -1,0 +1,114 @@
+{
+  "profile_version": "1.0",
+  "case_id": "278a2859-e31e-4e98-98d7-b13a22680e9d",
+  "file": "sym_t.csv",
+  "generated_at": "2026-12-29T22:27:25+08:00",
+  "row_count": 272,
+  "column_count": 2,
+  "missing_cells": 26,
+  "columns": [
+    {
+      "name": "syd",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 272,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 272,
+      "example_values": [
+        1,
+        2,
+        3
+      ],
+      "min": 1,
+      "max": 306,
+      "mean": 142.904412,
+      "std": 85.53706
+    },
+    {
+      "name": "symptom",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 246,
+      "null_count": 26,
+      "null_rate": 0.095588,
+      "unique_count": 246,
+      "example_values": [
+        "Upper abdominal pain",
+        "Lower abdominal pain",
+        "Abscess (Collection of pus)"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 41,
+      "top_values": [
+        {
+          "value": "Upper abdominal pain",
+          "count": 1
+        },
+        {
+          "value": "Lower abdominal pain",
+          "count": 1
+        },
+        {
+          "value": "Abscess (Collection of pus)",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "symptom": {
+      "null_count": 26,
+      "null_rate": 0.095588,
+      "row_ids_sample": [
+        34,
+        44,
+        60,
+        84,
+        117,
+        119,
+        122,
+        124,
+        126,
+        129,
+        132,
+        133,
+        134,
+        136,
+        137,
+        139,
+        146,
+        149,
+        165,
+        172
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "syd": {
+      "count": 272,
+      "min": 1,
+      "q1": 68.75,
+      "median": 137.5,
+      "q3": 216.25,
+      "max": 306,
+      "mean": 142.904412,
+      "std": 85.53706
+    }
+  },
+  "size_bytes": 6727,
+  "sha256": "fe021dd276201c5251c0c9220cf0d196c048e7a6db21ed8c0ae5f3b4f56e1a7e",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Some values are missing in sym_t.csv",
+  "profile_scope": "full",
+  "source_row_count": 272,
+  "generated_by": "scripts/profile_all_cases.py"
+}

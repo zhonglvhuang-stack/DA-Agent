@@ -1,0 +1,36 @@
+Based on the provided README and CSV header/visible rows (the CSV excerpt is truncated in the prompt at `26083, Ekuvukeni 17 Communi`), I found these potential issues:
+
+```json
+[
+  {
+    "issue": "CSV header has duplicate/misaligned Province columns",
+    "evidence": "Header: \"..., Position, Position Type Crime Category, Province, Station-Province\" and first row: \"..., 1, 1 Station 17 Community Reported Crimes, Cape Town Central, Western Cape\"",
+    "description": "The header contains two Province columns. In the row, the second Province column contains the station name (Cape Town Central) and Station-Province contains the province (Western Cape). The final column labels appear mislabeled/reversed. This can break parsing, joins, and schema interpretation. Rename or remove the duplicate and align labels with values."
+  },
+  {
+    "issue": "Zero values appear to represent missing/not-reported data but are undocumented",
+    "evidence": "Lentegeur row: \"50758, Lentegeur 17 Community Reported Crimes, Western Cape, Mitchells Plain Cluster, Lentegeur, Station, 17 Community Reported Crimes, 0, 0, 0, 0, 0, 0, 0, 0, 3624, 6508, 34, 34 Station 17 Community Reported Crimes, Lentegeur, Western Cape\"; Moffatview row: \"17623, Moffatview 17 Community Reported Crimes, Gauteng, Jhb Central Cluster, Moffatview, Station, 17 Community Reported Crimes, 0, 0, 0, 0, 0, 0, 0, 4284, 4499, 4752, 99, 99 Station 17 Community Reported Crimes, Moffatview, Gauteng\"",
+    "description": "Some stations show zero counts for early years and later nonzero counts, suggesting zeros may mean missing/not-yet-reporting rather than true zero crime counts. The README does not define a missing-value convention. This can bias trend and ranking analysis."
+  },
+  {
+    "issue": "Rank ties are assigned different Position values",
+    "evidence": "Wierdabrug row ends with \"..., 6314, 5580, 66, 66 Station 17 Community Reported Crimes, Wierdabrug, Gauteng\"; Plessislaer row ends with \"..., 5655, 5580, 67, 67 Station 17 Community Reported Crimes, Plessislaer, Kwazulu/Natal\"",
+    "description": "Both stations have 5580 for 2014-2015, but Position is 66 versus 67. The ranking method does not document how ties are broken. If Position is used as a rank, it may be misleading; use a documented tie rule or dense/min rank."
+  },
+  {
+    "issue": "Truncated or inconsistent place/station names",
+    "evidence": "\"Middelburg Mpumalang 17 Community Reported Crimes\"; \"King William'S T Cluster\"; \"Or Tambo Intern Airp 17 Community Reported Crimes\"",
+    "description": "Station/cluster names appear truncated or abbreviated inconsistently. This can break joins, aggregation, and station identification. Standardize names against official SAPS station/cluster names."
+  },
+  {
+    "issue": "README lacks a data dictionary and methodology notes",
+    "evidence": "README: \"The dataset contains South African crime statistics, broken down per province, station and crime type.\"",
+    "description": "The README does not define fields such as Nu, Unique, Type, Position, Position Type Crime Category, or missing-value conventions. Users cannot reliably interpret identifiers, ranking fields, or zero values. Add a data dictionary and note methodology/boundary changes."
+  },
+  {
+    "issue": "Undocumented station boundary/discontinuity changes are visible",
+    "evidence": "Mamelodi East row: \"18563, Mamelodi East 17 Community Reported Crimes, Gauteng, Mamelodi Cluster, Mamelodi East, Station, 17 Community Reported Crimes, 0, 3286, 5603, 4947, 4685, 3843, 3839, 4034, 4105, 4808\"; Mamelodi row: \"18516, Mamelodi 17 Community Reported Crimes, Gauteng, Mamelodi Cluster, Mamelodi, Station, 17 Community Reported Crimes, 9366, 7001, 3886, 3886, 3861, 3213, 3062, 2950, 2916, 2698\"",
+    "description": "Mamelodi East starts with 0 and later reports counts while Mamelodi drops sharply. This likely reflects station splits/reclassification, but no boundary-change note is provided. Longitudinal comparisons across years may be invalid without documenting such changes."
+  }
+]
+```

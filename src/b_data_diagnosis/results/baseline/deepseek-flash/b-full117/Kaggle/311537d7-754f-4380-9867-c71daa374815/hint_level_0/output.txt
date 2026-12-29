@@ -1,0 +1,74 @@
+## Dataset Review Findings
+
+**File reviewed:** `_annotations.coco.json` (filtered COCO annotations)
+
+Below are the issues discovered, focused on the `<hint>` **"confusing labels in categorization"**.
+
+---
+
+### Issue 1 — Numerical, non-descriptive category names
+
+```json
+{
+  "categories": [
+    { "id": 0, "name": "Tumor", "supercategory": "none" },
+    { "id": 1, "name": "0", "supercategory": "Tumor" },
+    { "id": 2, "name": "1", "supercategory": "Tumor" }
+  ]
+}
+```
+
+```json
+{
+  "issue": "Non-descriptive numeric labels as class names",
+  "evidence": "\"name\": \"0\", \"supercategory\": \"Tumor\"  and  \"name\": \"1\", \"supercategory\": \"Tumor\"",
+  "description": "The actual annotated classes are named '0' and '1'. These are generic numeric labels that provide no semantic meaning about what is being classified (e.g., whether '0'/'1' represent absent/present tumor, tumor type, tumor size, or malignancy grade). Every annotation in the file uses category_id 1 or 2, i.e., classes '0' and '1', so the dataset owner/labeler cannot tell what these classes mean. Class names should be self-explanatory and consistent with the clinical/task context."
+}
+```
+
+---
+
+### Issue 2 — Ambiguous and inconsistent category hierarchy
+
+```json
+{
+  "categories": [
+    { "id": 0, "name": "Tumor", "supercategory": "none" },
+    { "id": 1, "name": "0", "supercategory": "Tumor" },
+    { "id": 2, "name": "1", "supercategory": "Tumor" }
+  ]
+}
+```
+
+```json
+{
+  "issue": "Tumor declared as both a regular category and a parent supercategory",
+  "evidence": "\"name\": \"Tumor\", \"supercategory\": \"none\"  is followed by children whose \"supercategory\": \"Tumor\" for category ids 1 and 2.",
+  "description": "Category id 0 named 'Tumor' is listed as a class (supercategory 'none') yet it is also used as the supercategory for the two numeric children. Because no annotation references category_id 0, 'Tumor' functions only as a parent grouping rather than a real class. Mixing a supercategory with annotation classes in the same 'categories' array is confusing: it implies tumor itself is a detachable/detectable class while the actual labels are the opaque '0'/'1' subtypes. This makes it ambiguous whether the task is to detect a tumor region or classify a tumor subtype."
+}
+```
+
+---
+
+### Issue 3 — Missing class/parent relationship makes tumor type inference impossible
+
+```json
+{
+  "id": 0,
+  "image_id": 0,
+  "category_id": 2,
+  "bbox": [324, 231, 111.25, 76.25]
+}
+```
+
+```json
+{
+  "issue": "Annotations carry numeric class ids only; meaning of class 1 vs 2 is ambiguous",
+  "evidence": "\"category_id\": 2 ... appears alongside \"category_id\": 1 ... throughout the annotations, but the only names available are \"0\" and \"1\" under an unused \"Tumor\" parent.",
+  "description": "All 215 annotations use category_id 1 or 2, mapping to names '0' and '1'. Given the parent is named 'Tumor', a user cannot determine whether '0'/'1' mean absence/presence of tumor, benign/malignant, or tumor grade. The numeric label naming combined with the parent label 'Tumor' leaves interpretation ambiguous and makes the dataset difficult to use correctly without external documentation."
+}
+```
+
+---
+
+**Summary:** The `categories` block is internally inconsistent (a `Tumor` parent listed as a class with no annotations) and the two actually-used classes are named `0` and `1`, which gives no indication of the target semantics — the core of the "confusing labels in categorization" hint.

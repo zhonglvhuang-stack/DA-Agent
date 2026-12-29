@@ -1,0 +1,126 @@
+{
+  "profile_version": "1.0",
+  "case_id": "4a8089e2-7793-4943-bf52-629f07c5734b",
+  "file": "majors-list.csv",
+  "generated_at": "2026-12-29T22:27:25+08:00",
+  "row_count": 174,
+  "column_count": 3,
+  "missing_cells": 1,
+  "columns": [
+    {
+      "name": "FOD1P",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 174,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 174,
+      "example_values": [
+        "1100",
+        "1101",
+        "1102"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "1100",
+          "count": 1
+        },
+        {
+          "value": "1101",
+          "count": 1
+        },
+        {
+          "value": "1102",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Major",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 174,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 174,
+      "example_values": [
+        "GENERAL AGRICULTURE",
+        "AGRICULTURE PRODUCTION AND MANAGEMENT",
+        "AGRICULTURAL ECONOMICS"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 65,
+      "top_values": [
+        {
+          "value": "GENERAL AGRICULTURE",
+          "count": 1
+        },
+        {
+          "value": "AGRICULTURE PRODUCTION AND MANAGEMENT",
+          "count": 1
+        },
+        {
+          "value": "AGRICULTURAL ECONOMICS",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Major_Category",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 173,
+      "null_count": 1,
+      "null_rate": 0.005747,
+      "unique_count": 16,
+      "example_values": [
+        "Agriculture & Natural Resources",
+        "Agriculture & Natural Resources",
+        "Agriculture & Natural Resources"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 35,
+      "top_values": [
+        {
+          "value": "Engineering",
+          "count": 29
+        },
+        {
+          "value": "Education",
+          "count": 16
+        },
+        {
+          "value": "Humanities & Liberal Arts",
+          "count": 15
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "Major_Category": {
+      "null_count": 1,
+      "null_rate": 0.005747,
+      "row_ids_sample": [
+        146
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 8558,
+  "sha256": "175e99125a7bc2eaad19df0555fb473a983fc68b28231fc1f0bf0d712da7a2c7",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "FiveThirtyEight",
+  "case_title": "Issues with data in the college-majors repo",
+  "profile_scope": "full",
+  "source_row_count": 174,
+  "generated_by": "scripts/profile_all_cases.py"
+}

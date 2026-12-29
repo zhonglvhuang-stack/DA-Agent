@@ -1,0 +1,29 @@
+{
+  "issues": [
+    {
+      "issue": "Unquoted commas in v2 break CSV column structure",
+      "evidence": "ham, Go until jurong point, crazy.. Available only in bugis n great world la e buffet... Cine there got amore wat..., , , ",
+      "description": "The v2 message contains commas but is not quoted. A CSV parser will split the message into multiple fields, causing this row to have more columns than the intended v1/v2 structure. Many other rows show the same pattern."
+    },
+    {
+      "issue": "Encoding corruption / mojibake in specific message entries",
+      "evidence": "spam, FreeMsg Hey there darling it's been 3 week's now and no word back! I'd like some fun you up for it still? Tb ok! XxX std chgs to send, å£1.50 to rcv, , , ",
+      "description": "The currency value is corrupted as 'å£1.50' instead of '£1.50'. Similar corruption appears in entries such as 'thatåÕs' and 'IÛ÷m', indicating text encoding/decoding problems in specific rows."
+    },
+    {
+      "issue": "Malformed record with embedded line break and stray label text",
+      "evidence": "ham, Hi. Wk been ok - on hols now! Yes on for a bit of a run. Forgot that i have hairdressers appointment at four so need to get home n shower beforehand. Does that cause prob for u?\"\rham\", , , ",
+      "description": "This row appears to contain a stray 'ham' and quote/line-break artifact inside the message field. It may merge or split records incorrectly and does not match the expected v1/v2 row format."
+    },
+    {
+      "issue": "Unescaped quotes/backslashes inside message field",
+      "evidence": "ham, Wow. I never realized that you were so embarassed by your accomodations. I thought you liked it, since i was doing the best i could and you always seemed so happy about \\the cave\\\". I'm sorry I didn't and don't have more to give. I'm sorry i offered. I'm sorry your room was so embarassing.\", , , ",
+      "description": "The message contains backslash/quote artifacts and an unmatched trailing quote. This can break CSV quoting and field boundaries for this specific entry."
+    },
+    {
+      "issue": "Potential duplicate rows / repeated messages",
+      "evidence": "ham, As per your request 'Melle Melle (Oru Minnaminunginte Nurungu Vettam)' has been set as your callertune for all Callers. Press *9 to copy your friends Callertune, , , ",
+      "description": "This exact message appears multiple times in the CSV. Other short messages such as 'Sorry, I'll call later' are also repeated many times. These may be legitimate repeated SMS texts, but they should be reviewed as potential duplicate records."
+    }
+  ]
+}

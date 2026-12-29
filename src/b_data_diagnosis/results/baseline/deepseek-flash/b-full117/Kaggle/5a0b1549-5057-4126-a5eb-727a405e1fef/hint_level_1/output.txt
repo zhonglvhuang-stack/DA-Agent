@@ -1,0 +1,33 @@
+I found **missing candidate-level rows** (omitted records) rather than blank cell values. Representative issues:
+
+```json
+[
+  {
+    "issue": "Missing Christopher Coons (DEM) rows in Delaware counties",
+    "evidence": "Delaware, Kent County, Lauren Witzke, REP, 38571\nDelaware, Kent County, Mark Turley, IPD, 1553\nDelaware, Kent County, Nadine Frost, LIB, 958\n...\nDelaware, Sussex County, Christopher Coons, DEM, 56137\nDelaware, Sussex County, Mark Turley, IPD, 2003\nDelaware, Sussex County, Nadine Frost, LIB, 956",
+    "description": "Kent County and New Castle County include Lauren Witzke (REP) but no Christopher Coons (DEM) row. Sussex County includes Coons but no Witzke row. In a statewide Senate race, each county should include the major-party candidate totals; these omitted rows are missing data entries."
+  },
+  {
+    "issue": "Missing major-party candidate rows across Georgia counties",
+    "evidence": "Georgia, Appling County, Jon Ossoff, DEM, 1753\nGeorgia, Appling County, Shane Hazel, LIB, 128\n...\nGeorgia, Bibb County, David Perdue, REP, 26645\nGeorgia, Bibb County, Shane Hazel, LIB, 1414",
+    "description": "Appling County has Jon Ossoff and Shane Hazel but no David Perdue (REP) row. Bibb County has David Perdue and Shane Hazel but no Jon Ossoff (DEM) row. This pattern repeats across Georgia counties, indicating missing candidate rows."
+  },
+  {
+    "issue": "Missing Dick Durbin (DEM) row in Illinois Cook County",
+    "evidence": "Illinois, Cook County, Mark Curran, REP, 499034\nIllinois, Cook County, Willie Wilson, OTH, 168295\nIllinois, Cook County, David Black, GRN, 25041\nIllinois, Cook County, Danny Malouf, LIB, 22694\nIllinois, Cook County,  Write-ins, WRI, 0",
+    "description": "Cook County lists Mark Curran (REP) and other candidates but no Dick Durbin (DEM) row, although Durbin appears in many other Illinois counties. This is a missing candidate/vote entry."
+  },
+  {
+    "issue": "Missing Theresa Greenfield (DEM) row in Iowa Black Hawk County",
+    "evidence": "Iowa, Black Hawk County, Joni Ernst, REP, 29222\nIowa, Black Hawk County, Rick Stewart, LIB, 1301\nIowa, Black Hawk County, Suzanne Herzog, IND, 490",
+    "description": "Black Hawk County lists Joni Ernst (REP) but no Theresa Greenfield (DEM) row, while Greenfield appears in many other Iowa counties. The missing row is a missing data entry."
+  },
+  {
+    "issue": "Missing Adrian Perkins (DEM) row in Louisiana Orleans Parish",
+    "evidence": "Louisiana, Orleans Parish, Derrick Edwards, DEM, 33660\nLouisiana, Orleans Parish, Bill Cassidy, REP, 29745\nLouisiana, Orleans Parish, Antoine Pierce, DEM, 11720\nLouisiana, Orleans Parish, Drew Knight, DEM, 5024",
+    "description": "Orleans Parish includes Bill Cassidy (REP) and several Democratic candidates but no Adrian Perkins (DEM) row, although Adrian Perkins appears in many other Louisiana parishes. This indicates an omitted candidate record."
+  }
+]
+```
+
+These are representative examples; the missing-row pattern appears across multiple states in the CSV.

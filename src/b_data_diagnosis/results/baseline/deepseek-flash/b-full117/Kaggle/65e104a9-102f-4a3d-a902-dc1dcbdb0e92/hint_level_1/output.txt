@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "No exact duplicate ID values detected in the visible content of application_record.csv",
+    "evidence": "Visible ID sequence includes: 5008804, 5008805, 5008806, 5008808, ... 5009824; no ID value appears twice in the supplied content.",
+    "description": "A literal duplicate-ID check over the provided content did not find repeated ID values. However, the provided content ends mid-row at '5009824, F, Y, N, 0, 99000,', so a full-file duplicate-ID check cannot be conclusively completed from this excerpt."
+  },
+  {
+    "issue": "Duplicate records with different IDs (possible ID/data duplication issue)",
+    "evidence": "5008804, M, Y, Y, 0, 427500.0, Working, Higher education, Civil marriage, Rented apartment, -12005, -4542, 1, 1, 0, 0, , 2.0\n5008805, M, Y, Y, 0, 427500.0, Working, Higher education, Civil marriage, Rented apartment, -12005, -4542, 1, 1, 0, 0, , 2.0",
+    "description": "These two rows are identical except for the ID. They are not duplicate ID values, but they indicate duplicate records under different IDs. If the dataset expects unique records per ID/person, this is a data-quality issue and may affect joins or deduplication."
+  }
+]

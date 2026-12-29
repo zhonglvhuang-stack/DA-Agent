@@ -1,0 +1,19 @@
+{
+  "issues": [
+    {
+      "issue": "Timestamp unit/timezone is undocumented, causing ambiguous interpretation of created_at and last_move_at",
+      "evidence": "datacard.md lists: \"Start Time; End Time;\" but gives no unit or timezone. games.csv header uses: \"id, rated, created_at, last_move_at, turns, ...\" and rows contain values such as \"TZJHLljE, FALSE, 1.50421E+12, 1.50421E+12, 13, outoftime, ...\"",
+      "description": "The dataset provides timestamp-like fields but does not state whether values are Unix seconds, Unix milliseconds, or another epoch. Values like 1.50421E+12 are plausible as milliseconds since epoch (~2017) but would be far-future/implausible if interpreted as seconds. No timezone or conversion guidance is provided, so consumers may misparse the timestamps."
+    },
+    {
+      "issue": "Timestamp values are stored in scientific notation with precision loss",
+      "evidence": "games.csv contains values such as \"1.50421E+12\", \"1.50413E+12\", and \"1.50409E+12\" in created_at/last_move_at. For example: \"kWKvrqYL, TRUE, 1.50411E+12, 1.50411E+12, 61, ...\"",
+      "description": "Scientific notation with only six significant digits rounds millisecond timestamps to coarse intervals (e.g., at 1.50421E+12 ms, the last represented digit is on the order of 10^7 ms, roughly 2.78 hours). This loses exact start/end times and makes game duration, ordering, and timestamp-based analysis unreliable."
+    },
+    {
+      "issue": "Column naming in CSV does not clearly map to datacard Start Time/End Time semantics",
+      "evidence": "datacard.md describes \"Start Time; End Time;\", while games.csv uses \"created_at\" and \"last_move_at\". Multiple rows show identical values, e.g. \"l1NXvwaE, TRUE, 1.50413E+12, 1.50413E+12, 16, resign, ...\"",
+      "description": "The datacard calls the fields Start Time and End Time, but the CSV names are created_at and last_move_at. It is unclear whether created_at is the game start time, record creation time, or API retrieval time, and whether last_move_at is the game end time. Identical created_at/last_move_at values further obscure how duration should be derived."
+    }
+  ]
+}

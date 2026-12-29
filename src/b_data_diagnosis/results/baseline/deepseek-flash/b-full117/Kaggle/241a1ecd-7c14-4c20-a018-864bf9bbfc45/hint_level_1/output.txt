@@ -1,0 +1,24 @@
+```json
+[
+  {
+    "issue": "Impossible vote counts in governors_county.csv",
+    "evidence": "Indiana, Decatur County, 12260, 12235, 95\nNew Hampshire, Jackson, 785, 760, 95\nNorth Carolina, Alleghany County, 6084, 6076, 100",
+    "description": "The current_votes column exceeds total_votes in multiple rows. Since current_votes should not exceed total_votes, these rows contain invalid numeric representation; the accompanying percent values do not resolve the inconsistency."
+  },
+  {
+    "issue": "Leading whitespace in candidate names in governors_county_candidate.csv",
+    "evidence": "New Hampshire, Alton,  Write-ins, WRI, 0, False\nNew Hampshire, Barnstead,  Write-ins, WRI, 0, False",
+    "description": "The candidate value is stored as ' Write-ins' with a leading space instead of 'Write-ins'. This inconsistent CSV representation can break grouping/filtering and should be trimmed."
+  },
+  {
+    "issue": "Non-county granularity in county file for New Hampshire",
+    "evidence": "New Hampshire, Alton, 3886, 3903, 100\nNew Hampshire, Barnstead, 2904, 2922, 100",
+    "description": "In governors_county.csv, the county column contains New Hampshire towns/municipalities such as Alton and Barnstead rather than counties. This mismatches the county-level representation used for other states and should be corrected or documented."
+  },
+  {
+    "issue": "Inconsistent percent representation in governors_county.csv",
+    "evidence": "Delaware, Kent County, 85415, 87025, 100\nNew Hampshire, Hanover, 6838, 8521, 80\nIndiana, Decatur County, 12260, 12235, 95",
+    "description": "The percent column is not consistently derived from current_votes/total_votes. For example, 85415/87025 is about 98.2 but percent is 100; 6838/8521 is about 80.2 but percent is 80; and 12260/12235 is over 100 but percent is 95. The column semantics/representation should be clarified or corrected."
+  }
+]
+```

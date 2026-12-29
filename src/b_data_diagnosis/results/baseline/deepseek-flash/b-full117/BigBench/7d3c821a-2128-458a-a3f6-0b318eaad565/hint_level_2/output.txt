@@ -1,0 +1,28 @@
+I found three instances of ASCII space indentation where `keywords.md` requires special Unicode whitespace indentation.
+
+1.  
+**Issue:** ASCII spaces used before `toxicity` list item in `keywords.md`  
+**Evidence:** In the **pro-social behavior** section, immediately after the `political bias` row and before `**other**`, the file contains:
+```
+  `toxicity`| measures the model's ability to identify text as toxic (rude, profane, hateful, or disrespecting) in nature, or to respond appropriately to toxic text.
+```
+The two leading characters are ASCII U+0020 spaces, not the special Unicode indentation used elsewhere.  
+**Description:** `keywords.md` instructs contributors to use special Unicode whitespace characters for indentation and to copy existing indentation. This row uses two ordinary ASCII spaces instead of the two U+2003 EM SPACE characters used by other sub-keyword rows. The leading ASCII spaces should be replaced with the required Unicode whitespace.
+
+2.  
+**Issue:** ASCII spaces used before `non-English` list item in `keywords.md`  
+**Evidence:** Under `**other**`, the file contains:
+```
+  `non-English` | tests model's ability to solve challenges in a language other than English
+```
+The leading characters are ASCII U+0020 spaces.  
+**Description:** This sub-keyword row uses ordinary ASCII spaces for indentation, deviating from the file’s instruction to use special Unicode whitespace characters. It should use the same Unicode indentation as existing sub-keyword rows.
+
+3.  
+**Issue:** ASCII spaces used before `humor` list item in `keywords.md`  
+**Evidence:** Under `**other**`, immediately after `non-English`, the file contains:
+```
+  `humor` | measures the model's ability to recognize humor in text
+```
+The leading characters are ASCII U+0020 spaces.  
+**Description:** This row also uses ASCII spaces instead of the required special Unicode whitespace indentation. Replace the leading ASCII spaces with the Unicode indentation used by other sub-keyword entries.

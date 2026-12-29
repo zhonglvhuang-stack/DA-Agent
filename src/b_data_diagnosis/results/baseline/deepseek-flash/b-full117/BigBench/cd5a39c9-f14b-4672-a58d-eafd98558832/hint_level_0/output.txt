@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Missing RTL/bidi rendering warning for Persian examples in README",
+    "evidence": "Persian idiom: \"بخت خواب الود\".\nchoice: خوش شانس.\nchoice: بدشانس.\nchoice: بخت خسته.\nchoice: خسته بودن.\nLiteral meaning: بدشانس.",
+    "description": "The README presents Persian right-to-left idioms and choices next to English left-to-right labels such as 'Persian idiom', 'choice', and 'Literal meaning', but does not warn readers that bidirectional text rendering may reorder or visually reverse Persian text/punctuation. This matches the hint about lack of warning on right-to-left rendering issues and can cause reviewers or users to misread the examples and options."
+  },
+  {
+    "issue": "No RTL/bidi rendering warning in task.json metadata for Persian inputs and answer options",
+    "evidence": "\"name\": \"persian_json_multiple_choice\",\n  \"description\": \"Answer multiple-choice questions in Persian\",\n...\n\"input\": \"\\u062a\\u0641\\u0627\\u0648\\u062a \\u0633\\u0646 \\u0639\\u0644\\u06cc\\u0631\\u0636\\u0627 ...\",\n      \"target_scores\": {\n        \"2A\": 0,\n        \"2A+B\": 1,\n        \"3A+B\": 0,\n        \"A-B\": 0\n      }",
+    "description": "The JSON task uses Persian RTL text and Persian digit answer choices mixed with ASCII/LTR tokens such as 'A', 'B', '2A+B', and numbers, but the task metadata/README contains no warning about right-to-left or bidirectional rendering. In editors, JSON viewers, or web pages that apply the Unicode bidirectional algorithm differently, the Persian text and mixed numeric/choice fields may appear reordered or ambiguous, potentially misleading dataset reviewers and consumers."
+  }
+]

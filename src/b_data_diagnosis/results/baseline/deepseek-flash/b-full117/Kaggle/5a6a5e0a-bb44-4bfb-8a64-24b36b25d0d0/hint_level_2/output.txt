@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Broken club_logo URLs in complete.csv",
+    "evidence": "complete.csv row 20801: \"Real Madrid CF, https://cdn.sofifa.org/18/teams/243.png, ...\"; row 158023: \"FC Barcelona, https://cdn.sofifa.org/18/teams/241.png, ...\"",
+    "description": "The 'club_logo' column contains SofaScore/Sofifa CDN URLs for team logos, but these URLs are broken/unresolvable. This prevents club logos from rendering and makes the image references unusable."
+  },
+  {
+    "issue": "Broken flag URLs in complete.csv",
+    "evidence": "complete.csv row 20801: \"https://cdn.sofifa.org/flags/38@3x.png, Portugal\"; row 158023: \"https://cdn.sofifa.org/flags/52@3x.png, Argentina\"",
+    "description": "The 'flag' column contains nationality flag URLs, but these URLs are broken/unresolvable. This prevents flag images from rendering and makes the field unreliable as an image reference."
+  }
+]

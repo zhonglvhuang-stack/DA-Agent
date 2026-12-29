@@ -1,0 +1,10 @@
+{
+  "issue": "Missing language tags in README metadata",
+  "evidence": "README.md front matter contains: `language:\n- ar\n- bg\n- en\n- es\n- ro`; however dataset_infos.json includes configurations such as `2011.main.DE`, `2011.main.IT`, `2012.main.DE`, and `2012.main.IT`, and qa4mre.py includes `Qa4mreConfig(year=\"2011\", track=\"main\", language=\"DE\")` and `Qa4mreConfig(year=\"2011\", track=\"main\", language=\"IT\")`.",
+  "description": "The README `language` metadata omits German (`de`) and Italian (`it`) even though the dataset contains German and Italian configurations. The language tags should include all languages present in the dataset, at minimum adding `de` and `it`."
+},
+{
+  "issue": "README Languages section is only a placeholder",
+  "evidence": "README.md contains: `### Languages\n\n[More Information Needed]`",
+  "description": "The dataset card's Languages section does not list the dataset languages and instead leaves the placeholder text. It should document the languages actually present in the dataset, including Arabic, Bulgarian, German, English, Spanish, Italian, and Romanian."
+}

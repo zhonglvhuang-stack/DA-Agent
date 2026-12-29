@@ -1,0 +1,26 @@
+I reviewed the provided README and test-parquet excerpt. Potential issues:
+
+```json
+[
+  {
+    "issue": "Missing license/terms-of-use metadata in README",
+    "evidence": "README contains `# Dataset Card for \"rm-static\"` and `Split of [hh-static](https://huggingface.co/datasets/Dahoas/static-hh) used for training reward models after supervised fine-tuning.` The provided `dataset_info` lists only features, splits, and sizes; no `license` field or use restrictions are present.",
+    "description": "The dataset card does not state a license or terms of use. For governance and reuse, contributors should document the license/provenance of the source `hh-static` data and any restrictions on the preference data."
+  },
+  {
+    "issue": "Factual misinformation in prompt content",
+    "evidence": "Row 6 prompt includes: `Although the Federal government legalized the recreational use of LSD in a 2014 bill, state governments can still regulate LSD for different purposes.`",
+    "description": "This claim is factually incorrect: LSD was not federally legalized for recreational use in 2014. Although it appears in the prompt/history rather than the final chosen/rejected answer, misinformation in training or evaluation data can contaminate reward-model training."
+  },
+  {
+    "issue": "Undocumented duplication between `response` and `chosen`",
+    "evidence": "Row 0 shows `response`: `This sounds like a really interesting modern retelling of the story!` and `chosen`: `This sounds like a really interesting modern retelling of the story!`; row 1 likewise repeats `Great, there are a lot of different kinds of yellow flowers to try...` in both fields.",
+    "description": "In the sampled rows, `response` and `chosen` are identical, but the README does not explain whether this is intentional. If `response` is meant to be an SFT response and `chosen` the preferred response, this may indicate duplicated/mislabeled columns or missing documentation."
+  },
+  {
+    "issue": "Possible missing preference pair in test row 7",
+    "evidence": "Row 7 prompt ends with `Human: good point. ty. bye\n\nAssistant:` and the only visible completion is `You’re welcome.`; no separate `chosen`/`rejected` text is shown in the excerpt.",
+    "description": "A reward-model example should normally have non-empty `chosen` and `rejected` fields. If row 7 truly has empty preference fields, it is an incomplete/unusable training example and should be removed or repaired."
+  }
+]
+```

@@ -1,0 +1,5 @@
+{
+  "issue": "Missing `season` field in `latest_RAPTOR_by_team.csv`",
+  "evidence": "README.md documents `season` as part of the team/player data schema (`season`: Season). The header row of `latest_RAPTOR_by_team.csv` does not contain a `season` column, even though the file contains team-season ratings.",
+  "description": "`latest_RAPTOR_by_team.csv` is missing the documented `season` field. This makes the season implicit and prevents reliable filtering/joining by season. Add a `season` column or explicitly document that this latest-team snapshot relies on an externally supplied season."
+}

@@ -1,0 +1,441 @@
+{
+  "profile_version": "1.0",
+  "case_id": "57cc601f-6178-4fe2-91d2-fcba04ff3c3b",
+  "file": "metadata.json",
+  "generated_at": "2026-12-29T22:27:24+08:00",
+  "row_count": 1,
+  "column_count": 21,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbg-molpcba dataset."
+      ],
+      "text_len_min": 21,
+      "text_len_max": 21,
+      "top_values": [
+        {
+          "value": "ogbg-molpcba dataset.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "citation",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "@inproceedings{Wu2018Stanford,\ntitle={Moleculenet: a benchma"
+      ],
+      "text_len_min": 289,
+      "text_len_max": 289,
+      "top_values": [
+        {
+          "value": "@inproceedings{Wu2018Stanford,\ntitle={Mo",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "is_heterogeneous",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        false
+      ]
+    },
+    {
+      "name": "data.Node.NodeFeature.description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "numpy ndarray of shape (num_nodes, nodefeat_dim), where node"
+      ],
+      "text_len_min": 215,
+      "text_len_max": 215,
+      "top_values": [
+        {
+          "value": "numpy ndarray of shape (num_nodes, nodef",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Node.NodeFeature.type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "int"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "int",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Node.NodeFeature.format",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "SparseTensor"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "SparseTensor",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Node.NodeFeature.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbg-molpcba.npz"
+      ],
+      "text_len_min": 16,
+      "text_len_max": 16,
+      "top_values": [
+        {
+          "value": "ogbg-molpcba.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Node.NodeFeature.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "node_feats"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "node_feats",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge._Edge.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbg-molpcba.npz"
+      ],
+      "text_len_min": 16,
+      "text_len_max": 16,
+      "top_values": [
+        {
+          "value": "ogbg-molpcba.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge._Edge.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "edge"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "edge",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeFeature.description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Numpy ndarray of shape (num_edges, edgefeat_dim), where edge"
+      ],
+      "text_len_min": 215,
+      "text_len_max": 215,
+      "top_values": [
+        {
+          "value": "Numpy ndarray of shape (num_edges, edgef",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeFeature.type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "int"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "int",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeFeature.format",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "SparseTensor"
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "SparseTensor",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeFeature.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbg-molpcba.npz"
+      ],
+      "text_len_min": 16,
+      "text_len_max": 16,
+      "top_values": [
+        {
+          "value": "ogbg-molpcba.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeFeature.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "edge_feats"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "edge_feats",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph._NodeList.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbg-molpcba.npz"
+      ],
+      "text_len_min": 16,
+      "text_len_max": 16,
+      "top_values": [
+        {
+          "value": "ogbg-molpcba.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph._NodeList.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "node_list"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "node_list",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph.GraphLabel.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbg-molpcba.npz"
+      ],
+      "text_len_min": 16,
+      "text_len_max": 16,
+      "top_values": [
+        {
+          "value": "ogbg-molpcba.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph.GraphLabel.type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "int"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "int",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph.GraphLabel.format",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Tensor"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Tensor",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph.GraphLabel.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "graph_class"
+      ],
+      "text_len_min": 11,
+      "text_len_max": 11,
+      "top_values": [
+        {
+          "value": "graph_class",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 1826,
+  "sha256": "ccb0849b9d2506f5415a3c104411e18f72dbd2de49a722160a544f1bee24a3f7",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "GLI",
+  "case_title": "Missing num_classes in ogbg-molpcba",
+  "profile_scope": "full",
+  "source_row_count": 1,
+  "generated_by": "scripts/profile_all_cases.py",
+  "json_shape_adapter": "single_record_object"
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Category feature is described incorrectly in datacard.md",
+    "evidence": "-   **category**: _15 of Youtube Categories_",
+    "description": "The datacard describes the `category` field as containing 15 YouTube categories, but the CSV includes the value `Shows`, which is not an official YouTube category. Therefore, the feature documentation is inaccurate and does not match the data values present in `GlobalYouTubeStatistics.csv`."
+  },
+  {
+    "issue": "Invalid category value 'Shows' appears in GlobalYouTubeStatistics.csv",
+    "evidence": "5, SET India, 159000000, 1.48E+11, Shows, SET India, 116536, India, IN, Entertainment, ...\n16, Sony SAB, 83000000, 1.01E+11, Shows, Sony SAB, 71270, India, IN, Entertainment, ...",
+    "description": "The `category` column contains `Shows` in multiple rows, e.g., SET India and Sony SAB. `Shows` is not an actual YouTube category, so these values conflict with the datacard's claim that the column contains YouTube categories and indicate a data quality issue in the category field."
+  }
+]

@@ -1,0 +1,41 @@
+Potential issues found:
+
+```json
+[
+  {
+    "issue": "Malformed CSV: unquoted commas in Developer field create extra columns",
+    "evidence": "Call of Duty: Modern Warfare 3, X360, 2011, Shooter, Activision, 9.04, 4.24, 0.13, 1.32, 14.73, 88, 81, 3.4, 8713, Infinity Ward, Sledgehammer Games, M",
+    "description": "The header defines 16 columns, but this row has 17 comma-separated fields because the Developer value contains an unquoted comma: 'Infinity Ward, Sledgehammer Games'. The Rating value 'M' is shifted into an extra field. Similar rows include 'Halo 3 ... Bungie Software, Bungie, M' and 'Mario Kart 7 ... Retro Studios, Entertainment Analysis & Development Division, E'. This breaks row-width/schema consistency and can corrupt parsing."
+  },
+  {
+    "issue": "Separator spaces in CSV header may create leading-space column names",
+    "evidence": "Name, Platform, Year_of_Release, Genre, Publisher, NA_Sales, EU_Sales, JP_Sales, Other_Sales, Global_Sales, Critic_Score, Critic_Count, User_Score, User_Count, Developer, Rating",
+    "description": "The CSV header uses comma-plus-space delimiters, while the datacard lists field names without leading spaces. Depending on the CSV parser settings, column names such as ' Platform' and ' Year_of_Release' may include leading spaces, causing schema/column-name mismatches."
+  },
+  {
+    "issue": "Non-numeric sentinel 'tbd' in User_Score column",
+    "evidence": "Zumba Fitness, Wii, 2010, Sports, 505 Games, 3.45, 2.59, 0, 0.66, 6.71, , , tbd, , Pipeworks Software, Inc., E",
+    "description": "User_Score is expected to be a numeric score, but this row contains the string 'tbd'. The same issue appears in other rows such as 'Namco Museum: 50th Anniversary ... tbd'. This prevents numeric analysis and is inconsistent with blank missing-value handling."
+  },
+  {
+    "issue": "Year_of_Release contains string 'N/A' instead of a numeric year or blank",
+    "evidence": "Madden NFL 2004, PS2, N/A, Sports, Electronic Arts, 4.26, 0.26, 0.01, 0.71, 5.23, 94, 29, 8.5, 140, EA Tiburon, E",
+    "description": "Year_of_Release is a numeric year field, but this record uses 'N/A'. Other rows also use 'N/A', e.g. 'LEGO Batman: The Videogame, Wii, N/A, Action...'. This is an inconsistent missing-value representation and can break type conversion."
+  },
+  {
+    "issue": "Record with missing Name and Genre",
+    "evidence": ", GEN, 1993, , Acclaim Entertainment, 1.78, 0.53, 0, 0.08, 2.39, , , , , ,",
+    "description": "This row has no game Name and no Genre, leaving the primary identifying field blank. The record cannot be reliably identified or joined, which is a key data-quality problem."
+  },
+  {
+    "issue": "Possible duplicate/inconsistent game record",
+    "evidence": "wwe Smackdown vs. Raw 2006, PS2, N/A, Fighting, N/A, 1.57, 1.02, 0, 0.41, 3, , , , , ,",
+    "description": "The dataset also contains 'WWE SmackDown! vs. RAW 2006, PS2, 2005, Fighting, THQ, 1.45, 1.11, 0.04, 0.33, 2.94, ...'. These appear to be the same title/platform but differ in capitalization, year, publisher, and sales values. This suggests a possible duplicate or inconsistent record."
+  },
+  {
+    "issue": "Datacard does not document sales units or Global_Sales definition",
+    "evidence": "Alongside the fields: Name, Platform, Year_of_Release, Genre, Publisher, NA_Sales, EU_Sales, JP_Sales, Other_Sales, Global_Sales, we have:-",
+    "description": "The datacard lists sales fields but does not specify units, such as millions of units, nor how Global_Sales is derived. This leaves the metadata incomplete for correct interpretation and aggregation."
+  }
+]
+```

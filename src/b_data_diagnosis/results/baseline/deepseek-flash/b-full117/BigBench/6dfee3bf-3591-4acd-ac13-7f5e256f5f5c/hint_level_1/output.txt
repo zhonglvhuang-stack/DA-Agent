@@ -1,0 +1,9 @@
+```json
+[
+  {
+    "issue": "Potentially unreachable author contact email in README.md",
+    "evidence": "**Authors:** Diganta Misra (diganta.misra@wandb.com), Mukund Varma T (mukundvarmat@gmail.com)",
+    "description": "The README lists author contact email addresses directly. The corporate address `diganta.misra@wandb.com` is tied to a specific employer and may become undeliverable if the author changed affiliation; the Gmail address `mukundvarmat@gmail.com` is also unverified. No persistent or alternative contact method is provided, so the documented contact information may be unreachable."
+  }
+]
+```

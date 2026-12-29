@@ -1,0 +1,14 @@
+I'll start by inspecting the files thoroughly with the code interpreter.
+
+```python
+import pandas as pd
+p = r"E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\20c42662-60cf-40c3-8a51-9a3e4e03496f\fetal_health.csv"
+df = pd.read_csv(p)
+print(df.shape)
+print(list(df.columns))
+print(df['fetal_health'].value_counts())
+print("exact dup rows:", df.duplicated().sum())
+print(df.dtypes.value_counts())
+print(df.isna().sum().sum())
+print(df.describe().T.head(25))
+```

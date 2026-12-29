@@ -1,0 +1,26 @@
+I found the following potential inconsistencies in `2016_School_Explorer.csv`:
+
+```json
+[
+  {
+    "issue": "Inconsistent missing-value token in 2016_School_Explorer.csv",
+    "evidence": "P.S. 042 row contains: \"0.785, NA, 27%, 93%, 0%, 4%, 4%, 2%\" while other rows use \"N/A\" (e.g., P.S. 343: \"N/A, $118,322.46\").",
+    "description": "The School Income Estimate column uses both 'NA' and 'N/A' to represent missing values. This is an inconsistent missing-value convention and can cause parsing or aggregation errors."
+  },
+  {
+    "issue": "Inconsistent racial percentage fields for M.S. M247",
+    "evidence": "M.S. M247 DUAL LANGUAGE MIDDLE SCHOOL row includes: \"31%, 0%, 1%, 99%, 99%, 1%\". These correspond to Percent ELL, Percent Asian, Percent Black, Percent Hispanic, Percent Black / Hispanic, and Percent White.",
+    "description": "Percent Black (1%) + Percent Hispanic (99%) equals 100%, but Percent Black / Hispanic is 99%. Additionally, Asian 0% + Black 1% + Hispanic 99% + White 1% totals 101%. The race/ethnicity entries are internally inconsistent, even allowing for rounding."
+  },
+  {
+    "issue": "School grade range conflicts with later grade-level test data for P.S. 111",
+    "evidence": "P.S. 111 ADOLPH S. OCHS row declares \"PK,0K,01,02,03,04,05, PK, 05\" but the row contains later non-zero test-count blocks, ending with: \"47, 6, 0, 1, 3, 1, 0, 0, 0, 2, 47, 6, 0, 1, 3, 2, 0, 0, 1, 1\".",
+    "description": "The school's declared grade range is PK–05, but the row contains non-zero grade-level test counts after the Grade 5 math fields. These higher-grade test entries are outside the declared grade range and appear inconsistent with the Grades/Grade Low/Grade High fields."
+  },
+  {
+    "issue": "Inconsistent encoding of the New? flag",
+    "evidence": "P.S. 343 THE PECK SLIP SCHOOL row begins \", x, , THE PECK SLIP SCHOOL, 310200010343, 02M343\" and P.S. 527 row also begins \", x, , P.S. 527\"; most other rows begin \", , ,\".",
+    "description": "The New? column uses lowercase 'x' for some records and blank for others, rather than a consistent Yes/No or Boolean representation. This makes the flag ambiguous and inconsistent with the Yes/No style used by other indicator columns such as Community School?."
+  }
+]
+```

@@ -1,0 +1,261 @@
+{
+  "profile_version": "1.0",
+  "case_id": "3f4630f5-986b-423e-bd54-1ffaee934361",
+  "file": "task_time_dependent_link_prediction_2.json",
+  "generated_at": "2026-12-29T22:27:24+08:00",
+  "row_count": 1,
+  "column_count": 11,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "The task is to predict the future author collaboration relat"
+      ],
+      "text_len_min": 439,
+      "text_len_max": 439,
+      "top_values": [
+        {
+          "value": "The task is to predict the future author",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "TimeDependentLinkPrediction"
+      ],
+      "text_len_min": 27,
+      "text_len_max": 27,
+      "top_values": [
+        {
+          "value": "TimeDependentLinkPrediction",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "feature",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        [
+          "Node/NodeFeature",
+          "Edge/EdgeWeight"
+        ]
+      ],
+      "text_len_min": 39,
+      "text_len_max": 39,
+      "top_values": [
+        {
+          "value": "['Node/NodeFeature', 'Edge/EdgeWeight']",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "time",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Edge/EdgeYear"
+      ],
+      "text_len_min": 13,
+      "text_len_max": 13,
+      "top_values": [
+        {
+          "value": "Edge/EdgeYear",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "train_time_window",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        [
+          1963,
+          2018
+        ]
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "[1963, 2018]",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "val_time_window",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        [
+          2018,
+          2019
+        ]
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "[2018, 2019]",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "test_time_window",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        [
+          2019,
+          2020
+        ]
+      ],
+      "text_len_min": 12,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "[2019, 2020]",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "val_neg.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbl-collab_task_prestore_neg.npz"
+      ],
+      "text_len_min": 33,
+      "text_len_max": 33,
+      "top_values": [
+        {
+          "value": "ogbl-collab_task_prestore_neg.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "val_neg.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "val_neg"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 7,
+      "top_values": [
+        {
+          "value": "val_neg",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "test_neg.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbl-collab_task_prestore_neg.npz"
+      ],
+      "text_len_min": 33,
+      "text_len_max": 33,
+      "top_values": [
+        {
+          "value": "ogbl-collab_task_prestore_neg.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "test_neg.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "test_neg"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "test_neg",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 935,
+  "sha256": "8a76d58b708433c385485fd889f53540ea1a643c244a6e716804e72eae68a20a",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "GLI",
+  "case_title": "ogbl-collab is not hete graph, but says true in metadata.json",
+  "profile_scope": "full",
+  "source_row_count": 1,
+  "generated_by": "scripts/profile_all_cases.py",
+  "json_shape_adapter": "single_record_object"
+}

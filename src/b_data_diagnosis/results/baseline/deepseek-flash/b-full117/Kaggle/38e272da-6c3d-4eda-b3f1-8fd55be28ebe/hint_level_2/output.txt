@@ -1,0 +1,14 @@
+```json
+[
+  {
+    "issue": "Undocumented locale-specific numeric format in prodes_* columns",
+    "evidence": "README: \"Summary: Area deforested by clearcut, in hectares, inside Federal conservation Units between 2012 and 2017 - PRODES System - images from Landsat satellites.\"\nCSV header: \"code_cnuc;uc_name;monitoring_prodes;prodes_2016;prodes_2015;prodes_2014;prodes_2013;prodes_2012\"\nCSV row: \"0000.00.0268;APA do Tapajos;Yes;3.144, 00;3.437, 90;2.843, 10;3.170, 20;2.267, 60\"",
+    "description": "The numeric fields use comma as a decimal separator and period as a thousands separator, with an optional space after the comma (e.g., \"3.144, 00\"). The README states the values are in hectares but does not document this locale-specific format. Because the file uses semicolon field delimiters while values contain commas, users or tools may misparse the columns or misinterpret the magnitudes."
+  },
+  {
+    "issue": "Inconsistent numeric representation within the same prodes_* columns",
+    "evidence": "\"0000.00.0044;ARIE Seringal Nova Esperanca;Yes;78, 4;89, 4;137;31, 4;236\"\n\"0000.00.0022;APA do Igarape Gelado;Yes;0, 1;;;9, 9;\"\n\"0000.00.0047;ESEC da Terra do Meio;Yes;853, 3;307, 2;124, 6;57, 5;406, 8\"",
+    "description": "The same numeric columns mix integer-only entries such as \"137\" and \"236\" with decimal-comma entries such as \"78, 4\" and \"0, 1\", and decimal entries include a space after the comma. No explanation is provided for whether the space is significant or whether missing decimals are zero. This inconsistency can lead to incorrect parsing and comparison of deforestation values."
+  }
+]
+```

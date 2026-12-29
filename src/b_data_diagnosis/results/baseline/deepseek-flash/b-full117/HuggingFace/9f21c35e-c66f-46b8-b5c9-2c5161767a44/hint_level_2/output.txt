@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Missing German language tag in README.md language list",
+    "evidence": "README.md YAML front matter:\n\nlanguage:\n- ar\n- bg\n- en\n- es\n- ro",
+    "description": "The README language metadata lists only ar, bg, en, es, and ro, so the German tag `de` is missing. This is inconsistent with the dataset configuration: dataset_infos.json and qa4mre.py include German configs such as `2011.main.DE` and `2012.main.DE`. The README language list should include `de`."
+  },
+  {
+    "issue": "Missing Italian language tag in README.md language list",
+    "evidence": "README.md YAML front matter:\n\nlanguage:\n- ar\n- bg\n- en\n- es\n- ro",
+    "description": "The README language metadata lists only ar, bg, en, es, and ro, so the Italian tag `it` is missing. This is inconsistent with the dataset configuration: dataset_infos.json and qa4mre.py include Italian configs such as `2011.main.IT` and `2012.main.IT`. The README language list should include `it`."
+  }
+]

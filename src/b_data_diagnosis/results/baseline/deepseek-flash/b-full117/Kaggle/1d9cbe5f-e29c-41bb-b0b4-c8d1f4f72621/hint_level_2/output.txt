@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Missing data source explanation in README",
+    "evidence": "Data: There are two CSV files uploaded,\n\n1. Raw-Data: This file contains all the possible labels of variables, this file is used to generate the cleaned data.\n2. Cleaned-Data: This file contains all possible combinations of data from Raw-Data.csv, can be used for analysis. Contains dummy variables after combination, can refer to the [notebook](https://www.kaggle.com/iamhungundji/data-generation), for how this data is generated.",
+    "description": "The README describes the uploaded CSV files and links to a generation notebook, but it does not explain the original source of Raw-Data.csv, who collected it, when/where it was collected, or whether the data are real or synthetically generated. This omits the required data source/provenance explanation."
+  },
+  {
+    "issue": "Guideline attribution is not a data source citation",
+    "evidence": "These symptoms are based on guidelines given by the World Health Organization (WHO)who.int and the Ministry of Health and Family Welfare, India.",
+    "description": "The README cites WHO and Ministry symptom guidelines as the basis for the symptom variables, but this is not a data source explanation. It does not provide a specific citation or URL for the Ministry guidance and does not identify the source of the dataset records themselves."
+  }
+]

@@ -1,0 +1,19 @@
+```json
+[
+  {
+    "issue": "Ambiguous column descriptions for 'cases' and 'deaths' in us_counties_covid19_daily.csv",
+    "evidence": "Header: \"date, county, state, fips, cases, deaths\". Example rows: \"2020-01-21, Snohomish, Washington, 53061.0, 1, 0.0\"; \"2020-01-22, Snohomish, Washington, 53061.0, 1, 0.0\"; \"2020-03-01, King, Washington, 53033.0, 11, 3.0\"",
+    "description": "The columns 'cases' and 'deaths' are not defined. It is unclear whether they are daily new counts, cumulative totals, confirmed vs. probable counts, or what units/definitions apply. The repeated identical values on consecutive dates and later increases suggest cumulative counts, but this is not documented in the CSV. Consumers could misinterpret them as daily incident counts. The schema should explicitly define these fields, e.g. 'cumulative_confirmed_cases' and 'cumulative_deaths'."
+  },
+  {
+    "issue": "Ambiguous and inconsistent 'county' column in us_counties_covid19_daily.csv",
+    "evidence": "Header includes \"county\". Example rows: \"2020-03-01, New York City, New York, , 1, 0.0\"; \"2020-03-01, Unknown, Rhode Island, , 2, 0.0\"; \"2020-03-13, Unknown, Puerto Rico, , 3, 0.0\"",
+    "description": "The 'county' field is not consistently a county name: it contains 'New York City' (a city/borough grouping), 'Unknown', and potentially other non-county geographies. Without a clear definition or separate geography-type column, users cannot reliably join or aggregate by county. The column should clarify whether it represents county, county-equivalent, city, or unknown geography, and entries should be standardized."
+  },
+  {
+    "issue": "Ambiguous 'fips' column semantics and formatting in us_counties_covid19_daily.csv",
+    "evidence": "Header: \"date, county, state, fips, cases, deaths\". Example rows: \"2020-01-21, Snohomish, Washington, 53061.0, 1, 0.0\"; \"2020-03-01, New York City, New York, , 1, 0.0\"; \"2020-03-01, Unknown, Rhode Island, , 2, 0.0\"",
+    "description": "The 'fips' column is not described and is stored as a float with '.0' (e.g., '53061.0') while blank for some geographies. It is unclear whether it is a county FIPS, county-equivalent FIPS, or another identifier, and whether blanks mean missing, unknown, or not applicable. This ambiguity can break joins and cause incorrect geographic aggregation."
+  }
+]
+```

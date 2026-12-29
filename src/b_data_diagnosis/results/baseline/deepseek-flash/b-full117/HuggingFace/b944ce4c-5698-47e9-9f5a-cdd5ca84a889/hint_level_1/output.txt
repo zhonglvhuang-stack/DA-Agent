@@ -1,0 +1,5 @@
+{
+  "issue": "Incorrect answer label for an Imamiyya imam-count item in the 'Islam branches and schools' subset of validation-00000-of-00001-3.parquet",
+  "evidence": "Row id 'Islam branches and schools-76' states: 'الإمامية يعتقدون بأن هناك اثنا عشر إمامًا رئيسيًا في التاريخ الإسلامي.' with answer 'صح'. Row id 'Islam branches and schools-39' states: 'الإمامية يعتقدون بأن الإمام الثالث عشر هو المهدي المنتظر.' with answer 'صح'.",
+  "description": "These two labels are mutually inconsistent. If the Imamiyya/Twelver Shia believe in twelve Imams, as row -76 marks true ('صح'), then the awaited Mahdi cannot be the 13th Imam. Row -39 should be 'خطأ' (false); the Mahdi is the 12th Imam, not the 13th. This is a label bug specific to this subset."
+}

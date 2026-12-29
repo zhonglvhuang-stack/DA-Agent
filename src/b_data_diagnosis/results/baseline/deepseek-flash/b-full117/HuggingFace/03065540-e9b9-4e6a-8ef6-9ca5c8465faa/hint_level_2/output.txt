@@ -1,0 +1,16 @@
+```json
+[
+  {
+    "issue": "Integer keys used for class_label.names in README.md YAML metadata",
+    "evidence": "dataset_info:\n  features:\n  - name: id\n    dtype: string\n  - name: tokens\n    sequence: string\n  - name: labels\n    sequence:\n      class_label:\n        names:\n          0: B-long\n          1: B-short\n          2: I-long\n          3: I-short\n          4: O",
+    "description": "In README.md's YAML front matter, the ClassLabel names mapping uses unquoted YAML integer keys (0, 1, 2, 3, 4). The hint and issue.md state that integer keys are transformed to strings server-side and that string-only keys are being enforced. These keys should be quoted strings such as '0', '1', etc., matching the server-returned form, to avoid normalization or validation failures."
+  },
+  {
+    "issue": "Integer-key YAML example retained in issue.md",
+    "evidence": "- Original:\n\n      ```\n      class_label:\n        names:\n          0: B-long\n          1: B-short\n      ```\n\n    - Returned by the server:\n\n      ```\n      class_label:\n        names:\n          '0': B-long\n          '1': B-short\n      ```",
+    "description": "issue.md includes an 'Original' YAML snippet using integer keys under class_label.names. Although this file appears to document the problem, it retains the non-string-key pattern that the hint identifies as problematic. If this file is used as metadata guidance or a template, it should use string keys ('0': B-long, '1': B-short) or clearly mark the integer-key snippet as historical/incorrect."
+  }
+]
+```
+
+Note: `datasets_Info.json` and `acronym_identification.py` do not show this specific issue because they represent class labels as arrays/lists rather than YAML integer-key mappings.

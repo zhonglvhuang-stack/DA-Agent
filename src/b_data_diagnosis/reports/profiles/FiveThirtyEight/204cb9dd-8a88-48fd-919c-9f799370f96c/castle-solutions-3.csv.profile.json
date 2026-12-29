@@ -1,0 +1,410 @@
+{
+  "profile_version": "1.0",
+  "case_id": "204cb9dd-8a88-48fd-919c-9f799370f96c",
+  "file": "castle-solutions-3.csv",
+  "generated_at": "2026-12-29T22:27:34+08:00",
+  "row_count": 1321,
+  "column_count": 11,
+  "missing_cells": 161,
+  "columns": [
+    {
+      "name": "Castle 1",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1321,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 21,
+      "example_values": [
+        2,
+        1,
+        2
+      ],
+      "min": 0,
+      "max": 100,
+      "mean": 1.938683,
+      "std": 3.705241
+    },
+    {
+      "name": "Castle 2",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1321,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 21,
+      "example_values": [
+        2,
+        1,
+        3
+      ],
+      "min": 0,
+      "max": 31,
+      "mean": 2.659349,
+      "std": 2.970653
+    },
+    {
+      "name": "Castle 3",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1321,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 26,
+      "example_values": [
+        2,
+        1,
+        4
+      ],
+      "min": 0,
+      "max": 31,
+      "mean": 4.054504,
+      "std": 3.889971
+    },
+    {
+      "name": "Castle 4",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1321,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 28,
+      "example_values": [
+        2,
+        11,
+        5
+      ],
+      "min": 0,
+      "max": 30,
+      "mean": 6.918244,
+      "std": 5.778039
+    },
+    {
+      "name": "Castle 5",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1321,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 30,
+      "example_values": [
+        6,
+        19,
+        6
+      ],
+      "min": 0,
+      "max": 41,
+      "mean": 9.168812,
+      "std": 7.170824
+    },
+    {
+      "name": "Castle 6",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1321,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 37,
+      "example_values": [
+        18,
+        27,
+        22
+      ],
+      "min": 0,
+      "max": 100,
+      "mean": 12.009084,
+      "std": 8.194875
+    },
+    {
+      "name": "Castle 7",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1321,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 42,
+      "example_values": [
+        2,
+        37,
+        6
+      ],
+      "min": 0,
+      "max": 91,
+      "mean": 13.500379,
+      "std": 9.669628
+    },
+    {
+      "name": "Castle 8",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1321,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 45,
+      "example_values": [
+        28,
+        1,
+        22
+      ],
+      "min": 0,
+      "max": 99,
+      "mean": 16.890235,
+      "std": 10.734717
+    },
+    {
+      "name": "Castle 9",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1321,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 51,
+      "example_values": [
+        36,
+        1,
+        22
+      ],
+      "min": 0,
+      "max": 100,
+      "mean": 17.311128,
+      "std": 12.832284
+    },
+    {
+      "name": "Castle 10",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 1321,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 54,
+      "example_values": [
+        2,
+        1,
+        8
+      ],
+      "min": 0,
+      "max": 91,
+      "mean": 15.549584,
+      "std": 13.393039
+    },
+    {
+      "name": "Why did you choose your troop deployment?",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1160,
+      "null_count": 161,
+      "null_rate": 0.121877,
+      "unique_count": 1146,
+      "example_values": [
+        "DONT KNOW",
+        "I'm going for the crumbs, hoping that most opponents bet on ",
+        "Based on previous results, I focussed on castles 6, 8 and 9 "
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1885,
+      "top_values": [
+        {
+          "value": "Random",
+          "count": 4
+        },
+        {
+          "value": "Magic",
+          "count": 2
+        },
+        {
+          "value": "Rd2 winners saw 2 trends v. 1: Entrants ",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "Why did you choose your troop deployment?": {
+      "null_count": 161,
+      "null_rate": 0.121877,
+      "row_ids_sample": [
+        10,
+        12,
+        33,
+        35,
+        49,
+        72,
+        81,
+        89,
+        109,
+        117,
+        118,
+        128,
+        132,
+        138,
+        143,
+        151,
+        166,
+        171,
+        179,
+        202
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 14,
+    "duplicate_groups": 7,
+    "row_ids": [
+      386,
+      389,
+      686,
+      687,
+      869,
+      907,
+      928,
+      929,
+      1042,
+      1043,
+      1053,
+      1072,
+      1073,
+      1113
+    ],
+    "groups": [
+      [
+        1042,
+        1043
+      ],
+      [
+        1053,
+        1113
+      ],
+      [
+        386,
+        389
+      ],
+      [
+        928,
+        929
+      ],
+      [
+        869,
+        907
+      ],
+      [
+        686,
+        687
+      ],
+      [
+        1072,
+        1073
+      ]
+    ]
+  },
+  "numeric_summary": {
+    "Castle 1": {
+      "count": 1321,
+      "min": 0,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 2.0,
+      "max": 100,
+      "mean": 1.938683,
+      "std": 3.705241
+    },
+    "Castle 2": {
+      "count": 1321,
+      "min": 0,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 4.0,
+      "max": 31,
+      "mean": 2.659349,
+      "std": 2.970653
+    },
+    "Castle 3": {
+      "count": 1321,
+      "min": 0,
+      "q1": 1.0,
+      "median": 3.0,
+      "q3": 6.0,
+      "max": 31,
+      "mean": 4.054504,
+      "std": 3.889971
+    },
+    "Castle 4": {
+      "count": 1321,
+      "min": 0,
+      "q1": 2.0,
+      "median": 6.0,
+      "q3": 11.0,
+      "max": 30,
+      "mean": 6.918244,
+      "std": 5.778039
+    },
+    "Castle 5": {
+      "count": 1321,
+      "min": 0,
+      "q1": 2.0,
+      "median": 9.0,
+      "q3": 15.0,
+      "max": 41,
+      "mean": 9.168812,
+      "std": 7.170824
+    },
+    "Castle 6": {
+      "count": 1321,
+      "min": 0,
+      "q1": 5.0,
+      "median": 12.0,
+      "q3": 18.0,
+      "max": 100,
+      "mean": 12.009084,
+      "std": 8.194875
+    },
+    "Castle 7": {
+      "count": 1321,
+      "min": 0,
+      "q1": 4.0,
+      "median": 14.0,
+      "q3": 21.0,
+      "max": 91,
+      "mean": 13.500379,
+      "std": 9.669628
+    },
+    "Castle 8": {
+      "count": 1321,
+      "min": 0,
+      "q1": 6.0,
+      "median": 18.0,
+      "q3": 25.0,
+      "max": 99,
+      "mean": 16.890235,
+      "std": 10.734717
+    },
+    "Castle 9": {
+      "count": 1321,
+      "min": 0,
+      "q1": 4.0,
+      "median": 18.0,
+      "q3": 28.0,
+      "max": 100,
+      "mean": 17.311128,
+      "std": 12.832284
+    },
+    "Castle 10": {
+      "count": 1321,
+      "min": 0,
+      "q1": 3.0,
+      "median": 15.0,
+      "q3": 26.0,
+      "max": 91,
+      "mean": 15.549584,
+      "std": 13.393039
+    }
+  },
+  "size_bytes": 253801,
+  "sha256": "d926f0996f6cb8779c966f65965f7eb30cfabe29d95423477287745b64f475a3",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "FiveThirtyEight",
+  "case_title": "Corrupted data in Riddler Wars",
+  "profile_scope": "full",
+  "source_row_count": 1321,
+  "generated_by": "scripts/profile_all_cases.py"
+}

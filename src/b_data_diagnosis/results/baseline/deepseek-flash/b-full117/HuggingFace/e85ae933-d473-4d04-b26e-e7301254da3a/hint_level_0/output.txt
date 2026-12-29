@@ -1,0 +1,20 @@
+{
+  "issues": [
+    {
+      "issue": "Incorrect/unsupported reasoning in answer field (row 38, test-00000-of-00001.parquet)",
+      "evidence": "He has 7-1=<<7-1=6>>6 possible running days.\nHe runs half of those so he runs 6/2=<<6/2=3>>3 days.\nSo for two days, he runs 3/2=<<3/2=1.5>>1.5 hours.",
+      "description": "The solution introduces an unsupported calculation (“7-1=6 possible running days” and “half of those = 3 days”) even though the question already states that John runs 3 days a week. The final answer 10 mph is correct, but the answer field contains incorrect/hallucinated reasoning."
+    },
+    {
+      "issue": "Mislabeled reasoning step in answer field (row 31, test-00000-of-00001.parquet)",
+      "evidence": "The second guessed 100 because 80 x 1.25 = <<80*1.25=100>>100",
+      "description": "The 100 guess is the third person’s guess, not the second person’s; the second guessed 60. The final average 80 is correct, but the solution explanation incorrectly attributes the calculation."
+    },
+    {
+      "issue": "Ambiguous wording may produce an incorrect answer (row 40, test-00000-of-00001.parquet)",
+      "evidence": "Ben's iPhone is two times older than Suzy's iPhone. If Suzy’s iPhone is 1 year old, how old is Brandon’s iPhone?\nBen’s iPhone is 1*2 = <<1*2=2>>2 years old.\nBrandon’s iPhone is 4*2 = <<4*2=8>>8 years old.",
+      "description": "“Two times older than” is ambiguous and literally means Ben is older by twice Suzy’s age, i.e. Ben = 1 + 2×1 = 3, which would make Brandon 12, not 8. The dataset answer treats it as “two times as old as.” This is a potential incorrect answer/ambiguity issue."
+    }
+  ],
+  "summary": "No clear final `####` numeric mismatch was found in the visible rows 0–61; the main answer-field issues are incorrect/mislabeled solution reasoning and one ambiguous wording case that can change the correct final answer."
+}

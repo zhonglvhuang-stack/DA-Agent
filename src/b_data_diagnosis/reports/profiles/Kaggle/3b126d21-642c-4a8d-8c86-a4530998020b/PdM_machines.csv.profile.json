@@ -1,0 +1,115 @@
+{
+  "profile_version": "1.0",
+  "case_id": "3b126d21-642c-4a8d-8c86-a4530998020b",
+  "file": "PdM_machines.csv",
+  "generated_at": "2026-12-29T22:27:24+08:00",
+  "row_count": 100,
+  "column_count": 3,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "machineID",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 100,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 100,
+      "example_values": [
+        1,
+        2,
+        3
+      ],
+      "min": 1,
+      "max": 100,
+      "mean": 50.5,
+      "std": 29.011492
+    },
+    {
+      "name": "model",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 100,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        "model3",
+        "model4",
+        "model3"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "model3",
+          "count": 35
+        },
+        {
+          "value": "model4",
+          "count": 32
+        },
+        {
+          "value": "model2",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "name": "age",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 100,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 20,
+      "example_values": [
+        18,
+        7,
+        8
+      ],
+      "min": 0,
+      "max": 20,
+      "mean": 11.33,
+      "std": 5.856974
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "machineID": {
+      "count": 100,
+      "min": 1,
+      "q1": 25.75,
+      "median": 50.5,
+      "q3": 75.25,
+      "max": 100,
+      "mean": 50.5,
+      "std": 29.011492
+    },
+    "age": {
+      "count": 100,
+      "min": 0,
+      "q1": 6.75,
+      "median": 12.0,
+      "q3": 16.0,
+      "max": 20,
+      "mean": 11.33,
+      "std": 5.856974
+    }
+  },
+  "size_bytes": 1582,
+  "sha256": "5e8e1571c4999bf88abb7cae3925964c218d946fe851a9a100bb3d19330652bc",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Type of machine being used is not clear; lack of dataset source",
+  "profile_scope": "full",
+  "source_row_count": 100,
+  "generated_by": "scripts/profile_all_cases.py"
+}

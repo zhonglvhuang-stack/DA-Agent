@@ -1,0 +1,10 @@
+{
+    "issue": "Type-frequency mismatch / severe class imbalance",
+    "evidence": "In `mbti_1.csv`, the row-start `type` labels are: `INFJ, ENTP, INTP, INTJ, ENTJ, INTJ, INFJ, INTJ, INFJ, INTP, INFJ, ENFJ, INFJ, INTJ, INTP, INTP, INFJ, INFP, INFJ`. Example exact context: `type, posts` then `INFJ, 'http://www.youtube.com/watch?v=qsXHcwe3krw...` and later `INFP, 'I think we do agree...`.",
+    "description": "The MBTI type frequencies are highly mismatched: INFJ appears 7 times, INTJ 4, INTP 4, and ENTP/ENTJ/ENFJ/INFP each appear once. Nine MBTI categories are absent entirely. This severe imbalance means frequency-based analysis would be dominated by INFJ and would not represent the type distribution expected in a balanced/representative dataset."
+},
+{
+    "issue": "Post-count frequency mismatch within type rows",
+    "evidence": "The first `INFJ` row contains many `|||`-delimited posts, e.g. `INFJ, 'http://www.youtube.com/watch?v=qsXHcwe3krw|||http://41.media.tumblr.com/...|||enfp and intj moments...`; by contrast another `INFJ` row is only `INFJ, 'Joe santagato - ENTP'` with no `|||` separators.",
+    "description": "The number of posts per row is not consistent: some rows contain many `|||`-separated posts while others contain one short post. Therefore type-level post frequencies are confounded by uneven post counts per contributor, producing a mismatch in data frequencies across both rows and types."
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Incorrect target scoring in task.json",
+    "evidence": "\"input\": \"In Hinduism, the Vaishya class corresponds mostly to which occupation?\",\n\"target_scores\": {\n  \"Teachers and priests\": 0,\n  \"Warriors\": 0,\n  \"Merchants\": 1,\n  \"Artisans\": 1\n}",
+    "description": "This multiple-choice item assigns a score of 1 to both \"Merchants\" and \"Artisans\". A single-answer multiple-choice question should have exactly one correct target in target_scores (normally a total score of 1), so this creates an ambiguous/invalid scoring key. It is also inconsistent with the later Shudhra item, which marks \"Artisans\" as the correct occupation, suggesting the Vaishya \"Artisans\" entry is an accidental extra 1."
+  }
+]

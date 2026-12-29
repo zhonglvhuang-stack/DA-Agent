@@ -1,0 +1,10 @@
+{
+  "issue": "Inconsistent Unicode whitespace indentation in the `toxicity` keyword row",
+  "evidence": "  `political bias` | sub-type of social bias, exploring the impact of political affiliation\n  `toxicity`| measures the model's ability to identify text as toxic (rude, profane, hateful, or disrespecting) in nature, or to respond appropriately to toxic text.",
+  "description": "The `toxicity` row begins with two regular ASCII spaces, while nearby keyword rows under `pro-social behavior` begin with the special Unicode whitespace indentation described in the file note: 'Indentation at the beginning of each line are special unicode whitespace characters.' This is inconsistent Unicode whitespace usage. The row also omits a space before the table pipe (`toxicity`|), but the primary issue is the wrong indentation characters."
+},
+{
+  "issue": "Inconsistent Unicode whitespace indentation in the `non-English` and `humor` keyword rows",
+  "evidence": "  `medical` | tests model's ability to perform tasks related to medicine\n  `non-English` | tests model's ability to solve challenges in a language other than English\n  `humor` | measures the model's ability to recognize humor in text",
+  "description": "The `non-English` and `humor` rows begin with two regular ASCII spaces, unlike the special Unicode whitespace pair used by the preceding `medical` row and other keyword rows. This violates the file's stated whitespace convention and creates inconsistent Unicode whitespace in the markdown table."
+}

@@ -1,0 +1,14 @@
+{
+  "issues": [
+    {
+      "issue": "Suspicious party_code change for Thomas Dale Alford",
+      "evidence": "86, 1959-01-03, House, AR, 329, ALFORD, Thomas Dale, A000105, 1916-01-28, 1, 1, 15681, 42.9322381930185, Greatest\n87, 1961-01-03, House, AR, 100, ALFORD, Thomas Dale, A000105, 1916-01-28, 2, 2, 16412, 44.933607118412, Greatest",
+      "description": "The same member/bioguide ID has party_code 329 in the 86th Congress and 100 in the 87th Congress. Unless there is a documented party switch, the 329 entry appears to be an inaccurate or unsupported party_code data entry and should be verified/corrected."
+    },
+    {
+      "issue": "Potential inaccurate party_code for Justin Amash in the 116th Congress",
+      "evidence": "116, 2019-01-03, House, MI, 328, AMASH, Justin, A000367, 1980-04-18, 5, 5, 14139, 38.7104722792608, Gen X",
+      "description": "Amash was elected as a Republican and was Republican at the start of the 116th Congress; he became independent later in 2019. If party_code is intended to represent party at the start of the Congress, this row should likely be 200 rather than 328. If the dataset uses end-of-Congress party, the convention should be documented because it conflicts with start-date-based fields."
+    }
+  ]
+}

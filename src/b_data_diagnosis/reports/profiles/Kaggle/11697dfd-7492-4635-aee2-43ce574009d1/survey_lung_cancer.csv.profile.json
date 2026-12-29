@@ -1,0 +1,657 @@
+{
+  "profile_version": "1.0",
+  "case_id": "11697dfd-7492-4635-aee2-43ce574009d1",
+  "file": "survey_lung_cancer.csv",
+  "generated_at": "2026-12-29T22:27:25+08:00",
+  "row_count": 309,
+  "column_count": 16,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "GENDER",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "M",
+        "M",
+        "F"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "M",
+          "count": 162
+        },
+        {
+          "value": "F",
+          "count": 147
+        }
+      ]
+    },
+    {
+      "name": "AGE",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 39,
+      "example_values": [
+        69,
+        74,
+        59
+      ],
+      "min": 21,
+      "max": 87,
+      "mean": 62.673139,
+      "std": 8.210301
+    },
+    {
+      "name": "SMOKING",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        1,
+        2,
+        1
+      ],
+      "min": 1,
+      "max": 2,
+      "mean": 1.563107,
+      "std": 0.496806
+    },
+    {
+      "name": "YELLOW_FINGERS",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        2,
+        1,
+        1
+      ],
+      "min": 1,
+      "max": 2,
+      "mean": 1.569579,
+      "std": 0.495938
+    },
+    {
+      "name": "ANXIETY",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        2,
+        1,
+        1
+      ],
+      "min": 1,
+      "max": 2,
+      "mean": 1.498382,
+      "std": 0.500808
+    },
+    {
+      "name": "PEER_PRESSURE",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        1,
+        1,
+        2
+      ],
+      "min": 1,
+      "max": 2,
+      "mean": 1.501618,
+      "std": 0.500808
+    },
+    {
+      "name": "CHRONIC DISEASE",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        1,
+        2,
+        1
+      ],
+      "min": 1,
+      "max": 2,
+      "mean": 1.504854,
+      "std": 0.500787
+    },
+    {
+      "name": "FATIGUE",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        2,
+        2,
+        2
+      ],
+      "min": 1,
+      "max": 2,
+      "mean": 1.673139,
+      "std": 0.469827
+    },
+    {
+      "name": "ALLERGY",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        1,
+        2,
+        1
+      ],
+      "min": 1,
+      "max": 2,
+      "mean": 1.556634,
+      "std": 0.497588
+    },
+    {
+      "name": "WHEEZING",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        2,
+        1,
+        2
+      ],
+      "min": 1,
+      "max": 2,
+      "mean": 1.556634,
+      "std": 0.497588
+    },
+    {
+      "name": "ALCOHOL CONSUMING",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        2,
+        1,
+        1
+      ],
+      "min": 1,
+      "max": 2,
+      "mean": 1.556634,
+      "std": 0.497588
+    },
+    {
+      "name": "COUGHING",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        2,
+        1,
+        2
+      ],
+      "min": 1,
+      "max": 2,
+      "mean": 1.579288,
+      "std": 0.494474
+    },
+    {
+      "name": "SHORTNESS OF BREATH",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        2,
+        2,
+        2
+      ],
+      "min": 1,
+      "max": 2,
+      "mean": 1.640777,
+      "std": 0.480551
+    },
+    {
+      "name": "SWALLOWING DIFFICULTY",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        2,
+        2,
+        1
+      ],
+      "min": 1,
+      "max": 2,
+      "mean": 1.469256,
+      "std": 0.499863
+    },
+    {
+      "name": "CHEST PAIN",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        2,
+        2,
+        2
+      ],
+      "min": 1,
+      "max": 2,
+      "mean": 1.556634,
+      "std": 0.497588
+    },
+    {
+      "name": "LUNG_CANCER",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 309,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "YES",
+        "YES",
+        "NO"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "YES",
+          "count": 270
+        },
+        {
+          "value": "NO",
+          "count": 39
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 66,
+    "duplicate_groups": 33,
+    "row_ids": [
+      8,
+      14,
+      24,
+      52,
+      76,
+      78,
+      90,
+      100,
+      101,
+      118,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      200,
+      213,
+      214,
+      224,
+      257,
+      276,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293
+    ],
+    "groups": [
+      [
+        141,
+        298
+      ],
+      [
+        131,
+        288
+      ],
+      [
+        8,
+        118
+      ],
+      [
+        139,
+        296
+      ],
+      [
+        90,
+        200
+      ],
+      [
+        148,
+        305
+      ],
+      [
+        137,
+        294
+      ],
+      [
+        129,
+        286
+      ],
+      [
+        132,
+        289
+      ],
+      [
+        133,
+        290
+      ],
+      [
+        130,
+        287
+      ],
+      [
+        144,
+        301
+      ],
+      [
+        146,
+        303
+      ],
+      [
+        147,
+        304
+      ],
+      [
+        78,
+        100
+      ],
+      [
+        76,
+        101
+      ],
+      [
+        150,
+        307
+      ],
+      [
+        14,
+        213
+      ],
+      [
+        128,
+        285
+      ],
+      [
+        24,
+        257
+      ],
+      [
+        152,
+        309
+      ],
+      [
+        142,
+        299
+      ],
+      [
+        140,
+        297
+      ],
+      [
+        52,
+        224
+      ],
+      [
+        145,
+        302
+      ],
+      [
+        214,
+        276
+      ],
+      [
+        143,
+        300
+      ],
+      [
+        138,
+        295
+      ],
+      [
+        151,
+        308
+      ],
+      [
+        136,
+        293
+      ],
+      [
+        149,
+        306
+      ],
+      [
+        135,
+        292
+      ],
+      [
+        134,
+        291
+      ]
+    ]
+  },
+  "numeric_summary": {
+    "AGE": {
+      "count": 309,
+      "min": 21,
+      "q1": 57.0,
+      "median": 62.0,
+      "q3": 69.0,
+      "max": 87,
+      "mean": 62.673139,
+      "std": 8.210301
+    },
+    "SMOKING": {
+      "count": 309,
+      "min": 1,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "max": 2,
+      "mean": 1.563107,
+      "std": 0.496806
+    },
+    "YELLOW_FINGERS": {
+      "count": 309,
+      "min": 1,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "max": 2,
+      "mean": 1.569579,
+      "std": 0.495938
+    },
+    "ANXIETY": {
+      "count": 309,
+      "min": 1,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 2.0,
+      "max": 2,
+      "mean": 1.498382,
+      "std": 0.500808
+    },
+    "PEER_PRESSURE": {
+      "count": 309,
+      "min": 1,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "max": 2,
+      "mean": 1.501618,
+      "std": 0.500808
+    },
+    "CHRONIC DISEASE": {
+      "count": 309,
+      "min": 1,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "max": 2,
+      "mean": 1.504854,
+      "std": 0.500787
+    },
+    "FATIGUE": {
+      "count": 309,
+      "min": 1,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "max": 2,
+      "mean": 1.673139,
+      "std": 0.469827
+    },
+    "ALLERGY": {
+      "count": 309,
+      "min": 1,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "max": 2,
+      "mean": 1.556634,
+      "std": 0.497588
+    },
+    "WHEEZING": {
+      "count": 309,
+      "min": 1,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "max": 2,
+      "mean": 1.556634,
+      "std": 0.497588
+    },
+    "ALCOHOL CONSUMING": {
+      "count": 309,
+      "min": 1,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "max": 2,
+      "mean": 1.556634,
+      "std": 0.497588
+    },
+    "COUGHING": {
+      "count": 309,
+      "min": 1,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "max": 2,
+      "mean": 1.579288,
+      "std": 0.494474
+    },
+    "SHORTNESS OF BREATH": {
+      "count": 309,
+      "min": 1,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "max": 2,
+      "mean": 1.640777,
+      "std": 0.480551
+    },
+    "SWALLOWING DIFFICULTY": {
+      "count": 309,
+      "min": 1,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 2.0,
+      "max": 2,
+      "mean": 1.469256,
+      "std": 0.499863
+    },
+    "CHEST PAIN": {
+      "count": 309,
+      "min": 1,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "max": 2,
+      "mean": 1.556634,
+      "std": 0.497588
+    }
+  },
+  "size_bytes": 11277,
+  "sha256": "77e4f763ab845eae865907c3014088beab8fa2e1185676bff91387858c729b1b",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Duplicate values",
+  "profile_scope": "full",
+  "source_row_count": 309,
+  "generated_by": "scripts/profile_all_cases.py"
+}

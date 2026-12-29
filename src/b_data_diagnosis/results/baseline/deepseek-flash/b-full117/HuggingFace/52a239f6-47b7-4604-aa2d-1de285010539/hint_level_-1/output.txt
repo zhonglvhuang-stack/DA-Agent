@@ -1,0 +1,48 @@
+I reviewed both files (`README.md` and `russian_super_glue.py`) end-to-end. Below are the potential issues I found.
+
+```json
+[
+  {
+    "issue": "MuSeRC split counts in README are inconsistent with the dataset_info YAML",
+    "evidence": "README Data Splits section: \"|MuSeRC|500|100|322|\" ... vs dataset_info YAML (top of README): \"- config_name: muserc ... - name: train ... num_examples: 11950 / - name: validation ... num_examples: 2235 / - name: test ... num_examples: 7614\"",
+    "description": "The README's Data Splits table reports MuSeRC as 500 / 100 / 322 examples, but the dataset_info YAML in the same README reports 11950 / 2235 / 7614 examples. This is because the table appears to count paragraphs while the YAML counts the expanded (paragraph, question, answer) triples actually yielded by the loader. The two counts must agree."
+  },
+  {
+    "issue": "RUSSE validation split count mismatch",
+    "evidence": "README Data Splits table: \"|RUSSE|19845|8508|18892|\" vs dataset_info YAML: \"- name: validation\\n    num_bytes: 2957491\\n    num_examples: 8505\"",
+    "description": "The Data Splits table reports 8508 validation examples for RUSSE while the dataset_info YAML reports 8505. A 3-example discrepancy contradicts the metadata."
+  },
+  {
+    "issue": "README claim that test splits have no labels is contradicted by LiDiRus example",
+    "evidence": "\"Note that there are no labels in the `test` splits. This is signified by the `-1` value.\" ... and the LiDiRus example (which is a test-only config): \"... \\\"idx\\\": 10,\\n    \\\"label\\\": 1\"",
+    "description": "The README explicitly states all test splits use `-1` labels, but the LiDiRus example shown immediately after (LiDiRus is only defined on the `test` split) has `\"label\": 1`. Either the note is wrong for LiDiRus or the example is wrong; as written the documentation is self-contradictory."
+  },
+  {
+    "issue": "MuSeRC `idx` field documented as int32 but actually a struct",
+    "evidence": "README Data Fields: \"#### MuSeRC\\n- `idx`: an `int32` feature\" ... while the example shows: \"\\\"idx\\\": {\"paragraph\": 0, \"question\": 2, \"answer\": 10}\" and the YAML declares: \"- name: idx\\n    struct:\\n    - name: paragraph\\n      dtype: int32\\n    ...\"",
+    "description": "The README's Data Fields section describes MuSeRC's `idx` as a plain `int32`, but the actual schema (both YAML and example) is a struct with `paragraph`, `question`, and `answer` sub-fields. The documentation deviates from the real feature type."
+  },
+  {
+    "issue": "RuCoS `idx` field documented as int32 but actually a struct",
+    "evidence": "README Data Fields: \"#### RuCoS\\n- `idx`: an `int32` feature\" ... while the example shows: \"\\\"idx\\\": {\\\"passage\\\": 500, \\\"query\\\": 500}\" and the YAML declares: \"- name: idx\\n    struct:\\n    - name: passage\\n      dtype: int32\\n    - name: query\\n      dtype: int32\"",
+    "description": "The README describes RuCoS's `idx` as a single `int32`, but the actual schema and example show a struct with `passage` and `query` fields. Same class of documentation/schema mismatch as MuSeRC."
+  },
+  {
+    "issue": "Stray quote at start of the LiDiRus description string",
+    "evidence": "In russian_super_glue.py: `_LIDIRUS_DESCRIPTION = \"\"\"\"\\` followed by `LiDiRus (Linguistic Diagnostic for Russian)...`",
+    "description": "The literal begins with four quotation marks (`\"\"\"\"`) instead of the normal triple-quote (`\"\"\"`). In Python this makes the fourth `\"` part of the string content, so the LiDiRus description rendered in the dataset card starts with an unintended leading `\"` character (e.g. `\"LiDiRus ...`)."
+  },
+  {
+    "issue": "_cast_label cannot handle RCB's third class (label 2 / neutral)",
+    "evidence": "Code: `elif isinstance(label, int):\\n        assert label in (0, 1)\\n        return str(label)` ... while RCB config declares `label_classes=[\\\"entailment\\\", \\\"contradiction\\\", \\\"neutral\\\"]` and the README RCB train example shows `\\\"label\\\": 2`",
+    "description": "RCB defines three classes (0, 1, 2), and the README example explicitly shows `\"label\": 2`. However `_cast_label` asserts the integer label is in (0, 1), so any integer `2` label (neutral) from the source JSON would raise an AssertionError during generation. The helper is inconsistent with the configured label set."
+  },
+  {
+    "issue": "Data download uses a hardcoded relative path instead of the configured data_url",
+    "evidence": "In _split_generators: `dl_dir = dl_manager.download_and_extract(f\"data/{task_name}.zip\") or \"\"` while the builder configs set `data_url=\"https://russiansuperglue.com/tasks/download/LiDiRus\"` (etc.)",
+    "description": "The `data_url` string defined on every `RussianSuperGlueConfig` is never passed to `dl_manager`; instead the code calls `download_and_extract` with a hardcoded relative path `data/<TaskName>.zip`. This diverges from the expected HF datasets pattern and would fail in a clean environment where that relative path/URL does not exist. The task's declared `data_url` should be used (or the path handling should be corrected)."
+  }
+]
+```
+
+Note: I also noticed the top-level `size_categories` lists four overlapping ranges (`100K<n<1M`, `1M<n<10M`, `10M<n<100M`, `100M<n<1B`) — the conventions require a single best-fitting category. Given the total example count (~172K across configs), only `100K<n<1M` should be present. This is minor metadata noise but worth flagging.

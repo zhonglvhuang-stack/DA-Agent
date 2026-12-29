@@ -1,0 +1,19 @@
+```json
+[
+  {
+    "issue": "Missing column documentation in README",
+    "evidence": "README: \"Column descriptions are\n\ndate - date of observation\nstate - US state 2 digit code\npositive - number of tests with positive results\nnegative - number of tests with negative results \npending - number of test with pending results\ndeath - number of deaths\ntotal - total number of tests\"\nCSV header: \"date, state, positive, probableCases, negative, pending, totalTestResultsSource, totalTestResults, hospitalizedCurrently, hospitalizedCumulative, inIcuCurrently, inIcuCumulative, onVentilatorCurrently, onVentilatorCumulative, recovered, dataQualityGrade, ... fips, positiveIncrease, ... commercialScore, negativeRegularScore, negativeScore, positiveScore, score, grade\"",
+    "description": "The README documents only 7 fields, while the CSV contains many additional undocumented fields such as probableCases, totalTestResultsSource, totalTestResults, hospitalization/ICU/ventilator fields, fips, positiveIncrease, hash, and score/grade fields. Users cannot reliably interpret the CSV columns from the available documentation."
+  },
+  {
+    "issue": "Undefined missing/empty values in CSV",
+    "evidence": "CSV row: \"20201206, AK, 35720, , 1042056, , totalTestsViral, 1077776, 164, 799, , , 21, , 7165, A\"\nCSV row: \"20201206, AS, 0, , 2140, , totalTestsViral, 2140, , , , , , , , D\"",
+    "description": "The CSV contains many empty cells, including probableCases, pending, ICU, ventilator, and other fields. The README does not define the missing-value convention, so it is unclear whether blanks mean zero, not reported, not applicable, or suppressed. This is missing information in the CSV representation."
+  },
+  {
+    "issue": "Unclear abbreviation and territory scheme",
+    "evidence": "README: \"This dataset has information from 50 US states and the District of Columbia at daily level\" and \"state - US state 2 digit code\"\nCSV rows: \"20201206, AS, 0, , 2140...\" ; \"20201206, GU, 7004...\" ; \"20201206, PR, 56671...\"",
+    "description": "The `state` field is described as a '2 digit code', but the CSV uses two-letter postal abbreviations. The CSV also includes AS, GU, MP, PR, and VI, which are territories beyond the README's stated 50 states plus DC. Other abbreviations such as `posNeg`, `fips`, `dataQualityGrade`, `totalTestResultsSource`, and score/grade fields are undocumented."
+  }
+]
+```

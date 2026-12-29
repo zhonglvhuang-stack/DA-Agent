@@ -1,0 +1,1250 @@
+START-LIGHT-W3-R2 2026-12-29 21:12:08
+E:\deepseek-harness\data-governance-agent\dca-bench
+root_path E:\deepseek-harness\data-governance-agent\dca-bench
+E:\deepseek-harness\python311\Lib\site-packages\langchain\tools\__init__.py:73: LangChainDeprecationWarning: Importing tools from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:
+
+`from langchain_community.tools import ShellTool`.
+
+To install langchain-community run `pip install -U langchain-community`.
+  warnings.warn(
+E:\deepseek-harness\data-governance-agent\dca-bench\pipeline\models\langchain\tools.py:15: LangChainDeprecationWarning: Importing Weaviate from langchain.vectorstores is deprecated. Please replace deprecated imports:
+
+>> from langchain.vectorstores import Weaviate
+
+with new imports of:
+
+>> from langchain_community.vectorstores import Weaviate
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/v0.2/docs/versions/v0_2/>
+  from langchain.vectorstores import Weaviate
+[tokenizer fallback] deepseek-flash: LocalEntryNotFoundError; using deepseek-ai/DeepSeek-V3 tokenizer
+tokenizer initialized
+'Only process the labeled data'
+Processing BigBench
+'Number of processed ids: 13'
+'Number of inputs_id: 18'
+['0a9c2e90-fcca-48c1-8afd-e1393d149388', '0f9eb9fb-0741-4ab7-badb-70bba36abc5e', '0fad35d9-015d-4b59-9506-c02a155145b7', '134d1b11-4393-4704-97d5-3f41824480e2', '17272463-a10a-4588-9ce2-5900b54f3a11']
+
+'skip 0a9c2e90-fcca-48c1-8afd-e1393d149388, -1 not in labels'
+'skip 0a9c2e90-fcca-48c1-8afd-e1393d149388, 0 not in labels'
+'skip 0a9c2e90-fcca-48c1-8afd-e1393d149388, 1 not in labels'
+'skip 0a9c2e90-fcca-48c1-8afd-e1393d149388, 2 not in labels'
+'skip 0f9eb9fb-0741-4ab7-badb-70bba36abc5e, -1 not in labels'
+'skip 0f9eb9fb-0741-4ab7-badb-70bba36abc5e, 0 not in labels'
+'skip 0f9eb9fb-0741-4ab7-badb-70bba36abc5e, 1 not in labels'
+'skip 0f9eb9fb-0741-4ab7-badb-70bba36abc5e, 2 not in labels'
+'skip 0fad35d9-015d-4b59-9506-c02a155145b7, -1 not in labels'
+'skip 0fad35d9-015d-4b59-9506-c02a155145b7, 0 not in labels'
+'skip 0fad35d9-015d-4b59-9506-c02a155145b7, 1 not in labels'
+'skip 0fad35d9-015d-4b59-9506-c02a155145b7, 2 not in labels'
+'skip 134d1b11-4393-4704-97d5-3f41824480e2, -1 not in labels'
+'skip 134d1b11-4393-4704-97d5-3f41824480e2, 0 not in labels'
+'skip 134d1b11-4393-4704-97d5-3f41824480e2, 1 not in labels'
+'skip 134d1b11-4393-4704-97d5-3f41824480e2, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\17272463-a10a-4588-9ce2-5900b54f3a11\input_with_hint_-1.txt
+  0%|          | 0/18 [00:00<?, ?it/s]
+Processing BigBench 17272463-a10a-4588-9ce2-5900b54f3a11 hint_level_-1:   0%|          | 0/18 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\17272463-a10a-4588-9ce2-5900b54f3a11\sudoku.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\17272463-a10a-4588-9ce2-5900b54f3a11\task.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\17272463-a10a-4588-9ce2-5900b54f3a11\test.py
+Reading files:   0%|          | 0/3 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 3/3 [00:00<00:00, 43.71it/s]
+Finished tokenizing file context, length:  28580
+[retry] finish_reason=length; raising max_tokens 32768->65536
+[retry] model call failed attempt 1/3: ValueError: empty model output (finish_reason='length')
+
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\17272463-a10a-4588-9ce2-5900b54f3a11\hint_level_-1
+Processing BigBench 17272463-a10a-4588-9ce2-5900b54f3a11 hint_level_-1:   0%|          | 0/18 [03:55<?, ?it/s, average_cost=0, average_time=235, cost=0, time=235]
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\17272463-a10a-4588-9ce2-5900b54f3a11\input_with_hint_0.txt
+Processing BigBench 17272463-a10a-4588-9ce2-5900b54f3a11 hint_level_0:   0%|          | 0/18 [03:55<?, ?it/s, average_cost=0, average_time=235, cost=0, time=235] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\17272463-a10a-4588-9ce2-5900b54f3a11\sudoku.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\17272463-a10a-4588-9ce2-5900b54f3a11\task.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\17272463-a10a-4588-9ce2-5900b54f3a11\test.py
+Reading files:   0%|          | 0/3 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 3/3 [00:00<00:00, 497.29it/s]
+Finished tokenizing file context, length:  28580
+
+Processing BigBench 17272463-a10a-4588-9ce2-5900b54f3a11 hint_level_0:   0%|          | 0/18 [04:38<?, ?it/s, average_cost=0, average_time=139, cost=0, time=42.9]
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\17272463-a10a-4588-9ce2-5900b54f3a11\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\17272463-a10a-4588-9ce2-5900b54f3a11\input_with_hint_1.txt
+Processing BigBench 17272463-a10a-4588-9ce2-5900b54f3a11 hint_level_1:   0%|          | 0/18 [04:38<?, ?it/s, average_cost=0, average_time=139, cost=0, time=42.9]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\17272463-a10a-4588-9ce2-5900b54f3a11\sudoku.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\17272463-a10a-4588-9ce2-5900b54f3a11\task.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\17272463-a10a-4588-9ce2-5900b54f3a11\test.py
+Reading files:   0%|          | 0/3 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 3/3 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  28580
+
+Processing BigBench 17272463-a10a-4588-9ce2-5900b54f3a11 hint_level_1:   0%|          | 0/18 [05:12<?, ?it/s, average_cost=0, average_time=104, cost=0, time=33.8]
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\17272463-a10a-4588-9ce2-5900b54f3a11\hint_level_1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\17272463-a10a-4588-9ce2-5900b54f3a11\input_with_hint_2.txt
+Processing BigBench 17272463-a10a-4588-9ce2-5900b54f3a11 hint_level_2:   0%|          | 0/18 [05:12<?, ?it/s, average_cost=0, average_time=104, cost=0, time=33.8]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\17272463-a10a-4588-9ce2-5900b54f3a11\sudoku.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\17272463-a10a-4588-9ce2-5900b54f3a11\task.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\17272463-a10a-4588-9ce2-5900b54f3a11\test.py
+Reading files:   0%|          | 0/3 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 3/3 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  28580
+
+Processing BigBench 17272463-a10a-4588-9ce2-5900b54f3a11 hint_level_2:   0%|          | 0/18 [06:18<?, ?it/s, average_cost=0, average_time=94.7, cost=0, time=66.8]
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\17272463-a10a-4588-9ce2-5900b54f3a11\hint_level_2
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\3587da84-876a-46ee-866b-e33904367689\input_with_hint_-1.txt
+Processing BigBench 17272463-a10a-4588-9ce2-5900b54f3a11 hint_level_2:  28%|██▊       | 5/18 [06:18<16:24, 75.76s/it, average_cost=0, average_time=94.7, cost=0, time=66.8]
+Processing BigBench 3587da84-876a-46ee-866b-e33904367689 hint_level_-1:  28%|██▊       | 5/18 [06:18<16:24, 75.76s/it, average_cost=0, average_time=94.7, cost=0, time=66.8]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\3587da84-876a-46ee-866b-e33904367689\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\3587da84-876a-46ee-866b-e33904367689\task.json
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 42.94it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\3587da84-876a-46ee-866b-e33904367689\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\3587da84-876a-46ee-866b-e33904367689\input_with_hint_0.txt
+Processing BigBench 3587da84-876a-46ee-866b-e33904367689 hint_level_-1:  28%|██▊       | 5/18 [07:01<16:24, 75.76s/it, average_cost=0, average_time=84.4, cost=0, time=43.2]
+Processing BigBench 3587da84-876a-46ee-866b-e33904367689 hint_level_0:  28%|██▊       | 5/18 [07:01<16:24, 75.76s/it, average_cost=0, average_time=84.4, cost=0, time=43.2] 
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\3587da84-876a-46ee-866b-e33904367689\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\3587da84-876a-46ee-866b-e33904367689\task.json
+
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 59.77it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\3587da84-876a-46ee-866b-e33904367689\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\3587da84-876a-46ee-866b-e33904367689\input_with_hint_1.txt
+Processing BigBench 3587da84-876a-46ee-866b-e33904367689 hint_level_0:  28%|██▊       | 5/18 [07:22<16:24, 75.76s/it, average_cost=0, average_time=73.7, cost=0, time=20.2]
+Processing BigBench 3587da84-876a-46ee-866b-e33904367689 hint_level_1:  28%|██▊       | 5/18 [07:22<16:24, 75.76s/it, average_cost=0, average_time=73.7, cost=0, time=20.2]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\3587da84-876a-46ee-866b-e33904367689\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\3587da84-876a-46ee-866b-e33904367689\task.json
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 63.15it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\3587da84-876a-46ee-866b-e33904367689\hint_level_1
+Processing BigBench 3587da84-876a-46ee-866b-e33904367689 hint_level_1:  28%|██▊       | 5/18 [07:43<16:24, 75.76s/it, average_cost=0, average_time=66.1, cost=0, time=20.8]
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\3587da84-876a-46ee-866b-e33904367689\input_with_hint_2.txt
+Processing BigBench 3587da84-876a-46ee-866b-e33904367689 hint_level_2:  28%|██▊       | 5/18 [07:43<16:24, 75.76s/it, average_cost=0, average_time=66.1, cost=0, time=20.8]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\3587da84-876a-46ee-866b-e33904367689\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\3587da84-876a-46ee-866b-e33904367689\task.json
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 58.35it/s]
+Finished tokenizing file context, length:  128000
+
+Processing BigBench 3587da84-876a-46ee-866b-e33904367689 hint_level_2:  28%|██▊       | 5/18 [09:41<16:24, 75.76s/it, average_cost=0, average_time=72.7, cost=0, time=119] 
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\3587da84-876a-46ee-866b-e33904367689\hint_level_2
+'skip 3b02d0a3-d839-4743-bb67-44f969a217c2, -1 not in labels'
+'skip 3b02d0a3-d839-4743-bb67-44f969a217c2, 0 not in labels'
+'skip 3b02d0a3-d839-4743-bb67-44f969a217c2, 1 not in labels'
+'skip 3b02d0a3-d839-4743-bb67-44f969a217c2, 2 not in labels'
+'skip 49705c6e-9fa5-4ebd-9cc4-739f933eb44f, -1 not in labels'
+'skip 49705c6e-9fa5-4ebd-9cc4-739f933eb44f, 0 not in labels'
+'skip 49705c6e-9fa5-4ebd-9cc4-739f933eb44f, 1 not in labels'
+'skip 49705c6e-9fa5-4ebd-9cc4-739f933eb44f, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\49b43f03-7181-45ee-8c16-1f6a52c99281\input_with_hint_-1.txt
+Processing BigBench 3587da84-876a-46ee-866b-e33904367689 hint_level_2:  33%|███▎      | 6/18 [09:41<20:48, 104.00s/it, average_cost=0, average_time=72.7, cost=0, time=119]
+Processing BigBench 49b43f03-7181-45ee-8c16-1f6a52c99281 hint_level_-1:  33%|███▎      | 6/18 [09:41<20:48, 104.00s/it, average_cost=0, average_time=72.7, cost=0, time=119]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\49b43f03-7181-45ee-8c16-1f6a52c99281\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\49b43f03-7181-45ee-8c16-1f6a52c99281\task.json
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 211.55it/s]
+Finished tokenizing file context, length:  49006
+
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\49b43f03-7181-45ee-8c16-1f6a52c99281\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\49b43f03-7181-45ee-8c16-1f6a52c99281\input_with_hint_0.txt
+Processing BigBench 49b43f03-7181-45ee-8c16-1f6a52c99281 hint_level_-1:  33%|███▎      | 6/18 [10:37<20:48, 104.00s/it, average_cost=0, average_time=70.8, cost=0, time=56.1]
+Processing BigBench 49b43f03-7181-45ee-8c16-1f6a52c99281 hint_level_0:  33%|███▎      | 6/18 [10:37<20:48, 104.00s/it, average_cost=0, average_time=70.8, cost=0, time=56.1] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\49b43f03-7181-45ee-8c16-1f6a52c99281\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\49b43f03-7181-45ee-8c16-1f6a52c99281\task.json
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  49006
+
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\49b43f03-7181-45ee-8c16-1f6a52c99281\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\49b43f03-7181-45ee-8c16-1f6a52c99281\input_with_hint_1.txt
+Processing BigBench 49b43f03-7181-45ee-8c16-1f6a52c99281 hint_level_0:  33%|███▎      | 6/18 [12:02<20:48, 104.00s/it, average_cost=0, average_time=72.2, cost=0, time=84.5]
+Processing BigBench 49b43f03-7181-45ee-8c16-1f6a52c99281 hint_level_1:  33%|███▎      | 6/18 [12:02<20:48, 104.00s/it, average_cost=0, average_time=72.2, cost=0, time=84.5]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\49b43f03-7181-45ee-8c16-1f6a52c99281\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\49b43f03-7181-45ee-8c16-1f6a52c99281\task.json
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  49006
+
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\49b43f03-7181-45ee-8c16-1f6a52c99281\hint_level_1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\49b43f03-7181-45ee-8c16-1f6a52c99281\input_with_hint_2.txt
+Processing BigBench 49b43f03-7181-45ee-8c16-1f6a52c99281 hint_level_1:  33%|███▎      | 6/18 [12:32<20:48, 104.00s/it, average_cost=0, average_time=68.4, cost=0, time=30.4]
+Processing BigBench 49b43f03-7181-45ee-8c16-1f6a52c99281 hint_level_2:  33%|███▎      | 6/18 [12:32<20:48, 104.00s/it, average_cost=0, average_time=68.4, cost=0, time=30.4]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\49b43f03-7181-45ee-8c16-1f6a52c99281\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\49b43f03-7181-45ee-8c16-1f6a52c99281\task.json
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  49006
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\49b43f03-7181-45ee-8c16-1f6a52c99281\hint_level_2
+
+Processing BigBench 49b43f03-7181-45ee-8c16-1f6a52c99281 hint_level_2:  33%|███▎      | 6/18 [12:35<20:48, 104.00s/it, average_cost=0, average_time=63, cost=0, time=3.1]   
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\4d8529a4-fc22-435e-b2fb-d13bc307b773\input_with_hint_-1.txt
+Processing BigBench 49b43f03-7181-45ee-8c16-1f6a52c99281 hint_level_2:  50%|█████     | 9/18 [12:35<12:14, 81.58s/it, average_cost=0, average_time=63, cost=0, time=3.1] 
+Processing BigBench 4d8529a4-fc22-435e-b2fb-d13bc307b773 hint_level_-1:  50%|█████     | 9/18 [12:35<12:14, 81.58s/it, average_cost=0, average_time=63, cost=0, time=3.1]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\4d8529a4-fc22-435e-b2fb-d13bc307b773\files.zip
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 29.92it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\4d8529a4-fc22-435e-b2fb-d13bc307b773\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\4d8529a4-fc22-435e-b2fb-d13bc307b773\input_with_hint_0.txt
+Processing BigBench 4d8529a4-fc22-435e-b2fb-d13bc307b773 hint_level_-1:  50%|█████     | 9/18 [13:10<12:14, 81.58s/it, average_cost=0, average_time=60.8, cost=0, time=34.6]
+Processing BigBench 4d8529a4-fc22-435e-b2fb-d13bc307b773 hint_level_0:  50%|█████     | 9/18 [13:10<12:14, 81.58s/it, average_cost=0, average_time=60.8, cost=0, time=34.6] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\4d8529a4-fc22-435e-b2fb-d13bc307b773\files.zip
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\4d8529a4-fc22-435e-b2fb-d13bc307b773\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\4d8529a4-fc22-435e-b2fb-d13bc307b773\input_with_hint_1.txt
+Processing BigBench 4d8529a4-fc22-435e-b2fb-d13bc307b773 hint_level_0:  50%|█████     | 9/18 [14:03<12:14, 81.58s/it, average_cost=0, average_time=60.2, cost=0, time=52.7]
+Processing BigBench 4d8529a4-fc22-435e-b2fb-d13bc307b773 hint_level_1:  50%|█████     | 9/18 [14:03<12:14, 81.58s/it, average_cost=0, average_time=60.2, cost=0, time=52.7]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\4d8529a4-fc22-435e-b2fb-d13bc307b773\files.zip
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 496.43it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\4d8529a4-fc22-435e-b2fb-d13bc307b773\hint_level_1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\4d8529a4-fc22-435e-b2fb-d13bc307b773\input_with_hint_2.txt
+Processing BigBench 4d8529a4-fc22-435e-b2fb-d13bc307b773 hint_level_1:  50%|█████     | 9/18 [14:44<12:14, 81.58s/it, average_cost=0, average_time=59, cost=0, time=41.7]  
+Processing BigBench 4d8529a4-fc22-435e-b2fb-d13bc307b773 hint_level_2:  50%|█████     | 9/18 [14:44<12:14, 81.58s/it, average_cost=0, average_time=59, cost=0, time=41.7]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\4d8529a4-fc22-435e-b2fb-d13bc307b773\files.zip
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  128000
+
+Processing BigBench 4d8529a4-fc22-435e-b2fb-d13bc307b773 hint_level_2:  50%|█████     | 9/18 [15:06<12:14, 81.58s/it, average_cost=0, average_time=56.6, cost=0, time=21.8]
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\4d8529a4-fc22-435e-b2fb-d13bc307b773\hint_level_2
+'skip 5130db91-144c-472d-8650-f5b96d695c17, -1 not in labels'
+'skip 5130db91-144c-472d-8650-f5b96d695c17, 0 not in labels'
+'skip 5130db91-144c-472d-8650-f5b96d695c17, 1 not in labels'
+'skip 5130db91-144c-472d-8650-f5b96d695c17, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\54746fa7-7db5-4b53-a467-97433f01d6a1\input_with_hint_-1.txt
+Processing BigBench 4d8529a4-fc22-435e-b2fb-d13bc307b773 hint_level_2:  56%|█████▌    | 10/18 [15:06<12:37, 94.63s/it, average_cost=0, average_time=56.6, cost=0, time=21.8]
+Processing BigBench 54746fa7-7db5-4b53-a467-97433f01d6a1 hint_level_-1:  56%|█████▌    | 10/18 [15:06<12:37, 94.63s/it, average_cost=0, average_time=56.6, cost=0, time=21.8]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\54746fa7-7db5-4b53-a467-97433f01d6a1\BIG-bench.tex
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\54746fa7-7db5-4b53-a467-97433f01d6a1\README.md
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 66.36it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\54746fa7-7db5-4b53-a467-97433f01d6a1\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\54746fa7-7db5-4b53-a467-97433f01d6a1\input_with_hint_0.txt
+Processing BigBench 54746fa7-7db5-4b53-a467-97433f01d6a1 hint_level_-1:  56%|█████▌    | 10/18 [15:32<12:37, 94.63s/it, average_cost=0, average_time=54.9, cost=0, time=26.1]
+Processing BigBench 54746fa7-7db5-4b53-a467-97433f01d6a1 hint_level_0:  56%|█████▌    | 10/18 [15:32<12:37, 94.63s/it, average_cost=0, average_time=54.9, cost=0, time=26.1] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\54746fa7-7db5-4b53-a467-97433f01d6a1\BIG-bench.tex
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\54746fa7-7db5-4b53-a467-97433f01d6a1\README.md
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\54746fa7-7db5-4b53-a467-97433f01d6a1\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\54746fa7-7db5-4b53-a467-97433f01d6a1\input_with_hint_1.txt
+Processing BigBench 54746fa7-7db5-4b53-a467-97433f01d6a1 hint_level_0:  56%|█████▌    | 10/18 [16:03<12:37, 94.63s/it, average_cost=0, average_time=53.5, cost=0, time=30.7]
+Processing BigBench 54746fa7-7db5-4b53-a467-97433f01d6a1 hint_level_1:  56%|█████▌    | 10/18 [16:03<12:37, 94.63s/it, average_cost=0, average_time=53.5, cost=0, time=30.7]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\54746fa7-7db5-4b53-a467-97433f01d6a1\BIG-bench.tex
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\54746fa7-7db5-4b53-a467-97433f01d6a1\README.md
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 99.00it/s]
+Finished tokenizing file context, length:  128000
+
+Processing BigBench 54746fa7-7db5-4b53-a467-97433f01d6a1 hint_level_1:  56%|█████▌    | 10/18 [16:46<12:37, 94.63s/it, average_cost=0, average_time=52.9, cost=0, time=42.9]
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\54746fa7-7db5-4b53-a467-97433f01d6a1\hint_level_1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\54746fa7-7db5-4b53-a467-97433f01d6a1\input_with_hint_2.txt
+Processing BigBench 54746fa7-7db5-4b53-a467-97433f01d6a1 hint_level_2:  56%|█████▌    | 10/18 [16:46<12:37, 94.63s/it, average_cost=0, average_time=52.9, cost=0, time=42.9]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\54746fa7-7db5-4b53-a467-97433f01d6a1\BIG-bench.tex
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\54746fa7-7db5-4b53-a467-97433f01d6a1\README.md
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  128000
+
+Processing BigBench 54746fa7-7db5-4b53-a467-97433f01d6a1 hint_level_2:  56%|█████▌    | 10/18 [17:22<12:37, 94.63s/it, average_cost=0, average_time=52.1, cost=0, time=36]  
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\54746fa7-7db5-4b53-a467-97433f01d6a1\hint_level_2
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\input_with_hint_-1.txt
+Processing BigBench 54746fa7-7db5-4b53-a467-97433f01d6a1 hint_level_2:  67%|██████▋   | 12/18 [17:22<08:31, 85.25s/it, average_cost=0, average_time=52.1, cost=0, time=36]
+Processing BigBench 60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5 hint_level_-1:  67%|██████▋   | 12/18 [17:22<08:31, 85.25s/it, average_cost=0, average_time=52.1, cost=0, time=36]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\author_list.txt
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\BIG-bench.bbl
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\BIG-bench.bib
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\BIG-bench.tex
+Reading files:   0%|          | 0/4 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 4/4 [00:00<00:00, 59.82it/s]
+Finished tokenizing file context, length:  128000
+
+Processing BigBench 60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5 hint_level_-1:  67%|██████▋   | 12/18 [18:10<08:31, 85.25s/it, average_cost=0, average_time=51.9, cost=0, time=47.8]
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\input_with_hint_0.txt
+Processing BigBench 60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5 hint_level_0:  67%|██████▋   | 12/18 [18:10<08:31, 85.25s/it, average_cost=0, average_time=51.9, cost=0, time=47.8] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\author_list.txt
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\BIG-bench.bbl
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\BIG-bench.bib
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\BIG-bench.tex
+Reading files:   0%|          | 0/4 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 4/4 [00:00<00:00, 207.48it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\input_with_hint_1.txt
+Processing BigBench 60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5 hint_level_0:  67%|██████▋   | 12/18 [18:29<08:31, 85.25s/it, average_cost=0, average_time=50.4, cost=0, time=19.5]
+Processing BigBench 60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5 hint_level_1:  67%|██████▋   | 12/18 [18:29<08:31, 85.25s/it, average_cost=0, average_time=50.4, cost=0, time=19.5]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\author_list.txt
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\BIG-bench.bbl
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\BIG-bench.bib
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\BIG-bench.tex
+Reading files:   0%|          | 0/4 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 4/4 [00:00<00:00, 7178.95it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\input_with_hint_2.txt
+Processing BigBench 60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5 hint_level_1:  67%|██████▋   | 12/18 [18:38<08:31, 85.25s/it, average_cost=0, average_time=48.6, cost=0, time=8.8] 
+Processing BigBench 60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5 hint_level_2:  67%|██████▋   | 12/18 [18:38<08:31, 85.25s/it, average_cost=0, average_time=48.6, cost=0, time=8.8]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\author_list.txt
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\BIG-bench.bbl
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\BIG-bench.bib
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\BIG-bench.tex
+Reading files:   0%|          | 0/4 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 4/4 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  128000
+
+Processing BigBench 60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5 hint_level_2:  67%|██████▋   | 12/18 [19:08<08:31, 85.25s/it, average_cost=0, average_time=47.8, cost=0, time=29.8]
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5\hint_level_2
+'skip 80d6db6a-6cbf-4261-8d13-3244e7fb54fd, -1 not in labels'
+'skip 80d6db6a-6cbf-4261-8d13-3244e7fb54fd, 0 not in labels'
+'skip 80d6db6a-6cbf-4261-8d13-3244e7fb54fd, 1 not in labels'
+'skip 80d6db6a-6cbf-4261-8d13-3244e7fb54fd, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\9a0b60a0-ed2b-4e93-b6c8-b4f980c22716\input_with_hint_-1.txt
+Processing BigBench 60c2e8c2-95e2-4df8-9ab0-1eb1b52641d5 hint_level_2:  72%|███████▏  | 13/18 [19:08<07:26, 89.38s/it, average_cost=0, average_time=47.8, cost=0, time=29.8]
+Processing BigBench 9a0b60a0-ed2b-4e93-b6c8-b4f980c22716 hint_level_-1:  72%|███████▏  | 13/18 [19:08<07:26, 89.38s/it, average_cost=0, average_time=47.8, cost=0, time=29.8]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\9a0b60a0-ed2b-4e93-b6c8-b4f980c22716\task.py
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 81.17it/s]
+Finished tokenizing file context, length:  7198
+
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\9a0b60a0-ed2b-4e93-b6c8-b4f980c22716\hint_level_-1
+Processing BigBench 9a0b60a0-ed2b-4e93-b6c8-b4f980c22716 hint_level_-1:  72%|███████▏  | 13/18 [19:41<07:26, 89.38s/it, average_cost=0, average_time=47.3, cost=0, time=33.6]
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\9a0b60a0-ed2b-4e93-b6c8-b4f980c22716\input_with_hint_0.txt
+Processing BigBench 9a0b60a0-ed2b-4e93-b6c8-b4f980c22716 hint_level_0:  72%|███████▏  | 13/18 [19:41<07:26, 89.38s/it, average_cost=0, average_time=47.3, cost=0, time=33.6] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\9a0b60a0-ed2b-4e93-b6c8-b4f980c22716\task.py
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  7198
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\9a0b60a0-ed2b-4e93-b6c8-b4f980c22716\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\9a0b60a0-ed2b-4e93-b6c8-b4f980c22716\input_with_hint_1.txt
+Processing BigBench 9a0b60a0-ed2b-4e93-b6c8-b4f980c22716 hint_level_0:  72%|███████▏  | 13/18 [19:45<07:26, 89.38s/it, average_cost=0, average_time=45.6, cost=0, time=3.46]
+Processing BigBench 9a0b60a0-ed2b-4e93-b6c8-b4f980c22716 hint_level_1:  72%|███████▏  | 13/18 [19:45<07:26, 89.38s/it, average_cost=0, average_time=45.6, cost=0, time=3.46]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\9a0b60a0-ed2b-4e93-b6c8-b4f980c22716\task.py
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 966.65it/s]
+Finished tokenizing file context, length:  7198
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\9a0b60a0-ed2b-4e93-b6c8-b4f980c22716\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\9a0b60a0-ed2b-4e93-b6c8-b4f980c22716\input_with_hint_2.txt
+Processing BigBench 9a0b60a0-ed2b-4e93-b6c8-b4f980c22716 hint_level_1:  72%|███████▏  | 13/18 [19:55<07:26, 89.38s/it, average_cost=0, average_time=44.3, cost=0, time=9.79]
+Processing BigBench 9a0b60a0-ed2b-4e93-b6c8-b4f980c22716 hint_level_2:  72%|███████▏  | 13/18 [19:55<07:26, 89.38s/it, average_cost=0, average_time=44.3, cost=0, time=9.79]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\9a0b60a0-ed2b-4e93-b6c8-b4f980c22716\task.py
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 130.61it/s]
+Finished tokenizing file context, length:  7198
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\9a0b60a0-ed2b-4e93-b6c8-b4f980c22716\hint_level_2
+
+Processing BigBench 9a0b60a0-ed2b-4e93-b6c8-b4f980c22716 hint_level_2:  72%|███████▏  | 13/18 [19:59<07:26, 89.38s/it, average_cost=0, average_time=42.8, cost=0, time=4.42]
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\bb29a2c3-872b-41cc-ac55-b26f22043da6\input_with_hint_-1.txt
+Processing BigBench 9a0b60a0-ed2b-4e93-b6c8-b4f980c22716 hint_level_2:  83%|████████▎ | 15/18 [19:59<03:18, 66.21s/it, average_cost=0, average_time=42.8, cost=0, time=4.42]
+Processing BigBench bb29a2c3-872b-41cc-ac55-b26f22043da6 hint_level_-1:  83%|████████▎ | 15/18 [19:59<03:18, 66.21s/it, average_cost=0, average_time=42.8, cost=0, time=4.42]
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\bb29a2c3-872b-41cc-ac55-b26f22043da6\README.md
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\bb29a2c3-872b-41cc-ac55-b26f22043da6\task.json
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 112.24it/s]
+Finished tokenizing file context, length:  680
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\bb29a2c3-872b-41cc-ac55-b26f22043da6\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\bb29a2c3-872b-41cc-ac55-b26f22043da6\input_with_hint_0.txt
+Processing BigBench bb29a2c3-872b-41cc-ac55-b26f22043da6 hint_level_-1:  83%|████████▎ | 15/18 [20:08<03:18, 66.21s/it, average_cost=0, average_time=41.7, cost=0, time=9.12]
+Processing BigBench bb29a2c3-872b-41cc-ac55-b26f22043da6 hint_level_0:  83%|████████▎ | 15/18 [20:08<03:18, 66.21s/it, average_cost=0, average_time=41.7, cost=0, time=9.12] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\bb29a2c3-872b-41cc-ac55-b26f22043da6\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\bb29a2c3-872b-41cc-ac55-b26f22043da6\task.json
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 1252.78it/s]
+Finished tokenizing file context, length:  680
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\bb29a2c3-872b-41cc-ac55-b26f22043da6\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\bb29a2c3-872b-41cc-ac55-b26f22043da6\input_with_hint_1.txt
+Processing BigBench bb29a2c3-872b-41cc-ac55-b26f22043da6 hint_level_0:  83%|████████▎ | 15/18 [20:18<03:18, 66.21s/it, average_cost=0, average_time=40.6, cost=0, time=10.1]
+Processing BigBench bb29a2c3-872b-41cc-ac55-b26f22043da6 hint_level_1:  83%|████████▎ | 15/18 [20:18<03:18, 66.21s/it, average_cost=0, average_time=40.6, cost=0, time=10.1]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\bb29a2c3-872b-41cc-ac55-b26f22043da6\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\bb29a2c3-872b-41cc-ac55-b26f22043da6\task.json
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  680
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\bb29a2c3-872b-41cc-ac55-b26f22043da6\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\input\bb29a2c3-872b-41cc-ac55-b26f22043da6\input_with_hint_2.txt
+Processing BigBench bb29a2c3-872b-41cc-ac55-b26f22043da6 hint_level_1:  83%|████████▎ | 15/18 [20:27<03:18, 66.21s/it, average_cost=0, average_time=39.6, cost=0, time=8.83]
+Processing BigBench bb29a2c3-872b-41cc-ac55-b26f22043da6 hint_level_2:  83%|████████▎ | 15/18 [20:27<03:18, 66.21s/it, average_cost=0, average_time=39.6, cost=0, time=8.83]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\bb29a2c3-872b-41cc-ac55-b26f22043da6\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\BigBench\files\bb29a2c3-872b-41cc-ac55-b26f22043da6\task.json
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  680
+results written to  pipeline/output\deepseek-flash\b-full117\BigBench\bb29a2c3-872b-41cc-ac55-b26f22043da6\hint_level_2
+
+Processing BigBench bb29a2c3-872b-41cc-ac55-b26f22043da6 hint_level_2:  83%|████████▎ | 15/18 [20:40<03:18, 66.21s/it, average_cost=0, average_time=38.8, cost=0, time=13.2]
+'skip bc2a597d-1bdb-4f13-bc6c-4ea66c871be3, -1 not in labels'
+'skip bc2a597d-1bdb-4f13-bc6c-4ea66c871be3, 0 not in labels'
+'skip bc2a597d-1bdb-4f13-bc6c-4ea66c871be3, 1 not in labels'
+'skip bc2a597d-1bdb-4f13-bc6c-4ea66c871be3, 2 not in labels'
+'skip c8b658f6-f5da-493c-9448-a1c7ad3579db, -1 not in labels'
+'skip c8b658f6-f5da-493c-9448-a1c7ad3579db, 0 not in labels'
+'skip c8b658f6-f5da-493c-9448-a1c7ad3579db, 1 not in labels'
+'skip c8b658f6-f5da-493c-9448-a1c7ad3579db, 2 not in labels'
+Processing BigBench bb29a2c3-872b-41cc-ac55-b26f22043da6 hint_level_2:  89%|████████▉ | 16/18 [20:40<02:02, 61.06s/it, average_cost=0, average_time=38.8, cost=0, time=13.2]
+Processing BigBench bb29a2c3-872b-41cc-ac55-b26f22043da6 hint_level_2: 100%|██████████| 18/18 [20:40<00:00, 68.93s/it, average_cost=0, average_time=38.8, cost=0, time=13.2]
+Processing FiveThirtyEight
+'Number of processed ids: 4'
+'Number of inputs_id: 3'
+['204cb9dd-8a88-48fd-919c-9f799370f96c', '51e12546-8bf3-473c-9ed6-f85d63c357ce', '593fdcd3-3130-4570-9041-d161001bc465']
+
+'skip 204cb9dd-8a88-48fd-919c-9f799370f96c, -1 not in labels'
+'skip 204cb9dd-8a88-48fd-919c-9f799370f96c, 0 not in labels'
+'skip 204cb9dd-8a88-48fd-919c-9f799370f96c, 1 not in labels'
+'skip 204cb9dd-8a88-48fd-919c-9f799370f96c, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\input\51e12546-8bf3-473c-9ed6-f85d63c357ce\input_with_hint_-1.txt
+  0%|          | 0/3 [00:00<?, ?it/s]
+Processing FiveThirtyEight 51e12546-8bf3-473c-9ed6-f85d63c357ce hint_level_-1:   0%|          | 0/3 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\51e12546-8bf3-473c-9ed6-f85d63c357ce\data_aging_congress.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\51e12546-8bf3-473c-9ed6-f85d63c357ce\README.md
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 18.28it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 17.99it/s]
+Finished tokenizing file context, length:  128000
+
+Processing FiveThirtyEight 51e12546-8bf3-473c-9ed6-f85d63c357ce hint_level_-1:   0%|          | 0/3 [01:40<?, ?it/s, average_cost=0, average_time=40.6, cost=0, time=100]
+results written to  pipeline/output\deepseek-flash\b-full117\FiveThirtyEight\51e12546-8bf3-473c-9ed6-f85d63c357ce\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\input\51e12546-8bf3-473c-9ed6-f85d63c357ce\input_with_hint_0.txt
+Processing FiveThirtyEight 51e12546-8bf3-473c-9ed6-f85d63c357ce hint_level_0:   0%|          | 0/3 [01:40<?, ?it/s, average_cost=0, average_time=40.6, cost=0, time=100] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\51e12546-8bf3-473c-9ed6-f85d63c357ce\data_aging_congress.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\51e12546-8bf3-473c-9ed6-f85d63c357ce\README.md
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 30.00it/s]
+Finished tokenizing file context, length:  128000
+
+Processing FiveThirtyEight 51e12546-8bf3-473c-9ed6-f85d63c357ce hint_level_0:   0%|          | 0/3 [02:53<?, ?it/s, average_cost=0, average_time=41.6, cost=0, time=73] 
+results written to  pipeline/output\deepseek-flash\b-full117\FiveThirtyEight\51e12546-8bf3-473c-9ed6-f85d63c357ce\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\input\51e12546-8bf3-473c-9ed6-f85d63c357ce\input_with_hint_1.txt
+Processing FiveThirtyEight 51e12546-8bf3-473c-9ed6-f85d63c357ce hint_level_1:   0%|          | 0/3 [02:53<?, ?it/s, average_cost=0, average_time=41.6, cost=0, time=73]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\51e12546-8bf3-473c-9ed6-f85d63c357ce\data_aging_congress.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\51e12546-8bf3-473c-9ed6-f85d63c357ce\README.md
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 29.72it/s]
+Finished tokenizing file context, length:  128000
+
+Processing FiveThirtyEight 51e12546-8bf3-473c-9ed6-f85d63c357ce hint_level_1:   0%|          | 0/3 [04:25<?, ?it/s, average_cost=0, average_time=43, cost=0, time=92.1]
+results written to  pipeline/output\deepseek-flash\b-full117\FiveThirtyEight\51e12546-8bf3-473c-9ed6-f85d63c357ce\hint_level_1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\input\51e12546-8bf3-473c-9ed6-f85d63c357ce\input_with_hint_2.txt
+Processing FiveThirtyEight 51e12546-8bf3-473c-9ed6-f85d63c357ce hint_level_2:   0%|          | 0/3 [04:25<?, ?it/s, average_cost=0, average_time=43, cost=0, time=92.1]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\51e12546-8bf3-473c-9ed6-f85d63c357ce\data_aging_congress.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\51e12546-8bf3-473c-9ed6-f85d63c357ce\README.md
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 27.10it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\FiveThirtyEight\51e12546-8bf3-473c-9ed6-f85d63c357ce\hint_level_2
+Processing FiveThirtyEight 51e12546-8bf3-473c-9ed6-f85d63c357ce hint_level_2:   0%|          | 0/3 [05:11<?, ?it/s, average_cost=0, average_time=43.1, cost=0, time=46.4]
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\input\593fdcd3-3130-4570-9041-d161001bc465\input_with_hint_-1.txt
+Processing FiveThirtyEight 51e12546-8bf3-473c-9ed6-f85d63c357ce hint_level_2:  67%|██████▋   | 2/3 [05:11<02:35, 155.92s/it, average_cost=0, average_time=43.1, cost=0, time=46.4]
+Processing FiveThirtyEight 593fdcd3-3130-4570-9041-d161001bc465 hint_level_-1:  67%|██████▋   | 2/3 [05:11<02:35, 155.92s/it, average_cost=0, average_time=43.1, cost=0, time=46.4]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\classic-rock-raw-data.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\classic-rock-song-list.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\compiling_radio.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\radio.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\readme-classicrock.txt
+Reading files:   0%|          | 0/5 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 5/5 [00:00<00:00, 52.52it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\FiveThirtyEight\593fdcd3-3130-4570-9041-d161001bc465\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\input\593fdcd3-3130-4570-9041-d161001bc465\input_with_hint_0.txt
+Processing FiveThirtyEight 593fdcd3-3130-4570-9041-d161001bc465 hint_level_-1:  67%|██████▋   | 2/3 [05:18<02:35, 155.92s/it, average_cost=0, average_time=42.1, cost=0, time=6.84]
+Processing FiveThirtyEight 593fdcd3-3130-4570-9041-d161001bc465 hint_level_0:  67%|██████▋   | 2/3 [05:18<02:35, 155.92s/it, average_cost=0, average_time=42.1, cost=0, time=6.84] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\classic-rock-raw-data.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\classic-rock-song-list.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\compiling_radio.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\radio.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\readme-classicrock.txt
+Reading files:   0%|          | 0/5 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 5/5 [00:00<00:00, 102.51it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\FiveThirtyEight\593fdcd3-3130-4570-9041-d161001bc465\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\input\593fdcd3-3130-4570-9041-d161001bc465\input_with_hint_1.txt
+Processing FiveThirtyEight 593fdcd3-3130-4570-9041-d161001bc465 hint_level_0:  67%|██████▋   | 2/3 [05:32<02:35, 155.92s/it, average_cost=0, average_time=41.4, cost=0, time=13.8]
+Processing FiveThirtyEight 593fdcd3-3130-4570-9041-d161001bc465 hint_level_1:  67%|██████▋   | 2/3 [05:32<02:35, 155.92s/it, average_cost=0, average_time=41.4, cost=0, time=13.8]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\classic-rock-raw-data.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\classic-rock-song-list.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\compiling_radio.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\radio.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\readme-classicrock.txt
+Reading files:   0%|          | 0/5 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 5/5 [00:00<00:00, 285.12it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\FiveThirtyEight\593fdcd3-3130-4570-9041-d161001bc465\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\input\593fdcd3-3130-4570-9041-d161001bc465\input_with_hint_2.txt
+Processing FiveThirtyEight 593fdcd3-3130-4570-9041-d161001bc465 hint_level_1:  67%|██████▋   | 2/3 [05:48<02:35, 155.92s/it, average_cost=0, average_time=40.7, cost=0, time=16.4]
+Processing FiveThirtyEight 593fdcd3-3130-4570-9041-d161001bc465 hint_level_2:  67%|██████▋   | 2/3 [05:48<02:35, 155.92s/it, average_cost=0, average_time=40.7, cost=0, time=16.4]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\classic-rock-raw-data.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\classic-rock-song-list.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\compiling_radio.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\radio.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\FiveThirtyEight\files\593fdcd3-3130-4570-9041-d161001bc465\readme-classicrock.txt
+Reading files:   0%|          | 0/5 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 5/5 [00:00<00:00, 157.46it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\FiveThirtyEight\593fdcd3-3130-4570-9041-d161001bc465\hint_level_2
+
+Processing FiveThirtyEight 593fdcd3-3130-4570-9041-d161001bc465 hint_level_2:  67%|██████▋   | 2/3 [05:58<02:35, 155.92s/it, average_cost=0, average_time=40, cost=0, time=9.35]  
+Processing FiveThirtyEight 593fdcd3-3130-4570-9041-d161001bc465 hint_level_2: 100%|██████████| 3/3 [05:58<00:00, 110.34s/it, average_cost=0, average_time=40, cost=0, time=9.35]
+Processing FiveThirtyEight 593fdcd3-3130-4570-9041-d161001bc465 hint_level_2: 100%|██████████| 3/3 [05:58<00:00, 119.45s/it, average_cost=0, average_time=40, cost=0, time=9.35]
+Processing GLI
+'Number of processed ids: 4'
+'Number of inputs_id: 1'
+['eae9b302-d9cd-458e-8c13-4ca87b6e162f']
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\input\eae9b302-d9cd-458e-8c13-4ca87b6e162f\input_with_hint_-1.txt
+  0%|          | 0/1 [00:00<?, ?it/s]
+Processing GLI eae9b302-d9cd-458e-8c13-4ca87b6e162f hint_level_-1:   0%|          | 0/1 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\FB15K237.ipynb
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\LICENSE
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\metadata.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\task_kg_entity_prediction_1.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\task_kg_relation_prediction_1.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\urls.json
+Reading files:   0%|          | 0/7 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 7/7 [00:00<00:00, 219.86it/s]
+Finished tokenizing file context, length:  14108
+results written to  pipeline/output\deepseek-flash\b-full117\GLI\eae9b302-d9cd-458e-8c13-4ca87b6e162f\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\input\eae9b302-d9cd-458e-8c13-4ca87b6e162f\input_with_hint_0.txt
+Processing GLI eae9b302-d9cd-458e-8c13-4ca87b6e162f hint_level_-1:   0%|          | 0/1 [00:19<?, ?it/s, average_cost=0, average_time=39.5, cost=0, time=19.7]
+Processing GLI eae9b302-d9cd-458e-8c13-4ca87b6e162f hint_level_0:   0%|          | 0/1 [00:19<?, ?it/s, average_cost=0, average_time=39.5, cost=0, time=19.7] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\FB15K237.ipynb
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\LICENSE
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\metadata.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\task_kg_entity_prediction_1.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\task_kg_relation_prediction_1.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\urls.json
+Reading files:   0%|          | 0/7 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 7/7 [00:00<00:00, 435.22it/s]
+Finished tokenizing file context, length:  14108
+results written to  pipeline/output\deepseek-flash\b-full117\GLI\eae9b302-d9cd-458e-8c13-4ca87b6e162f\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\input\eae9b302-d9cd-458e-8c13-4ca87b6e162f\input_with_hint_1.txt
+Processing GLI eae9b302-d9cd-458e-8c13-4ca87b6e162f hint_level_0:   0%|          | 0/1 [00:27<?, ?it/s, average_cost=0, average_time=38.7, cost=0, time=7.55]
+Processing GLI eae9b302-d9cd-458e-8c13-4ca87b6e162f hint_level_1:   0%|          | 0/1 [00:27<?, ?it/s, average_cost=0, average_time=38.7, cost=0, time=7.55]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\FB15K237.ipynb
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\LICENSE
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\metadata.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\task_kg_entity_prediction_1.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\task_kg_relation_prediction_1.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\urls.json
+Reading files:   0%|          | 0/7 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 7/7 [00:00<00:00, 1119.12it/s]
+Finished tokenizing file context, length:  14108
+results written to  pipeline/output\deepseek-flash\b-full117\GLI\eae9b302-d9cd-458e-8c13-4ca87b6e162f\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\input\eae9b302-d9cd-458e-8c13-4ca87b6e162f\input_with_hint_2.txt
+Processing GLI eae9b302-d9cd-458e-8c13-4ca87b6e162f hint_level_1:   0%|          | 0/1 [00:30<?, ?it/s, average_cost=0, average_time=37.9, cost=0, time=3.44]
+Processing GLI eae9b302-d9cd-458e-8c13-4ca87b6e162f hint_level_2:   0%|          | 0/1 [00:30<?, ?it/s, average_cost=0, average_time=37.9, cost=0, time=3.44]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\FB15K237.ipynb
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\LICENSE
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\metadata.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\task_kg_entity_prediction_1.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\task_kg_relation_prediction_1.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\GLI\files\eae9b302-d9cd-458e-8c13-4ca87b6e162f\urls.json
+Reading files:   0%|          | 0/7 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 7/7 [00:00<00:00, 406.98it/s]
+Finished tokenizing file context, length:  14108
+results written to  pipeline/output\deepseek-flash\b-full117\GLI\eae9b302-d9cd-458e-8c13-4ca87b6e162f\hint_level_2
+
+Processing GLI eae9b302-d9cd-458e-8c13-4ca87b6e162f hint_level_2:   0%|          | 0/1 [00:38<?, ?it/s, average_cost=0, average_time=37.2, cost=0, time=7.86]
+Processing GLI eae9b302-d9cd-458e-8c13-4ca87b6e162f hint_level_2: 100%|██████████| 1/1 [00:38<00:00, 38.61s/it, average_cost=0, average_time=37.2, cost=0, time=7.86]
+Processing GLI eae9b302-d9cd-458e-8c13-4ca87b6e162f hint_level_2: 100%|██████████| 1/1 [00:38<00:00, 38.61s/it, average_cost=0, average_time=37.2, cost=0, time=7.86]
+Processing HuggingFace
+'Number of processed ids: 7'
+'Number of inputs_id: 13'
+['52a239f6-47b7-4604-aa2d-1de285010539', '627cf022-29b7-46d5-ac2f-1fea4d54ed72', '79ddf1bc-51ea-42de-a4a4-d0475ad8755e', '9aecf2f5-d21e-46ba-9adf-34f95df39afd', '9b03779d-fc3e-473f-b1b3-00198338595c']
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\52a239f6-47b7-4604-aa2d-1de285010539\input_with_hint_-1.txt
+  0%|          | 0/13 [00:00<?, ?it/s]
+Processing HuggingFace 52a239f6-47b7-4604-aa2d-1de285010539 hint_level_-1:   0%|          | 0/13 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\52a239f6-47b7-4604-aa2d-1de285010539\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\52a239f6-47b7-4604-aa2d-1de285010539\russian_super_glue.py
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 62.74it/s]
+Finished tokenizing file context, length:  52585
+
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\52a239f6-47b7-4604-aa2d-1de285010539\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\52a239f6-47b7-4604-aa2d-1de285010539\input_with_hint_0.txt
+Processing HuggingFace 52a239f6-47b7-4604-aa2d-1de285010539 hint_level_-1:   0%|          | 0/13 [01:07<?, ?it/s, average_cost=0, average_time=37.9, cost=0, time=67.5]
+Processing HuggingFace 52a239f6-47b7-4604-aa2d-1de285010539 hint_level_0:   0%|          | 0/13 [01:07<?, ?it/s, average_cost=0, average_time=37.9, cost=0, time=67.5] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\52a239f6-47b7-4604-aa2d-1de285010539\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\52a239f6-47b7-4604-aa2d-1de285010539\russian_super_glue.py
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 394.63it/s]
+Finished tokenizing file context, length:  52585
+
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\52a239f6-47b7-4604-aa2d-1de285010539\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\52a239f6-47b7-4604-aa2d-1de285010539\input_with_hint_1.txt
+Processing HuggingFace 52a239f6-47b7-4604-aa2d-1de285010539 hint_level_0:   0%|          | 0/13 [01:30<?, ?it/s, average_cost=0, average_time=37.6, cost=0, time=23.2]
+Processing HuggingFace 52a239f6-47b7-4604-aa2d-1de285010539 hint_level_1:   0%|          | 0/13 [01:30<?, ?it/s, average_cost=0, average_time=37.6, cost=0, time=23.2]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\52a239f6-47b7-4604-aa2d-1de285010539\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\52a239f6-47b7-4604-aa2d-1de285010539\russian_super_glue.py
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 667.25it/s]
+Finished tokenizing file context, length:  52585
+
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\52a239f6-47b7-4604-aa2d-1de285010539\hint_level_1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\52a239f6-47b7-4604-aa2d-1de285010539\input_with_hint_2.txt
+Processing HuggingFace 52a239f6-47b7-4604-aa2d-1de285010539 hint_level_1:   0%|          | 0/13 [01:51<?, ?it/s, average_cost=0, average_time=37.2, cost=0, time=20.5]
+Processing HuggingFace 52a239f6-47b7-4604-aa2d-1de285010539 hint_level_2:   0%|          | 0/13 [01:51<?, ?it/s, average_cost=0, average_time=37.2, cost=0, time=20.5]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\52a239f6-47b7-4604-aa2d-1de285010539\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\52a239f6-47b7-4604-aa2d-1de285010539\russian_super_glue.py
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 219.93it/s]
+Finished tokenizing file context, length:  52585
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\52a239f6-47b7-4604-aa2d-1de285010539\hint_level_2
+
+Processing HuggingFace 52a239f6-47b7-4604-aa2d-1de285010539 hint_level_2:   0%|          | 0/13 [02:06<?, ?it/s, average_cost=0, average_time=36.7, cost=0, time=14.8]
+'skip 627cf022-29b7-46d5-ac2f-1fea4d54ed72, -1 not in labels'
+'skip 627cf022-29b7-46d5-ac2f-1fea4d54ed72, 0 not in labels'
+'skip 627cf022-29b7-46d5-ac2f-1fea4d54ed72, 1 not in labels'
+'skip 627cf022-29b7-46d5-ac2f-1fea4d54ed72, 2 not in labels'
+'skip 79ddf1bc-51ea-42de-a4a4-d0475ad8755e, -1 not in labels'
+'skip 79ddf1bc-51ea-42de-a4a4-d0475ad8755e, 0 not in labels'
+'skip 79ddf1bc-51ea-42de-a4a4-d0475ad8755e, 1 not in labels'
+'skip 79ddf1bc-51ea-42de-a4a4-d0475ad8755e, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\9aecf2f5-d21e-46ba-9adf-34f95df39afd\input_with_hint_-1.txt
+Processing HuggingFace 52a239f6-47b7-4604-aa2d-1de285010539 hint_level_2:   8%|▊         | 1/13 [02:06<25:13, 126.09s/it, average_cost=0, average_time=36.7, cost=0, time=14.8]
+Processing HuggingFace 9aecf2f5-d21e-46ba-9adf-34f95df39afd hint_level_-1:   8%|▊         | 1/13 [02:06<25:13, 126.09s/it, average_cost=0, average_time=36.7, cost=0, time=14.8]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9aecf2f5-d21e-46ba-9adf-34f95df39afd\datacard.md
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 63.45it/s]
+Finished tokenizing file context, length:  9217
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\9aecf2f5-d21e-46ba-9adf-34f95df39afd\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\9aecf2f5-d21e-46ba-9adf-34f95df39afd\input_with_hint_0.txt
+Processing HuggingFace 9aecf2f5-d21e-46ba-9adf-34f95df39afd hint_level_-1:   8%|▊         | 1/13 [02:17<25:13, 126.09s/it, average_cost=0, average_time=36.2, cost=0, time=11.1]
+Processing HuggingFace 9aecf2f5-d21e-46ba-9adf-34f95df39afd hint_level_0:   8%|▊         | 1/13 [02:17<25:13, 126.09s/it, average_cost=0, average_time=36.2, cost=0, time=11.1] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9aecf2f5-d21e-46ba-9adf-34f95df39afd\datacard.md
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  9217
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\9aecf2f5-d21e-46ba-9adf-34f95df39afd\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\9aecf2f5-d21e-46ba-9adf-34f95df39afd\input_with_hint_1.txt
+Processing HuggingFace 9aecf2f5-d21e-46ba-9adf-34f95df39afd hint_level_0:   8%|▊         | 1/13 [02:29<25:13, 126.09s/it, average_cost=0, average_time=35.7, cost=0, time=12.2]
+Processing HuggingFace 9aecf2f5-d21e-46ba-9adf-34f95df39afd hint_level_1:   8%|▊         | 1/13 [02:29<25:13, 126.09s/it, average_cost=0, average_time=35.7, cost=0, time=12.2]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9aecf2f5-d21e-46ba-9adf-34f95df39afd\datacard.md
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  9217
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\9aecf2f5-d21e-46ba-9adf-34f95df39afd\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\9aecf2f5-d21e-46ba-9adf-34f95df39afd\input_with_hint_2.txt
+Processing HuggingFace 9aecf2f5-d21e-46ba-9adf-34f95df39afd hint_level_1:   8%|▊         | 1/13 [02:32<25:13, 126.09s/it, average_cost=0, average_time=35.1, cost=0, time=2.81]
+Processing HuggingFace 9aecf2f5-d21e-46ba-9adf-34f95df39afd hint_level_2:   8%|▊         | 1/13 [02:32<25:13, 126.09s/it, average_cost=0, average_time=35.1, cost=0, time=2.81]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9aecf2f5-d21e-46ba-9adf-34f95df39afd\datacard.md
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  9217
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\9aecf2f5-d21e-46ba-9adf-34f95df39afd\hint_level_2
+
+Processing HuggingFace 9aecf2f5-d21e-46ba-9adf-34f95df39afd hint_level_2:   8%|▊         | 1/13 [02:35<25:13, 126.09s/it, average_cost=0, average_time=34.5, cost=0, time=3.27]
+'skip 9b03779d-fc3e-473f-b1b3-00198338595c, -1 not in labels'
+'skip 9b03779d-fc3e-473f-b1b3-00198338595c, 0 not in labels'
+'skip 9b03779d-fc3e-473f-b1b3-00198338595c, 1 not in labels'
+'skip 9b03779d-fc3e-473f-b1b3-00198338595c, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\9f21c35e-c66f-46b8-b5c9-2c5161767a44\input_with_hint_-1.txt
+Processing HuggingFace 9aecf2f5-d21e-46ba-9adf-34f95df39afd hint_level_2:  31%|███       | 4/13 [02:35<04:46, 31.83s/it, average_cost=0, average_time=34.5, cost=0, time=3.27] 
+Processing HuggingFace 9f21c35e-c66f-46b8-b5c9-2c5161767a44 hint_level_-1:  31%|███       | 4/13 [02:35<04:46, 31.83s/it, average_cost=0, average_time=34.5, cost=0, time=3.27]
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9f21c35e-c66f-46b8-b5c9-2c5161767a44\dataset_infos.json
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9f21c35e-c66f-46b8-b5c9-2c5161767a44\qa4mre.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9f21c35e-c66f-46b8-b5c9-2c5161767a44\README.md
+Reading files:   0%|          | 0/3 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 3/3 [00:00<00:00, 43.58it/s]
+Finished tokenizing file context, length:  114654
+
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\9f21c35e-c66f-46b8-b5c9-2c5161767a44\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\9f21c35e-c66f-46b8-b5c9-2c5161767a44\input_with_hint_0.txt
+Processing HuggingFace 9f21c35e-c66f-46b8-b5c9-2c5161767a44 hint_level_-1:  31%|███       | 4/13 [03:17<04:46, 31.83s/it, average_cost=0, average_time=34.6, cost=0, time=42.1]
+Processing HuggingFace 9f21c35e-c66f-46b8-b5c9-2c5161767a44 hint_level_0:  31%|███       | 4/13 [03:17<04:46, 31.83s/it, average_cost=0, average_time=34.6, cost=0, time=42.1] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9f21c35e-c66f-46b8-b5c9-2c5161767a44\dataset_infos.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9f21c35e-c66f-46b8-b5c9-2c5161767a44\qa4mre.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9f21c35e-c66f-46b8-b5c9-2c5161767a44\README.md
+Reading files:   0%|          | 0/3 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 3/3 [00:00<00:00, 227.91it/s]
+Finished tokenizing file context, length:  114654
+
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\9f21c35e-c66f-46b8-b5c9-2c5161767a44\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\9f21c35e-c66f-46b8-b5c9-2c5161767a44\input_with_hint_1.txt
+Processing HuggingFace 9f21c35e-c66f-46b8-b5c9-2c5161767a44 hint_level_0:  31%|███       | 4/13 [03:25<04:46, 31.83s/it, average_cost=0, average_time=34.1, cost=0, time=7.59]
+Processing HuggingFace 9f21c35e-c66f-46b8-b5c9-2c5161767a44 hint_level_1:  31%|███       | 4/13 [03:25<04:46, 31.83s/it, average_cost=0, average_time=34.1, cost=0, time=7.59]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9f21c35e-c66f-46b8-b5c9-2c5161767a44\dataset_infos.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9f21c35e-c66f-46b8-b5c9-2c5161767a44\qa4mre.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9f21c35e-c66f-46b8-b5c9-2c5161767a44\README.md
+Reading files:   0%|          | 0/3 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 3/3 [00:00<00:00, 542.53it/s]
+Finished tokenizing file context, length:  114654
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\9f21c35e-c66f-46b8-b5c9-2c5161767a44\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\9f21c35e-c66f-46b8-b5c9-2c5161767a44\input_with_hint_2.txt
+Processing HuggingFace 9f21c35e-c66f-46b8-b5c9-2c5161767a44 hint_level_1:  31%|███       | 4/13 [03:31<04:46, 31.83s/it, average_cost=0, average_time=33.6, cost=0, time=5.83]
+Processing HuggingFace 9f21c35e-c66f-46b8-b5c9-2c5161767a44 hint_level_2:  31%|███       | 4/13 [03:31<04:46, 31.83s/it, average_cost=0, average_time=33.6, cost=0, time=5.83]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9f21c35e-c66f-46b8-b5c9-2c5161767a44\dataset_infos.json
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9f21c35e-c66f-46b8-b5c9-2c5161767a44\qa4mre.py
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\9f21c35e-c66f-46b8-b5c9-2c5161767a44\README.md
+Reading files:   0%|          | 0/3 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 3/3 [00:00<00:00, 222.95it/s]
+Finished tokenizing file context, length:  114654
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\9f21c35e-c66f-46b8-b5c9-2c5161767a44\hint_level_2
+
+Processing HuggingFace 9f21c35e-c66f-46b8-b5c9-2c5161767a44 hint_level_2:  31%|███       | 4/13 [03:35<04:46, 31.83s/it, average_cost=0, average_time=33.1, cost=0, time=4.4] 
+'skip b50da01a-8d4d-4d09-bbc3-043b393a709e, -1 not in labels'
+'skip b50da01a-8d4d-4d09-bbc3-043b393a709e, 0 not in labels'
+'skip b50da01a-8d4d-4d09-bbc3-043b393a709e, 1 not in labels'
+'skip b50da01a-8d4d-4d09-bbc3-043b393a709e, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\input_with_hint_-1.txt
+Processing HuggingFace 9f21c35e-c66f-46b8-b5c9-2c5161767a44 hint_level_2:  46%|████▌     | 6/13 [03:35<03:37, 31.01s/it, average_cost=0, average_time=33.1, cost=0, time=4.4]
+Processing HuggingFace b7efa762-235f-4caa-9ba0-2c3dd6c4f215 hint_level_-1:  46%|████▌     | 6/13 [03:35<03:37, 31.01s/it, average_cost=0, average_time=33.1, cost=0, time=4.4]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\tags.html
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 25.22it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\input_with_hint_0.txt
+Processing HuggingFace b7efa762-235f-4caa-9ba0-2c3dd6c4f215 hint_level_-1:  46%|████▌     | 6/13 [03:49<03:37, 31.01s/it, average_cost=0, average_time=32.8, cost=0, time=14.3]
+Processing HuggingFace b7efa762-235f-4caa-9ba0-2c3dd6c4f215 hint_level_0:  46%|████▌     | 6/13 [03:49<03:37, 31.01s/it, average_cost=0, average_time=32.8, cost=0, time=14.3] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\tags.html
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 122.52it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\input_with_hint_1.txt
+Processing HuggingFace b7efa762-235f-4caa-9ba0-2c3dd6c4f215 hint_level_0:  46%|████▌     | 6/13 [04:03<03:37, 31.01s/it, average_cost=0, average_time=32.4, cost=0, time=13.8]
+Processing HuggingFace b7efa762-235f-4caa-9ba0-2c3dd6c4f215 hint_level_1:  46%|████▌     | 6/13 [04:03<03:37, 31.01s/it, average_cost=0, average_time=32.4, cost=0, time=13.8]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\tags.html
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  128000
+
+Processing HuggingFace b7efa762-235f-4caa-9ba0-2c3dd6c4f215 hint_level_1:  46%|████▌     | 6/13 [04:21<03:37, 31.01s/it, average_cost=0, average_time=32.2, cost=0, time=18]  
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\hint_level_1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\input_with_hint_2.txt
+Processing HuggingFace b7efa762-235f-4caa-9ba0-2c3dd6c4f215 hint_level_2:  46%|████▌     | 6/13 [04:21<03:37, 31.01s/it, average_cost=0, average_time=32.2, cost=0, time=18]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\README.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\tags.html
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\b7efa762-235f-4caa-9ba0-2c3dd6c4f215\hint_level_2
+
+Processing HuggingFace b7efa762-235f-4caa-9ba0-2c3dd6c4f215 hint_level_2:  46%|████▌     | 6/13 [04:30<03:37, 31.01s/it, average_cost=0, average_time=31.8, cost=0, time=8.92]
+'skip b944ce4c-5698-47e9-9f5a-cdd5ca84a889, -1 not in labels'
+'skip b944ce4c-5698-47e9-9f5a-cdd5ca84a889, 0 not in labels'
+'skip b944ce4c-5698-47e9-9f5a-cdd5ca84a889, 1 not in labels'
+'skip b944ce4c-5698-47e9-9f5a-cdd5ca84a889, 2 not in labels'
+'skip be07e3fb-f0af-42b2-b712-3c81cc7da2c7, -1 not in labels'
+'skip be07e3fb-f0af-42b2-b712-3c81cc7da2c7, 0 not in labels'
+'skip be07e3fb-f0af-42b2-b712-3c81cc7da2c7, 1 not in labels'
+'skip be07e3fb-f0af-42b2-b712-3c81cc7da2c7, 2 not in labels'
+'skip e593669d-c999-437c-875d-e261285cd9a6, -1 not in labels'
+'skip e593669d-c999-437c-875d-e261285cd9a6, 0 not in labels'
+'skip e593669d-c999-437c-875d-e261285cd9a6, 1 not in labels'
+'skip e593669d-c999-437c-875d-e261285cd9a6, 2 not in labels'
+'skip e85ae933-d473-4d04-b26e-e7301254da3a, -1 not in labels'
+'skip e85ae933-d473-4d04-b26e-e7301254da3a, 0 not in labels'
+'skip e85ae933-d473-4d04-b26e-e7301254da3a, 1 not in labels'
+'skip e85ae933-d473-4d04-b26e-e7301254da3a, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\f72804eb-e886-4bc2-9736-e803c24161c6\input_with_hint_-1.txt
+Processing HuggingFace b7efa762-235f-4caa-9ba0-2c3dd6c4f215 hint_level_2:  62%|██████▏   | 8/13 [04:30<02:28, 29.66s/it, average_cost=0, average_time=31.8, cost=0, time=8.92]
+Processing HuggingFace f72804eb-e886-4bc2-9736-e803c24161c6 hint_level_-1:  62%|██████▏   | 8/13 [04:30<02:28, 29.66s/it, average_cost=0, average_time=31.8, cost=0, time=8.92]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\f72804eb-e886-4bc2-9736-e803c24161c6\pile.py
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 44.06it/s]
+Finished tokenizing file context, length:  9680
+
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\f72804eb-e886-4bc2-9736-e803c24161c6\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\f72804eb-e886-4bc2-9736-e803c24161c6\input_with_hint_0.txt
+Processing HuggingFace f72804eb-e886-4bc2-9736-e803c24161c6 hint_level_-1:  62%|██████▏   | 8/13 [05:13<02:28, 29.66s/it, average_cost=0, average_time=32, cost=0, time=43.4]  
+Processing HuggingFace f72804eb-e886-4bc2-9736-e803c24161c6 hint_level_0:  62%|██████▏   | 8/13 [05:13<02:28, 29.66s/it, average_cost=0, average_time=32, cost=0, time=43.4] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\f72804eb-e886-4bc2-9736-e803c24161c6\pile.py
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 63.31it/s]
+Finished tokenizing file context, length:  9680
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\f72804eb-e886-4bc2-9736-e803c24161c6\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\f72804eb-e886-4bc2-9736-e803c24161c6\input_with_hint_1.txt
+Processing HuggingFace f72804eb-e886-4bc2-9736-e803c24161c6 hint_level_0:  62%|██████▏   | 8/13 [05:26<02:28, 29.66s/it, average_cost=0, average_time=31.7, cost=0, time=12.4]
+Processing HuggingFace f72804eb-e886-4bc2-9736-e803c24161c6 hint_level_1:  62%|██████▏   | 8/13 [05:26<02:28, 29.66s/it, average_cost=0, average_time=31.7, cost=0, time=12.4]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\f72804eb-e886-4bc2-9736-e803c24161c6\pile.py
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 209.39it/s]
+Finished tokenizing file context, length:  9680
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\f72804eb-e886-4bc2-9736-e803c24161c6\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\input\f72804eb-e886-4bc2-9736-e803c24161c6\input_with_hint_2.txt
+Processing HuggingFace f72804eb-e886-4bc2-9736-e803c24161c6 hint_level_1:  62%|██████▏   | 8/13 [05:44<02:28, 29.66s/it, average_cost=0, average_time=31.5, cost=0, time=18.3]
+Processing HuggingFace f72804eb-e886-4bc2-9736-e803c24161c6 hint_level_2:  62%|██████▏   | 8/13 [05:44<02:28, 29.66s/it, average_cost=0, average_time=31.5, cost=0, time=18.3]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\HuggingFace\files\f72804eb-e886-4bc2-9736-e803c24161c6\pile.py
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  9680
+results written to  pipeline/output\deepseek-flash\b-full117\HuggingFace\f72804eb-e886-4bc2-9736-e803c24161c6\hint_level_2
+
+Processing HuggingFace f72804eb-e886-4bc2-9736-e803c24161c6 hint_level_2:  62%|██████▏   | 8/13 [05:54<02:28, 29.66s/it, average_cost=0, average_time=31.1, cost=0, time=9.68]
+Processing HuggingFace f72804eb-e886-4bc2-9736-e803c24161c6 hint_level_2: 100%|██████████| 13/13 [05:54<00:00, 22.21s/it, average_cost=0, average_time=31.1, cost=0, time=9.68]
+Processing HuggingFace f72804eb-e886-4bc2-9736-e803c24161c6 hint_level_2: 100%|██████████| 13/13 [05:54<00:00, 27.26s/it, average_cost=0, average_time=31.1, cost=0, time=9.68]
+Processing Kaggle
+'Number of processed ids: 38'
+'Number of inputs_id: 16'
+['1fe560c9-9ece-4612-87d9-3fb1c8d12ee3', '20c42662-60cf-40c3-8a51-9a3e4e03496f', '20f2c895-0b73-4ca1-baf1-ff8943180345', '2ac15229-d08d-439c-a4b7-2fc1ae4332e4', '311537d7-754f-4380-9867-c71daa374815']
+
+'skip 1fe560c9-9ece-4612-87d9-3fb1c8d12ee3, -1 not in labels'
+'skip 1fe560c9-9ece-4612-87d9-3fb1c8d12ee3, 0 not in labels'
+'skip 1fe560c9-9ece-4612-87d9-3fb1c8d12ee3, 1 not in labels'
+'skip 1fe560c9-9ece-4612-87d9-3fb1c8d12ee3, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\20c42662-60cf-40c3-8a51-9a3e4e03496f\input_with_hint_-1.txt
+  0%|          | 0/16 [00:00<?, ?it/s]
+Processing Kaggle 20c42662-60cf-40c3-8a51-9a3e4e03496f hint_level_-1:   0%|          | 0/16 [00:00<?, ?it/s]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\20c42662-60cf-40c3-8a51-9a3e4e03496f\datacard.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\20c42662-60cf-40c3-8a51-9a3e4e03496f\fetal_health.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 60.07it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\20c42662-60cf-40c3-8a51-9a3e4e03496f\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\20c42662-60cf-40c3-8a51-9a3e4e03496f\input_with_hint_0.txt
+Processing Kaggle 20c42662-60cf-40c3-8a51-9a3e4e03496f hint_level_-1:   0%|          | 0/16 [00:04<?, ?it/s, average_cost=0, average_time=30.7, cost=0, time=4.77]
+Processing Kaggle 20c42662-60cf-40c3-8a51-9a3e4e03496f hint_level_0:   0%|          | 0/16 [00:04<?, ?it/s, average_cost=0, average_time=30.7, cost=0, time=4.77] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\20c42662-60cf-40c3-8a51-9a3e4e03496f\datacard.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\20c42662-60cf-40c3-8a51-9a3e4e03496f\fetal_health.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\20c42662-60cf-40c3-8a51-9a3e4e03496f\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\20c42662-60cf-40c3-8a51-9a3e4e03496f\input_with_hint_1.txt
+Processing Kaggle 20c42662-60cf-40c3-8a51-9a3e4e03496f hint_level_0:   0%|          | 0/16 [00:14<?, ?it/s, average_cost=0, average_time=30.4, cost=0, time=9.62]
+Processing Kaggle 20c42662-60cf-40c3-8a51-9a3e4e03496f hint_level_1:   0%|          | 0/16 [00:14<?, ?it/s, average_cost=0, average_time=30.4, cost=0, time=9.62]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\20c42662-60cf-40c3-8a51-9a3e4e03496f\datacard.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\20c42662-60cf-40c3-8a51-9a3e4e03496f\fetal_health.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 126.83it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\20c42662-60cf-40c3-8a51-9a3e4e03496f\hint_level_1
+
+Processing Kaggle 20c42662-60cf-40c3-8a51-9a3e4e03496f hint_level_1:   0%|          | 0/16 [00:24<?, ?it/s, average_cost=0, average_time=30.1, cost=0, time=10.3]
+Processing Kaggle 20c42662-60cf-40c3-8a51-9a3e4e03496f hint_level_2:   0%|          | 0/16 [00:24<?, ?it/s, average_cost=0, average_time=30.1, cost=0, time=10.3]
+
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 111.87it/s]
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\20c42662-60cf-40c3-8a51-9a3e4e03496f\input_with_hint_2.txt
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\20c42662-60cf-40c3-8a51-9a3e4e03496f\datacard.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\20c42662-60cf-40c3-8a51-9a3e4e03496f\fetal_health.csv
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\20c42662-60cf-40c3-8a51-9a3e4e03496f\hint_level_2
+
+Processing Kaggle 20c42662-60cf-40c3-8a51-9a3e4e03496f hint_level_2:   0%|          | 0/16 [00:35<?, ?it/s, average_cost=0, average_time=29.8, cost=0, time=10.5]
+'skip 20f2c895-0b73-4ca1-baf1-ff8943180345, -1 not in labels'
+'skip 20f2c895-0b73-4ca1-baf1-ff8943180345, 0 not in labels'
+'skip 20f2c895-0b73-4ca1-baf1-ff8943180345, 1 not in labels'
+'skip 20f2c895-0b73-4ca1-baf1-ff8943180345, 2 not in labels'
+'skip 2ac15229-d08d-439c-a4b7-2fc1ae4332e4, -1 not in labels'
+'skip 2ac15229-d08d-439c-a4b7-2fc1ae4332e4, 0 not in labels'
+'skip 2ac15229-d08d-439c-a4b7-2fc1ae4332e4, 1 not in labels'
+'skip 2ac15229-d08d-439c-a4b7-2fc1ae4332e4, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\311537d7-754f-4380-9867-c71daa374815\input_with_hint_-1.txt
+Processing Kaggle 20c42662-60cf-40c3-8a51-9a3e4e03496f hint_level_2:  12%|█▎        | 2/16 [00:35<04:06, 17.59s/it, average_cost=0, average_time=29.8, cost=0, time=10.5]
+Processing Kaggle 311537d7-754f-4380-9867-c71daa374815 hint_level_-1:  12%|█▎        | 2/16 [00:35<04:06, 17.59s/it, average_cost=0, average_time=29.8, cost=0, time=10.5]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\311537d7-754f-4380-9867-c71daa374815\_annotations.coco.json
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 29.75it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\311537d7-754f-4380-9867-c71daa374815\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\311537d7-754f-4380-9867-c71daa374815\input_with_hint_0.txt
+Processing Kaggle 311537d7-754f-4380-9867-c71daa374815 hint_level_-1:  12%|█▎        | 2/16 [00:43<04:06, 17.59s/it, average_cost=0, average_time=29.5, cost=0, time=8.05]
+Processing Kaggle 311537d7-754f-4380-9867-c71daa374815 hint_level_0:  12%|█▎        | 2/16 [00:43<04:06, 17.59s/it, average_cost=0, average_time=29.5, cost=0, time=8.05] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\311537d7-754f-4380-9867-c71daa374815\_annotations.coco.json
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 32.43it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\311537d7-754f-4380-9867-c71daa374815\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\311537d7-754f-4380-9867-c71daa374815\input_with_hint_1.txt
+Processing Kaggle 311537d7-754f-4380-9867-c71daa374815 hint_level_0:  12%|█▎        | 2/16 [00:49<04:06, 17.59s/it, average_cost=0, average_time=29.2, cost=0, time=6.14]
+Processing Kaggle 311537d7-754f-4380-9867-c71daa374815 hint_level_1:  12%|█▎        | 2/16 [00:49<04:06, 17.59s/it, average_cost=0, average_time=29.2, cost=0, time=6.14]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\311537d7-754f-4380-9867-c71daa374815\_annotations.coco.json
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 62.12it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\311537d7-754f-4380-9867-c71daa374815\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\311537d7-754f-4380-9867-c71daa374815\input_with_hint_2.txt
+Processing Kaggle 311537d7-754f-4380-9867-c71daa374815 hint_level_1:  12%|█▎        | 2/16 [00:55<04:06, 17.59s/it, average_cost=0, average_time=28.8, cost=0, time=6.23]
+Processing Kaggle 311537d7-754f-4380-9867-c71daa374815 hint_level_2:  12%|█▎        | 2/16 [00:55<04:06, 17.59s/it, average_cost=0, average_time=28.8, cost=0, time=6.23]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\311537d7-754f-4380-9867-c71daa374815\_annotations.coco.json
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 63.00it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\311537d7-754f-4380-9867-c71daa374815\hint_level_2
+
+Processing Kaggle 311537d7-754f-4380-9867-c71daa374815 hint_level_2:  12%|█▎        | 2/16 [01:03<04:06, 17.59s/it, average_cost=0, average_time=28.5, cost=0, time=7.39]
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\38d3fd72-c2b1-47e2-b64e-b579dc66887c\input_with_hint_-1.txt
+Processing Kaggle 311537d7-754f-4380-9867-c71daa374815 hint_level_2:  31%|███▏      | 5/16 [01:03<02:11, 11.93s/it, average_cost=0, average_time=28.5, cost=0, time=7.39]
+Processing Kaggle 38d3fd72-c2b1-47e2-b64e-b579dc66887c hint_level_-1:  31%|███▏      | 5/16 [01:03<02:11, 11.93s/it, average_cost=0, average_time=28.5, cost=0, time=7.39]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\38d3fd72-c2b1-47e2-b64e-b579dc66887c\images.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\38d3fd72-c2b1-47e2-b64e-b579dc66887c\styles.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 2/2 [00:00<00:00,  8.59it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00,  8.59it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\38d3fd72-c2b1-47e2-b64e-b579dc66887c\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\38d3fd72-c2b1-47e2-b64e-b579dc66887c\input_with_hint_0.txt
+Processing Kaggle 38d3fd72-c2b1-47e2-b64e-b579dc66887c hint_level_-1:  31%|███▏      | 5/16 [01:20<02:11, 11.93s/it, average_cost=0, average_time=28.4, cost=0, time=17.5]
+Processing Kaggle 38d3fd72-c2b1-47e2-b64e-b579dc66887c hint_level_0:  31%|███▏      | 5/16 [01:20<02:11, 11.93s/it, average_cost=0, average_time=28.4, cost=0, time=17.5] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\38d3fd72-c2b1-47e2-b64e-b579dc66887c\images.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\38d3fd72-c2b1-47e2-b64e-b579dc66887c\styles.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 11.91it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 11.91it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\38d3fd72-c2b1-47e2-b64e-b579dc66887c\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\38d3fd72-c2b1-47e2-b64e-b579dc66887c\input_with_hint_1.txt
+Processing Kaggle 38d3fd72-c2b1-47e2-b64e-b579dc66887c hint_level_0:  31%|███▏      | 5/16 [01:30<02:11, 11.93s/it, average_cost=0, average_time=28.1, cost=0, time=9.68]
+Processing Kaggle 38d3fd72-c2b1-47e2-b64e-b579dc66887c hint_level_1:  31%|███▏      | 5/16 [01:30<02:11, 11.93s/it, average_cost=0, average_time=28.1, cost=0, time=9.68]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\38d3fd72-c2b1-47e2-b64e-b579dc66887c\images.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\38d3fd72-c2b1-47e2-b64e-b579dc66887c\styles.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 12.80it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 12.80it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\38d3fd72-c2b1-47e2-b64e-b579dc66887c\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\38d3fd72-c2b1-47e2-b64e-b579dc66887c\input_with_hint_2.txt
+Processing Kaggle 38d3fd72-c2b1-47e2-b64e-b579dc66887c hint_level_1:  31%|███▏      | 5/16 [01:37<02:11, 11.93s/it, average_cost=0, average_time=27.8, cost=0, time=7.25]
+Processing Kaggle 38d3fd72-c2b1-47e2-b64e-b579dc66887c hint_level_2:  31%|███▏      | 5/16 [01:37<02:11, 11.93s/it, average_cost=0, average_time=27.8, cost=0, time=7.25]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\38d3fd72-c2b1-47e2-b64e-b579dc66887c\images.csv
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\38d3fd72-c2b1-47e2-b64e-b579dc66887c\styles.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 13.39it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 13.39it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\38d3fd72-c2b1-47e2-b64e-b579dc66887c\hint_level_2
+
+Processing Kaggle 38d3fd72-c2b1-47e2-b64e-b579dc66887c hint_level_2:  31%|███▏      | 5/16 [01:45<02:11, 11.93s/it, average_cost=0, average_time=27.6, cost=0, time=7.92]
+'skip 473d758b-c89c-4985-90ae-a1791235dcdf, -1 not in labels'
+'skip 473d758b-c89c-4985-90ae-a1791235dcdf, 0 not in labels'
+'skip 473d758b-c89c-4985-90ae-a1791235dcdf, 1 not in labels'
+'skip 473d758b-c89c-4985-90ae-a1791235dcdf, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\53e200e3-835e-4ad0-ac70-ed3fec0b57c1\input_with_hint_-1.txt
+Processing Kaggle 38d3fd72-c2b1-47e2-b64e-b579dc66887c hint_level_2:  38%|███▊      | 6/16 [01:45<03:14, 19.41s/it, average_cost=0, average_time=27.6, cost=0, time=7.92]
+Processing Kaggle 53e200e3-835e-4ad0-ac70-ed3fec0b57c1 hint_level_-1:  38%|███▊      | 6/16 [01:45<03:14, 19.41s/it, average_cost=0, average_time=27.6, cost=0, time=7.92]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\53e200e3-835e-4ad0-ac70-ed3fec0b57c1\Israeli_Elections_1996-2019_Results.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  7.38it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  7.38it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\53e200e3-835e-4ad0-ac70-ed3fec0b57c1\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\53e200e3-835e-4ad0-ac70-ed3fec0b57c1\input_with_hint_0.txt
+Processing Kaggle 53e200e3-835e-4ad0-ac70-ed3fec0b57c1 hint_level_-1:  38%|███▊      | 6/16 [02:44<03:14, 19.41s/it, average_cost=0, average_time=28, cost=0, time=59.1]  
+Processing Kaggle 53e200e3-835e-4ad0-ac70-ed3fec0b57c1 hint_level_0:  38%|███▊      | 6/16 [02:44<03:14, 19.41s/it, average_cost=0, average_time=28, cost=0, time=59.1] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\53e200e3-835e-4ad0-ac70-ed3fec0b57c1\Israeli_Elections_1996-2019_Results.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 19.92it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\53e200e3-835e-4ad0-ac70-ed3fec0b57c1\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\53e200e3-835e-4ad0-ac70-ed3fec0b57c1\input_with_hint_1.txt
+Processing Kaggle 53e200e3-835e-4ad0-ac70-ed3fec0b57c1 hint_level_0:  38%|███▊      | 6/16 [02:58<03:14, 19.41s/it, average_cost=0, average_time=27.8, cost=0, time=13.5]
+Processing Kaggle 53e200e3-835e-4ad0-ac70-ed3fec0b57c1 hint_level_1:  38%|███▊      | 6/16 [02:58<03:14, 19.41s/it, average_cost=0, average_time=27.8, cost=0, time=13.5]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\53e200e3-835e-4ad0-ac70-ed3fec0b57c1\Israeli_Elections_1996-2019_Results.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 31.13it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\53e200e3-835e-4ad0-ac70-ed3fec0b57c1\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\53e200e3-835e-4ad0-ac70-ed3fec0b57c1\input_with_hint_2.txt
+Processing Kaggle 53e200e3-835e-4ad0-ac70-ed3fec0b57c1 hint_level_1:  38%|███▊      | 6/16 [03:08<03:14, 19.41s/it, average_cost=0, average_time=27.6, cost=0, time=10.7]
+Processing Kaggle 53e200e3-835e-4ad0-ac70-ed3fec0b57c1 hint_level_2:  38%|███▊      | 6/16 [03:08<03:14, 19.41s/it, average_cost=0, average_time=27.6, cost=0, time=10.7]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\53e200e3-835e-4ad0-ac70-ed3fec0b57c1\Israeli_Elections_1996-2019_Results.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 21.25it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\53e200e3-835e-4ad0-ac70-ed3fec0b57c1\hint_level_2
+
+Processing Kaggle 53e200e3-835e-4ad0-ac70-ed3fec0b57c1 hint_level_2:  38%|███▊      | 6/16 [03:22<03:14, 19.41s/it, average_cost=0, average_time=27.4, cost=0, time=13.9]
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\55d66d92-e2ff-4132-a7da-286b3d3e600e\input_with_hint_-1.txt
+Processing Kaggle 53e200e3-835e-4ad0-ac70-ed3fec0b57c1 hint_level_2:  50%|█████     | 8/16 [03:22<04:11, 31.43s/it, average_cost=0, average_time=27.4, cost=0, time=13.9]
+Processing Kaggle 55d66d92-e2ff-4132-a7da-286b3d3e600e hint_level_-1:  50%|█████     | 8/16 [03:22<04:11, 31.43s/it, average_cost=0, average_time=27.4, cost=0, time=13.9]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\55d66d92-e2ff-4132-a7da-286b3d3e600e\cities_r2.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  84136
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\55d66d92-e2ff-4132-a7da-286b3d3e600e\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\55d66d92-e2ff-4132-a7da-286b3d3e600e\input_with_hint_0.txt
+Processing Kaggle 55d66d92-e2ff-4132-a7da-286b3d3e600e hint_level_-1:  50%|█████     | 8/16 [03:42<04:11, 31.43s/it, average_cost=0, average_time=27.3, cost=0, time=19.3]
+Processing Kaggle 55d66d92-e2ff-4132-a7da-286b3d3e600e hint_level_0:  50%|█████     | 8/16 [03:42<04:11, 31.43s/it, average_cost=0, average_time=27.3, cost=0, time=19.3] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\55d66d92-e2ff-4132-a7da-286b3d3e600e\cities_r2.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  84136
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\55d66d92-e2ff-4132-a7da-286b3d3e600e\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\55d66d92-e2ff-4132-a7da-286b3d3e600e\input_with_hint_1.txt
+Processing Kaggle 55d66d92-e2ff-4132-a7da-286b3d3e600e hint_level_0:  50%|█████     | 8/16 [03:57<04:11, 31.43s/it, average_cost=0, average_time=27.2, cost=0, time=15.4]
+Processing Kaggle 55d66d92-e2ff-4132-a7da-286b3d3e600e hint_level_1:  50%|█████     | 8/16 [03:57<04:11, 31.43s/it, average_cost=0, average_time=27.2, cost=0, time=15.4]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\55d66d92-e2ff-4132-a7da-286b3d3e600e\cities_r2.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Finished tokenizing file context, length:  84136
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\55d66d92-e2ff-4132-a7da-286b3d3e600e\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\55d66d92-e2ff-4132-a7da-286b3d3e600e\input_with_hint_2.txt
+Processing Kaggle 55d66d92-e2ff-4132-a7da-286b3d3e600e hint_level_1:  50%|█████     | 8/16 [04:15<04:11, 31.43s/it, average_cost=0, average_time=27.1, cost=0, time=18]  
+Processing Kaggle 55d66d92-e2ff-4132-a7da-286b3d3e600e hint_level_2:  50%|█████     | 8/16 [04:15<04:11, 31.43s/it, average_cost=0, average_time=27.1, cost=0, time=18]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\55d66d92-e2ff-4132-a7da-286b3d3e600e\cities_r2.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00, 62.70it/s]
+Finished tokenizing file context, length:  84136
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\55d66d92-e2ff-4132-a7da-286b3d3e600e\hint_level_2
+
+Processing Kaggle 55d66d92-e2ff-4132-a7da-286b3d3e600e hint_level_2:  50%|█████     | 8/16 [04:23<04:11, 31.43s/it, average_cost=0, average_time=26.8, cost=0, time=8.07]
+'skip 59200e3e-6168-4706-b6d8-7b2ebe5d1984, -1 not in labels'
+'skip 59200e3e-6168-4706-b6d8-7b2ebe5d1984, 0 not in labels'
+'skip 59200e3e-6168-4706-b6d8-7b2ebe5d1984, 1 not in labels'
+'skip 59200e3e-6168-4706-b6d8-7b2ebe5d1984, 2 not in labels'
+'skip 5a0b1549-5057-4126-a5eb-727a405e1fef, -1 not in labels'
+'skip 5a0b1549-5057-4126-a5eb-727a405e1fef, 0 not in labels'
+'skip 5a0b1549-5057-4126-a5eb-727a405e1fef, 1 not in labels'
+'skip 5a0b1549-5057-4126-a5eb-727a405e1fef, 2 not in labels'
+'skip 65e104a9-102f-4a3d-a902-dc1dcbdb0e92, -1 not in labels'
+'skip 65e104a9-102f-4a3d-a902-dc1dcbdb0e92, 0 not in labels'
+'skip 65e104a9-102f-4a3d-a902-dc1dcbdb0e92, 1 not in labels'
+'skip 65e104a9-102f-4a3d-a902-dc1dcbdb0e92, 2 not in labels'
+'skip 6c47d261-1c76-4041-ac9f-c7bee1921109, -1 not in labels'
+'skip 6c47d261-1c76-4041-ac9f-c7bee1921109, 0 not in labels'
+'skip 6c47d261-1c76-4041-ac9f-c7bee1921109, 1 not in labels'
+'skip 6c47d261-1c76-4041-ac9f-c7bee1921109, 2 not in labels'
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\input_with_hint_-1.txt
+Processing Kaggle 55d66d92-e2ff-4132-a7da-286b3d3e600e hint_level_2:  56%|█████▋    | 9/16 [04:23<04:26, 38.10s/it, average_cost=0, average_time=26.8, cost=0, time=8.07]
+Processing Kaggle 6dddc0b7-82c1-4dbc-a154-fc2426b877bb hint_level_-1:  56%|█████▋    | 9/16 [04:23<04:26, 38.10s/it, average_cost=0, average_time=26.8, cost=0, time=8.07]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\readme.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\SouthAfricaCrimeStats.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 10.85it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 10.85it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\hint_level_-1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\input_with_hint_0.txt
+Processing Kaggle 6dddc0b7-82c1-4dbc-a154-fc2426b877bb hint_level_-1:  56%|█████▋    | 9/16 [04:51<04:26, 38.10s/it, average_cost=0, average_time=26.8, cost=0, time=27.7]
+Processing Kaggle 6dddc0b7-82c1-4dbc-a154-fc2426b877bb hint_level_0:  56%|█████▋    | 9/16 [04:51<04:26, 38.10s/it, average_cost=0, average_time=26.8, cost=0, time=27.7] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\readme.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\SouthAfricaCrimeStats.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 11.17it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 11.17it/s]
+Finished tokenizing file context, length:  128000
+
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\hint_level_0
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\input_with_hint_1.txt
+Processing Kaggle 6dddc0b7-82c1-4dbc-a154-fc2426b877bb hint_level_0:  56%|█████▋    | 9/16 [05:18<04:26, 38.10s/it, average_cost=0, average_time=26.9, cost=0, time=27.7]
+Processing Kaggle 6dddc0b7-82c1-4dbc-a154-fc2426b877bb hint_level_1:  56%|█████▋    | 9/16 [05:18<04:26, 38.10s/it, average_cost=0, average_time=26.9, cost=0, time=27.7]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\readme.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\SouthAfricaCrimeStats.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 12.11it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 12.11it/s]
+Finished tokenizing file context, length:  128000
+
+Processing Kaggle 6dddc0b7-82c1-4dbc-a154-fc2426b877bb hint_level_1:  56%|█████▋    | 9/16 [05:35<04:26, 38.10s/it, average_cost=0, average_time=26.7, cost=0, time=16.9]
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\hint_level_1
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\input_with_hint_2.txt
+Processing Kaggle 6dddc0b7-82c1-4dbc-a154-fc2426b877bb hint_level_2:  56%|█████▋    | 9/16 [05:35<04:26, 38.10s/it, average_cost=0, average_time=26.7, cost=0, time=16.9]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\readme.md
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\SouthAfricaCrimeStats.csv
+Reading files:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 11.17it/s][A
+Reading files: 100%|██████████| 2/2 [00:00<00:00, 10.27it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\6dddc0b7-82c1-4dbc-a154-fc2426b877bb\hint_level_2
+
+Processing Kaggle 6dddc0b7-82c1-4dbc-a154-fc2426b877bb hint_level_2:  56%|█████▋    | 9/16 [05:47<04:26, 38.10s/it, average_cost=0, average_time=26.6, cost=0, time=11.7]
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\6e965561-3b8f-46f8-8f66-5a8a18ad4c7b\input_with_hint_-1.txt
+Processing Kaggle 6dddc0b7-82c1-4dbc-a154-fc2426b877bb hint_level_2:  88%|████████▊ | 14/16 [05:47<00:49, 24.91s/it, average_cost=0, average_time=26.6, cost=0, time=11.7]
+Processing Kaggle 6e965561-3b8f-46f8-8f66-5a8a18ad4c7b hint_level_-1:  88%|████████▊ | 14/16 [05:47<00:49, 24.91s/it, average_cost=0, average_time=26.6, cost=0, time=11.7]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\6e965561-3b8f-46f8-8f66-5a8a18ad4c7b\games_old.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  7.41it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  7.41it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\6e965561-3b8f-46f8-8f66-5a8a18ad4c7b\hint_level_-1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\6e965561-3b8f-46f8-8f66-5a8a18ad4c7b\input_with_hint_0.txt
+Processing Kaggle 6e965561-3b8f-46f8-8f66-5a8a18ad4c7b hint_level_-1:  88%|████████▊ | 14/16 [06:04<00:49, 24.91s/it, average_cost=0, average_time=26.5, cost=0, time=17.2]
+Processing Kaggle 6e965561-3b8f-46f8-8f66-5a8a18ad4c7b hint_level_0:  88%|████████▊ | 14/16 [06:04<00:49, 24.91s/it, average_cost=0, average_time=26.5, cost=0, time=17.2] 
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\6e965561-3b8f-46f8-8f66-5a8a18ad4c7b\games_old.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  7.53it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  7.53it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\6e965561-3b8f-46f8-8f66-5a8a18ad4c7b\hint_level_0
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\6e965561-3b8f-46f8-8f66-5a8a18ad4c7b\input_with_hint_1.txt
+Processing Kaggle 6e965561-3b8f-46f8-8f66-5a8a18ad4c7b hint_level_0:  88%|████████▊ | 14/16 [06:16<00:49, 24.91s/it, average_cost=0, average_time=26.3, cost=0, time=11.6]
+Processing Kaggle 6e965561-3b8f-46f8-8f66-5a8a18ad4c7b hint_level_1:  88%|████████▊ | 14/16 [06:16<00:49, 24.91s/it, average_cost=0, average_time=26.3, cost=0, time=11.6]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\6e965561-3b8f-46f8-8f66-5a8a18ad4c7b\games_old.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  7.59it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  7.59it/s]
+Finished tokenizing file context, length:  128000
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\6e965561-3b8f-46f8-8f66-5a8a18ad4c7b\hint_level_1
+
+input_path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\input\6e965561-3b8f-46f8-8f66-5a8a18ad4c7b\input_with_hint_2.txt
+Processing Kaggle 6e965561-3b8f-46f8-8f66-5a8a18ad4c7b hint_level_1:  88%|████████▊ | 14/16 [06:31<00:49, 24.91s/it, average_cost=0, average_time=26.2, cost=0, time=15.4]
+Processing Kaggle 6e965561-3b8f-46f8-8f66-5a8a18ad4c7b hint_level_2:  88%|████████▊ | 14/16 [06:31<00:49, 24.91s/it, average_cost=0, average_time=26.2, cost=0, time=15.4]
+
+path:  E:\deepseek-harness\data-governance-agent\dca-bench\benchmark\platforms\Kaggle\files\6e965561-3b8f-46f8-8f66-5a8a18ad4c7b\games_old.csv
+Reading files:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  8.84it/s][A
+Reading files: 100%|██████████| 1/1 [00:00<00:00,  8.84it/s]
+Finished tokenizing file context, length:  128000
+
+Processing Kaggle 6e965561-3b8f-46f8-8f66-5a8a18ad4c7b hint_level_2:  88%|████████▊ | 14/16 [07:22<00:49, 24.91s/it, average_cost=0, average_time=26.5, cost=0, time=50.9]
+results written to  pipeline/output\deepseek-flash\b-full117\Kaggle\6e965561-3b8f-46f8-8f66-5a8a18ad4c7b\hint_level_2
+'skip 6f9ccb09-044d-4379-8e0e-93f2c70dab21, -1 not in labels'
+'skip 6f9ccb09-044d-4379-8e0e-93f2c70dab21, 0 not in labels'
+'skip 6f9ccb09-044d-4379-8e0e-93f2c70dab21, 1 not in labels'
+'skip 6f9ccb09-044d-4379-8e0e-93f2c70dab21, 2 not in labels'
+Processing Kaggle 6e965561-3b8f-46f8-8f66-5a8a18ad4c7b hint_level_2:  94%|█████████▍| 15/16 [07:22<00:35, 35.47s/it, average_cost=0, average_time=26.5, cost=0, time=50.9]
+Processing Kaggle 6e965561-3b8f-46f8-8f66-5a8a18ad4c7b hint_level_2: 100%|██████████| 16/16 [07:22<00:00, 27.66s/it, average_cost=0, average_time=26.5, cost=0, time=50.9]
+END 2026-12-29 21:52:58 exit=0

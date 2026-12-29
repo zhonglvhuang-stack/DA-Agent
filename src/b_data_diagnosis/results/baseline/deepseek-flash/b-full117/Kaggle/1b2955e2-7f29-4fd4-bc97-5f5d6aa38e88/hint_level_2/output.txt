@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Title 'Every Pub in England' is inaccurate because open_pubs.csv contains rows with invalid/out-of-England coordinate data",
+    "evidence": "datacard.md: '## Every Pub in England' ... open_pubs.csv: '5501, The Greenstone, Napier Way, Dereham, Norfolk, NR19 1FS, 622675, -5527598, \\N, \\N, Breckland' and '9360, Oyster Bay Sports & Wine Bar, Unit 4, Casino Parade, Eastern Esplanade, Canvey Island, SS8 7FJ, 622675, -5527598, \\N, \\N, Castle Point'",
+    "description": "The datacard title claims the dataset covers pubs in England, but the CSV contains rows with northing '-5527598' and missing latitude/longitude ('\\N'). These coordinates are not valid England coordinates, so the dataset includes malformed/out-of-scope rows that contradict the stated England-only scope."
+  },
+  {
+    "issue": "Dataset title labels the data as pubs, but open_pubs.csv contains non-pub venues",
+    "evidence": "datacard.md: '## Every Pub in England' ... open_pubs.csv: '947, Basildon & Pitsea Cricket Club, The Clubhouse,Mopsies Park, Timberlog Close, Basildon, Essex, SS14 1PF, 572460, 188908, 51.572663, 0.487228, Basildon' and '5763, Baptist Church, Blackmore Baptist Church, The Green, Blackmore, Ingatestone, CM4 0RT, 560414, 201861, 51.692593, 0.319492, Brentwood'",
+    "description": "The title 'Every Pub in England' inaccurately describes the dataset because the CSV includes non-pub establishments such as cricket clubs, churches, village halls, sports clubs, and social clubs. The dataset should be relabeled or filtered to match the pub-only title."
+  }
+]

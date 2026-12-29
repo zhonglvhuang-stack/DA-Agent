@@ -1,0 +1,10 @@
+{
+  "issue": "Severe MBTI type-frequency imbalance in mbti_1.csv",
+  "evidence": "The CSV header is `type, posts`, and the provided `type` column row sequence is: INFJ, ENTP, INTP, INTJ, ENTJ, INTJ, INFJ, INTJ, INFJ, INTP, INFJ, ENFJ, INFJ, INTJ, INTP, INFJ, INFP, INFJ.",
+  "description": "Across the visible 18 rows, INFJ appears 7 times (38.9%), INTJ 4 times (22.2%), and INTP 3 times (16.7%), while ENTP, ENTJ, ENFJ, and INFP appear once each. This is a strong mismatch from a balanced/representative MBTI type-frequency distribution and would bias frequency-based analysis or model training."
+},
+{
+  "issue": "Missing MBTI type categories in mbti_1.csv",
+  "evidence": "The `type` column sequence contains only: INFJ, ENTP, INTP, INTJ, ENTJ, ENFJ, INFP.",
+  "description": "The CSV contains only 7 of the 16 standard MBTI labels. The following expected categories are absent: ISTJ, ISFJ, ESTJ, ESFJ, ISTP, ISFP, ESTP, ESFP, and ENFP. This category mismatch prevents representative type-frequency comparison and may indicate an incomplete or improperly filtered dataset."
+}

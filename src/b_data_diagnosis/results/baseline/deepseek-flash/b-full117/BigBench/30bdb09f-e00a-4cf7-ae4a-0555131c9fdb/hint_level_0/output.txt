@@ -1,0 +1,5 @@
+{
+    "issue": "Typo in author email domain in README author list",
+    "evidence": "**Authors:** Aditya Gupta (gaditya@google.com), Jiacheng Xu(jcxu@cs.utexas.edy), Shyam Upadhyay (shyamupa@google.com),  Diyi Yang (diyi.yang@cc.gatech.edu), Manaal Faruqui (mfaruqui@google.com).",
+    "description": "The author list contains a typo in Jiacheng Xu's email domain: `jcxu@cs.utexas.edy` should be `jcxu@cs.utexas.edu`. The domain `.edy` is invalid for the University of Texas at Austin and appears to be a misspelling of `.edu`."
+}

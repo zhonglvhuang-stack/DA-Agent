@@ -1,0 +1,5 @@
+{
+  "issue": "Unable to validate missing athletes: medallists.csv and teams.csv contents are not supplied",
+  "evidence": "The provided context contains only athletes.csv content (header: 'code, name, name_short, name_tv, gender, function, ...') and ends mid-row at '... Jerome VEGA ... United States of Americ'. No rows from medallists.csv or teams.csv are present.",
+  "description": "The hint requires cross-referencing athlete codes referenced in medallists.csv and teams.csv against athletes.csv. Because the contents of medallists.csv and teams.csv are absent and athletes.csv is truncated in the supplied context, no specific missing athlete can be identified or evidenced without fabrication. Please provide the complete contents or file access for medallists.csv and teams.csv."
+}

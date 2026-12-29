@@ -1,0 +1,191 @@
+{
+  "profile_version": "1.0",
+  "case_id": "241a1ecd-7c14-4c20-a018-864bf9bbfc45",
+  "file": "president_county_candidate.csv",
+  "generated_at": "2026-12-29T22:27:36+08:00",
+  "row_count": 32177,
+  "column_count": 6,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "state",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 32177,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 51,
+      "example_values": [
+        "Delaware",
+        "Delaware",
+        "Delaware"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "Vermont",
+          "count": 5412
+        },
+        {
+          "value": "Maine",
+          "count": 2988
+        },
+        {
+          "value": "Massachusetts",
+          "count": 1755
+        }
+      ]
+    },
+    {
+      "name": "county",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 32177,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3007,
+      "example_values": [
+        "Kent County",
+        "Kent County",
+        "Kent County"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 27,
+      "top_values": [
+        {
+          "value": "Washington County",
+          "count": 190
+        },
+        {
+          "value": "Jefferson County",
+          "count": 170
+        },
+        {
+          "value": "Jackson County",
+          "count": 165
+        }
+      ]
+    },
+    {
+      "name": "candidate",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 32177,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 38,
+      "example_values": [
+        "Joe Biden",
+        "Donald Trump",
+        "Jo Jorgensen"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 25,
+      "top_values": [
+        {
+          "value": "Joe Biden",
+          "count": 4633
+        },
+        {
+          "value": "Donald Trump",
+          "count": 4633
+        },
+        {
+          "value": "Jo Jorgensen",
+          "count": 4633
+        }
+      ]
+    },
+    {
+      "name": "party",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 32177,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 26,
+      "example_values": [
+        "DEM",
+        "REP",
+        "LIB"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "DEM",
+          "count": 4633
+        },
+        {
+          "value": "REP",
+          "count": 4633
+        },
+        {
+          "value": "LIB",
+          "count": 4633
+        }
+      ]
+    },
+    {
+      "name": "total_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 32177,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6762,
+      "example_values": [
+        44552,
+        41009,
+        1044
+      ],
+      "min": 0,
+      "max": 3028885,
+      "mean": 4960.320633,
+      "std": 35815.767166
+    },
+    {
+      "name": "won",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 32177,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        false,
+        false
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "total_votes": {
+      "count": 32177,
+      "min": 0,
+      "q1": 3.0,
+      "median": 34.0,
+      "q3": 745.0,
+      "max": 3028885,
+      "mean": 4960.320633,
+      "std": 35815.767166
+    }
+  },
+  "size_bytes": 1549702,
+  "sha256": "d8617eadb3efaeb1c6001233c3043e30439d19ede542bafcde22c2965e864214",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Incorrect number of counties in president_county_candidate.csv",
+  "profile_scope": "full",
+  "source_row_count": 32177,
+  "generated_by": "scripts/profile_all_cases.py"
+}

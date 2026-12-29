@@ -1,0 +1,1569 @@
+{
+  "profile_version": "1.0",
+  "case_id": "4ef4b524-5a0e-4098-93c4-56ba26ed23f3",
+  "file": "athletes.csv",
+  "generated_at": "2026-12-29T22:27:59+08:00",
+  "row_count": 11107,
+  "column_count": 35,
+  "missing_cells": 101452,
+  "columns": [
+    {
+      "name": "code",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 11107,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 11107,
+      "example_values": [
+        1532872,
+        1532873,
+        1532874
+      ],
+      "min": 1532872,
+      "max": 9460001,
+      "mean": 1887395.476906,
+      "std": 358895.640303
+    },
+    {
+      "name": "name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11107,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 11097,
+      "example_values": [
+        "ALEKSANYAN Artur",
+        "AMOYAN Malkhas",
+        "GALSTYAN Slavik"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 35,
+      "top_values": [
+        {
+          "value": "FERNANDEZ Federico",
+          "count": 2
+        },
+        {
+          "value": "WATANABE Yuta",
+          "count": 2
+        },
+        {
+          "value": "PEREZ Maria",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "name_short",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11107,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 10753,
+      "example_values": [
+        "ALEKSANYAN A",
+        "AMOYAN M",
+        "GALSTYAN S"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 18,
+      "top_values": [
+        {
+          "value": "WANG Z",
+          "count": 8
+        },
+        {
+          "value": "LI Y",
+          "count": 7
+        },
+        {
+          "value": "SINGH S",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "name_tv",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11107,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 11096,
+      "example_values": [
+        "Artur ALEKSANYAN",
+        "Malkhas AMOYAN",
+        "Slavik GALSTYAN"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 35,
+      "top_values": [
+        {
+          "value": "Federico FERNANDEZ",
+          "count": 2
+        },
+        {
+          "value": "WATANABE Yuta",
+          "count": 2
+        },
+        {
+          "value": "Maria PEREZ",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "gender",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11107,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "Male",
+        "Male",
+        "Male"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Male",
+          "count": 5654
+        },
+        {
+          "value": "Female",
+          "count": 5453
+        }
+      ]
+    },
+    {
+      "name": "function",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11107,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "Athlete",
+        "Athlete",
+        "Athlete"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 17,
+      "top_values": [
+        {
+          "value": "Athlete",
+          "count": 10918
+        },
+        {
+          "value": "Alternate Athlete",
+          "count": 189
+        }
+      ]
+    },
+    {
+      "name": "country_code",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11107,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 206,
+      "example_values": [
+        "ARM",
+        "ARM",
+        "ARM"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "USA",
+          "count": 619
+        },
+        {
+          "value": "FRA",
+          "count": 600
+        },
+        {
+          "value": "AUS",
+          "count": 475
+        }
+      ]
+    },
+    {
+      "name": "country",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11107,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 206,
+      "example_values": [
+        "Armenia",
+        "Armenia",
+        "Armenia"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "United States",
+          "count": 619
+        },
+        {
+          "value": "France",
+          "count": 600
+        },
+        {
+          "value": "Australia",
+          "count": 475
+        }
+      ]
+    },
+    {
+      "name": "country_long",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11107,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 206,
+      "example_values": [
+        "Armenia",
+        "Armenia",
+        "Armenia"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 37,
+      "top_values": [
+        {
+          "value": "United States of America",
+          "count": 619
+        },
+        {
+          "value": "France",
+          "count": 600
+        },
+        {
+          "value": "Australia",
+          "count": 475
+        }
+      ]
+    },
+    {
+      "name": "nationality",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11104,
+      "null_count": 3,
+      "null_rate": 0.00027,
+      "unique_count": 197,
+      "example_values": [
+        "Armenia",
+        "Armenia",
+        "Armenia"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "United States",
+          "count": 696
+        },
+        {
+          "value": "France",
+          "count": 606
+        },
+        {
+          "value": "Australia",
+          "count": 476
+        }
+      ]
+    },
+    {
+      "name": "nationality_full",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11104,
+      "null_count": 3,
+      "null_rate": 0.00027,
+      "unique_count": 197,
+      "example_values": [
+        "Armenia",
+        "Armenia",
+        "Armenia"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 37,
+      "top_values": [
+        {
+          "value": "United States of America",
+          "count": 696
+        },
+        {
+          "value": "France",
+          "count": 606
+        },
+        {
+          "value": "Australia",
+          "count": 476
+        }
+      ]
+    },
+    {
+      "name": "nationality_code",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11104,
+      "null_count": 3,
+      "null_rate": 0.00027,
+      "unique_count": 197,
+      "example_values": [
+        "ARM",
+        "ARM",
+        "ARM"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "USA",
+          "count": 696
+        },
+        {
+          "value": "FRA",
+          "count": 606
+        },
+        {
+          "value": "AUS",
+          "count": 476
+        }
+      ]
+    },
+    {
+      "name": "height",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 11107,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 74,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 222,
+      "mean": 81.820924,
+      "std": 89.510237
+    },
+    {
+      "name": "weight",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 11105,
+      "null_count": 2,
+      "null_rate": 0.00018,
+      "unique_count": 55,
+      "example_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 113.0,
+      "mean": 2.212517,
+      "std": 13.111328
+    },
+    {
+      "name": "disciplines",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11107,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 50,
+      "example_values": [
+        "['Wrestling']",
+        "['Wrestling']",
+        "['Wrestling']"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 41,
+      "top_values": [
+        {
+          "value": "['Athletics']",
+          "count": 2018
+        },
+        {
+          "value": "['Swimming']",
+          "count": 836
+        },
+        {
+          "value": "['Football']",
+          "count": 553
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11107,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 639,
+      "example_values": [
+        "[\"Men's Greco-Roman 97kg\"]",
+        "[\"Men's Greco-Roman 77kg\"]",
+        "[\"Men's Greco-Roman 67kg\"]"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 225,
+      "top_values": [
+        {
+          "value": "['Men']",
+          "count": 1478
+        },
+        {
+          "value": "['Women']",
+          "count": 1385
+        },
+        {
+          "value": "[\"Men's Individual\"]",
+          "count": 103
+        }
+      ]
+    },
+    {
+      "name": "birth_date",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 11107,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5515,
+      "example_values": [
+        "1991-10-21",
+        "1999-01-22",
+        "1996-12-21"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "1999-03-12",
+          "count": 10
+        },
+        {
+          "value": "1998-01-01",
+          "count": 10
+        },
+        {
+          "value": "2000-10-24",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "name": "birth_place",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8724,
+      "null_count": 2383,
+      "null_rate": 0.214549,
+      "unique_count": 4725,
+      "example_values": [
+        "GYUMRI",
+        "YEREVAN",
+        "MASIS"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 44,
+      "top_values": [
+        {
+          "value": "BUDAPEST",
+          "count": 66
+        },
+        {
+          "value": "AUCKLAND",
+          "count": 47
+        },
+        {
+          "value": "BUENOS AIRES",
+          "count": 44
+        }
+      ]
+    },
+    {
+      "name": "birth_country",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 9472,
+      "null_count": 1635,
+      "null_rate": 0.147204,
+      "unique_count": 205,
+      "example_values": [
+        "Armenia",
+        "Armenia",
+        "Armenia"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "United States",
+          "count": 705
+        },
+        {
+          "value": "France",
+          "count": 552
+        },
+        {
+          "value": "Germany",
+          "count": 396
+        }
+      ]
+    },
+    {
+      "name": "residence_place",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 6803,
+      "null_count": 4304,
+      "null_rate": 0.387503,
+      "unique_count": 2752,
+      "example_values": [
+        "GYUMRI",
+        "YEREVAN",
+        "YEREVAN"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 37,
+      "top_values": [
+        {
+          "value": "PARIS",
+          "count": 91
+        },
+        {
+          "value": "BEIJING",
+          "count": 87
+        },
+        {
+          "value": "MADRID",
+          "count": 64
+        }
+      ]
+    },
+    {
+      "name": "residence_country",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8287,
+      "null_count": 2820,
+      "null_rate": 0.253894,
+      "unique_count": 177,
+      "example_values": [
+        "Armenia",
+        "Armenia",
+        "Armenia"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "United States",
+          "count": 979
+        },
+        {
+          "value": "France",
+          "count": 520
+        },
+        {
+          "value": "Germany",
+          "count": 437
+        }
+      ]
+    },
+    {
+      "name": "nickname",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2966,
+      "null_count": 8141,
+      "null_rate": 0.732961,
+      "unique_count": 2623,
+      "example_values": [
+        "White Bear",
+        "Bad Boy",
+        "Earlier in her career she was nicknamed the 'Poor Olympian' "
+      ],
+      "text_len_min": 1,
+      "text_len_max": 369,
+      "top_values": [
+        {
+          "value": "Nico",
+          "count": 11
+        },
+        {
+          "value": "Lulu",
+          "count": 9
+        },
+        {
+          "value": "Max",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "hobbies",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4206,
+      "null_count": 6901,
+      "null_rate": 0.62132,
+      "unique_count": 3404,
+      "example_values": [
+        "Playing and watching football",
+        "Music",
+        "Running, watching movies, football, chatting with friends"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 540,
+      "top_values": [
+        {
+          "value": "Reading",
+          "count": 53
+        },
+        {
+          "value": "Listening to music",
+          "count": 42
+        },
+        {
+          "value": "Playing video games",
+          "count": 41
+        }
+      ]
+    },
+    {
+      "name": "occupation",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 9581,
+      "null_count": 1526,
+      "null_rate": 0.137391,
+      "unique_count": 927,
+      "example_values": [
+        "Athlete",
+        "Athlete",
+        "Athlete"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 290,
+      "top_values": [
+        {
+          "value": "Athlete",
+          "count": 6571
+        },
+        {
+          "value": "Athlete, student",
+          "count": 915
+        },
+        {
+          "value": "Student",
+          "count": 242
+        }
+      ]
+    },
+    {
+      "name": "education",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5536,
+      "null_count": 5571,
+      "null_rate": 0.501576,
+      "unique_count": 5350,
+      "example_values": [
+        "Graduated from Shirak State University (Gyumri, ARM)",
+        "Graduated with a Master's degree from the Armenian State Ins",
+        "Studied at the Armenian State Institute of Physical Culture "
+      ],
+      "text_len_min": 6,
+      "text_len_max": 384,
+      "top_values": [
+        {
+          "value": "Physical Education",
+          "count": 8
+        },
+        {
+          "value": "Studied at Beijing Sport University (CHN",
+          "count": 7
+        },
+        {
+          "value": "Studied Physical Education",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "family",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5559,
+      "null_count": 5548,
+      "null_rate": 0.499505,
+      "unique_count": 5445,
+      "example_values": [
+        "Father, Gevorg Aleksanyan",
+        "Wife, Diana (married October 2022). Daughter, Marias (born 2",
+        "Wife, Sona (married November 2023)"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 322,
+      "top_values": [
+        {
+          "value": "One sister",
+          "count": 10
+        },
+        {
+          "value": "Two brothers",
+          "count": 9
+        },
+        {
+          "value": "One son",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "lang",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 10602,
+      "null_count": 505,
+      "null_rate": 0.045467,
+      "unique_count": 738,
+      "example_values": [
+        "Armenian, English, Russian",
+        "Armenian",
+        "Armenian"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 67,
+      "top_values": [
+        {
+          "value": "English",
+          "count": 2516
+        },
+        {
+          "value": "Spanish",
+          "count": 728
+        },
+        {
+          "value": "French",
+          "count": 481
+        }
+      ]
+    },
+    {
+      "name": "coach",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 8221,
+      "null_count": 2886,
+      "null_rate": 0.259836,
+      "unique_count": 5650,
+      "example_values": [
+        "Gevorg Aleksanyan (ARM), father",
+        "Personal: Martin Alekhanyan (ARM).<br>National: Armen Babala",
+        "National: Habetnak Kurghinyan"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 349,
+      "top_values": [
+        {
+          "value": "National: Antonio Colamonici (ITA), Dori",
+          "count": 21
+        },
+        {
+          "value": "National: John Keogh (AUS), Tom Westgart",
+          "count": 20
+        },
+        {
+          "value": "National: Timur Kapadze (UZB)",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "name": "reason",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5843,
+      "null_count": 5264,
+      "null_rate": 0.473935,
+      "unique_count": 5731,
+      "example_values": [
+        "He followed his father and his uncle into the sport",
+        "While doing karate he noticed wrestlers training and decided",
+        "“My family did not like wrestling very much. At first I want"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 972,
+      "top_values": [
+        {
+          "value": "Followed his father into the sport",
+          "count": 9
+        },
+        {
+          "value": "Her father introduced her to the sport",
+          "count": 8
+        },
+        {
+          "value": "Followed her brother into the sport",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "hero",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 3315,
+      "null_count": 7792,
+      "null_rate": 0.70154,
+      "unique_count": 2456,
+      "example_values": [
+        "Footballer Zinedine Zidane (FRA), World Cup winner (1998) an",
+        "Wrestler Armen Nazaryan (ARM, BUL), two-time Olympic champio",
+        "Race walker Luis Fernando Lopez (COL), four-time Olympian (2"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 984,
+      "top_values": [
+        {
+          "value": "Tennis player Roger Federer (SUI), 20-ti",
+          "count": 59
+        },
+        {
+          "value": "Swimmer Michael Phelps (USA), 28-time Ol",
+          "count": 44
+        },
+        {
+          "value": "Sprinter Usain Bolt (JAM), eight-time Ol",
+          "count": 43
+        }
+      ]
+    },
+    {
+      "name": "influence",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2155,
+      "null_count": 8952,
+      "null_rate": 0.805978,
+      "unique_count": 1529,
+      "example_values": [
+        "His father, Gevorg Aleksanyan",
+        "\"My coach Luke Preston. We've been a team for the last 12 ye",
+        "Momodou Lamin Kujabi, a former international athlete from Th"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 756,
+      "top_values": [
+        {
+          "value": "His father",
+          "count": 103
+        },
+        {
+          "value": "Her parents",
+          "count": 102
+        },
+        {
+          "value": "His parents",
+          "count": 91
+        }
+      ]
+    },
+    {
+      "name": "philosophy",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2783,
+      "null_count": 8324,
+      "null_rate": 0.749437,
+      "unique_count": 2761,
+      "example_values": [
+        "\"Wrestling is my life.\" (mediamax.am. 18 May 2016)",
+        "\"To become a good athlete, you first have to be a good perso",
+        "“Nothing is impossible, set goals in front of you, fight and"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 954,
+      "top_values": [
+        {
+          "value": "\"Never give up.\" (myInfo)",
+          "count": 11
+        },
+        {
+          "value": "\"Speed is the answer.\" (isl.global)",
+          "count": 3
+        },
+        {
+          "value": "\"Trust the process.\" (Instagram)",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "sporting_relatives",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2516,
+      "null_count": 8591,
+      "null_rate": 0.773476,
+      "unique_count": 2515,
+      "example_values": [
+        "Uncle, Roman Amoyan (wrestling), 2008 Olympic bronze medalli",
+        "Uncle, Salvador \"Chava\" Sabrino (diving), finished 11th in t",
+        "Partner, Iker Casas (taekwondo), won a bronze medal at the 2"
+      ],
+      "text_len_min": 22,
+      "text_len_max": 981,
+      "top_values": [
+        {
+          "value": "Sister, Eirini Alexandri (artistic swimm",
+          "count": 2
+        },
+        {
+          "value": "Uncle, Roman Amoyan (wrestling), 2008 Ol",
+          "count": 1
+        },
+        {
+          "value": "Uncle, Salvador \"Chava\" Sabrino (diving)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "ritual",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 857,
+      "null_count": 10250,
+      "null_rate": 0.922841,
+      "unique_count": 847,
+      "example_values": [
+        "In competition she wears a ring or earrings her family gave ",
+        "When she is preparing for a competition, applying her makeup",
+        "She is a Buddhist"
+      ],
+      "text_len_min": 7,
+      "text_len_max": 857,
+      "top_values": [
+        {
+          "value": "Listens to music before competing",
+          "count": 3
+        },
+        {
+          "value": "He and his Team Miami teammates have a y",
+          "count": 3
+        },
+        {
+          "value": "Prays before competition",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "other_sports",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1059,
+      "null_count": 10048,
+      "null_rate": 0.904655,
+      "unique_count": 1045,
+      "example_values": [
+        "Competed in marathon swimming at London 2012. Finished 20th ",
+        "He was 2019 sambo world champion at 82kg (held in Cheongju, ",
+        "Football: Plays as a striker for the Malawi national team. W"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 655,
+      "top_values": [
+        {
+          "value": "Swimming",
+          "count": 5
+        },
+        {
+          "value": "Also competes in cycling road",
+          "count": 4
+        },
+        {
+          "value": "Indoor hockey: Has represented Belgium i",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "nationality": {
+      "null_count": 3,
+      "null_rate": 0.00027,
+      "row_ids_sample": [
+        6121,
+        10199,
+        11107
+      ]
+    },
+    "nationality_full": {
+      "null_count": 3,
+      "null_rate": 0.00027,
+      "row_ids_sample": [
+        6121,
+        10199,
+        11107
+      ]
+    },
+    "nationality_code": {
+      "null_count": 3,
+      "null_rate": 0.00027,
+      "row_ids_sample": [
+        6121,
+        10199,
+        11107
+      ]
+    },
+    "weight": {
+      "null_count": 2,
+      "null_rate": 0.00018,
+      "row_ids_sample": [
+        6121,
+        10199
+      ]
+    },
+    "birth_place": {
+      "null_count": 2383,
+      "null_rate": 0.214549,
+      "row_ids_sample": [
+        3,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        61,
+        63,
+        68,
+        74,
+        78,
+        80
+      ]
+    },
+    "birth_country": {
+      "null_count": 1635,
+      "null_rate": 0.147204,
+      "row_ids_sample": [
+        3,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        27,
+        29,
+        30,
+        63,
+        78,
+        80,
+        95,
+        99,
+        101,
+        130,
+        131,
+        133
+      ]
+    },
+    "residence_place": {
+      "null_count": 4304,
+      "null_rate": 0.387503,
+      "row_ids_sample": [
+        5,
+        8,
+        21,
+        22,
+        23,
+        24,
+        27,
+        28,
+        29,
+        31,
+        32,
+        44,
+        46,
+        54,
+        55,
+        61,
+        62,
+        63,
+        64,
+        65
+      ]
+    },
+    "residence_country": {
+      "null_count": 2820,
+      "null_rate": 0.253894,
+      "row_ids_sample": [
+        8,
+        21,
+        22,
+        23,
+        28,
+        29,
+        50,
+        55,
+        63,
+        78,
+        82,
+        90,
+        99,
+        107,
+        113,
+        130,
+        131,
+        132,
+        134,
+        135
+      ]
+    },
+    "nickname": {
+      "null_count": 8141,
+      "null_rate": 0.732961,
+      "row_ids_sample": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        25,
+        28,
+        29
+      ]
+    },
+    "hobbies": {
+      "null_count": 6901,
+      "null_rate": 0.62132,
+      "row_ids_sample": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11,
+        13,
+        14,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    "occupation": {
+      "null_count": 1526,
+      "null_rate": 0.137391,
+      "row_ids_sample": [
+        2,
+        3,
+        23,
+        24,
+        30,
+        31,
+        32,
+        33,
+        55,
+        58,
+        66,
+        68,
+        75,
+        76,
+        95,
+        96,
+        98,
+        101,
+        113,
+        114
+      ]
+    },
+    "education": {
+      "null_count": 5571,
+      "null_rate": 0.501576,
+      "row_ids_sample": [
+        2,
+        3,
+        7,
+        8,
+        9,
+        13,
+        14,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    "family": {
+      "null_count": 5548,
+      "null_rate": 0.499505,
+      "row_ids_sample": [
+        2,
+        3,
+        10,
+        11,
+        13,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        29,
+        30,
+        31,
+        32,
+        39,
+        42,
+        43,
+        44
+      ]
+    },
+    "lang": {
+      "null_count": 505,
+      "null_rate": 0.045467,
+      "row_ids_sample": [
+        23,
+        29,
+        55,
+        99,
+        113,
+        131,
+        140,
+        160,
+        182,
+        211,
+        237,
+        238,
+        252,
+        263,
+        265,
+        268,
+        269,
+        270,
+        297,
+        300
+      ]
+    },
+    "coach": {
+      "null_count": 2886,
+      "null_rate": 0.259836,
+      "row_ids_sample": [
+        2,
+        23,
+        24,
+        25,
+        27,
+        30,
+        32,
+        47,
+        48,
+        49,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        67,
+        78,
+        82,
+        88
+      ]
+    },
+    "reason": {
+      "null_count": 5264,
+      "null_rate": 0.473935,
+      "row_ids_sample": [
+        2,
+        3,
+        6,
+        18,
+        20,
+        21,
+        23,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        32,
+        34,
+        36,
+        37,
+        39,
+        41,
+        42
+      ]
+    },
+    "hero": {
+      "null_count": 7792,
+      "null_rate": 0.70154,
+      "row_ids_sample": [
+        2,
+        3,
+        5,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        28,
+        29,
+        30
+      ]
+    },
+    "influence": {
+      "null_count": 8952,
+      "null_rate": 0.805978,
+      "row_ids_sample": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    "philosophy": {
+      "null_count": 8324,
+      "null_rate": 0.749437,
+      "row_ids_sample": [
+        3,
+        5,
+        6,
+        7,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    "sporting_relatives": {
+      "null_count": 8591,
+      "null_rate": 0.773476,
+      "row_ids_sample": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "ritual": {
+      "null_count": 10250,
+      "null_rate": 0.922841,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "other_sports": {
+      "null_count": 10048,
+      "null_rate": 0.904655,
+      "row_ids_sample": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "code": {
+      "count": 11107,
+      "min": 1532872,
+      "q1": 1888181.5,
+      "median": 1918840.0,
+      "q3": 1948949.5,
+      "max": 9460001,
+      "mean": 1887395.476906,
+      "std": 358895.640303
+    },
+    "height": {
+      "count": 11107,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 177.0,
+      "max": 222,
+      "mean": 81.820924,
+      "std": 89.510237
+    },
+    "weight": {
+      "count": 11105,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 113.0,
+      "mean": 2.212517,
+      "std": 13.111328
+    }
+  },
+  "size_bytes": 7142769,
+  "sha256": "13f4f65df712a95ff2aa906ae98c955ff0f1cd15a384a7e9ac068e6e91b9e7a9",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Missing Athletes",
+  "profile_scope": "full",
+  "source_row_count": 11107,
+  "generated_by": "scripts/profile_all_cases.py"
+}

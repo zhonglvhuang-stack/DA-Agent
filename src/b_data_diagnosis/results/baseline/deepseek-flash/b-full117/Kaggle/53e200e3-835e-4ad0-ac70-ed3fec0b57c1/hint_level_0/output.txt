@@ -1,0 +1,16 @@
+Issues identified:
+
+```json
+[
+  {
+    "issue": "Unbalanced/truncated parenthetical settlement names due character rendering or CSV parsing",
+    "evidence": "אבו ג'ווייעד (שבט, 967, 1, 425, 66, 5, 61... ; אבו קרינאת (יישוב, 1342, 1, 154, 65, 1, 64... ; אשדות יעקב  (איחו, 199, 1, 607, 449...",
+    "description": "Several settlement names contain an opening parenthesis without a matching closing parenthesis and/or appear truncated, e.g. 'אבו ג'ווייעד (שבט', 'אבו קרינאת (יישוב', and 'אשדות יעקב  (איחו'. This indicates a potential character-rendering/encoding or export-parsing issue. Such names are incomplete and may cause RTL/LTR punctuation misplacement and incorrect grouping."
+  },
+  {
+    "issue": "Mixed Hebrew/Latin header text may render inconsistently",
+    "evidence": "Settlement_name, Settlement_code, Booth_number, ... Zionist Union, United Torah Judaism, Joint List, Kalkala, Democratura, זץ, The Jewish Home, Haim Bekavod...",
+    "description": "The header row mixes Hebrew ('זץ') with English/Latin party names. In RTL/LTR rendering contexts this can reorder or misalign labels/columns, creating a character-rendering/encoding risk. Header labels should be normalized or the file should ensure consistent UTF-8 and quoting."
+  }
+]
+```

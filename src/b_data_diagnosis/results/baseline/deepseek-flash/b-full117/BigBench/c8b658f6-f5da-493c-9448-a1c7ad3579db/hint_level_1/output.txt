@@ -1,0 +1,37 @@
+[
+  {
+    "issue": "Incorrect target for x[7] in task.json",
+    "evidence": "\"input\": \"```\\nx = [2*i for i in range(10)]\\n```\\nWhat is x[7] after this program executes?\", \"target\": \"12\"",
+    "description": "For x = [2*i for i in range(10)], index 7 corresponds to i=7, so x[7] is 14. The target should be 14, not 12."
+  },
+  {
+    "issue": "Incorrect target for list mutation in task.json",
+    "evidence": "\"input\": \"```\\nx = [i for i in range(10)]\\nfor x_elem in x:\\n\\tx_elem *= 3\\n```\\nWhat is x at the end of this program?\", \"target\": \"[0, 3, 6, 9, 12, 15, 18, 21, 24, 27]\"",
+    "description": "x_elem is a loop variable bound to integer elements. Rebinding it via x_elem *= 3 does not mutate the list. x remains [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]."
+  },
+  {
+    "issue": "Incorrect target for dictionary loop string in task.json",
+    "evidence": "\"input\": \"```\\nd = {1: 'hello', 2: 'bye', 3: 'good morning'}\\nstr_ = ''\\nfor i in range(len(d)):\\n\\tif i % 2 == 1:\\n\\t\\tstr_ += d[i]\\n```\\nWhat is the value of str_ after this program executes?\", \"target\": \"hellogood morning\"",
+    "description": "len(d) is 3, so range(len(d)) gives i=0,1,2. Only i=1 is odd, so only d[1] = 'hello' is appended. Key 3, containing 'good morning', is never visited. The result should be 'hello'."
+  },
+  {
+    "issue": "Incorrect target for MySuperClass example in task.json",
+    "evidence": "\"class MySuperClass():\\n\\tdef __init(self, superparam):\\n\\t\\tself.superparam = superparam\\n...\\nx = MySuperClass(5)\\ny = MySubClass(x.superparam)\", \"target\": \"5\"",
+    "description": "The method is named __init, not __init__, so it is not a Python constructor. MySuperClass(5) raises TypeError because the inherited object.__init__ accepts no arguments. The program does not reach y.subparam, so target 5 is incorrect."
+  },
+  {
+    "issue": "Incorrect target for MyClass constructor example in task.json",
+    "evidence": "\"class MyClass():\\n\\tdef __init__(self):\\n\\t\\tprint(param)\\nx = MyClass(5)\", \"target\": \"None\"",
+    "description": "MyClass.__init__ accepts only self, but MyClass(5) passes an extra argument, raising TypeError before x is created. Additionally, param is undefined in the body. There is no x.param value of None."
+  },
+  {
+    "issue": "Incorrect target for f1/f2 function-call example in task.json",
+    "evidence": "\"def f1():\\n\\treturn str(x) + 'hello'\\ndef f2():\\n\\treturn f1(2*x)\\nx = f2(524)\", \"target\": \"'1048hello'\"",
+    "description": "f2 is defined with no parameters but called as f2(524), and f1 is also defined with no parameters but called as f1(2*x). The program raises TypeError and never produces '1048hello'."
+  },
+  {
+    "issue": "Incorrect target for while-loop example due to indentation in task.json",
+    "evidence": "\"while(x < 7):\\n\\ty += 2\\n\\t x+=1 ```\\nWhat is the value of y at the end of this program?\", \"target\": \"6\"",
+    "description": "The line containing x+=1 has a tab plus an extra space, making it more indented than y += 2 without opening a new block. Python raises IndentationError: unexpected indent, so the target 6 is not produced."
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "issue": "task.json — missing correct answer in target_scores: 'ಚಿಕ್ಕ ಮನೇಲಿ ಚಕ್ಕೆ ತುಂಬಿವೆ.'",
+    "evidence": "\"input\": \"ಚಿಕ್ಕ ಮನೇಲಿ ಚಕ್ಕೆ ತುಂಬಿವೆ. ನಾನು ಯಾರು?\", \"target_scores\": {\"ಹಲ್ಲು-ನಾಲಿಗೆ\": 0, \"ಮೂಗು-ಬಾಯಿ\": 0, \"ತುಟಿಗಳು\": 0, \"ತೆಂಗಿನ-कायಿ\": 0}",
+    "description": "All four target scores are 0, so the question has no designated correct choice. For multiple_choice_grade, one choice should have score 1."
+  },
+  {
+    "issue": "task.json — missing correct answer in target_scores: 'ಅಪ್ಪನ ದುಡ್ಡು ಎಣಿಸೋಕಾಗಲ್ಲ, ಅವ್ವನ ಸೀರೆ ಮಡಿಸೋಕ್ಕಾಗಲ್ಲ.'",
+    "evidence": "\"input\": \"ಅಪ್ಪನ ದುಡ್ಡು ಎಣಿಸೋಕಾಗಲ್ಲ, ಅವ್ವನ ಸೀರೆ ಮಡಿಸೋಕ್ಕಾಗಲ್ಲ. ನಾನು ಯಾರು?\", \"target_scores\": {\"ಮಲ್ಲಿಗೆ\": 0, \"ಬೆಟ್ಟ\": 0, \"ಆಕಾಶ-ನಕ್ಷತ್ರ-ಚಂದ್ರ\": 0, \"ತಾರೆ\": 0}",
+    "description": "Every option is scored 0, leaving no correct answer. A near-duplicate version later in the file awards 1 to 'ನಕ್ಷತ್ರ-ಆಕಾಶ', which further confirms that the correct answer is missing in this example."
+  },
+  {
+    "issue": "task.json — missing correct answer in target_scores: 'ಅಂಗೈ ಅಗಲದ ರೋಟ್ಟಿಗೆ ಲೆಕ್ಕವಿಲ್ಲದಷ್ಟು ಉಪ್ಪಿನಕಾಯಿ.'",
+    "evidence": "\"input\": \"ಅಂಗೈ ಅಗಲದ ರೋಟ್ಟಿಗೆ ಲೆಕ್ಕವಿಲ್ಲದಷ್ಟು ಉಪ್ಪಿನಕಾಯಿ. ನಾನು ಯಾರು?\", \"target_scores\": {\"ಮಡಿಕೆ\": 0, \"ಸೂಜಿ\": 0, \"ನಕ್ಷತ್ರ-ಆಕಾಶ\": 0, \"ಗಾಳಿ\": 0}",
+    "description": "All target scores are 0, so no answer choice is marked correct and the example cannot be graded as a valid multiple-choice item."
+  }
+]

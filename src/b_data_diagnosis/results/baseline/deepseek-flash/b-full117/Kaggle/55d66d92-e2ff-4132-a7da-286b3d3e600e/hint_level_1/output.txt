@@ -1,0 +1,19 @@
+Potential issues found in `cities_r2.csv`:
+
+```json
+{
+  "issue": "Unnormalized city name strings with trailing spaces",
+  "evidence": "\"Abohar , 3, PUNJAB, 9, 145238...\"; \"Achalpur , 27, MAHARASHTRA, 7, 112293...\"; \"Agra , 9, UTTAR PRADESH, 15, 1574542...\"",
+  "description": "The name_of_city values contain trailing spaces before the comma, e.g. 'Abohar ', 'Achalpur ', 'Agra '. Other rows such as 'Bengaluru, 29, KARNATAKA...' and 'Visakhapatnam, 28, ANDHRA PRADESH...' do not. This inconsistent string formatting can break exact-match filters, joins, deduplication, and group-by operations unless values are trimmed."
+},
+{
+  "issue": "Trailing space in state_name string",
+  "evidence": "\"Imphal , 14, MANIPUR , 99, 264986, 128931, 136055...\"",
+  "description": "The state_name value is stored as 'MANIPUR ' with a trailing space, unlike other state_name values such as 'PUNJAB', 'MAHARASHTRA', and 'ANDHRA PRADESH'. This can make state filters or aggregations treat MANIPUR as a separate value."
+},
+{
+  "issue": "Inconsistent city-name strings for same location/district",
+  "evidence": "\"Bally , 19, WEST BENGAL, 15, 291972... 22.6500518,88.3423199\"; \"Bally City, 19, WEST BENGAL, 15, 115715... 22.6500518,88.3423199\"",
+  "description": "Two rows use different city-name strings, 'Bally ' and 'Bally City', while sharing state_code 19, dist_code 15, and identical location coordinates. This suggests unstandardized string labels and can create duplicate or mismatched entities during joins, filtering, or deduplication."
+}
+```

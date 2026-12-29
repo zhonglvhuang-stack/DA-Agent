@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Missing medal_code value in medals.csv",
+    "evidence": "Bronze Medal, , 2024-08-04, Gregoria Mariska TUNJUNG, W, Badminton, Women's Singles, HATH, /en/paris-2024/results/badminton/women-s-singles/sfnl000100--, 1926315, INA, Indonesia, Indonesia",
+    "description": "The medal_code field is blank for this Bronze Medal record. This is a missing data entry. Based on other Bronze Medal rows, medal_code should be populated consistently, e.g., 3."
+  }
+]

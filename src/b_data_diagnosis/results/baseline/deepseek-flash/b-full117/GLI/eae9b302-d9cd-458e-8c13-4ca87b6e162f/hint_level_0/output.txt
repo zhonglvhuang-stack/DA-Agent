@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Inconsistent entity/node count across files",
+    "evidence": "README.md states: \"It has a total of 310,116 triplets with 14530 entities and 237 unique relationships.\" and \"Statistics:\\n- Nodes: 14530\\n- Edges: 310116\". However, FB15K237.ipynb contains the code cell `print(num_nodes, num_edges)` with output \"40943 93003\", where `num_nodes` is read from the first line of `raw/entity2id.txt`.",
+    "description": "The README reports 14,530 nodes/entities, while the preprocessing notebook output indicates 40,943 nodes. These statistics should be consistent across dataset documentation and preprocessing artifacts. This discrepancy suggests either the README is inaccurate or the notebook was executed against different raw data."
+  },
+  {
+    "issue": "Inconsistent edge/triplet count across files",
+    "evidence": "README.md states: \"Statistics:\\n- Nodes: 14530\\n- Edges: 310116\" and \"It has a total of 310,116 triplets with 14530 entities and 237 unique relationships.\" But FB15K237.ipynb shows `print(num_nodes, num_edges)` with output \"40943 93003\".",
+    "description": "The README reports 310,116 edges/triplets, while the notebook output reports 93,003 edges. Since the notebook builds `edge` from the train, valid, and test split files, this indicates an inconsistency between the documented dataset size and the preprocessing result."
+  }
+]

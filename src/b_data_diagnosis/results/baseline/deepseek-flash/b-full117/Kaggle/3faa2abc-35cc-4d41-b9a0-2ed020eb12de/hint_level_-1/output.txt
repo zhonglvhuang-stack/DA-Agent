@@ -1,0 +1,19 @@
+```json
+[
+  {
+    "issue": "Unquoted commas in Hong Kong country fields break CSV column alignment",
+    "evidence": "1963262, HKG, Hong Kong, China, Hong Kong, China",
+    "description": "In the KONG Man Wai Vivian row, the country and country_long values contain commas ('Hong Kong, China') but are not quoted. This creates extra comma-separated fields beyond the 13-column header, misaligning columns and potentially splitting country/country_long incorrectly."
+  },
+  {
+    "issue": "Missing medal_code for a Bronze Medal row",
+    "evidence": "Bronze Medal, , 2024-08-04, Gregoria Mariska TUNJUNG, W, Badminton, Women's Singles, HATH, /en/paris-2024/results/badminton/women-s-singles/sfnl000100--, 1926315, INA, Indonesia, Indonesia",
+    "description": "The medal_code field is blank for this Bronze Medal record, while other Bronze Medal records use medal_code 3. This is a missing/inconsistent code and can break filtering or grouping by medal_code."
+  },
+  {
+    "issue": "Leading whitespace in CSV header and fields",
+    "evidence": "medal_type, medal_code, medal_date, name, gender, discipline, event, event_type, url_event, code, country_code, country, country_long",
+    "description": "Header columns after the first appear with leading spaces (e.g., ' medal_code'), and data fields also have spaces after commas. If the CSV parser does not trim whitespace, exact column names and values will not match expected strings."
+  }
+]
+```

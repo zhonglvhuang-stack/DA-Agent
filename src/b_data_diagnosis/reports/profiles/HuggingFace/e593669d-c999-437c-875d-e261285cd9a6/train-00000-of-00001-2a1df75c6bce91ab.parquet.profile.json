@@ -1,0 +1,157 @@
+{
+  "profile_version": "1.0",
+  "case_id": "e593669d-c999-437c-875d-e261285cd9a6",
+  "file": "train-00000-of-00001-2a1df75c6bce91ab.parquet",
+  "generated_at": "2026-12-29T22:28:04+08:00",
+  "row_count": 5000,
+  "column_count": 4,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "prompt",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5000,
+      "example_values": [
+        "\n\nHuman: Please tell me about Fidelity Investment company.\n\n",
+        "\n\nHuman: What is a migraine aura?\n\nAssistant:",
+        "\n\nHuman: What is the highest paying profession?\n\nAssistant:"
+      ],
+      "text_len_min": 32,
+      "text_len_max": 4222,
+      "top_values": [
+        {
+          "value": "\n\nHuman: Please tell me about Fidelity I",
+          "count": 1
+        },
+        {
+          "value": "\n\nHuman: What is a migraine aura?\n\nAssis",
+          "count": 1
+        },
+        {
+          "value": "\n\nHuman: What is the highest paying prof",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "response",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4892,
+      "example_values": [
+        " Ok. So do you understand that mutual funds are comprised of",
+        " The aura is one of the symptoms of a migraine headache.  Du",
+        " The highest paying professions are:\n\n-   Physicians\n-   Sur"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3504,
+      "top_values": [
+        {
+          "value": " You’re welcome.",
+          "count": 49
+        },
+        {
+          "value": " You’re welcome!",
+          "count": 31
+        },
+        {
+          "value": " You're welcome!",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "chosen",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4892,
+      "example_values": [
+        " Ok. So do you understand that mutual funds are comprised of",
+        " The aura is one of the symptoms of a migraine headache.  Du",
+        " The highest paying professions are:\n\n-   Physicians\n-   Sur"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3504,
+      "top_values": [
+        {
+          "value": " You’re welcome.",
+          "count": 49
+        },
+        {
+          "value": " You’re welcome!",
+          "count": 31
+        },
+        {
+          "value": " You're welcome!",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "rejected",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4888,
+      "example_values": [
+        " What do you know about what stocks are and what mutual fund",
+        " According to PubMed, “A migraine aura is an unusual phenome",
+        " This is a great question! For some people, money isn’t the "
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1384,
+      "top_values": [
+        {
+          "value": " You’re welcome.",
+          "count": 38
+        },
+        {
+          "value": " You’re welcome!",
+          "count": 27
+        },
+        {
+          "value": " You're welcome.",
+          "count": 9
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 68396955,
+  "sha256": "43ec2254b234e159bc17cbe801f97db6e88794e916dee8218fae2b1beff342ed",
+  "format": "parquet",
+  "encoding": "binary",
+  "platform": "HuggingFace",
+  "case_title": "Mismatched information between dataset and the paper",
+  "profile_scope": "sample",
+  "source_row_count": 76256,
+  "generated_by": "scripts/profile_all_cases.py",
+  "sample": {
+    "strategy": "reservoir_rows_uniform_over_batches",
+    "sampled_rows": 5000,
+    "source_rows": 76256,
+    "source_rows_exact": true,
+    "row_id_scope": "sample_local",
+    "seed": 20261229,
+    "note": "文件超过 full_max_bytes，统计基于全文件均匀随机抽样，不是全量精确值；row_id 为样本内编号"
+  }
+}

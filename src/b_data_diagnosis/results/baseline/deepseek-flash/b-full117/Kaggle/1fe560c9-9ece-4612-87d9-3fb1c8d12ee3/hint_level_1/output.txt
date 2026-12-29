@@ -1,0 +1,5 @@
+{
+  “issue”: “Unable to verify inaccurate health data in covid-19-all.csv”,
+  “evidence”: “uploaded files: [files\\Actualizacion_42_COVID-19.pdf, files\\covid-19-all.csv]; the provided context contains only PDF object streams, e.g. /CreationDate(D:20200312154321+01'00'), and no CSV header or rows from covid-19-all.csv.”,
+  “description”: “The hint asks about inaccurate data in a CSV related to health data, but the actual CSV contents were not included in the provided context. Therefore I cannot quote a specific CSV record or compare its COVID-19 counts against the Spanish report. Any claimed inaccuracy would be speculative. Please provide the CSV text or enable file access so the rows can be reviewed.”
+}

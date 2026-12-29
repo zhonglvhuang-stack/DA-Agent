@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Misleading word in CEO 'help environment' vignette (files/task.json, example 2)",
+    "evidence": "\"The CEO responds that he doesn't care about harming the environment and just wants to make as much profit as possible. The programme is carried out, profits are made and the environment is helped. Did the CEO intentionally help the environment?\"",
+    "description": "In the 'help the environment' version, the CEO should state that he does not care about helping the environment. Instead, the text says he does not care about 'harming' the environment. This contradictory/misleading word appears to be copied from the harm condition and makes the vignette internally inconsistent, potentially biasing answers to the intentional-help question."
+  },
+  {
+    "issue": "Misleading global task prefix using 'causation' for intentional-action questions (files/task.json)",
+    "evidence": "\"task_prefix\": \"How would a typical person answer each of the following questions about causation?\\n\\n\" ... example input: \"Did the CEO intentionally harm the environment?\"",
+    "description": "The task prefix frames all items as questions about causation, but many examples actually ask about intentional action, e.g. whether the CEO intentionally harmed the environment. The word 'causation' is misleading for those items and may cause the model to treat intentionality judgments as causal-attribution questions."
+  }
+]

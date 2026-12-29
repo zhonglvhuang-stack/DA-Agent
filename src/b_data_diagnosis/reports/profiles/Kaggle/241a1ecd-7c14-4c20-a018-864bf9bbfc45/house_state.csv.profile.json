@@ -1,0 +1,143 @@
+{
+  "profile_version": "1.0",
+  "case_id": "241a1ecd-7c14-4c20-a018-864bf9bbfc45",
+  "file": "house_state.csv",
+  "generated_at": "2026-12-29T22:27:26+08:00",
+  "row_count": 436,
+  "column_count": 4,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "district",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 436,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 436,
+      "example_values": [
+        "Delaware at large",
+        "Florida’s 1st district",
+        "Florida’s 2nd district"
+      ],
+      "text_len_min": 15,
+      "text_len_max": 30,
+      "top_values": [
+        {
+          "value": "Delaware at large",
+          "count": 1
+        },
+        {
+          "value": "Florida’s 1st district",
+          "count": 1
+        },
+        {
+          "value": "Florida’s 2nd district",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "current_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 436,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 436,
+      "example_values": [
+        488270,
+        438562,
+        311999
+      ],
+      "min": 0,
+      "max": 152572318,
+      "mean": 699873.018349,
+      "std": 7290405.700015
+    },
+    {
+      "name": "total_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 436,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 429,
+      "example_values": [
+        488270,
+        438562,
+        311999
+      ],
+      "min": 0,
+      "max": 153205763,
+      "mean": 702778.729358,
+      "std": 7320672.975401
+    },
+    {
+      "name": "percent",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 436,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 14,
+      "example_values": [
+        100,
+        100,
+        100
+      ],
+      "min": 0,
+      "max": 100,
+      "mean": 99.34633,
+      "std": 5.043877
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "current_votes": {
+      "count": 436,
+      "min": 0,
+      "q1": 309451.0,
+      "median": 353486.5,
+      "q3": 396790.5,
+      "max": 152572318,
+      "mean": 699873.018349,
+      "std": 7290405.700015
+    },
+    "total_votes": {
+      "count": 436,
+      "min": 0,
+      "q1": 311849.0,
+      "median": 356730.0,
+      "q3": 396790.5,
+      "max": 153205763,
+      "mean": 702778.729358,
+      "std": 7320672.975401
+    },
+    "percent": {
+      "count": 436,
+      "min": 0,
+      "q1": 100.0,
+      "median": 100.0,
+      "q3": 100.0,
+      "max": 100,
+      "mean": 99.34633,
+      "std": 5.043877
+    }
+  },
+  "size_bytes": 19457,
+  "sha256": "9ce6e3f7089a7574bba9f7e9dc6acd96114f531325bb6ade1c0f83a35c09fd6a",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Incorrect number of counties in president_county_candidate.csv",
+  "profile_scope": "full",
+  "source_row_count": 436,
+  "generated_by": "scripts/profile_all_cases.py"
+}

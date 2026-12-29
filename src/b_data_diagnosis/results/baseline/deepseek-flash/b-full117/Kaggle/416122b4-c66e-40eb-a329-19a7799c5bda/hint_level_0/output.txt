@@ -1,0 +1,14 @@
+{
+  "issues": [
+    {
+      "issue": "Duplicate date entry in time-series CSV",
+      "evidence": "4/2/2020, 1790\n4/3/2020, 1986\n4/3/2020, 2092\n4/5/2020, 2273",
+      "description": "The file contains two rows dated 4/3/2020 with different case counts (1986 and 2092). A daily cumulative time series should have one row per date, so one of these rows is an incorrect data entry. The second 4/3/2020 row is likely misdated and should probably be 4/4/2020."
+    },
+    {
+      "issue": "Missing date entry for 4/4/2020",
+      "evidence": "4/3/2020, 1986\n4/3/2020, 2092\n4/5/2020, 2273",
+      "description": "The date sequence jumps from 4/3/2020 to 4/5/2020, with no row for 4/4/2020. This indicates an incorrect or missing data entry in the daily series; the missing 4/4/2020 row appears to be either absent or mislabeled as the duplicate 4/3/2020 row."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "profile_version": "1.0",
+  "case_id": "416122b4-c66e-40eb-a329-19a7799c5bda",
+  "file": "confirmed_acc.csv",
+  "generated_at": "2026-12-29T22:27:24+08:00",
+  "row_count": 80,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "date",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 80,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 79,
+      "example_values": [
+        "1/22/2020",
+        "1/23/2020",
+        "1/24/2020"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "4/3/2020",
+          "count": 2
+        },
+        {
+          "value": "1/22/2020",
+          "count": 1
+        },
+        {
+          "value": "1/23/2020",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "cases",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 80,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 36,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 3512,
+      "mean": 459.7,
+      "std": 869.187492
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "cases": {
+      "count": 80,
+      "min": 0,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 466.0,
+      "max": 3512,
+      "mean": 459.7,
+      "std": 869.187492
+    }
+  },
+  "size_bytes": 1100,
+  "sha256": "4d9d6600ed80b5a8d5e1e468f3d9b68fe46b244562afc6ed49aaf7ee61c1ccac",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "check data",
+  "profile_scope": "full",
+  "source_row_count": 80,
+  "generated_by": "scripts/profile_all_cases.py"
+}

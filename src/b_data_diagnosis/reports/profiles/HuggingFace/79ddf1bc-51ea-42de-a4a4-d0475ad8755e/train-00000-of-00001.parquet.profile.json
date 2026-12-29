@@ -1,0 +1,415 @@
+{
+  "profile_version": "1.0",
+  "case_id": "79ddf1bc-51ea-42de-a4a4-d0475ad8755e",
+  "file": "train-00000-of-00001.parquet",
+  "generated_at": "2026-12-29T22:28:07+08:00",
+  "row_count": 5000,
+  "column_count": 11,
+  "missing_cells": 3236,
+  "columns": [
+    {
+      "name": "id",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5000,
+      "example_values": [
+        "418a334c-586e-4033-a843-77af1134c4ae",
+        "fa30ae61-fdcf-4c98-8236-381c231ce52e",
+        "7223f2ce-f8fd-4fd3-81a8-091c4bb4c870"
+      ],
+      "text_len_min": 36,
+      "text_len_max": 36,
+      "top_values": [
+        {
+          "value": "418a334c-586e-4033-a843-77af1134c4ae",
+          "count": 1
+        },
+        {
+          "value": "fa30ae61-fdcf-4c98-8236-381c231ce52e",
+          "count": 1
+        },
+        {
+          "value": "7223f2ce-f8fd-4fd3-81a8-091c4bb4c870",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "question",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5000,
+      "example_values": [
+        "Ability of an organism to induce clinically apparent illness",
+        "P57KIP2 immunostaining is helpful in diagnosing",
+        "Recurrent respiratory tract infections may occur in all of t"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 875,
+      "top_values": [
+        {
+          "value": "Ability of an organism to induce clinica",
+          "count": 1
+        },
+        {
+          "value": "P57KIP2 immunostaining is helpful in dia",
+          "count": 1
+        },
+        {
+          "value": "Recurrent respiratory tract infections m",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "opa",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4422,
+      "example_values": [
+        "Infectivity",
+        "Ectopic pregnancy",
+        "Ventricular septa] defect"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 150,
+      "top_values": [
+        {
+          "value": "abc",
+          "count": 10
+        },
+        {
+          "value": "ab",
+          "count": 8
+        },
+        {
+          "value": "Liver",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "opb",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4459,
+      "example_values": [
+        "Pathogenicity",
+        "Normal pregnancy",
+        "Tetrology of Fallot"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 155,
+      "top_values": [
+        {
+          "value": "bc",
+          "count": 13
+        },
+        {
+          "value": "2",
+          "count": 8
+        },
+        {
+          "value": "Hypothyroidism",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "name": "opc",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4507,
+      "example_values": [
+        "Virulence",
+        "Complete molar pregnancy",
+        "Transposition of great aeries"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 137,
+      "top_values": [
+        {
+          "value": "Both",
+          "count": 9
+        },
+        {
+          "value": "ac",
+          "count": 8
+        },
+        {
+          "value": "ad",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "opd",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4265,
+      "example_values": [
+        "Viability",
+        "Missed aboion",
+        "Total anomalous venous return"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 165,
+      "top_values": [
+        {
+          "value": "All of the above",
+          "count": 112
+        },
+        {
+          "value": "None of the above",
+          "count": 73
+        },
+        {
+          "value": "None",
+          "count": 64
+        }
+      ]
+    },
+    {
+      "name": "cop",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        1,
+        2,
+        1
+      ],
+      "min": 0,
+      "max": 3,
+      "mean": 1.366,
+      "std": 1.107741
+    },
+    {
+      "name": "choice_type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "multi",
+        "single",
+        "multi"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "single",
+          "count": 3308
+        },
+        {
+          "value": "multi",
+          "count": 1692
+        }
+      ]
+    },
+    {
+      "name": "exp",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4390,
+      "null_count": 610,
+      "null_rate": 0.122,
+      "unique_count": 4372,
+      "example_values": [
+        "Infectivity: It is the ability of an infectious agent to inv",
+        "In pregnancies before 10 weeks, classic molar changes may no",
+        "Ans. is 'b' i.e., Tetralogy of Fallot Chest infections are f"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 8208,
+      "top_values": [
+        {
+          "value": ".",
+          "count": 11
+        },
+        {
+          "value": "Ref:Park's Textbook of Preventive and So",
+          "count": 3
+        },
+        {
+          "value": "10",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "subject_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 5000,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 21,
+      "example_values": [
+        "Social & Preventive Medicine",
+        "Gynaecology & Obstetrics",
+        "Pediatrics"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 28,
+      "top_values": [
+        {
+          "value": "Medicine",
+          "count": 504
+        },
+        {
+          "value": "Surgery",
+          "count": 483
+        },
+        {
+          "value": "Anatomy",
+          "count": 401
+        }
+      ]
+    },
+    {
+      "name": "topic_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 2374,
+      "null_count": 2626,
+      "null_rate": 0.5252,
+      "unique_count": 824,
+      "example_values": [
+        "General obstetrics",
+        "Endocrinology",
+        "Endocrinology and breast"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 135,
+      "top_values": [
+        {
+          "value": "All India exam",
+          "count": 113
+        },
+        {
+          "value": "G.I.T",
+          "count": 67
+        },
+        {
+          "value": "Miscellaneous",
+          "count": 54
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "exp": {
+      "null_count": 610,
+      "null_rate": 0.122,
+      "row_ids_sample": [
+        13,
+        18,
+        21,
+        25,
+        26,
+        29,
+        31,
+        36,
+        47,
+        48,
+        51,
+        53,
+        84,
+        86,
+        88,
+        95,
+        116,
+        126,
+        134,
+        141
+      ]
+    },
+    "topic_name": {
+      "null_count": 2626,
+      "null_rate": 0.5252,
+      "row_ids_sample": [
+        1,
+        3,
+        6,
+        8,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25,
+        26,
+        28,
+        29,
+        31,
+        36,
+        38
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "cop": {
+      "count": 5000,
+      "min": 0,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 2.0,
+      "max": 3,
+      "mean": 1.366,
+      "std": 1.107741
+    }
+  },
+  "size_bytes": 85899025,
+  "sha256": "b119434ba551517a6ec0ba1f7e0b4c029165ed284a4704f262ce37c791c493c5",
+  "format": "parquet",
+  "encoding": "binary",
+  "platform": "HuggingFace",
+  "case_title": "Multiple-choice questions have single answers (\"cop\")",
+  "profile_scope": "sample",
+  "source_row_count": 182822,
+  "generated_by": "scripts/profile_all_cases.py",
+  "sample": {
+    "strategy": "reservoir_rows_uniform_over_batches",
+    "sampled_rows": 5000,
+    "source_rows": 182822,
+    "source_rows_exact": true,
+    "row_id_scope": "sample_local",
+    "seed": 20261229,
+    "note": "文件超过 full_max_bytes，统计基于全文件均匀随机抽样，不是全量精确值；row_id 为样本内编号"
+  }
+}

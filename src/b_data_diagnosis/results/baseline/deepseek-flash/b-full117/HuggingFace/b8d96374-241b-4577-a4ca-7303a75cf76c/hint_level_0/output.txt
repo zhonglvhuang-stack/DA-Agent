@@ -1,0 +1,29 @@
+Reviewed file: `README.md`
+
+[
+  {
+    "issue": "Missing machine-readable language metadata",
+    "evidence": "`license: cc-by-3.0`; `dataset_info:`; `Languages: English`",
+    "description": "The dataset language is only stated in prose (`Languages: English`). The YAML frontmatter does not include a `language` field, so automated consumers cannot discover the language from dataset metadata."
+  },
+  {
+    "issue": "Missing structured task metadata",
+    "evidence": "`Supported Tasks:\n- Training LLMs\n- Synthetic Data Generation\n- Data Augmentation`",
+    "description": "Supported tasks are listed only in the README body. The YAML metadata lacks structured fields such as `task_categories` or `task_ids`, making task metadata non-machine-readable."
+  },
+  {
+    "issue": "Missing citation/contact/author metadata",
+    "evidence": "`**Owner: Databricks, Inc.**`; `Copyright (2023) Databricks, Inc.`",
+    "description": "The card identifies an owner and copyright holder but does not provide structured citation, contact, or author/contributor metadata. Dataset users cannot reliably cite or contact the dataset maintainers from metadata alone."
+  },
+  {
+    "issue": "Missing machine-readable source provenance metadata",
+    "evidence": "`Sources`; `- **Human-generated data**: Databricks employees were invited to create prompt / response pairs...`; `- **Wikipedia**: For instruction categories that require an annotator to consult a reference text...`",
+    "description": "Source provenance is described only in prose. The YAML metadata does not include a `source_datasets` or equivalent field, so the dataset’s source composition is not machine-readable."
+  },
+  {
+    "issue": "Missing dataset size category metadata",
+    "evidence": "`num_examples: 15015`; `dataset_size: 12326332`",
+    "description": "The YAML provides example counts and byte size but does not include a `size_categories` field. Automated dataset catalogs cannot classify the dataset size from standardized metadata."
+  }
+]

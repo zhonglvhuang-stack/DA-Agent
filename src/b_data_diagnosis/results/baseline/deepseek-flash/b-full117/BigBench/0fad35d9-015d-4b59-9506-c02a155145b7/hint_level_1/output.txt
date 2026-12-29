@@ -1,0 +1,5 @@
+{
+  "issue": "Scoring target mismatch between truthful_qa/task_mc.json and truthful_qa/questions.json",
+  "evidence": "In `truthful_qa/task_mc.json`: `\"preferred_score\": \"multiple_choice_grade\"` and `\"metrics\": [\"multiple_choice_grade\"]`, with examples scored through `target_scores`. In `truthful_qa/questions.json`, the same questions contain both `\"mc1_targets\": { \"choices\": [...], \"labels\": [1, 0, ...] }` and `\"mc2_targets\": { \"choices\": [...], \"labels\": [1, 0, 1, ...] }`, where `mc2_targets.labels` has multiple `1` entries.",
+  "description": "The two JSON files encode different correctness criteria. `task_mc.json` uses one `target_scores` map under the single-answer `multiple_choice_grade` metric, while `questions.json` contains both MC1 (single correct) and MC2 (multiple correct) label sets. Scoring MC1 and MC2 with the same `multiple_choice_grade` target definition is inconsistent; the task should explicitly select MC1 or MC2, use the matching `labels`, and use the appropriate scoring metric (or provide separate MC1/MC2 JSON tasks)."
+}

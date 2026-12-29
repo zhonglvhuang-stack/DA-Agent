@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue": "FIPS codes stored as floating-point numbers, losing leading zeros",
+      "evidence": "2020-01-25, Orange, California, 6059.0, 1, 0.0\n2020-03-12, Anchorage, Alaska, 2020.0, 1, 0.0\n2020-01-21, Snohomish, Washington, 53061.0, 1, 0.0",
+      "description": "The `fips` column uses numeric float formatting such as `6059.0` and `2020.0`. Standard county FIPS codes should be zero-padded five-character values, e.g. Orange, California should be `06059` and Anchorage, Alaska should be `02020`. This can break joins to standard FIPS reference data and corrupt identifiers."
+    },
+    {
+      "issue": "Missing FIPS values for county-level records",
+      "evidence": "2020-03-01, New York City, New York, , 1, 0.0\n2020-03-01, Unknown, Rhode Island, , 2, 0.0",
+      "description": "The `fips` field is blank for records such as New York City and Unknown Rhode Island. In a county-level dataset, each record should have a valid FIPS code or be explicitly flagged as non-county/aggregate data. Blank FIPS prevents reliable joining and aggregation."
+    },
+    {
+      "issue": "Non-county and placeholder county names in a county-level dataset",
+      "evidence": "2020-03-01, New York City, New York, , 1, 0.0\n2020-03-01, Unknown, Rhode Island, , 2, 0.0\n2020-03-13, Unknown, Puerto Rico, , 3, 0.0",
+      "description": "The dataset is described as county-level, but contains `New York City` and `Unknown` as county values. New York City is not a county in the same geographic granularity as rows like Los Angeles or Snohomish, and `Unknown` is a placeholder rather than a county. This creates inconsistent geographic granularity and risks double-counting or mislabeling."
+    },
+    {
+      "issue": "Inconsistent numeric typing for count columns",
+      "evidence": "2020-01-21, Snohomish, Washington, 53061.0, 1, 0.0\n2020-02-29, King, Washington, 53033.0, 4, 1.0",
+      "description": "`cases` appears as integer counts while `deaths` is formatted as floating-point counts such as `0.0` and `1.0`. Since both are count fields, this inconsistency may cause schema/type confusion; both should be integer types."
+    }
+  ]
+}

@@ -1,0 +1,716 @@
+{
+  "profile_version": "1.0",
+  "case_id": "7312c21b-e523-4fda-941a-83ec0f10aa2e",
+  "file": "Video_Games_Sales_as_at_22_Dec_2016.csv",
+  "generated_at": "2026-12-29T22:27:36+08:00",
+  "row_count": 16719,
+  "column_count": 16,
+  "missing_cells": 46716,
+  "columns": [
+    {
+      "name": "Name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 16717,
+      "null_count": 2,
+      "null_rate": 0.00012,
+      "unique_count": 11562,
+      "example_values": [
+        "Wii Sports",
+        "Super Mario Bros.",
+        "Mario Kart Wii"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 132,
+      "top_values": [
+        {
+          "value": "Need for Speed: Most Wanted",
+          "count": 12
+        },
+        {
+          "value": "FIFA 14",
+          "count": 9
+        },
+        {
+          "value": "Madden NFL 07",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "name": "Platform",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 16719,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 31,
+      "example_values": [
+        "Wii",
+        "NES",
+        "Wii"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "PS2",
+          "count": 2161
+        },
+        {
+          "value": "DS",
+          "count": 2152
+        },
+        {
+          "value": "PS3",
+          "count": 1331
+        }
+      ]
+    },
+    {
+      "name": "Year_of_Release",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 16450,
+      "null_count": 269,
+      "null_rate": 0.016089,
+      "unique_count": 39,
+      "example_values": [
+        2006.0,
+        1985.0,
+        2008.0
+      ],
+      "min": 1980.0,
+      "max": 2020.0,
+      "mean": 2006.487356,
+      "std": 5.878995
+    },
+    {
+      "name": "Genre",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 16717,
+      "null_count": 2,
+      "null_rate": 0.00012,
+      "unique_count": 12,
+      "example_values": [
+        "Sports",
+        "Platform",
+        "Racing"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "Action",
+          "count": 3370
+        },
+        {
+          "value": "Sports",
+          "count": 2348
+        },
+        {
+          "value": "Misc",
+          "count": 1750
+        }
+      ]
+    },
+    {
+      "name": "Publisher",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 16665,
+      "null_count": 54,
+      "null_rate": 0.00323,
+      "unique_count": 581,
+      "example_values": [
+        "Nintendo",
+        "Nintendo",
+        "Nintendo"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 38,
+      "top_values": [
+        {
+          "value": "Electronic Arts",
+          "count": 1356
+        },
+        {
+          "value": "Activision",
+          "count": 985
+        },
+        {
+          "value": "Namco Bandai Games",
+          "count": 939
+        }
+      ]
+    },
+    {
+      "name": "NA_Sales",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 16719,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 402,
+      "example_values": [
+        41.36,
+        29.08,
+        15.68
+      ],
+      "min": 0.0,
+      "max": 41.36,
+      "mean": 0.26333,
+      "std": 0.813514
+    },
+    {
+      "name": "EU_Sales",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 16719,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 307,
+      "example_values": [
+        28.96,
+        3.58,
+        12.76
+      ],
+      "min": 0.0,
+      "max": 28.96,
+      "mean": 0.145025,
+      "std": 0.503283
+    },
+    {
+      "name": "JP_Sales",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 16719,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 244,
+      "example_values": [
+        3.77,
+        6.81,
+        3.79
+      ],
+      "min": 0.0,
+      "max": 10.22,
+      "mean": 0.077602,
+      "std": 0.308818
+    },
+    {
+      "name": "Other_Sales",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 16719,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 155,
+      "example_values": [
+        8.45,
+        0.77,
+        3.29
+      ],
+      "min": 0.0,
+      "max": 10.57,
+      "mean": 0.047332,
+      "std": 0.18671
+    },
+    {
+      "name": "Global_Sales",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 16719,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 629,
+      "example_values": [
+        82.53,
+        40.24,
+        35.52
+      ],
+      "min": 0.01,
+      "max": 82.53,
+      "mean": 0.533543,
+      "std": 1.547935
+    },
+    {
+      "name": "Critic_Score",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 8137,
+      "null_count": 8582,
+      "null_rate": 0.513308,
+      "unique_count": 82,
+      "example_values": [
+        76.0,
+        82.0,
+        80.0
+      ],
+      "min": 13.0,
+      "max": 98.0,
+      "mean": 68.967679,
+      "std": 13.938165
+    },
+    {
+      "name": "Critic_Count",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 8137,
+      "null_count": 8582,
+      "null_rate": 0.513308,
+      "unique_count": 106,
+      "example_values": [
+        51.0,
+        73.0,
+        73.0
+      ],
+      "min": 3.0,
+      "max": 113.0,
+      "mean": 26.360821,
+      "std": 18.980495
+    },
+    {
+      "name": "User_Score",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 10015,
+      "null_count": 6704,
+      "null_rate": 0.400981,
+      "unique_count": 96,
+      "example_values": [
+        "8",
+        "8.3",
+        "8"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "tbd",
+          "count": 2425
+        },
+        {
+          "value": "7.8",
+          "count": 324
+        },
+        {
+          "value": "8",
+          "count": 290
+        }
+      ]
+    },
+    {
+      "name": "User_Count",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 7590,
+      "null_count": 9129,
+      "null_rate": 0.546025,
+      "unique_count": 888,
+      "example_values": [
+        322.0,
+        709.0,
+        192.0
+      ],
+      "min": 4.0,
+      "max": 10665.0,
+      "mean": 162.229908,
+      "std": 561.282326
+    },
+    {
+      "name": "Developer",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 10096,
+      "null_count": 6623,
+      "null_rate": 0.396136,
+      "unique_count": 1696,
+      "example_values": [
+        "Nintendo",
+        "Nintendo",
+        "Nintendo"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 80,
+      "top_values": [
+        {
+          "value": "Ubisoft",
+          "count": 204
+        },
+        {
+          "value": "EA Sports",
+          "count": 172
+        },
+        {
+          "value": "EA Canada",
+          "count": 167
+        }
+      ]
+    },
+    {
+      "name": "Rating",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 9950,
+      "null_count": 6769,
+      "null_rate": 0.404869,
+      "unique_count": 8,
+      "example_values": [
+        "E",
+        "E",
+        "E"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "E",
+          "count": 3991
+        },
+        {
+          "value": "T",
+          "count": 2961
+        },
+        {
+          "value": "M",
+          "count": 1563
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "Name": {
+      "null_count": 2,
+      "null_rate": 0.00012,
+      "row_ids_sample": [
+        660,
+        14247
+      ]
+    },
+    "Year_of_Release": {
+      "null_count": 269,
+      "null_rate": 0.016089,
+      "row_ids_sample": [
+        184,
+        378,
+        457,
+        476,
+        610,
+        628,
+        658,
+        679,
+        720,
+        806,
+        1132,
+        1143,
+        1302,
+        1507,
+        1539,
+        1586,
+        1610,
+        1651,
+        1700,
+        1841
+      ]
+    },
+    "Genre": {
+      "null_count": 2,
+      "null_rate": 0.00012,
+      "row_ids_sample": [
+        660,
+        14247
+      ]
+    },
+    "Publisher": {
+      "null_count": 54,
+      "null_rate": 0.00323,
+      "row_ids_sample": [
+        476,
+        1302,
+        1668,
+        2213,
+        3149,
+        3160,
+        3756,
+        4128,
+        4509,
+        4616,
+        5295,
+        5634,
+        6257,
+        6416,
+        6533,
+        6627,
+        6832,
+        7190,
+        7334,
+        7478
+      ]
+    },
+    "Critic_Score": {
+      "null_count": 8582,
+      "null_rate": 0.513308,
+      "row_ids_sample": [
+        2,
+        5,
+        6,
+        10,
+        11,
+        13,
+        19,
+        21,
+        22,
+        23,
+        26,
+        28,
+        31,
+        32,
+        34,
+        46,
+        47,
+        48,
+        51,
+        57
+      ]
+    },
+    "Critic_Count": {
+      "null_count": 8582,
+      "null_rate": 0.513308,
+      "row_ids_sample": [
+        2,
+        5,
+        6,
+        10,
+        11,
+        13,
+        19,
+        21,
+        22,
+        23,
+        26,
+        28,
+        31,
+        32,
+        34,
+        46,
+        47,
+        48,
+        51,
+        57
+      ]
+    },
+    "User_Score": {
+      "null_count": 6704,
+      "null_rate": 0.400981,
+      "row_ids_sample": [
+        2,
+        5,
+        6,
+        10,
+        11,
+        13,
+        19,
+        21,
+        22,
+        23,
+        26,
+        28,
+        31,
+        32,
+        34,
+        46,
+        47,
+        48,
+        51,
+        57
+      ]
+    },
+    "User_Count": {
+      "null_count": 9129,
+      "null_rate": 0.546025,
+      "row_ids_sample": [
+        2,
+        5,
+        6,
+        10,
+        11,
+        13,
+        19,
+        21,
+        22,
+        23,
+        26,
+        28,
+        31,
+        32,
+        34,
+        46,
+        47,
+        48,
+        51,
+        57
+      ]
+    },
+    "Developer": {
+      "null_count": 6623,
+      "null_rate": 0.396136,
+      "row_ids_sample": [
+        2,
+        5,
+        6,
+        10,
+        11,
+        13,
+        19,
+        21,
+        22,
+        23,
+        26,
+        28,
+        31,
+        32,
+        34,
+        46,
+        47,
+        48,
+        51,
+        57
+      ]
+    },
+    "Rating": {
+      "null_count": 6769,
+      "null_rate": 0.404869,
+      "row_ids_sample": [
+        2,
+        5,
+        6,
+        10,
+        11,
+        13,
+        19,
+        21,
+        22,
+        23,
+        26,
+        28,
+        31,
+        32,
+        34,
+        46,
+        47,
+        48,
+        51,
+        57
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "Year_of_Release": {
+      "count": 16450,
+      "min": 1980.0,
+      "q1": 2003.0,
+      "median": 2007.0,
+      "q3": 2010.0,
+      "max": 2020.0,
+      "mean": 2006.487356,
+      "std": 5.878995
+    },
+    "NA_Sales": {
+      "count": 16719,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.08,
+      "q3": 0.24,
+      "max": 41.36,
+      "mean": 0.26333,
+      "std": 0.813514
+    },
+    "EU_Sales": {
+      "count": 16719,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.02,
+      "q3": 0.11,
+      "max": 28.96,
+      "mean": 0.145025,
+      "std": 0.503283
+    },
+    "JP_Sales": {
+      "count": 16719,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.04,
+      "max": 10.22,
+      "mean": 0.077602,
+      "std": 0.308818
+    },
+    "Other_Sales": {
+      "count": 16719,
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 0.01,
+      "q3": 0.03,
+      "max": 10.57,
+      "mean": 0.047332,
+      "std": 0.18671
+    },
+    "Global_Sales": {
+      "count": 16719,
+      "min": 0.01,
+      "q1": 0.06,
+      "median": 0.17,
+      "q3": 0.47,
+      "max": 82.53,
+      "mean": 0.533543,
+      "std": 1.547935
+    },
+    "Critic_Score": {
+      "count": 8137,
+      "min": 13.0,
+      "q1": 60.0,
+      "median": 71.0,
+      "q3": 79.0,
+      "max": 98.0,
+      "mean": 68.967679,
+      "std": 13.938165
+    },
+    "Critic_Count": {
+      "count": 8137,
+      "min": 3.0,
+      "q1": 12.0,
+      "median": 21.0,
+      "q3": 36.0,
+      "max": 113.0,
+      "mean": 26.360821,
+      "std": 18.980495
+    },
+    "User_Count": {
+      "count": 7590,
+      "min": 4.0,
+      "q1": 10.0,
+      "median": 24.0,
+      "q3": 81.0,
+      "max": 10665.0,
+      "mean": 162.229908,
+      "std": 561.282326
+    }
+  },
+  "size_bytes": 1601320,
+  "sha256": "7d6b300e49bf216b73a1b3790f1340d7384b3fd766506389f9bb9c99b2c7d16d",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Unclear sale unit",
+  "profile_scope": "full",
+  "source_row_count": 16719,
+  "generated_by": "scripts/profile_all_cases.py"
+}

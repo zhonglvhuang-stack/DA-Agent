@@ -1,0 +1,435 @@
+{
+  "profile_version": "1.0",
+  "case_id": "06246efc-5c26-4727-a9bc-e78c1a009974",
+  "file": "shootings.csv",
+  "generated_at": "2026-12-29T22:27:35+08:00",
+  "row_count": 4895,
+  "column_count": 15,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "id",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4895,
+      "example_values": [
+        3,
+        4,
+        5
+      ],
+      "min": 3,
+      "max": 5925,
+      "mean": 2902.148519,
+      "std": 1683.46791
+    },
+    {
+      "name": "name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4851,
+      "example_values": [
+        "Tim Elliot",
+        "Lewis Lee Lembke",
+        "John Paul Quintero"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 32,
+      "top_values": [
+        {
+          "value": "TK TK",
+          "count": 29
+        },
+        {
+          "value": "Robert Edwards",
+          "count": 2
+        },
+        {
+          "value": "Brandon Jones",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "date",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1792,
+      "example_values": [
+        "2015-01-02",
+        "2015-01-02",
+        "2015-01-03"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "2018-01-06",
+          "count": 9
+        },
+        {
+          "value": "2018-04-01",
+          "count": 9
+        },
+        {
+          "value": "2018-06-29",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "name": "manner_of_death",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "shot",
+        "shot",
+        "shot and Tasered"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 16,
+      "top_values": [
+        {
+          "value": "shot",
+          "count": 4647
+        },
+        {
+          "value": "shot and Tasered",
+          "count": 248
+        }
+      ]
+    },
+    {
+      "name": "armed",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 89,
+      "example_values": [
+        "gun",
+        "gun",
+        "unarmed"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 32,
+      "top_values": [
+        {
+          "value": "gun",
+          "count": 2755
+        },
+        {
+          "value": "knife",
+          "count": 708
+        },
+        {
+          "value": "unknown",
+          "count": 418
+        }
+      ]
+    },
+    {
+      "name": "age",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 76,
+      "example_values": [
+        53.0,
+        47.0,
+        23.0
+      ],
+      "min": 6.0,
+      "max": 91.0,
+      "mean": 36.54975,
+      "std": 12.694348
+    },
+    {
+      "name": "gender",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "M",
+        "M",
+        "M"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 1,
+      "top_values": [
+        {
+          "value": "M",
+          "count": 4673
+        },
+        {
+          "value": "F",
+          "count": 222
+        }
+      ]
+    },
+    {
+      "name": "race",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 6,
+      "example_values": [
+        "Asian",
+        "White",
+        "Hispanic"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 8,
+      "top_values": [
+        {
+          "value": "White",
+          "count": 2476
+        },
+        {
+          "value": "Black",
+          "count": 1298
+        },
+        {
+          "value": "Hispanic",
+          "count": 902
+        }
+      ]
+    },
+    {
+      "name": "city",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2288,
+      "example_values": [
+        "Shelton",
+        "Aloha",
+        "Wichita"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 30,
+      "top_values": [
+        {
+          "value": "Los Angeles",
+          "count": 78
+        },
+        {
+          "value": "Phoenix",
+          "count": 66
+        },
+        {
+          "value": "Houston",
+          "count": 51
+        }
+      ]
+    },
+    {
+      "name": "state",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 51,
+      "example_values": [
+        "WA",
+        "OR",
+        "KS"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 2,
+      "top_values": [
+        {
+          "value": "CA",
+          "count": 701
+        },
+        {
+          "value": "TX",
+          "count": 426
+        },
+        {
+          "value": "FL",
+          "count": 324
+        }
+      ]
+    },
+    {
+      "name": "signs_of_mental_illness",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "threat_level",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        "attack",
+        "attack",
+        "other"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "attack",
+          "count": 3160
+        },
+        {
+          "value": "other",
+          "count": 1528
+        },
+        {
+          "value": "undetermined",
+          "count": 207
+        }
+      ]
+    },
+    {
+      "name": "flee",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        "Not fleeing",
+        "Not fleeing",
+        "Not fleeing"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 11,
+      "top_values": [
+        {
+          "value": "Not fleeing",
+          "count": 3073
+        },
+        {
+          "value": "Car",
+          "count": 820
+        },
+        {
+          "value": "Foot",
+          "count": 642
+        }
+      ]
+    },
+    {
+      "name": "body_camera",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "arms_category",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 4895,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 12,
+      "example_values": [
+        "Guns",
+        "Guns",
+        "Unarmed"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 21,
+      "top_values": [
+        {
+          "value": "Guns",
+          "count": 2764
+        },
+        {
+          "value": "Sharp objects",
+          "count": 818
+        },
+        {
+          "value": "Unknown",
+          "count": 418
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "id": {
+      "count": 4895,
+      "min": 3,
+      "q1": 1441.5,
+      "median": 2847.0,
+      "q3": 4352.5,
+      "max": 5925,
+      "mean": 2902.148519,
+      "std": 1683.46791
+    },
+    "age": {
+      "count": 4895,
+      "min": 6.0,
+      "q1": 27.0,
+      "median": 35.0,
+      "q3": 45.0,
+      "max": 91.0,
+      "mean": 36.54975,
+      "std": 12.694348
+    }
+  },
+  "size_bytes": 527909,
+  "sha256": "795b195ad7eeacad6aad5cd76e728fc8ca87a0699c0f9cfe26a3f1c1a4ad5bc8",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "States being repeated.",
+  "profile_scope": "full",
+  "source_row_count": 4895,
+  "generated_by": "scripts/profile_all_cases.py"
+}

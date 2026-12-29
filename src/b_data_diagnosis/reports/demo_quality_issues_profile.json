@@ -1,0 +1,188 @@
+{
+  "profile_version": "1.0",
+  "case_id": null,
+  "file": "demo_quality_issues.csv",
+  "generated_at": "2026-12-26T23:16:55+08:00",
+  "row_count": 10,
+  "column_count": 5,
+  "missing_cells": 1,
+  "columns": [
+    {
+      "name": "order_id",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 10,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9,
+      "example_values": [
+        "A001",
+        "A002",
+        "A003"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "A004",
+          "count": 2
+        },
+        {
+          "value": "A001",
+          "count": 1
+        },
+        {
+          "value": "A002",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "order_date",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 10,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 8,
+      "example_values": [
+        "2024-01-05",
+        "2024-01-05",
+        "2024-01-06"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "2024-01-05",
+          "count": 2
+        },
+        {
+          "value": "2024-01-07",
+          "count": 2
+        },
+        {
+          "value": "2024-01-06",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "city",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 10,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9,
+      "example_values": [
+        "北京",
+        "上海",
+        "广州"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "深圳",
+          "count": 2
+        },
+        {
+          "value": "北京",
+          "count": 1
+        },
+        {
+          "value": "上海",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "amount",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 9,
+      "null_count": 1,
+      "null_rate": 0.1,
+      "unique_count": 8,
+      "example_values": [
+        "58.0",
+        "72.5",
+        "66.0"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "66.0",
+          "count": 2
+        },
+        {
+          "value": "58.0",
+          "count": 1
+        },
+        {
+          "value": "72.5",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "delivery_minutes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 9,
+      "example_values": [
+        32,
+        41,
+        35
+      ],
+      "min": 32,
+      "max": 300,
+      "mean": 64.5,
+      "std": 82.820086
+    }
+  ],
+  "missing_summary": {
+    "amount": {
+      "null_count": 1,
+      "null_rate": 0.1,
+      "row_ids_sample": [
+        3
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 2,
+    "duplicate_groups": 1,
+    "row_ids": [
+      4,
+      5
+    ],
+    "groups": [
+      [
+        4,
+        5
+      ]
+    ]
+  },
+  "numeric_summary": {
+    "delivery_minutes": {
+      "count": 10,
+      "min": 32,
+      "q1": 36.5,
+      "median": 38.5,
+      "q3": 41.75,
+      "max": 300,
+      "mean": 64.5,
+      "std": 82.820086
+    }
+  },
+  "size_bytes": 359,
+  "sha256": "fcea196c56f4ba292138ca2bab2d4f3a3d904fd8980a7aba1016f256ada128d0",
+  "format": "csv",
+  "encoding": "utf-8-sig"
+}

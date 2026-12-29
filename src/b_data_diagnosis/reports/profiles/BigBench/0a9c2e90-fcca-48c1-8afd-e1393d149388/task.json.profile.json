@@ -1,0 +1,99 @@
+{
+  "profile_version": "1.0",
+  "case_id": "0a9c2e90-fcca-48c1-8afd-e1393d149388",
+  "file": "task.json",
+  "generated_at": "2026-12-29T22:27:36+08:00",
+  "row_count": 1034,
+  "column_count": 2,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "input",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1034,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1034,
+      "example_values": [
+        "How many singers do we have? | * | stadium.stadium_id | stad",
+        "What is the total number of singers? | * | stadium.stadium_i",
+        "Show name, country, age for all singers ordered by age from "
+      ],
+      "text_len_min": 194,
+      "text_len_max": 1971,
+      "top_values": [
+        {
+          "value": "How many singers do we have? | * | stadi",
+          "count": 1
+        },
+        {
+          "value": "What is the total number of singers? | *",
+          "count": 1
+        },
+        {
+          "value": "Show name, country, age for all singers ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "target",
+      "kind": "text",
+      "dtype": "object",
+      "non_null": 1034,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 543,
+      "example_values": [
+        [
+          "select count ( singer.* )"
+        ],
+        [
+          "select count ( singer.* )"
+        ],
+        [
+          "select singer.name , singer.age , singer.country order by singer.age desc",
+          "select singer.country , singer.age , singer.name order by singer.age desc",
+          "select singer.age , singer.country , singer.name order by singer.age desc",
+          "select singer.age , singer.name , singer.country order by singer.age desc",
+          "select singer.name , singer.country , singer.age order by singer.age desc",
+          "select singer.country , singer.name , singer.age order by singer.age desc"
+        ]
+      ],
+      "text_len_min": 19,
+      "text_len_max": 69480,
+      "top_values": [
+        {
+          "value": "['select count ( singer.* )']",
+          "count": 4
+        },
+        {
+          "value": "['select count ( * ) where countries.cou",
+          "count": 4
+        },
+        {
+          "value": "['select count ( cars_data.* ) where car",
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 1110822,
+  "sha256": "c13f4d060ae324098f156692a9cb7318eef9d2c17b53397e40de0353abda205c",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "BigBench",
+  "case_title": "Data leakage",
+  "profile_scope": "full",
+  "source_row_count": 1034,
+  "generated_by": "scripts/profile_all_cases.py"
+}

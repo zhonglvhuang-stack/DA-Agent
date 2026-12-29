@@ -1,0 +1,31 @@
+I found the following potential issues:
+
+```json
+[
+  {
+    "issue": "Inaccurate channel_type definition in datacard.md",
+    "evidence": "datacard.md: \"**channel_type**: _Type of the YouTube channel (e.g., individual, brand)_\"; CSV row 1: \"1, T-Series, 245000000, 2.28E+11, Music, T-Series, 20082, India, IN, Music, 1, 1, 1...\"",
+    "description": "The datacard describes channel_type as individual/brand, but the CSV channel_type values are content-like labels such as Music, Entertainment, Games, Education, etc. The field definition is inaccurate and inconsistent with the CSV content."
+  },
+  {
+    "issue": "Inaccurate category description in datacard.md versus CSV categories",
+    "evidence": "datacard.md: \"**category**: _15 of Youtube Categories_\"; CSV row 5: \"5, SET India, 159000000, 1.48E+11, Shows, SET India...\"; CSV row 71: \"71, Ishtar Music, 41400000, 17608931161, Trailers, Ishtar Music...\"; CSV row 183: \"183, Aditya Movies, 28400000, 10062770060, Movies, Aditya Movies...\"",
+    "description": "The datacard says category contains 15 YouTube categories, but the CSV includes category values such as Shows, Trailers, and Movies, which are not among the standard 15 YouTube categories. This makes the datacard claim inaccurate and the CSV category values inconsistent."
+  },
+  {
+    "issue": "Impossible last-30-day video views in CSV row 287",
+    "evidence": "CSV row 287: \"287, Happy Lives, 23200000, 2634, Science & Technology, Happy Lives, 1, United States, US, Entertainment, 4053372, 84, 79, 6589000000...\"",
+    "description": "The row reports total video views as 2,634 but video_views_for_the_last_30_days as 6,589,000,000. Last-30-day views cannot exceed total video views, so this is inaccurate data content."
+  },
+  {
+    "issue": "Impossible last-30-day video views in CSV row 456",
+    "evidence": "CSV row 456: \"456, Dan-Sa / Daniel Saboya, 18500000, 2908120896, Music, Dan-Sa / Daniel Saboya, 1329, Brazil, BR, Music, 45213, 24, 102, 6148000000...\"",
+    "description": "The row reports total video views as 2,908,120,896 but video_views_for_the_last_30_days as 6,148,000,000. The last-30-day value is larger than total views, which is mathematically inconsistent."
+  },
+  {
+    "issue": "Mismatched Title for One Direction in CSV row 88",
+    "evidence": "CSV row 88: \"88, One Direction, 38200000, 13598903820, Music, 21 Savage, 11, United States, US, Music...\"",
+    "description": "The Youtuber field is One Direction, but the Title field is 21 Savage. This is a clear inaccurate title/content mismatch in the CSV."
+  }
+]
+```

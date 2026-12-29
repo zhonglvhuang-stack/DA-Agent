@@ -1,0 +1,12 @@
+I reviewed the uploaded CSV against the hint. Potential issues:
+
+{
+    "issue": "Settlement_name column is corrupted/unreadable due to encoding or rendering mismatch (Hebrew renders as '����')",
+    "evidence": "Header: `Settlement_name, Settlement_code, Booth_number, Registered_voters, votes, bad_votes, proper_votes, ...`; first data row: `אבו ג'ווייעד (שבט, 967, 1, 425, 66, 5, 61, 4, 0, 49, ...`. The reported rendering in `Settlement_name` is `����`.",
+    "description": "The `Settlement_name` field contains Hebrew/non-ASCII text such as `אבו ג'ווייעד (שבט`, `אבו גוש`, and `אבו סנאן`. The reported `����` indicates the CSV is being read or saved with an incompatible encoding. This makes settlement names unreadable and breaks grouping, filtering, or joins by settlement."
+},
+{
+    "issue": "CSV with Hebrew text lacks explicit encoding/BOM handling",
+    "evidence": "The file content begins directly with `Settlement_name, Settlement_code, Booth_number, ...` and the first data row contains Hebrew: `אבו ג'ווייעד (שבט, 967, 1, 425, ...`. No UTF-8 BOM or encoding declaration is visible in the provided content.",
+    "description": "Because `Settlement_name` contains Hebrew but no explicit encoding metadata/BOM is visible, different tools may apply different default encodings and produce `����`. The file should be saved as UTF-8 with BOM for Excel compatibility or documented as UTF-8 in dataset metadata."
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Undefined/inconsistent abbreviation: MMLMs vs MLLMs",
+    "evidence": "One such study by (Lin et al., 2021) examines whether massive multilingual language models (MLLMs) can perform multilingual commonsense reasoning on tasks unrelated to Winograd schemas. ... While cross-lingual transfer in MMLMs has received much attention in the past (Conneau et al., 2018, 2020; Hu et al., 2020; Liang et al., 2020)...",
+    "description": "The README defines the abbreviation 'MLLMs' as 'massive multilingual language models' but later uses 'MMLMs' without definition. This is an inconsistent/unintroduced abbreviation; it should either be changed to 'MLLMs' or explicitly defined."
+  },
+  {
+    "issue": "Model abbreviation 'mT5' not defined and malformed Markdown link",
+    "evidence": "To evaluate the effectiveness of the proposed benchmark, we used the multilingual (*mT5-base*)[https://huggingface.co/google/mt5-base] (Xue et al., 2020) model.",
+    "description": "The model abbreviation 'mT5' is not expanded or defined in the README, and the Markdown link syntax is malformed: the italicized label is followed by a bracketed URL instead of using [label](URL). This may render the model name/link incorrectly. Use something like [*mT5-base*](https://huggingface.co/google/mt5-base) and optionally expand 'mT5'."
+  }
+]

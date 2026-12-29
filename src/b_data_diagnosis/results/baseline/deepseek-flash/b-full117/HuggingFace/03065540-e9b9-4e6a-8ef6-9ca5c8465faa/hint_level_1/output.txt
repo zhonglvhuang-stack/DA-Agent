@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Integer keys used for class_label names in README.md YAML metadata",
+    "evidence": "README.md, YAML frontmatter under `dataset_info.features`:\n```yaml\n  - name: labels\n    sequence:\n      class_label:\n        names:\n          0: B-long\n          1: B-short\n          2: I-long\n          3: I-short\n          4: O\n```",
+    "description": "The `class_label.names` mapping uses unquoted integer keys (`0`, `1`, `2`, `3`, `4`) in the YAML metadata. These are parsed as integers, but the Hub/server transforms them to strings and is planning to enforce only string keys. The metadata should use string keys such as `'0': B-long`, `'1': B-short`, etc., instead of integer keys."
+  }
+]

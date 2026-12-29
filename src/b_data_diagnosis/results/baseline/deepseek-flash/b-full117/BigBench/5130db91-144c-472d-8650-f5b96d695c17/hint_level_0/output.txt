@@ -1,0 +1,5 @@
+{
+  "issue": "Unwanted system metadata file included in dataset",
+  "evidence": "Archive entry: \"5130db91-144c-472d-8650-f5b96d695c17/.DS_Store\"",
+  "description": "The dataset archive contains a hidden macOS .DS_Store file at the dataset root. This is an operating-system-generated metadata file and is unrelated to the benchmark task. It should be removed before submission to keep the dataset clean and portable."
+}

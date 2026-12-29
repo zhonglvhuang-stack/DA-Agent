@@ -1,0 +1,14 @@
+```json
+[
+  {
+    "issue": "Duplicate/co-located school entries with differing statistics at the same address",
+    "evidence": "P.S. 064 ROBERT SIMON, 310100010064, 01M064, 1, ..., 600 E 6TH ST NEW YORK, NY 10009, ... 92%, 33%, 93%, Meeting Target ... ; EARTH SCHOOL, 310100010364, 01M364, 1, ..., 600 E 6TH ST NEW YORK, NY 10009, ... 94%, 15%, 96%, Exceeding Target ...",
+    "description": "The file contains multiple rows sharing the same address/coordinates but different School Name, Location Code, and statistic values. This matches the hint’s pattern of duplicate-like school entries with differing statistics. If duplicate detection is performed by address/building, these rows will appear as conflicting duplicates. They should be treated as co-located distinct schools or reconciled using SED Code/Location Code; the file does not explicitly disambiguate duplicate status."
+  },
+  {
+    "issue": "Same-address rows with different identifiers and conflicting statistics create duplicate-entry risk",
+    "evidence": "P.S. 019 ASHER LEVY, 310100010019, 01M019, 1, ..., 185 1ST AVE NEW YORK, NY 10003, ... 92%, 30% ... ; TECHNOLOGY, ARTS, AND SCIENCES STUDIO, 310100010301, 01M301, 1, ..., 185 1ST AVE NEW YORK, NY 10003, ... 90%, 35%, 84%, Approaching Target ...",
+    "description": "These rows share the same address/coordinates but have different Location Codes and different reported statistics. This is a potential duplicate-entry/conflicting-statistics issue if contributors or reviewers deduplicate by address or school name. The dataset should be reviewed using SED Code or Location Code as the unique school key, because address-level deduplication would incorrectly merge distinct schools and produce conflicting statistics."
+  }
+]
+```

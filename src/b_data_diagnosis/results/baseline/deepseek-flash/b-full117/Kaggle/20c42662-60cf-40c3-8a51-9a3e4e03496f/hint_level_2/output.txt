@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Missing explanations of continuous attributes in datacard.md",
+    "evidence": "datacard.md: “It has 8 continuous and 13 discrete attributes.” The datacard provides no attribute-level table or definitions after this statement. fetal_health.csv header contains continuous-looking fields such as: “baseline value, accelerations, fetal_movement, uterine_contractions, light_decelerations, severe_decelerations, prolongued_decelerations, abnormal_short_term_variability, mean_value_of_short_term_variability, percentage_of_time_with_abnormal_long_term_variability, mean_value_of_long_term_variability, histogram_width, histogram_min, histogram_max, histogram_number_of_peaks, histogram_number_of_zeroes, histogram_mode, histogram_mean, histogram_median, histogram_variance, histogram_tendency, fetal_health”.",
+    "description": "The datacard only states that the dataset has 8 continuous and 13 discrete attributes, but it does not name, define, or explain which attributes are continuous or what they represent. This prevents users from understanding the continuous features and contradicts the hint’s requirement for an explanation of continuous attributes."
+  },
+  {
+    "issue": "Continuous attributes lack units, ranges, and measurement semantics",
+    "evidence": "datacard.md: “It has 8 continuous and 13 discrete attributes.” No units, valid ranges, measurement methods, or clinical meanings are documented for continuous fields such as “baseline value”, “accelerations”, “mean_value_of_short_term_variability”, or “histogram_width” that appear in fetal_health.csv.",
+    "description": "For a dataset review, continuous attributes should be documented with units, allowed ranges, derivation, and interpretation. The datacard does not provide this information, so users cannot reliably interpret or validate the continuous variables."
+  }
+]

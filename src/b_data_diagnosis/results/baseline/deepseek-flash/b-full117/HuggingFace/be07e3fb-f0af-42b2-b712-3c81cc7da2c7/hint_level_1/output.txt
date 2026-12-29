@@ -1,0 +1,17 @@
+Reviewed `glaive-function-calling-v2.json`. Potential issues:
+
+- **issue:** Malformed/truncated `chat` JSON string in the `get_lyrics` entry  
+  **evidence:** `"chat": "USER: Hey, I want to know the lyrics of the song 'Shape of You' by Ed Sheeran.\n\n\nASSISTANT: <functioncall> {\"name\": \"get_lyrics\", \"arguments\": '{\"song\": \"Shape of You\", \"artist\": \"Ed Sheeran\"}'} <|endoftext|>\n\n\nFUNCTION RESPONSE: {\"lyrics\": \"The`  
+  **description:** The `chat` string is not closed, the `FUNCTION RESPONSE` JSON object is incomplete, and no final assistant response follows. This breaks JSON parsing and leaves the response sequence incomplete.
+
+- **issue:** Function call references an undefined function in the `search_movies`/`calculate_gpa` entry  
+  **evidence:** `ASSISTANT: <functioncall> {"name": "get_movie_details", "arguments": '{"title": "The Holiday"}'} <|endoftext|>`  
+  **description:** The system message defines `search_movies` and `calculate_gpa`, but the assistant calls `get_movie_details`, which is not declared in that entry’s function schema. The response structure is inconsistent with the available functions.
+
+- **issue:** `<functioncall>` `arguments` field uses single-quoted JSON objects  
+  **evidence:** `ASSISTANT: <functioncall> {"name": "get_news_headlines", "arguments": '{"country": "United States"}'} <|endoftext|>`  
+  **description:** The `arguments` value is wrapped in single quotes, so the function-call payload is not valid JSON. It should use a properly escaped JSON string or a structured object with double quotes.
+
+- **issue:** Consecutive assistant turns before a function call in the loan-payment entry  
+  **evidence:** `ASSISTANT: Of course, I can help you with that. Let me calculate it for you. <|endoftext|>\n\n\nASSISTANT: <functioncall> {"name": "calculate_loan_payment", "arguments": '{"principal": 50000, "interest_rate": 5, "loan_term": 10}'} <|endoftext|>`  
+  **description:** Two `ASSISTANT` messages occur back-to-back with no intervening user or function response. This is an unusual response sequence and may confuse turn/role parsing.

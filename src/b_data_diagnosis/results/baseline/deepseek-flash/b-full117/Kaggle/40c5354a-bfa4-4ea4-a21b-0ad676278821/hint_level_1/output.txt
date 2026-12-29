@@ -1,0 +1,10 @@
+{
+    "issue": "Duplicate/wrong opponent names in FIFA_2018_Stats.csv",
+    "evidence": "17-06-2018, Costa Rica, Costa Rica, 0, 50, 10, 3, 3, 4, 5, 1, 18, 2, 83, 428, 107, 18, 2, 0, 0, No, , Group Stage, No, 0, , \n17-06-2018, Serbia, Serbia, 1, 50, 10, 3, 5, 2, 4, 3, 19, 3, 83, 392, 109, 15, 2, 0, 0, Yes, 56, Group Stage, No, 0, ,",
+    "description": "The CSV contains two rows where Team and Opponent are identical: 'Costa Rica, Costa Rica' and 'Serbia, Serbia'. This is a data-entry/typographical error; the fixture should be Costa Rica vs Serbia, so the Opponent fields should be 'Serbia' and 'Costa Rica' respectively."
+},
+{
+    "issue": "Typographical error in Round field: 'Semi- Finals'",
+    "evidence": "10-07-2018, France, Belgium, 1, 40, 19, 5, 8, 6, 4, 1, 17, 3, 86, 342, 102, 6, 2, 0, 0, Yes, 51, Semi- Finals, No, 0, , \n10-07-2018, Belgium, France, 0, 60, 9, 3, 5, 1, 5, 1, 7, 4, 90, 629, 102, 16, 3, 0, 0, No, , Semi- Finals, No, 0, ,",
+    "description": "The Round value 'Semi- Finals' contains an extra space after the hyphen. It should be 'Semi-Finals' for consistency with standard round naming and the other hyphenated/round labels in the dataset."
+}

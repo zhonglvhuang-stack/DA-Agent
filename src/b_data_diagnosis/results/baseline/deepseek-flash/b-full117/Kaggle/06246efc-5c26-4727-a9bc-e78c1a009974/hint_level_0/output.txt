@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Inconsistency in unique item count — city name normalization",
+    "evidence": "90, Isaac Holmes, 2015-01-21, shot, gun, 19.0, M, Black, St. Louis, MO, False, attack, Not fleeing, False, Guns\n188, Thomas Allen, 2015-02-28, shot, unarmed, 34.0, M, Black, St Louis, MO, False, other, Car, False, Unarmed",
+    "description": "The same city appears as both 'St. Louis' and 'St Louis'. Because unique-item counts treat these strings as different values, the city column's unique count is inflated by one. These should be normalized to a single representation."
+  },
+  {
+    "issue": "Inconsistency in unique item count — city abbreviation",
+    "evidence": "101, Demaris Turner, 2015-01-23, shot, unknown, 29.0, M, Black, Fort Lauderdale, FL, False, other, Not fleeing, False, Unknown\n483, Javoris Washington, 2015-05-21, shot, knife, 29.0, M, Black, Ft. Lauderdale, FL, False, attack, Not fleeing, False, Sharp objects",
+    "description": "The city column contains both 'Fort Lauderdale' and 'Ft. Lauderdale' for the same city. This creates an extra unique city value and makes the unique item count inconsistent. Standardizing to one spelling would resolve the count mismatch."
+  }
+]

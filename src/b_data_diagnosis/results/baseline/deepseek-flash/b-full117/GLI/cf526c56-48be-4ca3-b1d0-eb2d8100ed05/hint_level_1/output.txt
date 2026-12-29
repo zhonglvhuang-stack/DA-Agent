@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Missing required task configuration JSON file",
+    "evidence": "DATASET_SUBMISSION.md requires: \"Your folder should contain the following files. ... ├── metadata.json\\n├── task_<task_type>.json ...\". The uploaded files are only `MUTAG.ipynb`, `LICENSE`, `metadata.json`, `README.md`, and `DATASET_SUBMISSION.md`; no `task_<task_type>.json` is present. README.md also states the task: \"The goal is to predict the mutagenicity ... denoted by the attribute 'label' on nodes of type 'd'.\" and \"Number of Classes: 2\".",
+    "description": "The contribution guidelines require at least one task configuration file named `task_<task_type>.json` for each task defined on the dataset. `metadata.json` only describes graph data storage and does not replace the GLI task configuration. Although README.md describes a node classification prediction task, the required task JSON file is absent."
+  },
+  {
+    "issue": "Missing required urls.json file",
+    "evidence": "DATASET_SUBMISSION.md lists the required folder contents including \"└── urls.json\" and states: \"`urls.json`: A url configuration file that stores the downloading urls of the uploaded NumPy data files (.npz).\" The uploaded files do not include `urls.json`. metadata.json references files such as `\"file\": \"MUTAG__heterograph__9cea5bb4360603ef4117ff6b4c6c0103.npz\"` and `\"file\": \"MUTAG__heterograph__Graph_NodeList__804c9125dc997d017012d4a6d8e9623c.sparse.npz\"`.",
+    "description": "The contribution guidelines require `urls.json` in the dataset folder to map uploaded `.npz` files to their download URLs. This file is missing, so the referenced NumPy data files do not have the required URL configuration."
+  }
+]

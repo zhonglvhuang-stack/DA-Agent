@@ -1,0 +1,19 @@
+```json
+[
+  {
+    "issue": "Truncated / incomplete bibliography file (BIG-bench.bbl)",
+    "evidence": "\\bibitem[Household Management Research~Center(2021)]{China_name_report_2020}\nChina Household Management Research~Center, Min",
+    "description": "The file BIG-bench.bbl ends abruptly in the middle of the final entry ('...Research~Center, Min' — the organization name is cut off mid-word). The entry is not closed and the required '\\end{thebibliography}' environment is missing. Since the file opens with '\\begin{thebibliography}{706}' (706 expected items), this indicates the bibliography file is corrupted/truncated and incomplete, which is a data-integrity problem for the uploaded dataset. A dataset file should be complete and syntactically valid (properly closed LaTeX environments)."
+  },
+  {
+    "issue": "Malformed citation label with empty year: 'Wik()'",
+    "evidence": "\\bibitem[Wik()]{WikiquoteRussianProverbs}\nWikiquote, russian proverbs.",
+    "description": "The first bibliography entry uses an empty year in its citation label 'Wik()', which renders as 'Wik, ' with no date and is a non-standard/incorrect citation label format. Undated web references should either omit the parentheses entirely (e.g., 'Wikiquote') or use a placeholder such as 'n.d.' / 'no date' rather than empty parentheses '()'. The parenthetical year field should not be empty."
+  },
+  {
+    "issue": "Inconsistent organization name between citation label and entry text (Household Management Research Center entries)",
+    "evidence": "\\bibitem[Household Management Research~Center(2019)]{China_name_report_2018}\nChina Household Management Research~Center, Ministry of Public~Security.",
+    "description": "The citation label shortens the author to 'Household Management Research~Center' while the entry body names it 'China Household Management Research~Center, Ministry of Public~Security.' (also truncated in the later 2021 entry where it reads only 'China Household Management Research~Center, Min'). The reference uses inconsistent renditions of the same organizational author across labels/body, and the last one is incomplete ('Min' instead of 'Ministry of Public~Security'), which would produce inconsistent citations."
+  }
+]
+```

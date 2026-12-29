@@ -1,0 +1,9 @@
+```json
+[
+  {
+    "issue": "Empty 'Data source' section in README.md",
+    "evidence": "## Data source\n\n## References",
+    "description": "The README includes a 'Data source' sub-heading, but it has no content before the next '## References' heading. This leaves the dataset's origin/provenance undocumented, reducing traceability and reproducibility and failing to satisfy the issue indicated by the hint."
+  }
+]
+```

@@ -1,0 +1,449 @@
+{
+  "profile_version": "1.0",
+  "case_id": "0abfd232-1e15-4abf-ac9b-d36786828da0",
+  "file": "biopics.csv",
+  "generated_at": "2026-12-29T22:27:32+08:00",
+  "row_count": 761,
+  "column_count": 14,
+  "missing_cells": 7,
+  "columns": [
+    {
+      "name": "title",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 668,
+      "example_values": [
+        "10 Rillington Place",
+        "12 Years a Slave",
+        "127 Hours"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 58,
+      "top_values": [
+        {
+          "value": "Jersey Boys",
+          "count": 4
+        },
+        {
+          "value": "The Bang Bang Club",
+          "count": 4
+        },
+        {
+          "value": "A Dangerous Method",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "site",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 672,
+      "example_values": [
+        "http://www.imdb.com/title/tt0066730/",
+        "http://www.imdb.com/title/tt2024544/",
+        "http://www.imdb.com/title/tt1542344/"
+      ],
+      "text_len_min": 36,
+      "text_len_max": 36,
+      "top_values": [
+        {
+          "value": "http://www.imdb.com/title/tt1742044/",
+          "count": 4
+        },
+        {
+          "value": "http://www.imdb.com/title/tt1173687/",
+          "count": 4
+        },
+        {
+          "value": "http://www.imdb.com/title/tt1571222/",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "country",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 7,
+      "example_values": [
+        "UK",
+        "US/UK",
+        "US/UK"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 12,
+      "top_values": [
+        {
+          "value": "US",
+          "count": 489
+        },
+        {
+          "value": "UK",
+          "count": 146
+        },
+        {
+          "value": "US/UK",
+          "count": 82
+        }
+      ]
+    },
+    {
+      "name": "year_release",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 86,
+      "example_values": [
+        1971,
+        2013,
+        2010
+      ],
+      "min": 1915,
+      "max": 2014,
+      "mean": 1986.935611,
+      "std": 24.039547
+    },
+    {
+      "name": "box_office",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 338,
+      "example_values": [
+        "-",
+        "$56.7M",
+        "$18.3M"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "-",
+          "count": 324
+        },
+        {
+          "value": "$6M",
+          "count": 6
+        },
+        {
+          "value": "$11M",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "name": "director",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 488,
+      "example_values": [
+        "Richard Fleischer",
+        "Steve McQueen",
+        "Danny Boyle"
+      ],
+      "text_len_min": 8,
+      "text_len_max": 62,
+      "top_values": [
+        {
+          "value": "Clint Eastwood",
+          "count": 9
+        },
+        {
+          "value": "Richard Attenborough",
+          "count": 9
+        },
+        {
+          "value": "Michael Curtiz",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "name": "number_of_subjects",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 4,
+      "example_values": [
+        1,
+        1,
+        1
+      ],
+      "min": 1,
+      "max": 4,
+      "mean": 1.268068,
+      "std": 0.561148
+    },
+    {
+      "name": "subject",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 699,
+      "example_values": [
+        "John Christie",
+        " Solomon Northup",
+        "Aron Ralston"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 35,
+      "top_values": [
+        {
+          "value": "Jesus",
+          "count": 7
+        },
+        {
+          "value": "Abraham Lincoln",
+          "count": 5
+        },
+        {
+          "value": "Che Guevara",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "type_of_subject",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 27,
+      "example_values": [
+        "Criminal",
+        "Other",
+        "Athlete"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 22,
+      "top_values": [
+        {
+          "value": "Other",
+          "count": 159
+        },
+        {
+          "value": "Criminal",
+          "count": 81
+        },
+        {
+          "value": "Musician",
+          "count": 76
+        }
+      ]
+    },
+    {
+      "name": "race_known",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "Unknown",
+        "Known",
+        "Unknown"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 7,
+      "top_values": [
+        {
+          "value": "Known",
+          "count": 564
+        },
+        {
+          "value": "Unknown",
+          "count": 197
+        }
+      ]
+    },
+    {
+      "name": "subject_race",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 17,
+      "example_values": [
+        "White",
+        "African American",
+        "White"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 25,
+      "top_values": [
+        {
+          "value": "White",
+          "count": 625
+        },
+        {
+          "value": "African American",
+          "count": 35
+        },
+        {
+          "value": "Multi racial",
+          "count": 24
+        }
+      ]
+    },
+    {
+      "name": "person_of_color",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        0,
+        1,
+        0
+      ],
+      "min": 0,
+      "max": 1,
+      "mean": 0.131406,
+      "std": 0.338066
+    },
+    {
+      "name": "subject_sex",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 761,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2,
+      "example_values": [
+        "Male",
+        "Male",
+        "Male"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Male",
+          "count": 584
+        },
+        {
+          "value": "Female",
+          "count": 177
+        }
+      ]
+    },
+    {
+      "name": "lead_actor_actress",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 754,
+      "null_count": 7,
+      "null_rate": 0.009198,
+      "unique_count": 574,
+      "example_values": [
+        "Richard Attenborough",
+        "Chiwetel Ejiofor",
+        "James Franco"
+      ],
+      "text_len_min": 1,
+      "text_len_max": 52,
+      "top_values": [
+        {
+          "value": "Leonardo DiCaprio",
+          "count": 7
+        },
+        {
+          "value": "Denzel Washington",
+          "count": 6
+        },
+        {
+          "value": "Anthony Hopkins",
+          "count": 5
+        }
+      ]
+    }
+  ],
+  "missing_summary": {
+    "lead_actor_actress": {
+      "null_count": 7,
+      "null_rate": 0.009198,
+      "row_ids_sample": [
+        63,
+        391,
+        535,
+        536,
+        537,
+        544,
+        607
+      ]
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "year_release": {
+      "count": 761,
+      "min": 1915,
+      "q1": 1969.0,
+      "median": 1995.0,
+      "q3": 2007.0,
+      "max": 2014,
+      "mean": 1986.935611,
+      "std": 24.039547
+    },
+    "number_of_subjects": {
+      "count": 761,
+      "min": 1,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "max": 4,
+      "mean": 1.268068,
+      "std": 0.561148
+    },
+    "person_of_color": {
+      "count": 761,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 1,
+      "mean": 0.131406,
+      "std": 0.338066
+    }
+  },
+  "size_bytes": 109181,
+  "sha256": "a90867ea03781f8bc36db07dee9045625f3a9c6476ed3dd1ec0e50e350d7332a",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "FiveThirtyEight",
+  "case_title": "Race (Unknown-White) in Biopics CSV",
+  "profile_scope": "full",
+  "source_row_count": 761,
+  "generated_by": "scripts/profile_all_cases.py"
+}

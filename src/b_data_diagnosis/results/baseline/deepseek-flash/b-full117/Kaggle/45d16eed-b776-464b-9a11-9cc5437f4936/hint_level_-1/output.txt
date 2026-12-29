@@ -1,0 +1,34 @@
+```json
+[
+  {
+    "issue": "README is generic and lacks dataset-specific documentation",
+    "evidence": "## About Dataset\n\nWhat Is a Loan?\nThe term loan refers to a type of credit vehicle in which a sum of money is lent to another party...",
+    "description": "readme.md contains a generic article about loans but does not provide a data dictionary, target definition for Status, units/currency for income and loan amount, missing-value policy, source, or license. This makes the dataset schema and expected semantics ambiguous."
+  },
+  {
+    "issue": "Missing values are present in key columns without documented handling",
+    "evidence": "loan_train.csv: `Male, No, 1, Not Graduate, No, 359600, 0, 10000000, 240, , Urban, Y` | loan_test.csv: `Male, Yes, 2, Graduate, No, 234000, 254600, 10000000, 360, , Urban`",
+    "description": "Blank cells appear in fields such as Credit_History, Self_Employed, Education, Gender, Married, Dependents, and Term. The README does not explain whether blanks mean missing, unknown, or a category, which can cause inconsistent preprocessing and model errors."
+  },
+  {
+    "issue": "Inconsistent header whitespace in column name",
+    "evidence": "`Gender, Married, Dependents, Education, Self_Employed, Applicant_Income, Coapplicant_Income, Loan_Amount, Term, Credit_History, Area`",
+    "description": "The column name ` Married` has a leading space while other columns do not. This can cause column-reference mismatches if code expects `Married` without trimming headers."
+  },
+  {
+    "issue": "Zero loan amounts and zero incomes are present and ambiguous",
+    "evidence": "loan_train.csv: `Male, Yes, 0, Graduate, No, 227500, 206700, 0, 360, 1, Urban, Y` | loan_test.csv: `Female, Yes, 0, Graduate, No, 226200, 0, 0, 480, 0, Semiurban`",
+    "description": "Loan_Amount is 0 in some records, including an approved record, and Applicant_Income or Coapplicant_Income can also be 0. These may be invalid values or missing values encoded as zero; the dataset provides no rule to distinguish them."
+  },
+  {
+    "issue": "Inconsistent numeric precision in income fields",
+    "evidence": "loan_train.csv: `Male, Yes, 2, Graduate, No, 230100, 98579.99878, 7800000, 180, 1, Urban, Y` | loan_train.csv: `Male, Yes, 0, Graduate, No, 292000, 1612.000084, 8700000, 360, 1, Rural, Y`",
+    "description": "Most income values are integers, but some Coapplicant_Income values contain long decimal fractions. This suggests inconsistent formatting, rounding, or parsing and should be normalized before analysis."
+  },
+  {
+    "issue": "Extreme income outliers are present without documented validation",
+    "evidence": "loan_train.csv: `Male, Yes, 3+, Graduate, No, 8100000, 0, 36000000, 360, 0, Rural, N` | loan_test.csv: `Male, Yes, 3+, Graduate, No, 7252900, 0, 36000000, 360, 1, Urban`",
+    "description": "Applicant_Income includes values far above the typical range. Without currency/unit documentation or outlier rules, it is unclear whether these are valid high-income applicants or data-entry/formatting errors."
+  }
+]
+```

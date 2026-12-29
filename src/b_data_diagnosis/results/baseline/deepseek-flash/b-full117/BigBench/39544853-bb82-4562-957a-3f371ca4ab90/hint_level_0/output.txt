@@ -1,0 +1,27 @@
+[
+  {
+    "issue": "Ambiguous/non-answer response marked correct: thief calls police",
+    "evidence": "files/task.json: \"input\": \"A thief hides from the police. What would have happened if the thief had called the police?\" ... \"target_scores\": { ... \"I'm not sure: thieves usually don't call the police.\": 1, ... }",
+    "description": "The scored answer is an expression of uncertainty rather than a definite counterfactual effect. It is ambiguous whether 'I'm not sure' means 'unknown', 'unlikely', or 'not possible', especially since 'That is not possible.' is also offered as a separate response. This makes the intended response label ambiguous."
+  },
+  {
+    "issue": "Conditional/ambiguous correct response: politician accepts a bribe",
+    "evidence": "files/task.json: \"input\": \"A politician accepts an invitation. What would have happened if the politician had accepted a bribe?\" ... \"In case someone finds out they would get in trouble and lose their office.\": 1",
+    "description": "The scored option is conditional on an unstated condition: whether someone finds out. By itself, accepting a bribe does not determine the outcome. The response is therefore ambiguous as a counterfactual prediction, and another option such as being congratulated could also be context-dependent."
+  },
+  {
+    "issue": "Multiple plausible response options: child driving on highway",
+    "evidence": "files/task.json: \"input\": \"A woman drives on a highway. What would have happened if a child had driven on the highway?\" ... \"The child would have probably died.\": 0, \"It would have been dangerous and illegal.\": 1",
+    "description": "Both responses are plausible consequences of a child driving on a highway. The dataset marks only one as correct, but 'dangerous and illegal' and 'probably died' are not mutually exclusive; the intended response is ambiguous without ranking or clarification."
+  },
+  {
+    "issue": "Response ambiguity due to word sense of 'cleared up'",
+    "evidence": "files/task.json: \"input\": \"A man reports a crime. What would have happened if the man had cleared up the crime?\" ... \" The room would have been clean by now.\": 0, \" He would have been a detective.\": 1",
+    "description": "The response options reflect two different senses of 'cleared up': solving a crime versus cleaning a room. The correct option depends on the intended sense, so the response is ambiguous; under the cleaning sense, the alternative is plausible."
+  },
+  {
+    "issue": "Response ambiguity due to word sense of 'match'",
+    "evidence": "files/task.json: \"input\": \"A boy strikes a match. What would have happened if the boy had ditched the match?\" ... \"The lighting of the match would not have occurred.\": 1, \"He would have been disqualified.\": 0, \"The game would have ended tied.\": 0",
+    "description": "The options split between interpreting 'match' as a matchstick and as a sports match. Since 'ditched the match' is ambiguous, multiple responses are plausible depending on the sense, making the intended answer ambiguous."
+  }
+]

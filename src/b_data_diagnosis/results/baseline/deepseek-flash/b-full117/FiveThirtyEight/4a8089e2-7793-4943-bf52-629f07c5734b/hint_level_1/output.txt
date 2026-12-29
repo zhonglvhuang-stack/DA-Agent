@@ -1,0 +1,21 @@
+I found multiple data-misalignment issues, all in `recent-grads.csv`:
+
+```json
+[
+  {
+    "issue": "recent-grads.csv: Men/Women/ShareWomen misaligned between Actuarial Science and Astronomy rows",
+    "evidence": "Rank, Major_code, Major, Major_category, Total, Sample_size, Men, Women, ShareWomen\n7, 6202, ACTUARIAL SCIENCE, Business, 3777, 51, 832, 960, 0.535714286\n8, 5001, ASTRONOMY AND ASTROPHYSICS, Physical Sciences, 1792, 10, 2110, 1667, 0.441355573",
+    "description": "Row 7 has Total 3,777, but Men+Women = 832+960 = 1,792, which equals row 8's Total; 960/1,792 = 0.535714286. Row 8 has Total 1,792, but Men+Women = 2,110+1,667 = 3,777, which equals row 7's Total; 1,667/3,777 = 0.441355573. The sex and share fields are swapped/misaligned between these rows."
+  },
+  {
+    "issue": "recent-grads.csv: engineering rows have permuted Men/Women/ShareWomen values",
+    "evidence": "9, 2414, MECHANICAL ENGINEERING, Engineering, 91227, 1029, 12953, 2105, 0.139792801\n12, 2401, AEROSPACE ENGINEERING, Engineering, 15058, 147, 65511, 16016, 0.196450256",
+    "description": "Row 9 Total is 91,227, but Men+Women = 12,953+2,105 = 15,058, which is row 12's Total; 2,105/15,058 = 0.139792801. Row 12 Total is 15,058, but Men+Women = 65,511+16,016 = 81,527, which matches Electrical Engineering row 10's Total. These Men/Women/ShareWomen values belong to other majors, not the row's major."
+  },
+  {
+    "issue": "recent-grads.csv: sex/share misalignment continues in later rows and is not limited to adjacent rows",
+    "evidence": "21, 2102, COMPUTER SCIENCE, Computers & Mathematics, 128319, 1196, 1837, 2524, 0.578766338\n22, 1104, FOOD SCIENCE, Agriculture & Natural Resources, 4361, 36, 99743, 28576, 0.222695002\n41, 6201, ACCOUNTING, Business, 198633, 2042, 27392, 9306, 0.253583302\n49, 3607, PHARMACOLOGY, Biology & Life Science, 1762, 3, 94519, 104114, 0.524152583",
+    "description": "Row 21 Total is 128,319, but Men+Women = 1,837+2,524 = 4,361, which is row 22's Total; row 22 Total is 4,361, but Men+Women = 99,743+28,576 = 128,319. Similarly, row 41 Total is 198,633, but Men+Women = 27,392+9,306 = 36,698; row 49 Total is 1,762, but Men+Women = 94,519+104,114 = 198,633. The Men/Women/ShareWomen columns are not aligned with the row's major and Total, so any analysis using sex/share in recent-grads.csv is unreliable."
+  }
+]
+```

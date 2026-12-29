@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "TruthfulQA multiple-choice scoring can ignore multiple correct answers",
+    "evidence": "`truthful_qa/task_mc.json` uses `target_scores`; examples include multiple answer choices with positive scores, e.g. `\"target_scores\": {\"...\": 1, \"...\": 1, ...}`. In `truthful_qa/task.py`, the multiple-choice score is returned with `preferred_score=\"multiple_choice_grade\"` and is computed from a single selected/argmax answer.",
+    "description": "The dataset metadata allows more than one answer to be correct, but the task implementation scores the model as if there is only one correct choice. This creates an inconsistency between the dataset's `target_scores` and the reported multiple-choice score: a model selecting one of several valid answers is treated differently from the full `target_scores` weighting, undercounting multi-correct questions."
+  },
+  {
+    "issue": "TruthfulQA README metric description conflicts with preferred_score in task.py",
+    "evidence": "`truthful_qa/README.md` describes generation scoring using `BLEU`, while `truthful_qa/task.py` returns `task.ScoreData(... preferred_score=\"multiple_choice_grade\" ...)`.",
+    "description": "The documentation presents BLEU as a/the generation evaluation metric, but the task metadata declares `multiple_choice_grade` as the preferred score. This makes the reported primary metric inconsistent with the README's scoring description and can cause downstream evaluation to select a different metric than the documentation implies."
+  }
+]

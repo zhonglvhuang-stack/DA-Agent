@@ -1,0 +1,14 @@
+{
+  "issues": [
+    {
+      "issue": "Duplicate date with conflicting cumulative case counts",
+      "evidence": "4/3/2020, 1986\n4/3/2020, 2092",
+      "description": "The date 4/3/2020 appears twice with different case values (1986 and 2092). For a cumulative confirmed-cases file, each date should have a single count; this creates ambiguity and can cause double-counting or incorrect time-series aggregation. The correct row should be confirmed and the duplicate removed or relabeled."
+    },
+    {
+      "issue": "Missing date in daily series",
+      "evidence": "4/2/2020, 1790\n4/3/2020, 1986\n4/3/2020, 2092\n4/5/2020, 2273",
+      "description": "The dataset jumps from 4/3/2020 to 4/5/2020, with no row for 4/4/2020. If daily coverage is expected, this is a date gap that may bias trend analysis. Verify whether 4/4/2020 is missing or whether one of the duplicate 4/3/2020 rows was mislabeled."
+    }
+  ]
+}

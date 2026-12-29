@@ -1,0 +1,29 @@
+```json
+[
+  {
+    "issue": "Undefined function invoked and responded to",
+    "evidence": "SYSTEM: ... {\"name\": \"search_movies\", ...} ... {\"name\": \"calculate_gpa\", ...}\n... ASSISTANT: <functioncall> {\"name\": \"get_movie_details\", \"arguments\": '{\"title\": \"The Holiday\"}'} <|endoftext|>\n\nFUNCTION RESPONSE: {\"movie\": {\"title\": \"The Holiday\", \"genre\": \"Comedy\", \"year\": 2006, \"description\": \"Two women with guy-problems swap homes in each other's countries, where they each meet a local guy and fall in love.\"}}",
+    "description": "In this conversation, the system exposes only search_movies and calculate_gpa, but the assistant invokes get_movie_details and a FUNCTION RESPONSE is returned for it. This breaks the expected query-response structure because the response corresponds to a function not defined in that conversation's system schema."
+  },
+  {
+    "issue": "Truncated FUNCTION RESPONSE JSON",
+    "evidence": "FUNCTION RESPONSE: {\"lyrics\": \"The",
+    "description": "The get_lyrics FUNCTION RESPONSE is cut off mid-string and lacks a closing quote/brace and a final assistant answer. This is an invalid/incomplete response structure compared with the normal functioncall -> FUNCTION RESPONSE -> assistant answer pattern."
+  },
+  {
+    "issue": "Function response contradicts requested password length",
+    "evidence": "USER: I would like it to be 12 characters long and yes, please include symbols.\n... FUNCTION RESPONSE: {\"password\": \"4&7j#9@1Q6*\"}",
+    "description": "The returned password has 11 characters, not the requested 12, and the assistant repeats it as the generated password. The query-response pair is inconsistent with the user's explicit length parameter."
+  },
+  {
+    "issue": "Function arguments include ungrounded date",
+    "evidence": "USER: Can you help me create a calendar event for my meeting tomorrow?\n... USER: The title is \"Team Meeting\". It starts at 10:00 AM and ends at 11:00 AM.\nASSISTANT: <functioncall> {\"name\": \"create_calendar_event\", \"arguments\": '{\n  \"title\": \"Team Meeting\",\n  \"start_time\": \"2022-03-15 10:00\",\n  \"end_time\": \"2022-03-15 11:00\"\n}'}",
+    "description": "The function call hard-codes 2022-03-15 even though the user only says 'tomorrow' and provides no calendar date. This creates an inconsistent mapping between the user query and the function arguments."
+  },
+  {
+    "issue": "File ends mid-function schema",
+    "evidence": "\"name\": \"calculate_discount\", ... \"required\": [",
+    "description": "The visible JSON ends before closing the required array and the function object. If this reflects the uploaded file, the schema is malformed and prevents validating the response structure for calculate_discount."
+  }
+]
+```

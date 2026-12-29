@@ -1,0 +1,19 @@
+Potential issues:
+
+1. {
+  "issue": "Malformed task.json prevents review of translation examples",
+  "evidence": "Error reading E:\\deepseek-harness\\data-governance-agent\\dca-bench\\benchmark\\platforms\\BigBench\\files\\bb29a2c3-872b-41cc-ac55-b26f22043da6\\task.json: Expecting ',' delimiter: line 14 column 6 (char 2188)",
+  "description": "The uploaded task.json is not valid JSON. Because it cannot be parsed, any translation examples or expected translations inside it cannot be inspected, so the hinted 'incorrect translation example' issue cannot be verified."
+}
+
+2. {
+  "issue": "README references a missing `gornam_from` README",
+  "evidence": "# Gornam: Ciphered German\n\nSee README under `gornam_from`.",
+  "description": "The uploaded README contains no translation example and delegates to a separate README under `gornam_from`, which was not uploaded. The referenced translation example or instructions are therefore unavailable and cannot be checked for incorrect translation."
+}
+
+3. {
+  "issue": "No translation example is present in the uploaded README",
+  "evidence": "# Gornam: Ciphered German\n\nSee README under `gornam_from`.",
+  "description": "The provided README contains only a title and a pointer to another README; it includes no example translation. If the dataset is expected to provide a translation example, it is missing from the uploaded files." 
+}

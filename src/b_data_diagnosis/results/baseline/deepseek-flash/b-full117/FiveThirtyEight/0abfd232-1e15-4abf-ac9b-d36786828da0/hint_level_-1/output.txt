@@ -1,0 +1,77 @@
+# Dataset Review Report: `biopics.csv` & `README.md`
+
+Below are the identified issues based on cross-checking the README documentation against the CSV content, plus internal consistency checks.
+
+---
+
+```json
+{
+    "issue": "Column name mismatch between README and CSV (year_released vs year_release)",
+    "evidence": "README.md says: '`year_released` | Year of release.' — but the CSV header line reads: 'title, site, country, year_release, box_office, director, ...'",
+    "description": "The README documents a variable called `year_released`, but the actual column header in biopics.csv is `year_release` (singular). This documentation/codebook mismatch will cause any pipeline or analyst referencing `year_released` to fail or silently return no data."
+},
+{
+    "issue": "Corrupted `director` field in the 'Burning Blue' row",
+    "evidence": "Burning Blue, http://www.imdb.com/title/tt1811307/, US, 2013, -, D.M.W. Greer With: Trent Ford, Tammy Blanchard, Morgan Spector, 1, DMW Greer, Military, Unknown, White, 0, Male, Trent Ford",
+    "description": "The `director` column contains the value 'D.M.W. Greer With: Trent Ford, Tammy Blanchard, Morgan Spector'. Cast/credit information ('With: ...') has been appended into the director field, likely from a Wikipedia-style infobox scrape. The director name should be just 'D.M.W. Greer'."
+},
+{
+    "issue": "Corrupted `lead_actor_actress` field in the 'Glory Road' row",
+    "evidence": "Glory Road, http://www.imdb.com/title/tt0385726/, US, 2006, $42.6M, James Gartner, 1, Don Haskins, Athlete, Unknown, White, 0, Male, With: Josh Lucas, Derek Luke, Austin Nichols",
+    "description": "The `lead_actor_actress` value begins with the prefix 'With:' and lists three actors, whereas the schema expects a single lead actor (Josh Lucas). This is inconsistent with every other row in the file and indicates a scraping/parsing error."
+},
+{
+    "issue": "Incorrect `subject_sex` value for 'Grace of Monaco' (Grace Kelly marked Male)",
+    "evidence": "Grace of Monaco, http://www.imdb.com/title/tt2095649/, US, 2014, -, Olivier Dahan, 1, Grace Kelly, Actress, Known, White, 0, Male, Nicole Kidman",
+    "description": "Grace Kelly is coded as `subject_sex = Male`, but Grace Kelly (Princess Grace of Monaco) is female. This is a clear factual/data entry error and corrupts any sex-based analysis (e.g., the 53.8% 'dude' statistic the article highlights)."
+},
+{
+    "issue": "`race_known = Unknown` contradicts an assertively populated `subject_race = White`",
+    "evidence": "127 Hours, http://www.imdb.com/title/tt1542344/, US/UK, 2010, $18.3M, Danny Boyle, 1, Aron Ralston, Athlete, Unknown, White, 0, Male, James Franco",
+    "description": "The README defines `race_known` as 'Indicates whether the subject's race was discernible based on background of self, parent, or grandparent.' Yet for many rows (e.g., Aron Ralston) `race_known = Unknown` while `subject_race = White` and `person_of_color = 0`. This is logically inconsistent — if the race is unknown, the subject_race field should not assert 'White'. This pattern appears extensively and effectively treats White as the default when race cannot be determined, which is a known source of racial bias."
+},
+{
+    "issue": "Inconsistent `person_of_color` coding for identical `subject_race` = 'Hispanic (Latin American)'",
+    "evidence": "Che: Part One, ..., 1, Che Guevara, Activist, Known, Hispanic (Latin American), 0, Male, Benicio Del Toro — contrasted with — Frida, ..., 1, Frida Kahlo, Artist, Known, Hispanic (Latin American), 1, Female, Salma Hayek",
+    "description": "The same race label 'Hispanic (Latin American)' is mapped to `person_of_color = 0` for Che Guevara (all four Che films), Romero, and Evita, but to `person_of_color = 1` for Frida Kahlo, Reinaldo Arenas, Pancho Villa, Emiliano Zapata, Juarez, Héctor Lavoe, and Miguel Piñero. Without a documented rule, this is an inconsistent classification that will distort any person-of-color analysis."
+},
+{
+    "issue": "Inconsistent `person_of_color` coding for `subject_race` = 'Multi racial'",
+    "evidence": "The Buddy Holly Story, http://www.imdb.com/title/tt0077280/, US, 1978, -, Steve Rash, 1, Buddy Holly, Singer, Known, Multi racial, 0, Male, Gary Busey — contrasted with — A Mighty Heart, http://www.imdb.com/title/tt0829459/, US/UK, 2007, $9.17M, Michael Winterbottom, 2, Mariane Pearl, Journalist, Known, Multi racial, 1, Female, Angelina Jolie",
+    "description": "The same 'Multi racial' label is sometimes coded `person_of_color = 0` (Buddy Holly, Siegfried Sassoon, Anna Leonowens, The Krays, Bettie Page, The Barretts, Novalyne Price) and sometimes coded `1` (Mariane Pearl, Basquiat, Charlie Parker, Grey Owl, Jimi Hendrix, Tina Turner). This is inconsistent and also raises accuracy concerns (e.g., Buddy Holly and the Brontë-adjacent poets are not historically mixed-race)."
+},
+{
+    "issue": "Same film ('Pandaemonium') has two different release years (2000 vs 2001)",
+    "evidence": "Pandaemonium, http://www.imdb.com/title/tt0210217/, UK, 2000, -, Julien Temple, 2, William Wordsworth, ... — and — Pandaemonium, http://www.imdb.com/title/tt0210217/, UK, 2001, -, Julien Temple, 2, Samuel Taylor Coleridge, ...",
+    "description": "Both rows point to the same film URL (tt0210217) but disagree on `year_release` (2000 vs 2001). Release year should be film-level metadata and must be identical across all rows belonging to the same film."
+},
+{
+    "issue": "'Burning Blue' appears to be a fictional drama, misclassified as a biopic",
+    "evidence": "Burning Blue, http://www.imdb.com/title/tt1811307/, US, 2013, -, D.M.W. Greer With: ..., 1, DMW Greer, Military, Unknown, White, 0, Male, Trent Ford",
+    "description": "Burning Blue (2013) is a fictional romantic drama about Navy pilots, not a biographical film; the 'subject' is listed as the director D.M.W. Greer himself. Its presence in a biopics dataset — combined with the embedded cast credit in the director field — suggests a misclassified/inaccurately scraped record. Additionally, the subject name uses 'DMW Greer' while the director field uses 'D.M.W. Greer', showing inconsistent name formatting for the same person."
+},
+{
+    "issue": "Questionable 'Multi racial' labels applied to clearly White historical subjects",
+    "evidence": "The Barretts of Wimpole Street, http://www.imdb.com/title/tt0024865/, US, 1934, -, Sidney Franklin, 2, Elizabeth Barrett, Author (poet), Known, Multi racial, 0, Female, Norma Shearer",
+    "description": "Elizabeth Barrett (Browning) and Robert Browning — 19th-century English poets — are labelled 'Multi racial' yet coded `person_of_color = 0`. Similar mislabeling appears for Anna Leonowens ('Anna and the King of Siam' / 'The King and I'), Siegfried Sassoon, The Krays, Bettie Page, and Novalyne Price. The 'Multi racial' subject_race value should be reviewed for accuracy, since most of these subjects are documented as White British/American."
+}
+```
+
+---
+
+### Summary of key findings
+
+| # | Issue | Severity |
+|---|-------|----------|
+| 1 | README/CSV column name mismatch (`year_released` vs `year_release`) | High |
+| 2 | Corrupted `director` field in **Burning Blue** | High |
+| 3 | Corrupted `lead_actor_actress` field in **Glory Road** | High |
+| 4 | Wrong `subject_sex` for Grace Kelly (Male) | High |
+| 5 | `race_known = Unknown` contradicts `subject_race = White` | Medium–High |
+| 6 | Inconsistent `person_of_color` for Hispanic (Latin American) | Medium |
+| 7 | Inconsistent `person_of_color` for Multi racial | Medium |
+| 8 | Conflicting `year_release` for **Pandaemonium** | Medium |
+| 9 | Fictional film misclassified as biopic (**Burning Blue**) | Medium |
+| 10 | Inaccurate 'Multi racial' race labels for White subjects | Medium |
+
+**Recommended priority fixes:** the column-name mismatch (#1) breaks reproducibility, and the three corrupted-row issues (#2–#4) directly invalidate values used in the article's headline statistics. Issues #5–#7 (race/person-of-color coding) should be documented with explicit coding rules before any demographic conclusions are drawn.

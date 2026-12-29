@@ -1,0 +1,927 @@
+{
+  "profile_version": "1.0",
+  "case_id": "53e200e3-835e-4ad0-ac70-ed3fec0b57c1",
+  "file": "Israeli_Elections_1996-2019_Results.csv",
+  "generated_at": "2026-12-29T22:27:36+08:00",
+  "row_count": 10414,
+  "column_count": 32,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "Settlement_name",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1196,
+      "example_values": [
+        "àáå â'ååééòã (ùáè",
+        "àáå â'ååééòã (ùáè",
+        "àáå â'ååééòã (ùáè"
+      ],
+      "text_len_min": 2,
+      "text_len_max": 17,
+      "top_values": [
+        {
+          "value": "éøåùìéí",
+          "count": 681
+        },
+        {
+          "value": "úì àáéá - éôå",
+          "count": 680
+        },
+        {
+          "value": "çéôä",
+          "count": 413
+        }
+      ]
+    },
+    {
+      "name": "Settlement_code",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1196,
+      "example_values": [
+        967,
+        967,
+        967
+      ],
+      "min": 7,
+      "max": 9800,
+      "mean": 4273.350778,
+      "std": 3080.069368
+    },
+    {
+      "name": "Booth_number",
+      "kind": "numeric",
+      "dtype": "float64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 981,
+      "example_values": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "min": 1.0,
+      "max": 997.0,
+      "mean": 124.998406,
+      "std": 196.458217
+    },
+    {
+      "name": "Registered_voters",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 655,
+      "example_values": [
+        425,
+        638,
+        547
+      ],
+      "min": 0,
+      "max": 813,
+      "mean": 564.787402,
+      "std": 156.24605
+    },
+    {
+      "name": "votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 739,
+      "example_values": [
+        66,
+        145,
+        102
+      ],
+      "min": 0,
+      "max": 1051,
+      "mean": 408.559439,
+      "std": 129.579085
+    },
+    {
+      "name": "bad_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 52,
+      "example_values": [
+        5,
+        1,
+        1
+      ],
+      "min": 0,
+      "max": 64,
+      "mean": 4.211062,
+      "std": 4.599113
+    },
+    {
+      "name": "proper_votes",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 728,
+      "example_values": [
+        61,
+        144,
+        101
+      ],
+      "min": 0,
+      "max": 1043,
+      "mean": 404.348377,
+      "std": 128.878584
+    },
+    {
+      "name": "Zionist Union",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 319,
+      "example_values": [
+        4,
+        16,
+        19
+      ],
+      "min": 0,
+      "max": 404,
+      "mean": 75.505377,
+      "std": 69.219049
+    },
+    {
+      "name": "United Torah Judaism",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 408,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 611,
+      "mean": 20.178894,
+      "std": 67.548385
+    },
+    {
+      "name": "Joint List",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 532,
+      "example_values": [
+        49,
+        120,
+        73
+      ],
+      "min": 0,
+      "max": 688,
+      "mean": 42.882946,
+      "std": 118.41841
+    },
+    {
+      "name": "Kalkala",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 4,
+      "mean": 0.03236,
+      "std": 0.194047
+    },
+    {
+      "name": "Democratura",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 6,
+      "mean": 0.023238,
+      "std": 0.168707
+    },
+    {
+      "name": "æõ",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 8,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 22,
+      "mean": 0.073075,
+      "std": 0.391422
+    },
+    {
+      "name": "The Jewish Home",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 289,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 546,
+      "mean": 27.262339,
+      "std": 40.806897
+    },
+    {
+      "name": "Haim Bekavod",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 4,
+      "mean": 0.040618,
+      "std": 0.211505
+    },
+    {
+      "name": "Moreshet Avot",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 3,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 2,
+      "mean": 0.021413,
+      "std": 0.149337
+    },
+    {
+      "name": "Hope for change",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 27,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 112,
+      "mean": 0.132994,
+      "std": 1.951018
+    },
+    {
+      "name": "Kulanu",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 139,
+      "example_values": [
+        1,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 207,
+      "mean": 30.282312,
+      "std": 22.19385
+    },
+    {
+      "name": "Yisrael Beiteinu",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 186,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 313,
+      "mean": 20.636259,
+      "std": 27.51701
+    },
+    {
+      "name": "Likud",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 304,
+      "example_values": [
+        2,
+        1,
+        0
+      ],
+      "min": 0,
+      "max": 352,
+      "mean": 94.623392,
+      "std": 65.41976
+    },
+    {
+      "name": "Meretz",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 147,
+      "example_values": [
+        0,
+        1,
+        7
+      ],
+      "min": 0,
+      "max": 398,
+      "mean": 15.894853,
+      "std": 21.434106
+    },
+    {
+      "name": "Ubizchutan",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 7,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 20,
+      "mean": 0.173036,
+      "std": 0.505818
+    },
+    {
+      "name": "Or",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 5,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 4,
+      "mean": 0.048204,
+      "std": 0.235152
+    },
+    {
+      "name": "Perach",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 7,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 7,
+      "mean": 0.079028,
+      "std": 0.30771
+    },
+    {
+      "name": "Arab List",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 23,
+      "example_values": [
+        4,
+        2,
+        2
+      ],
+      "min": 0,
+      "max": 32,
+      "mean": 0.413002,
+      "std": 1.430508
+    },
+    {
+      "name": "Yesh Atid",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 161,
+      "example_values": [
+        1,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 187,
+      "mean": 35.682927,
+      "std": 30.920873
+    },
+    {
+      "name": "Pirate Party",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 7,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 69,
+      "mean": 0.085942,
+      "std": 0.761485
+    },
+    {
+      "name": "Na Nach",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 10,
+      "example_values": [
+        0,
+        1,
+        0
+      ],
+      "min": 0,
+      "max": 9,
+      "mean": 0.239389,
+      "std": 0.572104
+    },
+    {
+      "name": "Ale Yarok",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 62,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 78,
+      "mean": 4.53044,
+      "std": 5.648613
+    },
+    {
+      "name": "Yachad",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 168,
+      "example_values": [
+        0,
+        1,
+        0
+      ],
+      "min": 0,
+      "max": 410,
+      "mean": 12.018245,
+      "std": 22.098221
+    },
+    {
+      "name": "Green Party",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 13,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 27,
+      "mean": 0.287306,
+      "std": 0.724672
+    },
+    {
+      "name": "Shas",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 10414,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 245,
+      "example_values": [
+        0,
+        2,
+        0
+      ],
+      "min": 0,
+      "max": 464,
+      "mean": 23.200787,
+      "std": 34.819835
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "Settlement_code": {
+      "count": 10414,
+      "min": 7,
+      "q1": 1073.25,
+      "median": 4000.0,
+      "q3": 7100.0,
+      "max": 9800,
+      "mean": 4273.350778,
+      "std": 3080.069368
+    },
+    "Booth_number": {
+      "count": 10414,
+      "min": 1.0,
+      "q1": 8.0,
+      "median": 41.0,
+      "q3": 155.0,
+      "max": 997.0,
+      "mean": 124.998406,
+      "std": 196.458217
+    },
+    "Registered_voters": {
+      "count": 10414,
+      "min": 0,
+      "q1": 499.0,
+      "median": 596.0,
+      "q3": 673.0,
+      "max": 813,
+      "mean": 564.787402,
+      "std": 156.24605
+    },
+    "votes": {
+      "count": 10414,
+      "min": 0,
+      "q1": 328.0,
+      "median": 403.0,
+      "q3": 481.0,
+      "max": 1051,
+      "mean": 408.559439,
+      "std": 129.579085
+    },
+    "bad_votes": {
+      "count": 10414,
+      "min": 0,
+      "q1": 1.0,
+      "median": 3.0,
+      "q3": 6.0,
+      "max": 64,
+      "mean": 4.211062,
+      "std": 4.599113
+    },
+    "proper_votes": {
+      "count": 10414,
+      "min": 0,
+      "q1": 324.0,
+      "median": 399.0,
+      "q3": 476.0,
+      "max": 1043,
+      "mean": 404.348377,
+      "std": 128.878584
+    },
+    "Zionist Union": {
+      "count": 10414,
+      "min": 0,
+      "q1": 20.0,
+      "median": 52.0,
+      "q3": 122.0,
+      "max": 404,
+      "mean": 75.505377,
+      "std": 69.219049
+    },
+    "United Torah Judaism": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 2.0,
+      "q3": 5.0,
+      "max": 611,
+      "mean": 20.178894,
+      "std": 67.548385
+    },
+    "Joint List": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 3.0,
+      "max": 688,
+      "mean": 42.882946,
+      "std": 118.41841
+    },
+    "Kalkala": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 4,
+      "mean": 0.03236,
+      "std": 0.194047
+    },
+    "Democratura": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 6,
+      "mean": 0.023238,
+      "std": 0.168707
+    },
+    "æõ": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 22,
+      "mean": 0.073075,
+      "std": 0.391422
+    },
+    "The Jewish Home": {
+      "count": 10414,
+      "min": 0,
+      "q1": 8.0,
+      "median": 18.0,
+      "q3": 29.0,
+      "max": 546,
+      "mean": 27.262339,
+      "std": 40.806897
+    },
+    "Haim Bekavod": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 4,
+      "mean": 0.040618,
+      "std": 0.211505
+    },
+    "Moreshet Avot": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 2,
+      "mean": 0.021413,
+      "std": 0.149337
+    },
+    "Hope for change": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 112,
+      "mean": 0.132994,
+      "std": 1.951018
+    },
+    "Kulanu": {
+      "count": 10414,
+      "min": 0,
+      "q1": 13.0,
+      "median": 29.0,
+      "q3": 44.0,
+      "max": 207,
+      "mean": 30.282312,
+      "std": 22.19385
+    },
+    "Yisrael Beiteinu": {
+      "count": 10414,
+      "min": 0,
+      "q1": 2.0,
+      "median": 10.0,
+      "q3": 29.0,
+      "max": 313,
+      "mean": 20.636259,
+      "std": 27.51701
+    },
+    "Likud": {
+      "count": 10414,
+      "min": 0,
+      "q1": 41.0,
+      "median": 93.0,
+      "q3": 139.0,
+      "max": 352,
+      "mean": 94.623392,
+      "std": 65.41976
+    },
+    "Meretz": {
+      "count": 10414,
+      "min": 0,
+      "q1": 3.0,
+      "median": 7.0,
+      "q3": 22.0,
+      "max": 398,
+      "mean": 15.894853,
+      "std": 21.434106
+    },
+    "Ubizchutan": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 20,
+      "mean": 0.173036,
+      "std": 0.505818
+    },
+    "Or": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 4,
+      "mean": 0.048204,
+      "std": 0.235152
+    },
+    "Perach": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 7,
+      "mean": 0.079028,
+      "std": 0.30771
+    },
+    "Arab List": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 32,
+      "mean": 0.413002,
+      "std": 1.430508
+    },
+    "Yesh Atid": {
+      "count": 10414,
+      "min": 0,
+      "q1": 10.0,
+      "median": 29.0,
+      "q3": 55.0,
+      "max": 187,
+      "mean": 35.682927,
+      "std": 30.920873
+    },
+    "Pirate Party": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 69,
+      "mean": 0.085942,
+      "std": 0.761485
+    },
+    "Na Nach": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 9,
+      "mean": 0.239389,
+      "std": 0.572104
+    },
+    "Ale Yarok": {
+      "count": 10414,
+      "min": 0,
+      "q1": 1.0,
+      "median": 3.0,
+      "q3": 6.0,
+      "max": 78,
+      "mean": 4.53044,
+      "std": 5.648613
+    },
+    "Yachad": {
+      "count": 10414,
+      "min": 0,
+      "q1": 1.0,
+      "median": 5.0,
+      "q3": 14.0,
+      "max": 410,
+      "mean": 12.018245,
+      "std": 22.098221
+    },
+    "Green Party": {
+      "count": 10414,
+      "min": 0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "max": 27,
+      "mean": 0.287306,
+      "std": 0.724672
+    },
+    "Shas": {
+      "count": 10414,
+      "min": 0,
+      "q1": 3.0,
+      "median": 11.0,
+      "q3": 29.0,
+      "max": 464,
+      "mean": 23.200787,
+      "std": 34.819835
+    }
+  },
+  "size_bytes": 924226,
+  "sha256": "cd302fc8eba29fbda67fd10df22159c82ec4a6843036b7aed0030d560bad783d",
+  "format": "csv",
+  "encoding": "cp1252",
+  "platform": "Kaggle",
+  "case_title": "Character encodings?",
+  "profile_scope": "full",
+  "source_row_count": 10414,
+  "generated_by": "scripts/profile_all_cases.py"
+}

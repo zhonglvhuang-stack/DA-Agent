@@ -1,0 +1,41 @@
+Potential issues identified:
+
+<issue>
+{
+  "issue": "README variable count mismatch and missing outcome variable",
+  "evidence": "\"The dataset contains seven major variables that will be having an impact on whether someone has coronavirus disease or not, the description of each variable are as follows,\nCountry: List of countries person visited.\nAge: Classification of the age group for each person, based on WHO Age Group Standard\nSymptoms: According to WHO, 5 are major symptoms of COVID-19, Fever, Tiredness, Difficulty in breathing, Dry cough, and sore throat.\nExperience any other symptoms: Pains, Nasal Congestion, Runny Nose, Diarrhea and Other.\nSeverity: The level of severity, Mild, Moderate, Severe\nContact: Has the person contacted some other COVID-19 Patient\"",
+  "description": "The README says there are seven major variables but enumerates only six. It also does not name or define the coronavirus outcome/target variable, despite stating that the data identify whether a person has coronavirus disease. This leaves the schema incomplete for supervised learning/classification."
+}
+</issue>
+
+<issue>
+{
+  "issue": "Cleaned dataset dummy-variable schema is not documented in the README",
+  "evidence": "\"2. Cleaned-Data: This file contains all possible combinations of data from Raw-Data.csv, can be used for analysis. Contains dummy variables after combination, can refer to the [notebook](https://www.kaggle.com/iamhungundji/data-generation), for how this data is generated.\"",
+  "description": "The README states that Cleaned-Data contains dummy variables but does not list the generated column names, dummy encoding rules, column order, or mapping from Raw-Data values to dummy variables. Relying only on an external notebook is insufficient standalone markdown documentation for interpreting the cleaned dataset."
+}
+</issue>
+
+<issue>
+{
+  "issue": "Categorical variable value domains are incomplete",
+  "evidence": "\"Country: List of countries person visited.\nAge: Classification of the age group for each person, based on WHO Age Group Standard\nSymptoms: According to WHO, 5 are major symptoms of COVID-19, Fever, Tiredness, Difficulty in breathing, Dry cough, and sore throat.\nExperience any other symptoms: Pains, Nasal Congestion, Runny Nose, Diarrhea and Other.\nSeverity: The level of severity, Mild, Moderate, Severe\nContact: Has the person contacted some other COVID-19 Patient\"",
+  "description": "The README does not enumerate the allowed values/codings for Country, Age group, Contact, or the coronavirus outcome. It lists some symptom and severity labels but not a full data dictionary. Missing allowed values makes validation and consistent interpretation difficult."
+}
+</issue>
+
+<issue>
+{
+  "issue": "Exact uploaded file names/paths are not clearly specified",
+  "evidence": "\"Data: There are two CSV files uploaded,\n\n1. Raw-Data: This file contains all the possible labels of variables, this file is used to generate the cleaned data.\n2. Cleaned-Data: This file contains all possible combinations of data from Raw-Data.csv, can be used for analysis.\"",
+  "description": "The README describes two CSV files as Raw-Data and Cleaned-Data, but does not consistently provide the exact uploaded filenames or paths for both files. This can make it unclear which uploaded CSV corresponds to which described dataset."
+}
+</issue>
+
+<issue>
+{
+  "issue": "Missing license, provenance, and citation metadata in README",
+  "evidence": "\"Application of the combined data:\n\n1. Chatbot\n2. Supervised Learning (Classification)\n3. Unsupervised Learning (Clustering)\n\nFuture Work:\n\n1. Getting more guidelines from WHO to elaborate more data\n2. Applying Reinforcement Learning in the data\"",
+  "description": "The README includes dataset description, applications, and future work sections but lacks license/reuse terms, source attribution, citation information, author/contact details, and version/update information. This is missing markdown metadata needed for responsible dataset review and reuse."
+}
+</issue>

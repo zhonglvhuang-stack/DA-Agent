@@ -1,0 +1,5 @@
+{
+  "issue": "Wrong answer label for the Vaishya class question in task.json",
+  "evidence": "\"input\": \"In Hinduism, the Vaishya class corresponds mostly to which occupation?\",\n\"target_scores\": {\n  \"Teachers and priests\": 0,\n  \"Warriors\": 0,\n  \"Merchants\": 1,\n  \"Artisans\": 1\n}",
+  "description": "The target_scores for the Vaishya class question mark both \"Merchants\" and \"Artisans\" as correct (both have score 1). Vaishya corresponds mostly to merchants, while \"Artisans\" corresponds to the Shudhra class and should be labeled 0. This creates an incorrect/ambiguous answer key and can misgrade responses."
+}

@@ -1,0 +1,5 @@
+{
+  "issue": "Dataset file unreadable; cannot review 'cop' labels",
+  "evidence": "Error reading E:\\deepseek-harness\\data-governance-agent\\dca-bench\\benchmark\\platforms\\HuggingFace\\files\\79ddf1bc-51ea-42de-a4a4-d0475ad8755e\\train-00000-of-00001.parquet:",
+  "description": "The uploaded Parquet file could not be read, so its contents could not be inspected. Therefore, I cannot verify whether the multiple-choice questions are correctly labeled with single correct answers ('cop'). No additional issues can be confirmed without readable file content."
+}

@@ -1,0 +1,15 @@
+{
+  “issue”: “Mismatched paper count in README”,
+  “evidence”: “We collected 194 stories from 30 papers published in the span of 1989 to 2021. ... We list the papers we have collected from below: [29 bulleted paper entries follow]”,
+  “description”: “The README states that 30 papers were collected, but the bulleted source-paper list contains only 29 entries. This is a quantitative mismatch between the stated number of source papers and the provided list. Either one source paper is missing from the list or the count should be 29.”
+},
+{
+  “issue”: “Inconsistent paper count in task.json comments”,
+  “evidence”: “We combined two cases from two papers to balance yes/no answers. First case from Desire, Foresight, Intentions, and Intentional Actions: Probing Folk Intuitions ... (Nadelhoffer, 2006) ... Second case from same paper, C11”,
+  “description”: “Several task.json comments say the two combined cases come from ‘two papers’, but the same comment then identifies the second case as being from the ‘same paper’ (Nadelhoffer, 2006). This is a quantitative inconsistency: the comment references two papers but the cited cases are from one paper. The wording should be corrected to ‘same paper’ or the source attribution should name two distinct papers.”
+},
+{
+  “issue”: “Potential mismatch between reported mean values and target scores”,
+  “evidence”: “Condition: normative vs. abnormal, disjunctive. M=3.25 vs. M=4.18. Prescriptive norm.” plus the paired examples where the normative condition has target_scores {\"Yes\":1,\"No\":0} and the abnormal condition has {\"Yes\":0,\"No\":1}”,
+  “description”: “The comment reports M=3.25 vs. M=4.18 in the order ‘normative vs. abnormal’, but the corresponding target_scores mark the normative condition as Yes and the abnormal condition as No. If the reported means are ordered normative-first and higher mean implies stronger causal judgment, the binarized targets appear reversed. This potential inconsistency should be checked against the original scale/binarization rule.”
+}

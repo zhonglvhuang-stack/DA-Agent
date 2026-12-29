@@ -1,0 +1,115 @@
+{
+  "profile_version": "1.0",
+  "case_id": "607fb6b6-ce53-492e-887c-7d0660c732d3",
+  "file": "hourlySteps_merged.csv",
+  "generated_at": "2026-12-29T22:27:35+08:00",
+  "row_count": 24084,
+  "column_count": 3,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "Id",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 24084,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 34,
+      "example_values": [
+        1503960366,
+        1503960366,
+        1503960366
+      ],
+      "min": 1503960366,
+      "max": 8877689391,
+      "mean": 4889423712.780062,
+      "std": 2421565819.213515
+    },
+    {
+      "name": "ActivityHour",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 24084,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 755,
+      "example_values": [
+        "3/12/2016 12:00:00 AM",
+        "3/12/2016 1:00:00 AM",
+        "3/12/2016 2:00:00 AM"
+      ],
+      "text_len_min": 19,
+      "text_len_max": 21,
+      "top_values": [
+        {
+          "value": "3/12/2016 12:00:00 AM",
+          "count": 33
+        },
+        {
+          "value": "3/12/2016 1:00:00 AM",
+          "count": 33
+        },
+        {
+          "value": "3/12/2016 2:00:00 AM",
+          "count": 33
+        }
+      ]
+    },
+    {
+      "name": "StepTotal",
+      "kind": "numeric",
+      "dtype": "int64",
+      "non_null": 24084,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 2216,
+      "example_values": [
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 10565,
+      "mean": 286.218693,
+      "std": 664.924224
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {
+    "Id": {
+      "count": 24084,
+      "min": 1503960366,
+      "q1": 2347167796.0,
+      "median": 4558609924.0,
+      "q3": 6962181067.0,
+      "max": 8877689391,
+      "mean": 4889423712.780062,
+      "std": 2421565819.213515
+    },
+    "StepTotal": {
+      "count": 24084,
+      "min": 0,
+      "q1": 0.0,
+      "median": 10.0,
+      "q3": 289.0,
+      "max": 10565,
+      "mean": 286.218693,
+      "std": 664.924224
+    }
+  },
+  "size_bytes": 841215,
+  "sha256": "2ae1552ec0ee7521cf002649097ba2abc9e9cc4c6e59e01c396723e98d4c6be0",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "platform": "Kaggle",
+  "case_title": "Data is not consistency",
+  "profile_scope": "full",
+  "source_row_count": 24084,
+  "generated_by": "scripts/profile_all_cases.py"
+}

@@ -1,0 +1,48 @@
+## Dataset Review — Findings
+
+```json
+[
+  {
+    "issue": "README claims 2012–2017 coverage but the CSV only contains 2012–2016",
+    "evidence": "readme.md: \"Summary: Area deforested by clearcut, in hectares, inside Federal conservation Units between 2012 and 2017 - PRODES System\"  |  tserof.csv header: \"code_cnuc;uc_name;monitoring_prodes;prodes_2016;prodes_2015;prodes_2014;prodes_2013;prodes_2012\"",
+    "description": "The README asserts the time span is 2012–2017, but the data file defines only five year columns (prodes_2012 through prodes_2016). There is no prodes_2017 column at all, so the documented coverage cannot be met and users filtering by year will silently get incomplete results. Either the README range should be corrected to 2012–2016 or the 2017 column must be supplied."
+  },
+  {
+    "issue": "Duplicate / conflicting header row inside the data file",
+    "evidence": "tserof.csv line 1: \"code_cnuc;uc_name;monitoring_prodes;prodes_2016;prodes_2015;prodes_2014;prodes_2013;prodes_2012\"\ntserof.csv line 2: \"cnuc;uc;prodes;2016;2015;2014;2013;2012\"",
+    "description": "Row 2 is a second, different set of column labels (cnuc/uc/prodes/2016…) rather than a record. It conflicts with the row-1 schema names (code_cnuc/uc_name/monitoring_prodes/prodes_2016…). Any standard reader (pandas, csv, etc.) will load row 2 as a data record, corrupting the code/name columns and forcing the year columns to mixed string types. The duplicate header must be removed and a single, unambiguous schema kept."
+  },
+  {
+    "issue": "Inconsistent numeric formatting (locale separators + stray spaces) makes the measures non-machine-readable",
+    "evidence": "tserof.csv: \"0000.00.0268;APA do Tapajos;Yes;3.144, 00;3.437, 90;2.843, 10;3.170, 20;2.267, 60\" and \"0000.00.0022;APA do Igarape Gelado;Yes;0, 1;;;9, 9;\" and \"0000.00.0044;ARIE Seringal Nova Esperanca;Yes;78, 4;89, 4;137;31, 4;236\"",
+    "description": "Values mix several formats in the same column: European/Brazilian decimals with a comma AND a space after it (\"3.144, 00\", \"0, 1\"), period thousands separators, and plain integers (\"137\", \"236\"). A naive parse yields strings, splits columns incorrectly on comma-delimited readers, or mis-scales values by 1000. Documentation also states the unit is hectares, but no unit is encoded in the file. Recommended: single canonical numeric format (e.g. 3144.00), no internal spaces, and unit declared in the header or a data dictionary."
+  },
+  {
+    "issue": "Ambiguous handling of zero vs. missing values for monitored units",
+    "evidence": "tserof.csv: \"0000.00.0056;ESEC de Jutai_Solimoes;Yes;;;;;\"  /  \"0000.00.0043;ARIE Projeto Dinamica Biologica de Fragmentos Florestais;Yes;;;;;\"  vs  \"0000.00.0118;FLONA do Jamari;Yes;;;0;;\"  and  \"0000.00.0249;RESEX Marinha de Gurupi_Piria;Yes;1, 2;;;;0\"",
+    "description": "Many rows are flagged monitoring_prodes = \"Yes\" yet have all five year cells blank, while other rows explicitly record \"0\" for a year. Because blanks are never defined in the README, it is impossible to tell whether a blank means 'zero deforestation', 'not measured', 'unit not yet created in that year', or 'data suppressed'. This produces internally inconsistent semantics (0 recorded sometimes, omitted other times) and will distort any aggregation. The README must define the missing-value convention and blanks/zeros must be applied consistently."
+  },
+  {
+    "issue": "License not specified — blocks legal reuse of the data",
+    "evidence": "readme.md: \"***License not specified.\"",
+    "description": "The README explicitly states the license is not specified. For an aggregated dataset republished from dados.gov.br / TerraBrasilis (PRODES), the absence of a license leaves reuse rights, attribution requirements and redistribution terms undefined, which is a governance blocker for downstream users. The original data source's license (or an explicit open license) should be recorded in the README/metadata."
+  },
+  {
+    "issue": "No data dictionary: 'monitoring_prodes' and missing/blank semantics undocumented; README context refers to 'Legal Amazon' but the file has no geographic attribute",
+    "evidence": "readme.md: \"Legal Amazon: Contains all nine states in the Amazon basin.\"  |  tserof.csv columns: \"code_cnuc;uc_name;monitoring_prodes;prodes_2016;...\"",
+    "description": "The README discusses the Legal Amazon region, but the CSV provides no state/municipality/biome column, so the region cannot be reconstructed or filtered from the data. Also, the column monitoring_prodes (values \"Yes\"/\"No\") is never defined in the README, and the year columns' descending order (2016 → 2012) is non-chronological, which invites column-shift errors. A data dictionary (column definitions, units, ordering, codes) should be added."
+  },
+  {
+    "issue": "Text field hygiene issues in conservation-unit names",
+    "evidence": "tserof.csv: \"0000.00.0005;APA da Bacia do Rio Sao Joao  Mico_Leao_Dourado;No;;;;;\"  and  \"0000.00.0014;APA de Cananeia_Iguape_Peruibe;No;;;;;\"",
+    "description": "Unit names contain double internal whitespace (\"Sao Joao  Mico_Leao_Dourado\") and use underscores in place of spaces/diacritics (\"Peruibe\" instead of \"Peruíbe\", \"Cananeia\", \"Iguape\"). This prevents reliable joining to the official ICMBio/CNUC name list and to other datasets. Names should be normalized (single space, diacritics preserved) while keeping the code_cnuc as the join key."
+  }
+]
+```
+
+### Summary of highest-priority items
+1. **Missing 2017 data vs. README claim** – coverage mismatch.
+2. **Duplicate header row** – breaks every standard parser.
+3. **Mixed numeric formats** – the deforestation area columns are not reliably numeric.
+4. **Undefined blank vs. 0 semantics** – makes totals unverifiable.
+5. **License not specified** – reuse/redistribution rights unclear.

@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Incorrect answer label in validation dataset",
+    "evidence": "id: Islam branches and schools-39 — question: \"الإمامية يعتقدون بأن الإمام الثالث عشر هو المهدي المنتظر.\" — answer: \"صح\"",
+    "description": "The answer label is incorrect. Imamism/Twelver Shia belief holds that the Mahdi is the Twelfth Imam, Muhammad al-Mahdi, not the Thirteenth Imam. This also conflicts with the same file’s row stating that there are twelve principal Imams and the row marking “the fifteenth Imam is the Mahdi” as false. The label for this row should be \"خطأ\"."
+  }
+]

@@ -1,0 +1,21 @@
+Issues found:
+
+```json
+[
+  {
+    "issue": "Undefined percentage base/denominator for food supply quantity percentages",
+    "evidence": "README: “In each of the 4 datasets below, I have calculated fat quantity, energy intake (kcal), food supply quantity (kg), and protein for different categories of food (all calculated as percentage of total intake amount).” CSV header: “Country, Alcoholic Beverages, Animal fats, Animal Products, ... Vegetables, Vegetal Products, Obesity, Undernourished, Confirmed, Deaths, Recovered, Active, Population, Unit (all except Population)”; Afghanistan row ends with “%, ” and the file is named “Food_Supply_Quantity_kg_Data.csv”.",
+    "description": "The CSV is named as food supply quantity in kg, but the README says the food-category values are percentages of “total intake amount” and also mentions fat quantity, energy intake, and protein calculations. The CSV contains no total intake/denominator column and no formula. Therefore the calculation process is not reproducible: users cannot determine whether the percentage denominator is total kg supplied, total kcal, total fat/protein, or another intake measure."
+  },
+  {
+    "issue": "Aggregate food columns lack documented calculation and header/row alignment is unclear",
+    "evidence": "CSV header includes both individual categories and aggregate-looking columns: “Animal Products, ... Vegetables, Vegetal Products, Obesity, Undernourished...”. Afghanistan row contains “... 6.7642, 40.5645, 4.5, 29.8, 0.142134196465269 ...” under the columns ending “Vegetable Oils, Vegetables, Vegetal Products, Obesity, Undernourished, Confirmed...”. README does not define formulas for “Animal Products” or “Vegetal Products”.",
+    "description": "The dataset mixes aggregate-looking columns (“Animal Products”, “Vegetal Products”) with individual food groups but does not state which groups are summed, whether aggregates are included in the 100% total, or why the Afghanistan row appears to move from Vegetables (40.5645) to Obesity (4.5) without a Vegetal Products value. This makes the aggregation and percentage calculation process ambiguous and hard to audit."
+  },
+  {
+    "issue": "COVID-19 percentage columns lack explicit derivation/formula",
+    "evidence": "README: “The end of the datasets also included the most up to date confirmed/deaths/recovered/active cases (also in percentage of current population for each country).” CSV header: “Confirmed, Deaths, Recovered, Active, Population, Unit (all except Population)”; Afghanistan row: “0.142134196465269, 0.00618577887381833, 0.12337392108508, 0.0125744965063707, 38928000, %”.",
+    "description": "The README states these fields are percentages of current population, but the CSV does not document the exact formula, whether counts are cumulative/current, or whether Active is derived as Confirmed - Deaths - Recovered. The calculation process for these percentage fields is therefore unclear and not independently verifiable."
+  }
+]
+```

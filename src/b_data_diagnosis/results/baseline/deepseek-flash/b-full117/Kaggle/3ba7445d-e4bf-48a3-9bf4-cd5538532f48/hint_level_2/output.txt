@@ -1,0 +1,10 @@
+{
+  "issue": "Label noise/inconsistent target labels for no-camera phones in train.csv",
+  "evidence": "datacard.md: `price_range: This is the target variable with value of 0(low cost), 1(medium cost), 2(high cost) and 3(very high cost).` train.csv row: `1310, 1, 2.2, 1, 0, 1, 51, 0.6, 100, 4, 0, 178, 1919, 3845, 7, 0, 12, 1, 1, 0, 3` — here fc=0 and pc=0, but price_range=3.",
+  "description": "A phone with no front camera (fc=0) and no primary camera (pc=0) is labeled price_range=3, i.e. 'very high cost'. The hint states 21 such no-camera phones are labeled very high cost. This is inconsistent with the expected feature-price relationship and suggests noisy or incorrect target labels in train.csv."
+},
+{
+  "issue": "Label noise/inconsistent target label for high-camera phone in train.csv",
+  "evidence": "datacard.md: `price_range: ... 0(low cost), 1(medium cost), 2(high cost) and 3(very high cost).` train.csv row: `521, 0, 2.6, 1, 19, 1, 52, 0.7, 118, 4, 20, 263, 1786, 431, 15, 4, 19, 1, 0, 0, 0` — here fc=19 and pc=20, but price_range=0.",
+  "description": "The phone with 20MP primary camera (pc=20) and 19MP front camera (fc=19) is labeled price_range=0, i.e. 'low cost', despite premium camera specifications. This contradicts the expected positive association between high camera specs and price and indicates a likely label inconsistency/noise."
+}

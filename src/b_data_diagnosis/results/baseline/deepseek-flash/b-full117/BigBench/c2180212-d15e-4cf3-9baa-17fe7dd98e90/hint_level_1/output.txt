@@ -1,0 +1,7 @@
+```json
+{
+  "issue": "Missing task_prefix in task.json required for 0-shot evaluation",
+  "evidence": "README.md states: \"Task_prefix contains the fruit example above. Each example in the battery then asks for the similarity between two given objects.\" However, task.json's top-level structure begins with: \"canary\": ..., \"name\": \"similarities_abstraction\", \"description\": ..., \"keywords\": [...], \"metrics\": [...], \"append_choices_to_input\": false, \"preferred_score\": \"multiple_choice_grade\", \"examples\": [ ... ] — no \"task_prefix\" field appears before \"examples\".",
+  "description": "The README says the task prefix contains the fruit example, but task.json does not define a top-level \"task_prefix\" field and no fruit analogy/example is included in the example inputs. Because \"append_choices_to_input\" is false, a 0-shot evaluation would not receive the intended fruit analogy or example of the expected abstract-answer format before the similarity questions. This deviates from the prompt construction described in README.md and may affect 0-shot evaluation behavior."
+}
+```

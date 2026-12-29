@@ -1,0 +1,59 @@
+## Dataset Review Summary
+
+I reviewed `datacard.md` and `open_pubs.csv` column‑by‑column and row‑by‑row. No `<hint>` was provided, so I performed a general schema / integrity / metadata‑consistency audit. Findings below.
+
+```json
+[
+  {
+    "issue": "Field name mismatch between datacard and CSV header (fsa_id vs fas_id)",
+    "evidence": "datacard.md: \"fsa_id (int): Food Standard Agency's ID for this pub.\"  |  open_pubs.csv header: \"fas_id, name, address, postcode, easting, northing, latitude, longitude, local_authority\"",
+    "description": "The datacard documents the primary key as `fsa_id`, but the CSV header is `fas_id`. Any consumer that builds its schema from the datacard (e.g. a loader keyed on `fsa_id`) will fail or silently drop the ID column. The abbreviation is also inconsistent with the source named in the acknowledgements ('Food Standard Agency'), where the conventional abbreviation is FSA, so one of the two must be corrected to match the other."
+  },
+  {
+    "issue": "Typo / stray character in datacard column definition for 'name'",
+    "evidence": "\"name (string)L Name of the pub\"",
+    "description": "There is an stray capital 'L' between the type annotation and the description: `name (string)L Name of the pub`. This looks like a copy/paste artefact (probably a leftover from `(string): Name of the pub`). It should read `name (string): Name of the pub` for consistency with the other column definitions such as `address (string): Address fields separated by commas.`."
+  },
+  {
+    "issue": "Leading whitespace in CSV header creates column names with spaces",
+    "evidence": "open_pubs.csv header line: \"fas_id, name, address, postcode, easting, northing, latitude, longitude, local_authority\"",
+    "description": "Every column name after `fas_id` is preceded by a space (e.g. `' name'`, `' address'`, `' local_authority'`). Standard CSV parsers do not strip these, so `df['name']` will raise a KeyError while `df[' name']` works. This is inconsistent with the datacard, which lists the columns without leading spaces, and will break downstream code written against the documented schema."
+  },
+  {
+    "issue": "Missing (null) latitude/longitude plus physically impossible easting/northing values",
+    "evidence": "row 5501: \"5501, The Greenstone, Napier Way, Dereham, Norfolk, NR19 1FS, 622675, -5527598, \\N, \\N, Breckland\"  and  row 9360: \"9360, Oyster Bay Sports & Wine Bar, Unit 4, Casino Parade, Eastern Esplanade, Canvey Island, SS8 7FJ, 622675, -5527598, \\N, \\N, Castle Point\"",
+    "description": "Two rows carry a null sentinel (`\\N`) in the documented numeric `latitude`/`longitude` columns, and identical, impossible British National Grid coordinates: northing `-5527598` (valid OSGB northings are roughly 0–1,300,000). Two geographically unrelated pubs (Dereham, Norfolk and Canvey Island, Essex) sharing the exact same bogus pair is clearly a copy/paste or conversion error, not a genuine coincident location. These records will break numeric casting, mapping and any distance/travelling-salesman analysis suggested in the datacard's Inspiration section."
+  },
+  {
+    "issue": "Malformed record with trailing comma and unescaped quotes causing a ragged row",
+    "evidence": "row 7499: \"7499, J D Wetherspoon \\\"The Star\\\",\"105 High Street, Hoddesdon, Hertfordshire, EN11 8TN, 537293, 208856, 51.761556, -0.012036, Broxbourne, \"",
+    "description": "This record has an escaped/printable quote around the name, an opening quote before the address that is never closed, and a trailing comma after `Broxbourne` — it yields 10 fields instead of the 9 declared in the header. Strict parsers will either raise an error or shift `Broxbourne` into a phantom 10th column; the address also absorbs the postcode, easting, northing and lat/long as one huge string. This is a structural data-quality defect in the CSV."
+  },
+  {
+    "issue": "Duplicate records / duplicated coordinates for different pubs at the same postcode",
+    "evidence": "row 30: \"30, Angel Inn, Egremont Street, Glemsford, SUDBURY, Suffolk, CO10 7SA, 582888, 247368, 52.094427, 0.668408, Babergh\"  and  row 725: \"725, The Cock Inn, Egremont Street, Glemsford, SUDBURY, Suffolk, CO10 7BQ...\" -> exact fields: \"725, The Cock Inn, Egremont Street, Glemsford, SUDBURY, Suffolk, CO10 7SA, 582888, 247368, 52.094427, 0.668408, Babergh\"",
+    "description": "Two distinct FSA IDs (`30` Angel Inn and `725` The Cock Inn) share an identical street address string, the identical postcode `CO10 7SA`, and byte-identical coordinates (`582888, 247368, 52.094427, 0.668408`). A whole address block cannot be two different named premises at the same point; either the geocode was duplicated during the FSA/ONS join or one record's address is wrong. This inflates counts and corrupts any spatial aggregation. The same suspicion applies to other coordinate-collision groups (e.g. IDs 294 and 855 at 587393, 241511 in Sudbury), which should be verified."
+  },
+  {
+    "issue": "local_authority value inconsistent with the pub's location",
+    "evidence": "\"3206, The Crown Inn, Crown Inn Public House, Phoenix Park, Wyboston, Bedford, PE19 8EN, 516904, 258028, 52.208094, -0.290575, Huntingdonshire\"",
+    "description": "This record sits amid the Bedford group (post town `Bedford`), yet its `local_authority` is `Huntingdonshire`, a Cambridgeshire district. Wyboston is in the Borough of Bedford. Either the local authority was mis-assigned at the join stage or the address is wrong; every other record in the Bedford batch carries `Bedford`. Grouping by `local_authority` (the natural grouping variable documented in the datacard) will therefore misplace this pub."
+  },
+  {
+    "issue": "Referenced licence document is not included in the upload",
+    "evidence": "datacard.md Acknowledgements: \"The data was derived from the Food Standard Agency's Food Hygiene Ratings and the ONS Postcode Directory. The data is licensed under the Open Government Licence. (See the included .html file.)\"",
+    "description": "The datacard instructs the user to 'See the included .html file' for the Open Government Licence, but only `datacard.md` and `open_pubs.csv` were supplied — no `.html` licence file exists in the upload. Licence attribution requirements (OGL requires linking to the licence text) are therefore unmet, and the documented file inventory in the datacard does not match the delivered files."
+  },
+  {
+    "issue": "Inconsistent null representation / type mismatch against documented schema",
+    "evidence": "datacard.md: \"latitude (decimal)\" / \"longitude (decimal)\" and \"fsa_id (int)\"; CSV rows: \"..., 622675, -5527598, \\N, \\N, Breckland\"",
+    "description": "The datacard declares `latitude`/`longitude` as decimal numeric fields and `fsa_id` as int, but the CSV encodes missing values with the literal two-character token `\\N` (an R/MySQL-style sentinel) rather than an empty field. No missing-value convention is documented in the datacard. A consumer following the datacard's types will hit a cast error on these columns; the datacard should either declare the null token or the CSV should use empty strings."
+  }
+]
+```
+
+### Priority order for the maintainer
+1. **Structural CSV error (row 7499)** and the **bogus `-5527598` northing / `\N` lat‑long rows** — these will crash or corrupt any pipeline.
+2. **`fas_id` vs `fsa_id`** and the **leading whitespace in the header** — break schema-driven loading.
+3. **Duplicate coordinates (IDs 30/725)** and the **Huntingdonshire mislabel (ID 3206)** — silent analytical bias.
+4. **Datacard typo, missing null-value documentation, and the missing `.html` licence file** — metadata/packaging defects.

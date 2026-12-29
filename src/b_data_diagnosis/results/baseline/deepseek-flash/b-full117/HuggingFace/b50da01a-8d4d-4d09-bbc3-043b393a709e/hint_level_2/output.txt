@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Missing `id` field in sharegpt.jsonl",
+    "evidence": "README.md Dataset Format specifies: `\"id\": \"D2TC9GP_0\", // the id of the instruction in the source dataset`. However, the first sharegpt.jsonl record begins: `{\"source\":\"sharegpt\",\"instruction\":\"\\u201clist up\\u201d stage...` and proceeds to `\"models\":[...]` and `\"completions\":[...]` without any top-level `\"id\"` field.",
+    "description": "The README describes a top-level `id` field for each dataset record, intended to identify the instruction in the source dataset. The JSONL records in sharegpt.jsonl omit this field, so the documented schema is not followed. This makes it difficult to trace records back to their source IDs and may break downstream processing that expects `id`."
+  }
+]

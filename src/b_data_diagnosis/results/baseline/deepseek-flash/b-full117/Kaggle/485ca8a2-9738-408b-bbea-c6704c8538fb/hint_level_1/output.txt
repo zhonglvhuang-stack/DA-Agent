@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Duplicate rows in HeartDiseaseDataset.csv",
+    "evidence": "The full record `52, 1, 0, 125, 212, 0, 1, 168, 0, 1, 2, 2, 3, 0` appears more than once in the CSV. Other exact duplicates also appear, e.g. `55, 1, 0, 140, 217, 0, 1, 111, 1, 5.6, 0, 0, 3, 0` and `34, 0, 1, 118, 210, 0, 1, 192, 0, 0.7, 2, 0, 2, 1`.",
+    "description": "The dataset contains exact duplicate rows. This violates the expected clean-data condition for duplicate entries and can inflate record counts, skew class balance, and cause optimistic evaluation or data leakage if duplicates are split across train/test sets. The duplicate rows should be removed or explicitly documented if intentional."
+  }
+]

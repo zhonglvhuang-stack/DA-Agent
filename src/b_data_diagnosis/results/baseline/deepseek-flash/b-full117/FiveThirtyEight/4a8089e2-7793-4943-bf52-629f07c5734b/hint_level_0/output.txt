@@ -1,0 +1,15 @@
+{
+    "issue": "Data misalignment in recent-grads.csv demographic columns (Men/Women/ShareWomen)",
+    "evidence": "recent-grads.csv rows 7–8:\n`7, 6202, ACTUARIAL SCIENCE, Business, 3777, 51, 832, 960, 0.535714286, ...`\n`8, 5001, ASTRONOMY AND ASTROPHYSICS, Physical Sciences, 1792, 10, 2110, 1667, 0.441355573, ...`",
+    "description": "The Men/Women/ShareWomen values are not aligned with the row's Major/Total. For Actuarial Science, Total=3777 but Men+Women=832+960=1792, and ShareWomen=0.535714286 equals 960/(832+960), not 960/3777. For Astronomy, Total=1792 but Men+Women=2110+1667=3777. The demographic columns appear offset/swapped between adjacent rows. Similar misalignment appears in many other rows, e.g. row 21 Computer Science Total=128319 but Men+Women=1837+2524=4361, while row 22 Food Science Total=4361 but Men+Women=99743+28576=128319."
+},
+{
+    "issue": "Cross-file data misalignment between recent-grads.csv and women-stem.csv",
+    "evidence": "recent-grads.csv row 21:\n`21, 2102, COMPUTER SCIENCE, Computers & Mathematics, 128319, 1196, 1837, 2524, 0.578766338, ...`\nwomen-stem.csv row 19:\n`19, 2102, COMPUTER SCIENCE, Computers & Mathematics, 128319, 99743, 28576, 0.222695002, 53000`",
+    "description": "For the same major code/name and same Total=128319, recent-grads.csv reports Men=1837, Women=2524, ShareWomen=0.578766338, while women-stem.csv reports Men=99743, Women=28576, ShareWomen=0.222695002. Since readme.md says women-stem.csv is a subset of recent-grads.csv, these records should match. The mismatch indicates the recent-grads.csv demographic columns are misaligned or the subset was built from differently aligned rows."
+},
+{
+    "issue": "Off-by-one/misalignment risk in college-majors-rscript.R when building AllAges/Ages25up/Young",
+    "evidence": "college-majors-rscript.R:\n`AllAges <- data.frame(FOD1P = as.numeric(MajorsList$FOD1P[2:nrow(MajorsList)]),Major = MajorsList$Major[2:nrow(MajorsList)],Major_Cat = MajorsList$Major_Category[2:nrow(MajorsList)],`\nand majors-list.csv begins:\n`FOD1P, Major, Major_Category`\n`1100, GENERAL AGRICULTURE, Agriculture & Natural Resources`\n`1101, AGRICULTURE PRODUCTION AND MANAGEMENT, Agriculture & Natural Resources`",
+    "description": "Because `MajorsList` is read with `header=TRUE`, index 1 is the first data row (`1100, GENERAL AGRICULTURE...`). Using `[2:nrow(MajorsList)]` skips that first major and includes the final non-numeric `bbbb` row, which `as.numeric()` will coerce to NA. This would shift Major_code/Major/Major_Category alignment by one row. The provided all-ages.csv starts with `1100, GENERAL AGRICULTURE...`, so the script and output do not align; either the script cannot reproduce the CSV or the output was generated with a corrected/different indexing method."
+}

@@ -1,0 +1,501 @@
+{
+  "profile_version": "1.0",
+  "case_id": "3f4630f5-986b-423e-bd54-1ffaee934361",
+  "file": "metadata.json",
+  "generated_at": "2026-12-29T22:27:24+08:00",
+  "row_count": 1,
+  "column_count": 24,
+  "missing_cells": 0,
+  "columns": [
+    {
+      "name": "description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "OGBL-COLLAB dataset."
+      ],
+      "text_len_min": 20,
+      "text_len_max": 20,
+      "top_values": [
+        {
+          "value": "OGBL-COLLAB dataset.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "citation",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "@inproceedings{wang2020microsoft,\ntitle={Microsoft academic "
+      ],
+      "text_len_min": 286,
+      "text_len_max": 286,
+      "top_values": [
+        {
+          "value": "@inproceedings{wang2020microsoft,\ntitle=",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "is_heterogeneous",
+      "kind": "boolean",
+      "dtype": "bool",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        true
+      ]
+    },
+    {
+      "name": "data.Node.NodeFeature.description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Node features of ogbl-collab dataset."
+      ],
+      "text_len_min": 37,
+      "text_len_max": 37,
+      "top_values": [
+        {
+          "value": "Node features of ogbl-collab dataset.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Node.NodeFeature.type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "float"
+      ],
+      "text_len_min": 5,
+      "text_len_max": 5,
+      "top_values": [
+        {
+          "value": "float",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Node.NodeFeature.format",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Tensor"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Tensor",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Node.NodeFeature.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbl-collab.npz"
+      ],
+      "text_len_min": 15,
+      "text_len_max": 15,
+      "top_values": [
+        {
+          "value": "ogbl-collab.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Node.NodeFeature.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "node_feats"
+      ],
+      "text_len_min": 10,
+      "text_len_max": 10,
+      "top_values": [
+        {
+          "value": "node_feats",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge._Edge.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbl-collab.npz"
+      ],
+      "text_len_min": 15,
+      "text_len_max": 15,
+      "top_values": [
+        {
+          "value": "ogbl-collab.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge._Edge.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "edge"
+      ],
+      "text_len_min": 4,
+      "text_len_max": 4,
+      "top_values": [
+        {
+          "value": "edge",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeWeight.description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Number of co-authored papers published in that year"
+      ],
+      "text_len_min": 51,
+      "text_len_max": 51,
+      "top_values": [
+        {
+          "value": "Number of co-authored papers published i",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeWeight.type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "int"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "int",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeWeight.format",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Tensor"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Tensor",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeWeight.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbl-collab.npz"
+      ],
+      "text_len_min": 15,
+      "text_len_max": 15,
+      "top_values": [
+        {
+          "value": "ogbl-collab.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeWeight.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "edge_weight"
+      ],
+      "text_len_min": 11,
+      "text_len_max": 11,
+      "top_values": [
+        {
+          "value": "edge_weight",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeYear.description",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Year of the collaboration represented by the Edge"
+      ],
+      "text_len_min": 49,
+      "text_len_max": 49,
+      "top_values": [
+        {
+          "value": "Year of the collaboration represented by",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeYear.type",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "int"
+      ],
+      "text_len_min": 3,
+      "text_len_max": 3,
+      "top_values": [
+        {
+          "value": "int",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeYear.format",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "Tensor"
+      ],
+      "text_len_min": 6,
+      "text_len_max": 6,
+      "top_values": [
+        {
+          "value": "Tensor",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeYear.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbl-collab.npz"
+      ],
+      "text_len_min": 15,
+      "text_len_max": 15,
+      "top_values": [
+        {
+          "value": "ogbl-collab.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Edge.EdgeYear.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "edge_year"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "edge_year",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph._NodeList.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbl-collab.npz"
+      ],
+      "text_len_min": 15,
+      "text_len_max": 15,
+      "top_values": [
+        {
+          "value": "ogbl-collab.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph._NodeList.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "node_list"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "node_list",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph._EdgeList.file",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "ogbl-collab.npz"
+      ],
+      "text_len_min": 15,
+      "text_len_max": 15,
+      "top_values": [
+        {
+          "value": "ogbl-collab.npz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "data.Graph._EdgeList.key",
+      "kind": "text",
+      "dtype": "str",
+      "non_null": 1,
+      "null_count": 0,
+      "null_rate": 0.0,
+      "unique_count": 1,
+      "example_values": [
+        "edge_list"
+      ],
+      "text_len_min": 9,
+      "text_len_max": 9,
+      "top_values": [
+        {
+          "value": "edge_list",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "missing_summary": {},
+  "duplicate_summary": {
+    "duplicate_rows": 0,
+    "duplicate_groups": 0,
+    "row_ids": [],
+    "groups": []
+  },
+  "numeric_summary": {},
+  "size_bytes": 1659,
+  "sha256": "c4a13bf637849c6a3ed0e6bed364ebe88bbb5f9bfd47c7874fe35b64bec67427",
+  "format": "json",
+  "encoding": "utf-8-sig",
+  "platform": "GLI",
+  "case_title": "ogbl-collab is not hete graph, but says true in metadata.json",
+  "profile_scope": "full",
+  "source_row_count": 1,
+  "generated_by": "scripts/profile_all_cases.py",
+  "json_shape_adapter": "single_record_object"
+}

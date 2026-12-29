@@ -1,0 +1,1 @@
+（测试用）不支持的格式样例：loader 遇到 .txt 应报 UNSUPPORTED_FORMAT。

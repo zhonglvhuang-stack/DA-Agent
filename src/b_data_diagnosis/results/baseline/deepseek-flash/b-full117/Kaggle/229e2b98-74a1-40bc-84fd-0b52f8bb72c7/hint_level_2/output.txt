@@ -1,0 +1,12 @@
+[
+  {
+    "issue": "Temporal mismatch/version skew between games.csv and recommendations.csv_small",
+    "evidence": "games.csv contains newer releases than the recommendations snapshot, e.g.: `1413660, Elderand, 2023-02-16, true, false, false, Positive, 80, 21, 16.99, 19.99, 15.0, true`; `2009860, Tower Escape, 2023-02-15, true, true, true, Very Positive, 88, 60, 7.19, 7.99, 10.0, true`; `1983420, LoFi Hotel, 2023-02-04, true, false, false, Positive, 100, 28, 3.99, 3.99, 0.0, true`.",
+    "description": "The hint states that games.csv includes data newer than recommendations.csv data. The games.csv rows above show release dates through 2023-02-16, which is newer than the recommendations dataset’s coverage. This creates an inconsistent dataset snapshot: recommendation records and game metadata are not aligned to the same cutoff date, which can cause missing joins, incomplete coverage, or misleading evaluation results."
+  },
+  {
+    "issue": "Potential post-cutoff leakage or invalid evaluation coverage from newer game records",
+    "evidence": "The same games.csv rows include releases dated 2023-02-16, 2023-02-15, and 2023-02-04: `1413660, Elderand, 2023-02-16...`; `2009860, Tower Escape, 2023-02-15...`; `1983420, LoFi Hotel, 2023-02-04...`.",
+    "description": "If recommendations.csv_small was generated before these dates, then using the newer games.csv records can introduce post-cutoff information into the recommendation/evaluation pipeline. This may leak future game releases or create recommendations/evaluations for titles not present in the recommendation snapshot. games.csv should be filtered to the recommendations cutoff, or the datasets should be regenerated from the same snapshot."
+  }
+]

@@ -1,0 +1,36 @@
+I found punctuation errors within `files/task.json` string values (not malformed JSON syntax):
+
+```json
+[
+  {
+    "issue": "Double terminal period in target",
+    "evidence": "\"input\": \"She had applied for the job. Change tense to PRESENT PERFECT: \", \"target\": \"She has applied for the job..\"",
+    "description": "The target string ends with two periods after 'job'. It should use a single terminal period."
+  },
+  {
+    "issue": "Malformed '.:' punctuation in input prompts",
+    "evidence": "\"input\": \"He is riding a horse.: \", \"task_prefix\": \"FUTURE CONTINUOUS\" ; \"input\": \"He has just returned.: \", \"task_prefix\": \"FUTURE PERFECT\" ; \"input\": \"I ran as fast as I could.: \", \"task_prefix\": \"FUTURE CONTINUOUS\"",
+    "description": "These inputs contain a period immediately followed by a colon ('.:'). This is malformed punctuation and is inconsistent with the prompt format used elsewhere."
+  },
+  {
+    "issue": "Missing terminal punctuation in target strings",
+    "evidence": "\"input\": \"He has remembered everything. Change tense to FUTURE PERFECT: \", \"target\": \"He will have remembered everything\" ; \"input\": \"They have watched Change tense to FUTURE PERFECT: \", \"target\": \"They will have watched\" ; \"input\": \"Silverfinger will have taken the pill before the team reached him Change tense to PAST PERFECT: \", \"target\": \"Silverfinger had taken the pill before the team reached him\"",
+    "description": "Several target strings omit the final period, unlike most targets in the dataset. This punctuation inconsistency may affect exact string matching."
+  },
+  {
+    "issue": "Missing sentence punctuation before 'Change tense' in input",
+    "evidence": "\"input\": \"They have watched Change tense to FUTURE PERFECT: \" ; \"input\": \"He had completed his project by Saturday Change tense to FUTURE PERFECT: \" ; \"input\": \"She will boil water for tea every morning Change tense to SIMPLE PRESENT: \"",
+    "description": "The original sentence and the instruction 'Change tense to...' run together without a sentence-ending period. A period should separate them."
+  },
+  {
+    "issue": "Incorrect spacing/punctuation in contraction \"o' clock\"",
+    "evidence": "\"input\": \"At 6 o' clock, I was eating dinner. Change tense to FUTURE CONTINUOUS: \" ; compare \"input\": \"At 6 o'clock, I was eating dinner. Change tense to PAST CONTINUOUS: \"",
+    "description": "'o' clock' contains an incorrect space after the apostrophe. The standard contraction is 'o'clock', which is used elsewhere in the same file."
+  },
+  {
+    "issue": "Trailing spaces after terminal punctuation in target strings",
+    "evidence": "\"target\": \"Tamara will have completed her Bachelor’s Degree by June. \" ; \"target\": \"The child is waiting for the school bus. \" ; \"target\": \"I was having a party for my birthday. \"",
+    "description": "These targets include an extra trailing space after the final period. This is punctuation/whitespace inconsistency and can cause exact-string-match failures."
+  }
+]
+```

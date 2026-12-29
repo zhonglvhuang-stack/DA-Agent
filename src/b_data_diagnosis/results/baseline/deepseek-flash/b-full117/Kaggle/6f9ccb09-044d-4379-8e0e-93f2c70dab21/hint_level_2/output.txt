@@ -1,0 +1,9 @@
+{
+  "issues": [
+    {
+      "issue": "Undocumented Z-prefixed columns in marketing_campaign.csv",
+      "evidence": "In marketing_campaign.csv header: 'Complain\tZ_CostContact\tZ_Revenue\tResponse'. In datacard.md Attributes section, the listed fields include 'Complain: 1 if the customer complained in the last 2 years, 0 otherwise' and 'Response: 1 if customer accepted the offer in the last campaign, 0 otherwise', but no entries for 'Z_CostContact' or 'Z_Revenue' appear.",
+      "description": "The dataset CSV contains columns starting with 'Z' ('Z_CostContact' and 'Z_Revenue'), but datacard.md provides no descriptions for them. This makes the data dictionary incomplete and leaves users unable to determine their meaning, type, allowed values, or whether they are metadata/constant fields. Add descriptions for these columns or remove them if they are not intended dataset attributes."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+Issues found:
+
+```json
+[
+  {
+    "issue": "RCB three-class label treated as binary in _cast_label",
+    "evidence": "README.md RCB config: `names: '0': entailment, '1': contradiction, '2': neutral` and example `\"label\": 2`; russian_super_glue.py: `elif isinstance(label, int): assert label in (0, 1); return str(label)`",
+    "description": "RCB is a three-class classification task, but `_cast_label` only accepts integer labels 0/1 and would fail on the valid label 2. It also returns numeric strings rather than the configured ClassLabel names. This is an incorrect classification type/label mapping."
+  },
+  {
+    "issue": "Binary NLI integer labels converted to numeric strings instead of ClassLabel names",
+    "evidence": "russian_super_glue.py LiDiRus config: `label_classes=[\"entailment\", \"not_entailment\"]`; `_cast_label`: `elif isinstance(label, int): assert label in (0, 1); return str(label)`; README LiDiRus example: `\"label\": 1`",
+    "description": "For LiDiRus/TERRa-style tasks, the configured ClassLabel names are `entailment`/`not_entailment`, but integer labels are converted to `\"0\"`/`\"1\"`. These numeric strings do not match the ClassLabel names, indicating incorrect label type/casting for classification."
+  },
+  {
+    "issue": "Incorrect task category `text-generation` in README metadata",
+    "evidence": "README.md YAML: `task_categories:\n- text-classification\n- question-answering\n- zero-shot-classification\n- text-generation`",
+    "description": "Russian SuperGLUE describes NLI, multiple-choice, reading-comprehension, WiC, WSC, BoolQ-like QA, and span/extraction tasks. No described task is text generation, so listing `text-generation` misclassifies the dataset task category."
+  }
+]
+```

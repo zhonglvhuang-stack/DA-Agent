@@ -1,0 +1,7 @@
+[
+  {
+    "issue": "Missing dataset source/provenance in datacard.md",
+    "evidence": "## About Dataset\nThis dataset contains extensive health information for 2,149 patients, each uniquely identified with IDs ranging from 4751 to 6900.\n\n## Citation\nIf you use this dataset in your work, please cite it as follows:\n\n@misc{rabie_el_kharoua_2024,\ntitle={Alzheimer's Disease Dataset},\nurl={https://www.kaggle.com/dsv/8668279},\nDOI={10.34740/KAGGLE/DSV/8668279},\npublisher={Kaggle},\nauthor={Rabie El Kharoua},\nyear={2024}\n}",
+    "description": "The datacard provides citation metadata and a Kaggle URL/DOI, but it does not include an explicit dataset source/provenance statement, such as the original data source, collection institution, or how/where the clinical data were obtained. The required dataset source content is therefore missing from datacard.md."
+  }
+]

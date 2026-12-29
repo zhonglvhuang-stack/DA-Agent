@@ -1,0 +1,17 @@
+Given `<hint>` is `None`, I reviewed both uploaded files for general data-quality and reproducibility issues.
+
+- **Issue:** CSV header and data formatting contain extraneous spaces  
+  **Evidence:** Header quote: `GENDER, AGE, SMOKING, YELLOW_FINGERS, ANXIETY, PEER_PRESSURE, CHRONIC DISEASE, FATIGUE , ALLERGY , WHEEZING, ALCOHOL CONSUMING, COUGHING, SHORTNESS OF BREATH, SWALLOWING DIFFICULTY, CHEST PAIN, LUNG_CANCER`; data example: `M, 69, 1, 2, 2, 1, 1, 2, 1, 2, 2, 2, 2, 2, 2, YES`  
+  **Description:** Column names contain leading spaces after commas and trailing spaces such as `FATIGUE ` and `ALLERGY `. Data fields also have leading spaces after commas. This can cause parsed column names to include spaces and numeric fields to be read as strings unless the parser is configured to skip initial spaces.
+
+- **Issue:** `test.py` opens a different file path than the uploaded dataset  
+  **Evidence:** `with open(".\\dca-bench\\benchmark\\added_platforms\\Kaggle\\files\\new\\survey_lung_cancer.csv", 'rb') as f:` while the uploaded dataset is `files\survey_lung_cancer.csv`  
+  **Description:** The script references `added_platforms/.../files/new/survey_lung_cancer.csv`, not the uploaded `files/survey_lung_cancer.csv`. It will likely fail with a file-not-found error or validate a different file, so the duplicate check is not reproducible against the uploaded dataset.
+
+- **Issue:** Duplicate rows appear to exist in `survey_lung_cancer.csv`  
+  **Evidence:** The exact row `F, 63, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 2, 1, 1, NO` appears in more than one location in the uploaded CSV.  
+  **Description:** Repeated observations can inflate class counts and bias training/evaluation if they are unintentional. The dataset should be deduplicated or the duplicates documented as valid repeated samples.
+
+- **Issue:** Duplicate detection in `test.py` is whitespace/line-ending sensitive  
+  **Evidence:** `x = f.readlines()` and `for line in x: v[line] += 1` with `open(..., 'rb')`  
+  **Description:** The script counts raw byte lines, including newline characters and spacing. Duplicate records that differ by trailing whitespace, leading spaces, or CRLF/LF line endings will not be detected. It also includes the header line in the raw-line counting and does not use the imported `csv` module to compare parsed rows.

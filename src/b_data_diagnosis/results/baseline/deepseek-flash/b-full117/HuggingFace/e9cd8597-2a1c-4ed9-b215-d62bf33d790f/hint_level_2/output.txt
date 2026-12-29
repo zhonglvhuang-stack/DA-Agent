@@ -1,0 +1,14 @@
+```json
+[
+  {
+    "issue": "MIT license metadata may be overbroad for dataset containing upstream model outputs",
+    "evidence": "`license: mit`\n\n`This dataset represents a new iteration on top of [`argilla/ultrafeedback-binarized-preferences`](https://huggingface.co/datasets/argilla/ultrafeedback-binarized-preferences)`\n\n`If you find this dataset is useful in your work, please cite the original UltraFeedback dataset: https://huggingface.co/datasets/openbmb/UltraFeedback`",
+    "description": "The README declares the dataset under the MIT license while also stating it is derived from UltraFeedback/Argilla preference data. UltraFeedback-style preference datasets can include model-generated outputs, potentially including OpenAI model outputs. If any such outputs are present and subject to OpenAI's terms of use for model outputs, an MIT license over the whole dataset may conflict with those upstream terms. The README should verify provenance, remove or isolate restricted outputs, or add an explicit notice that upstream model-output terms may apply."
+  },
+  {
+    "issue": "README lacks an explicit model-output licensing/terms notice",
+    "evidence": "`license: mit`\n\n`If you find this dataset is useful in your work, please cite the original UltraFeedback dataset: https://huggingface.co/datasets/openbmb/UltraFeedback`",
+    "description": "The README only cites the original UltraFeedback dataset and does not disclose that some chosen/rejected responses may be model outputs subject to provider terms, including OpenAI's terms of use. This omission can mislead users into assuming the MIT license applies uniformly to all content. The README should document the provenance of model outputs and state any applicable third-party terms or restrictions."
+  }
+]
+```
