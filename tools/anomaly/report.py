@@ -5,7 +5,9 @@ import math
 
 import numpy as np
 import pandas as pd
+from sklearn.metrics import confusion_matrix
 
+from .profile import check_table
 from .semantic import run_semantic
 
 
@@ -111,12 +113,34 @@ def _adaptive_hit(frame, i, rows):
     return _detail("adaptive", "fusion", "fusion")
 
 
-def format_anomaly_result(frame, result):
-    """整理同一张原表和 run_semantic 的返回值，按最终待复核行去重。"""
+def _check_label_column(frame, column):
+    if (not isinstance(column, str) or not column.strip() or column == "row_id"
+            or not frame.columns.is_unique or column not in frame):
+        raise ValueError("label_column 必须指定表中唯一、非 row_id 的真实异常标签列")
+
+
+def _metrics(truth, predicted):
+    """仅在全部行具有二元真值时评估。分母为零时保留未定义状态。"""
+    if not truth.isin([0, 1, "0", "1"]).all():
+        raise ValueError("真实异常标签必须逐行完整，取值只能为 0 或 1")
+    matrix = confusion_matrix(truth.to_numpy(dtype=int), predicted, labels=[0, 1])
+    tn, fp, fn, tp = map(int, matrix.ravel())
+
+    def ratio(n, d):
+        return n / d if d else None
+
+    return {"accuracy": (tp + tn) / len(predicted),
+            "precision": ratio(tp, tp + fp), "recall": ratio(tp, tp + fn),
+            "f1": ratio(2 * tp, 2 * tp + fp + fn),
+            "tp": tp, "fp": fp, "tn": tn, "fn": fn}
+
+
+def format_anomaly_result(frame, result, *, label_column=None):
+    """输出全部预测和待复核证据。只用明确指定且未参与检测的标签列评估。"""
     status = result["status"]
     summary = {"total_rows": len(frame), "alert_count": None, "review_count": None}
     report = {"status": status, "verified": False, "reason": None, "summary": summary,
-              "relationships": None, "issues": []}
+              "predictions": [], "metrics": None, "relationships": None, "issues": []}
     if status in ("needs_review", "failed"):
         report["reason"] = result["verification"]["reason"]
         return report
@@ -135,6 +159,19 @@ def format_anomaly_result(frame, result):
             or (final.alert & ~final.review).any() or not np.isfinite(final.score).all()
             or not final.alert.equals(final.score.ge(1.))):
         raise ValueError("复核数量、优先级或分数无效")
+
+    # 所有行都输出预测。普通复核是额外提示，不计作预测正例。
+    predicted = final.alert.astype(int).tolist()
+    report["predictions"] = [
+        {"row_id": key, "predicted_label": label, "score": float(score)}
+        for key, label, score in zip(final.row_id.tolist(), predicted, final.score, strict=True)
+    ]
+    if label_column is not None:
+        _check_label_column(frame, label_column)
+        profile = result["plan"]["profile"]
+        if label_column in profile and profile[label_column]["role"] not in ("label", "ignore"):
+            raise ValueError("真实标签列可能已参与检测，请移除该列后重新检测")
+        report["metrics"] = _metrics(frame[label_column], predicted)
 
     log = semantic["log"]
     # 仅传递关系判定和定位信息，不传递整表、模型内部参数或任意自由文本。
@@ -164,9 +201,19 @@ def format_anomaly_result(frame, result):
 
 
 def detect_for_a(frame, analysis=None, *, reference=None, schema=None, numeric_columns=(),
-                 as_json=False):
-    """一次完成检测与整理。默认返回字典，as_json=True 时返回严格 JSON 文本。"""
-    result = run_semantic(frame, analysis, reference=reference, schema=schema,
+                 label_column=None, as_json=False):
+    """检测前隔离真值，检测后可选评估。默认返回字典，as_json=True 时返回 JSON 文本。"""
+    inputs = frame
+    if label_column is not None:
+        check_table(frame)
+        _check_label_column(frame, label_column)
+        inputs = frame.drop(columns=[label_column])
+        roles = schema.get("roles") if isinstance(schema, dict) else None
+        if isinstance(roles, dict) and label_column in roles:
+            if roles[label_column] not in ("label", "ignore"):
+                raise ValueError("真实标签列不能同时声明为检测字段")
+            schema = {**schema, "roles": {k: v for k, v in roles.items() if k != label_column}}
+    result = run_semantic(inputs, analysis, reference=reference, schema=schema,
                           numeric_columns=numeric_columns)
-    report = format_anomaly_result(frame, result)
+    report = format_anomaly_result(frame, result, label_column=label_column)
     return json.dumps(report, ensure_ascii=False, allow_nan=False) if as_json else report
