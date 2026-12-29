@@ -52,10 +52,19 @@ def fake_models(expected_key=None):
                 params = {"missing_rate": 0.8, "seed": 42}
             if name == "review":
                 tool, params = "review", {}
-            if not stage and not probe and name == "precheck" and not prompt["verified_tools"]:
+            if (
+                not stage
+                and not probe
+                and name == "precheck"
+                and not prompt["verified_tools"]
+            ):
                 tool, params = "run_rule_checks", {}
             text = json.dumps(
-                {"tool": tool, "params": params, "reason": f"{name} 根据当前模式建议 {tool}"},
+                {
+                    "tool": tool,
+                    "params": params,
+                    "reason": f"{name} 根据当前模式建议 {tool}",
+                },
                 ensure_ascii=False,
             )
             if name == "invalid" or (
@@ -85,6 +94,23 @@ def fake_models(expected_key=None):
                 )
                 if name == "bad_analysis":
                     text = "{}"
+                if name == "precheck" and set(prompt["profile"]["fields"]) == {
+                    "price",
+                    "qty",
+                    "amount",
+                }:
+                    text = json.dumps(
+                        {
+                            **json.loads(text),
+                            "relationships": [
+                                {
+                                    "type": "product",
+                                    "target": "amount",
+                                    "features": ["price", "qty"],
+                                }
+                            ],
+                        }
+                    )
             elif stage == "explaining":
                 text = (
                     "{}"

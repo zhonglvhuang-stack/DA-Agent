@@ -131,6 +131,8 @@ async def _run_task(store, state, task, team, provider, replay_id, messages):
         state["candidate_issues"] = await analyze(
             task, profile, state["issues"], model, state["analysis"]
         )
+        if task.mode == "anomaly" and team.integrated:
+            profile["relationships"] = state["analysis"].get("relationships", [])
         if messages:
             messages.issues(state["candidate_issues"])
         # history 和 state["executions"] 指向同一个列表。往 history 追加记录，state 也会更新。
@@ -262,6 +264,8 @@ async def _run_task(store, state, task, team, provider, replay_id, messages):
                 step["status"] = "rejected"
                 raise Rejected(verdict.get("reason") or "工具结果无法验证")
             step["status"] = "verified"
+            if "metrics" in verdict:
+                result["metrics"] = verdict["metrics"]
             if plan.tool == "run_rule_checks":
                 state["issues"] = result["issues"]
             # 可选的规则预检之后重新规划。任何失败都不能进入下一轮。

@@ -10,14 +10,28 @@ from fastapi import HTTPException
 
 from agent.artifacts import StorageError
 from agent.mysql_store import MySQLStore
-from agent.tabular import FORMATS, MAX_BYTES, parse_table
+from agent.tabular import (
+    FORMATS,
+    MAX_BYTES,
+    describe_upload,
+    measures,
+    parse_table,
+    upload_modes,
+)
 
 
 class Datasets:
-    def __init__(self, store):
+    def __init__(self, store, integrated=False):
         """输入任务存储，输出共享文件根目录的数据集仓库。"""
         self.db = store if isinstance(store, MySQLStore) else None
+        self.integrated = integrated
         self.root = (store.files.root if self.db else store.root).resolve()
+
+    def describe(self, table):
+        """输入当前选表，输出与后端当前能力一致的描述。"""
+        if self.integrated:
+            return describe_upload(table)
+        return {**table.describe(), "modes": ["diagnose"]}
 
     def path(self, uid, fmt):
         """输入服务端编号和格式，输出由白名单生成的路径。"""
@@ -50,8 +64,7 @@ class Datasets:
             file_type=fmt,
             size_bytes=len(raw),
             status="ready",
-            modes=["diagnose"],
-            **table.describe(),
+            **self.describe(table),
         )
         digest = hashlib.sha256(raw).hexdigest()
         relative = path.relative_to(self.root).as_posix()
@@ -92,6 +105,48 @@ class Datasets:
             raise StorageError("登记数据集失败") from exc
         return info
 
+    def list_uploads(self):
+        """输入上传索引，输出默认工作表摘要。原件的完整校验留给预览与提交。"""
+        if self.db:
+            with self.db.transaction() as cur:
+                cur.execute(
+                    """SELECT metadata,file_path FROM governance_datasets
+                       ORDER BY created_at DESC, dataset_id DESC"""
+                )
+                records = [(json.loads(meta), relative) for meta, relative in cur]
+        else:
+            records = []
+            for meta in sorted((self.root / "uploads/json").glob("ds_*.json")):
+                if meta.resolve() == meta and re.fullmatch(
+                    r"ds_[a-f0-9]{32}", meta.stem
+                ):
+                    info, relative, _ = json.loads(meta.read_text("utf8"))
+                    records.append((info, relative))
+        for info, relative in records:
+            try:
+                path = self.path(info["dataset_id"], info["file_type"])
+                available = (
+                    relative == path.relative_to(self.root).as_posix()
+                    and path.is_file()
+                    and path.stat().st_size == info["size_bytes"]
+                )
+            except (OSError, StorageError, HTTPException):
+                available = False
+            modes = ["diagnose"]
+            if self.integrated:
+                modes = upload_modes(measures(info["types"]), info["rows"])
+            yield {
+                "dataset_id": info["dataset_id"],
+                "name": info["filename"],
+                "file_type": info["file_type"],
+                "rows": info["rows"],
+                "columns": info["columns"],
+                "sheet_index": info.get("sheet_index"),
+                "available": available,
+                "reason": "" if available else "上传原件缺失或索引异常",
+                "modes": modes if available else [],
+            }
+
     def read(self, uid, index=None):
         """输入数据集编号和可选工作表，输出校验后的原始表和当前工作表描述。"""
         meta = self.path(uid, "json")
@@ -124,4 +179,30 @@ class Datasets:
         table = parse_table(
             raw, info["file_type"], info["sheet_index"] if index is None else index
         )
-        return table, info | table.describe()
+        return table, info | self.describe(table)
+
+
+def validate_selection(task, info, records):
+    """输入已解析上传表及请求，输出空值，错误参数在调用模型前拒绝。"""
+    if task.mode not in info["modes"]:
+        raise HTTPException(422, "该工作表没有足够的有效数值列或记录")
+    fields = task.params.get("numeric_columns", info["numeric_columns"])
+    if not set(fields) <= set(info["numeric_columns"]):
+        raise HTTPException(422, "选列必须来自当前工作表的 numeric_columns")
+    if task.mode == "completion":
+        if task.params.get("rank", 1) > min(len(records), len(fields)):
+            raise HTTPException(422, "rank 超过所选矩阵的较小维度")
+        if "missing_rate" not in task.params:
+            indexes = [info["fields"].index(k) for k in fields]
+            if not any(not row[i] for _, row in records for i in indexes):
+                raise HTTPException(
+                    422, "所选数值列无缺失。如需评测，请传 missing_rate 和 seed"
+                )
+    if label := task.params.get("label_column"):
+        if label not in info["fields"]:
+            raise HTTPException(422, "未找到 label_column")
+        if not set(fields) - {label}:
+            raise HTTPException(422, "排除标签后缺少可用数值列")
+        i = info["fields"].index(label)
+        if any(row[i] not in ("0", "1", "0.0", "1.0") for _, row in records):
+            raise HTTPException(422, "真实标签列必须逐行完整且为 0 或 1")

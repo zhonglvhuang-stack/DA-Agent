@@ -129,8 +129,9 @@ def database(instance, monkeypatch):
     return db
 
 
-def test_dataset_index(database):
+def test_dataset_index(database, monkeypatch):
     """输入临时库及 CSV，输出跨后端重启可用的索引和任务关联，原始值只存本地。"""
+    monkeypatch.setenv("MODEL_ADMIN_TOKEN", "test-catalog")
     with TestClient(create_app(database, TEAM)) as client:
         raw = b"name,amount\nprivate_cell_value,1\nother,\n"
         res = client.post("/api/datasets/upload", files={"file": ("上传.csv", raw)})
@@ -152,6 +153,35 @@ def test_dataset_index(database):
         state = client.get("/api/tasks/" + task["task_id"] + "/result").json()
         assert state["status"] == "succeeded"
         assert state["profile"]["missing"]["amount"] == 1
+        response = client.get(
+            "/api/cases/all?include_tasks=true", headers={"X-Admin-Token": "test-catalog"}
+        )
+        assert response.status_code == 200 and "private_cell_value" not in response.text
+        item = next(i for i in response.json()["items"] if i.get("dataset_id") == uid)
+        assert item["available"] and item["task_count"] == 1
+        assert item["tasks"] == [item["latest_task"]]
+        assert item["latest_task"]["task_id"] == task["task_id"]
+        assert item["latest_task"]["status"] == "succeeded"
+
+
+def test_integrated_tools_mysql(database):
+    """输入真实 C、D 和隔离数据库，输出可重读的补全与逐行异常结果。"""
+    from main import TEAM as team
+    with TestClient(create_app(database, team)) as client:
+        saved = []
+        for sample in SAMPLES[1:]:
+            task = client.post("/api/tasks", json=sample).json()["task_id"]
+            path = "/api/tasks/" + task
+            state = client.get(path + "/result").json()
+            assert state["status"] == "succeeded"
+            assert state["result"]["source"] == (
+                "C" if sample["mode"] == "completion" else "D"
+            )
+            saved.append((path, state))
+    with TestClient(create_app(MySQLStore(), team)) as client:
+        for path, state in saved:
+            assert client.get(path + "/report?format=json").json() == state
+            assert client.get(path + "/timeline").json()["tools"][-1]["passed"] is True
 
 
 def test_mysql_restart(database):

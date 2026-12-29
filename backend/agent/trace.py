@@ -85,7 +85,11 @@ def invoke(name, func, inputs):
     upload = active is not None and active[0]["source"] == "upload"
     visible = inputs
     if upload:
-        visible = {k: v for k, v in inputs.items() if k not in ("rows", "context")}
+        visible = {
+            k: v
+            for k, v in inputs.items()
+            if k not in ("rows", "context", "masked", "mask", "frame", "result")
+        }
     code = getattr(func, "__code__", None)
     location = name
     if hasattr(code, "co_filename") and isinstance(code.co_filename, str):
@@ -103,10 +107,28 @@ def invoke(name, func, inputs):
     except Exception as exc:
         note(name + " · 异常", "调用中断，未返回结果。", error=type(exc).__name__)
         raise
+    output = result
+    if upload:
+        if name == "load_dataset":
+            output = result[1]
+        elif name.startswith("prepare_"):
+            output = "已准备输入，原始行与掩码不写入调试实录"
+        elif name in ("run_completion", "run_anomaly"):
+            output = {
+                k: result[k]
+                for k in (
+                    "status",
+                    "source",
+                    "summary",
+                    "input_shape",
+                    "imputed_cell_count",
+                )
+                if k in result
+            }
     note(
         name + " · 输出",
         "函数实际返回值，治理工具的结果还须经过验证。",
-        output=result[1] if upload and name == "load_dataset" else result,
+        output=output,
         elapsed_ms=round((perf_counter() - start) * 1000, 2),
     )
     return result
@@ -158,8 +180,10 @@ def render(trace):
         sections.append(
             f'<article id="e{i}"><small>{group}　+{event["ms"]} ms　{escape(event["time"])}</small><h2>{i:02}　{title}</h2><p>{escape(event["reason"])}</p><small>{escape(event["code"])}</small>{body}</article>'
         )
-    page = f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{PROJECT_NAME} · 执行实录</title>""" + """<style>
+    page = (
+        f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{PROJECT_NAME} · 执行实录</title>"""
+        + """<style>
     body{margin:auto;max-width:1160px;background:#f3f6f5;color:#153044;font:16px/1.65 system-ui;overflow-wrap:anywhere}
     header,article,nav{background:white;border-radius:14px;padding:24px;margin:16px 8px}
     header summary{color:#8ef5d5}header{background:#103044;color:white}main{display:grid;grid-template-columns:265px minmax(0,1fr)}
@@ -169,6 +193,7 @@ def render(trace):
     pre{background:#122b3b;color:#eefcf7;padding:16px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Consolas,monospace}
     @media(max-width:760px),print{main{display:block}nav{position:static;max-height:none}article{padding:14px}}
     </style>"""
+    )
     return (
         page
         + f"""<header>{PROJECT_NAME}　/　{escape(trace["task_id"])}

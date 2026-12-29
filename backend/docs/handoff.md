@@ -16,7 +16,7 @@ B 的画像沿用 file、rows、fields、missing（按字段计数）、duplicat
 
 分析失败或引用不存在、重复的证据编号时转人工，不执行工具。解释只接收用户目标和已通过验证的结果汇总，不传预测矩阵、逐行分数或隐藏真值。解释失败保留本地摘要与 warning。回放和无模型模式按当前数据生成本地候选及摘要，来源为 local。历史记录可能没有新增字段。前端将模型文本按纯文本渲染。
 
-当前 Python 入参形状采用适配层约定，便于离线开发。组员交付不同类型时，在 main.py 引入转换函数即可。工具开发者可以使用 DataFrame、NumPy 或其他内部结构，交给控制器的记录需要能写入 JSON。不要向模型提供参考答案、被遮蔽的原值或注入标签。
+main.py 将 C、D 工具函数直接登记在 Modules 中。工具函数按下表接收参数。工具开发者可以使用 DataFrame、NumPy 或其他内部结构，交给控制器的记录需要能写入 JSON。不要向模型提供参考答案、被遮蔽的原值或注入标签。
 
 | 负责人 | 函数及输入 | 返回内容 |
 | --- | --- | --- |
@@ -24,27 +24,16 @@ B 的画像沿用 file、rows、fields、missing（按字段计数）、duplicat
 | B | load_dataset(case_id) | 测试行列表与文件元信息二元组，保留 row_id |
 | B | profile_dataframe(rows, meta) | 至少提供 rows 数量和 fields 字段名列表，可带 file、missing、duplicates、issues |
 | B | run_rule_checks(rows, profile) | 问题字典列表，包含 issue、file、field、evidence、description |
-| C | prepare_completion(rows, params) | 已遮蔽的二维列表和布尔可见掩码。隐藏值为 None，可见位置为 True |
-| C | run_completion(masked, mask, params) | prediction、checks、metrics 等。真值由评价侧单独保管 |
-| D | prepare_anomaly(rows) | 二维特征列表与 row_id 列表 |
-| D | run_anomaly(features, row_ids, params) | scores、labels、threshold、row_ids、metrics 等 |
-| D | verify_result(context, result, checks) | passed 布尔值、非空 checks 布尔字典和 reason。可选 continue 仅在验证通过时请求继续 |
-| E | render_report(record) | 字符串字典，键为 json 和 md。同一份任务数据生成两种文本 |
+| C | prepare_completion(rows, profile, params) | 遮蔽后的 MaskedTable 与可见掩码 |
+| C | run_completion(masked, mask, params) | 真实补全或人工遮蔽实验的 prediction、imputed_mask、feature_names、row_ids 等 |
+| D | prepare_anomaly(rows, profile, params) | 带稳定行号的 DataFrame 和候选关系 |
+| D | run_anomaly(frame, analysis, params) 直接调用 detect_for_a | predictions、issues、summary、relationships、metrics，兼容 scores、labels、row_ids |
+| D | verify_result(context, result, checks) | D 按工具核对执行前原表和结果，返回 passed、checks 和 reason |
+| E | render_report(record) | 从同一份任务数据生成 json 和 md |
 
-prepare_completion、prepare_anomaly 和 list_cases 是本工程为适配数据准备而增加的函数。其他人无需单独部署服务。凡涉及实验副本，保留稳定行号并使用新副本操作。真实实现接入前核对掩码含义、二维形状、空值和异常参数约定。
+## C、D 联调
 
-## 逐个替换
-
-例如 C 已交付相同签名的 run_completion。保留其余模拟模块，在 main.py 创建 app 之前插入以下两行导入和一行替换。示例模块名按实际代码修改。
-
-~~~python
-from dataclasses import replace
-from tools.completion import run_completion
-
-TEAM = replace(TEAM, run_completion=run_completion, source="mixed")
-~~~
-
-重启后用 demo_01 的补全请求验证。所有模拟项替换并通过真实案例后才将 source 改为 real。部分模拟时保留 mixed，记录实际采用的函数版本。不要把模拟补全的零填充或模拟异常的阈值判断当成 TensorLy 或 PyOD 试验结果。
+生产入口在 main.py 的 TEAM 中直接登记函数，详见 [函数、参数及前端适配](cd-integration.md)。每个任务保留稳定行号，禁止直接覆盖原数据。使用 demo_01 的 12 行合成数据可测试遮蔽补全及异常检测。上传表还支持真实缺失补全。无需启动单独的算法服务。
 
 ## 管理员查看执行实录
 

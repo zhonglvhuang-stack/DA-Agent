@@ -164,6 +164,15 @@ class MySQLStore(TaskStore):
         """输入任务与格式，输出已校验的治理报告。"""
         return self.download(task_id, "reports", fmt).read_bytes().decode("utf8")
 
+    def case_tasks(self):
+        """输入当前数据库，输出按更新时间倒序的任务索引，不读取快照或报告。"""
+        with self.transaction() as cur:
+            cur.execute(
+                """SELECT case_id,task_id,mode,status,stage,updated_at
+                   FROM governance_tasks ORDER BY updated_at DESC, task_id DESC"""
+            )
+            return [(*row[:-1], row[-1].replace(tzinfo=UTC)) for row in cur]
+
     def read_summary(self, task_id):
         """输入任务编号，输出仅用于状态轮询的小型记录。"""
         with self.transaction() as cur:

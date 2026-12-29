@@ -11,7 +11,7 @@
 
 ## 提交诊断任务
 
-上传模式仅开放「数据质量诊断」，沿用现有目标和模型选择。在用户点击开始后调用 `POST /api/tasks`。使用最近一次预览成功的 dataset_id 和 sheet_index。不能同时提交 case_id。预置案例沿用现有 case_id，省略 dataset_id 和 sheet_index。参考以下代码，将 api 替换为项目已有的请求实例，按项目是否已包含 /api 前缀及解包 data 的方式调整。
+根据最新预览的 modes 展示诊断、补全和异常检测。数值多选使用 numeric_columns。真实补全不传 missing_rate，遮蔽实验必须传 missing_rate 和 seed。异常真实标签列 label_column 可选。按 [C、D 参数和展示说明](cd-integration.md) 构造请求并处理验证结果。下方以诊断为例。在用户点击开始后调用 `POST /api/tasks`。使用最近一次预览成功的 dataset_id 和 sheet_index。不能同时提交 case_id。预置案例沿用现有 case_id，省略 dataset_id 和 sheet_index。参考以下代码，将 api 替换为项目已有的请求实例，按项目是否已包含 /api 前缀及解包 data 的方式调整。
 
 ~~~js
 const form = new FormData()
@@ -38,7 +38,7 @@ const { data: task } = await api.post('/api/tasks', {
 沿用 `GET /api/tasks/{task_id}/stream` 的消息事件和断线续传。上传与预览展示在任务开始前，不增加流式消息条数。协议详见同目录 vue-stream-prompt.md。
 
 - 第 1 条 analysis 的 data 增加 sheet、sheet_index、types 和 iqr_skipped。iqr_skipped 是被跳过的数值列与原因的映射。分开展示跳过和已检查为零的列。
-- 第 3 条 execution 增加 data.groups，每项有 issue、field、count、evidence 和 file。missing 为缺失单元格，duplicate 为重复记录，iqr_outlier 为可疑离群值。field 可能是字段数组。evidence 最多 10 个源行号，count 是整组数量。三种计数可能重叠，不可相加当作问题行数。
+- 规则检查的 execution 增加 data.groups，每项有 issue、field、count、evidence 和 file。missing 为缺失单元格，duplicate 为重复记录，iqr_outlier 为可疑离群值。field 可能是字段数组。evidence 最多 10 个源行号，count 是整组数量。三种计数可能重叠，不可相加当作问题行数。
 - 只在报告卡片收到 downloads 后提供下载。该流程只读，避免提示“数据已修复”。
 - 失败优先显示响应中的 message 或 detail。HTTP 413 表示超限，415 表示格式不支持，422 表示表头、内容、选表或参数不合规，404 表示编号不存在，503 表示文件或存储异常。不要自动重新创建任务。
 

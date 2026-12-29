@@ -13,7 +13,9 @@ class Rejected(ValueError):
 
 def allowed_tools(task, history):
     """输入：任务和已执行记录。输出：当前轮可选的工具与唯一允许的参数。"""
-    target = TOOLS[task.mode]  # 当前模式要求最终执行的工具，例如补全任务的 run_completion。
+    target = TOOLS[
+        task.mode
+    ]  # 当前模式要求最终执行的工具，例如补全任务的 run_completion。
     allowed = {target: task.params}  # 初始只允许目标工具及用户已经确认的参数。
     # 数值任务可在实验前加做一次规则检查，不能跨模式执行另一类实验。
     if not history:
@@ -33,9 +35,13 @@ def check_plan(plan: Plan, task: Task, history):
     )
     if plan.tool not in options:
         raise Rejected("未知工具或当前模式/阶段不允许调用")
-    expected = options[plan.tool]  # 从白名单取出标准参数，与模型给出的 plan.params 逐项对照。
+    expected = options[
+        plan.tool
+    ]  # 从白名单取出标准参数，与模型给出的 plan.params 逐项对照。
     # Python 中 True == 1。除数值外必须逐项检查类型，禁止模型改写 seed。
-    if plan.params != expected or any(type(v) is not type(expected[k]) for k, v in plan.params.items()):
+    if plan.params != expected or any(
+        type(v) is not type(expected[k]) for k, v in plan.params.items()
+    ):
         raise Rejected("工具参数与已校验的请求不一致")
     note("工具校验通过", "工具名、参数值及类型均匹配。", tool=plan.tool)
     return plan
@@ -71,42 +77,37 @@ def execute_plan(plan, task, history, team, rows, profile):
     check_plan(plan, task, history)
     # 传给工具的是数据和参数的深拷贝，防止工具修改原始行或已记录的计划。
     data, params = deepcopy(rows), deepcopy(plan.params)
-    # 显式白名单，不用 eval、动态导入或模型指定的文件路径。
-    match plan.tool:
-        case "run_rule_checks":
-            return {
-                "issues": invoke(
-                    "run_rule_checks", team.run_rule_checks, {"rows": data, "profile": deepcopy(profile)}
-                )
-            }
-        case "run_completion":
-            # masked 中被隐藏的值为 None。mask 是同形状的布尔表，True 表示该位置仍可见。
-            masked, mask = invoke(
-                "prepare_completion", team.prepare_completion, {"rows": data, "params": params.copy()}
+    if plan.tool == "run_rule_checks":
+        return {
+            "issues": invoke(
+                "run_rule_checks",
+                team.run_rule_checks,
+                {"rows": data, "profile": deepcopy(profile)},
             )
-            check_mask(masked, mask, params["missing_rate"])
+        }
+    inputs = {"rows": data, "profile": deepcopy(profile), "params": params.copy()}
+    try:
+        if plan.tool == "run_completion":
+            masked, mask = invoke("prepare_completion", team.prepare_completion, inputs)
+            # 演示使用固定宽度的列表。C 在运行前按实际表格维度验证掩码。
+            if not team.integrated:
+                check_mask(masked, mask, params["missing_rate"])
             return invoke(
-                "run_completion", team.run_completion, {"masked": masked, "mask": mask, "params": params}
+                "run_completion",
+                team.run_completion,
+                {"masked": masked, "mask": mask, "params": params},
             )
-        case "run_anomaly":
-            # features[i] 是第 i 行数值特征，ids[i] 保存对应的原始行号，供结果定位。
-            features, ids = invoke("prepare_anomaly", team.prepare_anomaly, {"rows": data})
-            note(
-                "核对异常检测输入",
-                "每行对应唯一标识，特征必须非空、等宽且数值有限。",
-                ids=ids,
-                rows=len(features),
-            )
-            if not features or len(features) != len(ids) or len(set(ids)) != len(ids):
-                raise Rejected("异常检测输入与行标识不匹配")
-            if not features[0] or any(
-                len(row) != len(features[0])
-                or any(type(x) not in (int, float) or not math.isfinite(x) for x in row)
-                for row in features
-            ):
-                raise Rejected("异常特征含空值、非有限值或列数不一致")
+        if plan.tool == "run_anomaly":
+            frame, analysis = invoke("prepare_anomaly", team.prepare_anomaly, inputs)
             return invoke(
-                "run_anomaly", team.run_anomaly, {"features": features, "ids": ids, "params": params}
+                "run_anomaly",
+                team.run_anomaly,
+                {"frame": frame, "analysis": analysis, "params": params},
             )
-        case _:
-            raise Rejected("未登记的工具")
+        raise Rejected("未登记的工具")
+    except Rejected:
+        raise
+    except (ValueError, ArithmeticError) as exc:
+        raise Rejected(
+            "工具无法处理该数据，请检查选列、有效样本和参数：" + str(exc)[:240]
+        ) from exc

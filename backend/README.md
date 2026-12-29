@@ -1,6 +1,8 @@
 # DA-Agent 后端
 
-可独立运行五人 Vue 方案中 A 的任务控制流程。开发环境使用 Python 3.12。FastAPI 将原始文件、任务快照、报告、调试实录保存到本地磁盘，MySQL 管理任务摘要、事件与文件索引。详见[存储与前端接口](docs/storage.md)。独立演示 demo.py 仍将结果保存至 outputs。预置样例的补全与异常实验使用模拟工具，不能用作实验分数。
+可独立运行五人 Vue 方案中 A 的任务控制流程。开发环境使用 Python 3.12。FastAPI 将原始文件、任务快照、报告、调试实录保存到本地磁盘，MySQL 管理任务摘要、事件与文件索引。详见[存储与前端接口](docs/storage.md)。独立演示 demo.py 仍将结果保存至 outputs。main.py 已接入 C 的 TensorLy 补全和 D 的异常检测、验证。demo.py 仍用于模拟联调。
+
+请先阅读 [C、D 集成和前端参数说明](docs/cd-integration.md)。首次安装或更新后在 backend 执行 `python -m pip install -r requirements.txt`。工具源码和依赖清单都在 backend 内。
 
 ## 系统提示词
 
@@ -18,7 +20,7 @@
 
 ## 上传与诊断
 
-先 POST /api/datasets/upload，再 GET /api/datasets/{dataset_id}/preview。用 dataset_id 替代 case_id 提交 diagnose 任务，可按 sheet_index 选表。上传文件支持 CSV、TSV、XLSX 和 XLS，检查真实缺失、整行重复及数值离群，不改写原表。详见 [Vue 上传适配提示词](docs/vue-upload-prompt.md)。启动时会自动创建 governance_datasets 表。原件位于 STORAGE_ROOT/uploads/文件类型/，使用随机编号命名。预览接口沿用局域网访问限制，持有数据集编号的获准设备可以读取预览，当前没有按用户隔离。模型会接收任务目标、文件名、列名、统计摘要和聚合证据。
+先 POST /api/datasets/upload，再 GET /api/datasets/{dataset_id}/preview。用 dataset_id 替代 case_id，按预览返回的 modes 提交 diagnose、completion 或 anomaly 任务，可按 sheet_index 选表。上传文件支持 CSV、TSV、XLSX 和 XLS，检查真实缺失、整行重复及数值离群，不改写原表。详见 [Vue 上传适配提示词](docs/vue-upload-prompt.md)。启动时会自动创建 governance_datasets 表。原件位于 STORAGE_ROOT/uploads/文件类型/，使用随机编号命名。预览接口沿用局域网访问限制，持有数据集编号的获准设备可以读取预览，当前没有按用户隔离。模型会接收任务目标、文件名、列名、统计摘要和聚合证据。
 
 ## 任务消息流
 
@@ -98,7 +100,10 @@ python -m pytest -q
 | GET /health | 查看工具来源 source、规划来源 planner_source 和模型名称 |
 | GET /api/models | 取得模型选项和默认配置编号。查询已启用的数据库配置，不向模型发送请求 |
 | GET /api/cases | 获取案例编号与可用模式，不能传本机路径 |
+| GET /api/cases/all?include_tasks=true | 管理员查看全部案例与任务索引。省略查询参数只带每个案例的最近任务。[目录与过程回放](docs/vue-case-catalog.md) |
 | POST /api/tasks | 提交 [请求样例](fixtures/requests.json)，HTTP 202 表示入队，422 表示请求有误 |
+| GET /api/tasks/{task_id}/stream | SSE 实时接收或回放各轮消息，支持按事件编号续传 |
+| GET /api/tasks/{task_id}/timeline | 获取阶段时间、轮数、工具耗时和验证状态 |
 | GET /api/tasks/{task_id} | 建议每两秒查一次。queued 和 running 继续轮询，succeeded、needs_review、failed 停止 |
 | GET /api/tasks/{task_id}/result | 终态后获取执行记录。待复核与失败任务不发布未验证的工具输出 |
 | GET /api/tasks/{task_id}/report?format=md | format 可用 md 或 json。待复核只提供诊断说明，失败或未完成时返回 409 |
@@ -113,13 +118,13 @@ python -m pytest -q
 
 ## 模型选择与回放
 
-服务每次从 MySQL 读取已启用的配置，按创建时间排序。前端在 model_id 中指定配置编号，省略则使用第一项。没有启用项时保留本地模拟流程。模型连接失败不会自动切换其他服务。
+服务每次从 MySQL 读取已启用的配置，按创建时间排序。前端在 model_id 中指定配置编号，省略则使用第一项。没有启用项时由本地规划器选择目标工具，main.py 仍然运行实际的 C、D 算法。模型连接失败不会自动切换其他服务。
 
 本机服务可以直接填写 http://127.0.0.1:3425/v1、http://localhost:11434/v1 或 http://[::1]:8080/v1。更改端口后重新填写对应密钥，匿名服务可传 null。保存后刷新 GET /api/models 即可，无需重启。
 
 若要回放，在 .env 中把 REPLAY_TASK 设为已成功的任务编号，重启后提交相同治理参数，省略 model_id 或指定 replay。系统只复用计划，重新校验并执行本地工具。清空该项并重启即可恢复。demo.py 始终走独立的本地单选示例。
 
-source=mock 表示队友模块仍为模拟实现。planner_source 独立标注 mock、mock-http、live 或 replay。live 表示配置为在线请求，实际成功与否见每一轮的 attempts。
+main.py 的健康检查返回 source=integrated，上传任务标记 source=upload，独立模拟环境标记 source=mock。planner_source 独立标注 mock、mock-http、live 或 replay。live 表示配置为在线请求，实际成功与否见每一轮的 attempts。
 
 ## 建议先读的代码
 
@@ -137,7 +142,7 @@ source=mock 表示队友模块仍为模拟实现。planner_source 独立标注 m
 
 在 PyCharm 运行 main.py 后打开 http://127.0.0.1:8001/docs 。通过 Authorize 填入本机 .env 的 MODEL_ADMIN_TOKEN。用 POST /api/tasks 提交任务，复制 task_id。轮询 GET /api/tasks/{task_id}，等状态变成 succeeded、needs_review 或 failed 后，调用 GET /api/tasks/{task_id}/trace。选择 html 下载可折叠报告，或选择 json 读取 events 数组。旧任务缺少实录时返回 404。
 
-按 agent/workflow.py → agent/planner.py → agent/llm_client.py → agent/tool_router.py → mocks/team.py 阅读。模型请求记录发给 SDK 的 messages，模型返回记录用于规划的回复正文、用量或错误类型。规划结论显示模型输出的 reason，验证裁决与下一步展示控制器实际检查的字段。模型内部推理不可见。模拟或回放时没有网络请求则无请求记录。agent/trace.py 负责采集和生成 HTML，agent/store.py 在阶段切换时提交累计数据，最后一次与任务终态一起提交。进程强制退出时只保留最后成功提交的阶段。
+按 agent/workflow.py → agent/planner.py → agent/llm_client.py → agent/tool_router.py → tools/completion.py 或 tools/anomaly/report.py → tools/verifier.py 阅读。模型请求记录发给 SDK 的 messages，模型返回记录用于规划的回复正文、用量或错误类型。规划结论显示模型输出的 reason，验证裁决与下一步展示控制器实际检查的字段。模型内部推理不可见。模拟或回放时没有网络请求则无请求记录。agent/trace.py 负责采集和生成 HTML，agent/store.py 在阶段切换时提交累计数据，最后一次与任务终态一起提交。进程强制退出时只保留最后成功提交的阶段。
 
 实录包含原始行和未验证的输出，仅限授权人员查看。不要把凭据写进任务目标或数据。当前实现适合小型联调样例，接入大数据集前要评估存储、MySQL 单包限制与保留周期。demo.py 使用文件存储，在 outputs/<task_id>/runtime.html 和 runtime.json 查看。
 

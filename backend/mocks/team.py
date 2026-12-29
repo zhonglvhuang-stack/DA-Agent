@@ -2,6 +2,7 @@
 
 import csv
 import json
+import math
 import random
 from collections import Counter
 from pathlib import Path
@@ -116,7 +117,7 @@ def run_rule_checks(rows, profile):
     return issues
 
 
-def prepare_completion(rows, params):
+def prepare_completion(rows, profile, params):
     """输入：数值记录和遮蔽参数。输出：仅含可见值的副本、可见掩码。"""
     values = [[float(row[k]) for k in ("x", "y")] for row in rows]
     total = len(values) * 2
@@ -144,13 +145,25 @@ def run_completion(masked, mask, params):
     }
 
 
-def prepare_anomaly(rows):
+def prepare_anomaly(rows, profile, params):
     """输入：数值记录。输出：特征副本与原始行标识，不提供标签。"""
     return [[float(r["x"]), float(r["y"])] for r in rows], [r["row_id"] for r in rows]
 
 
 def run_anomaly(features, row_ids, params):
     """输入：特征、行标识和固定参数。输出：模拟分数、标签、阈值与行映射。"""
+    if (
+        not features
+        or len(features) != len(row_ids)
+        or len(set(row_ids)) != len(row_ids)
+    ):
+        raise ValueError("异常检测输入与行标识不匹配")
+    if not features[0] or any(
+        len(row) != len(features[0])
+        or any(type(x) not in (int, float) or not math.isfinite(x) for x in row)
+        for row in features
+    ):
+        raise ValueError("异常特征含空值、非有限值或列数不一致")
     scores = [0.99 if row[0] > 100 else 0.05 for row in features]
     return {
         "scores": scores,
@@ -238,9 +251,19 @@ def render_report(record):
         if explanation.get("warning"):
             sections.append(explanation["warning"])
     detail = "\n\n".join(sections)
-    if record.get("source") == "upload":
+    if record.get("source") in ("upload", "integrated"):
+        default_heading = (
+            "数据质量诊断报告"
+            if record["source"] == "upload"
+            else "数据治理报告（联调）"
+        )
+        heading = {"completion": "缺失值补全报告", "anomaly": "异常检测报告"}.get(
+            record["request"]["mode"], default_heading
+        )
+        if record.get("status") != "succeeded":
+            heading = "待复核诊断说明"
         md = (
-            f"# 数据质量诊断报告\n\n任务 {record['task_id']} · {record['status']}\n\n"
+            f"# {heading}\n\n任务 {record['task_id']} · {record['status']}\n\n"
             f"{record['message']}\n\n{detail}\n\n## 任务明细\n\n~~~json\n{content}\n~~~\n"
         )
         return {"json": content, "md": md}

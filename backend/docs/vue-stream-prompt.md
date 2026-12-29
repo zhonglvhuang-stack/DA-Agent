@@ -28,6 +28,8 @@
 
 ## 卡片字段与展示
 
+补全和异常检测参见 [C、D 联调说明](cd-integration.md)。第三条展示工具统计，第四条验证通过后可用 imputed_cells 或 review_rows 展示少量示例。完整结果按需读取 /result。
+
 1. analysis 数据画像与质量分析。先展示 file、rows、fields、metrics、missing、duplicates、iqr_outliers，随后在同一条追加 issues 和详细解读。fields 是本次分析字段，可能只覆盖部分原表。issues 每项含 id、field、count、status、issue。count 为空时不要推断为零。先展示待核查问题数，问题描述如与详细解读重复，只在展开区显示。distribution 每行有 values、count、sample_lines，可展开为联合分布表或绘图。不要把未返回的组合自动视为 0。
 2. plan 治理计划。展示 label、tool、params、parameters 和 context。params 是实际调用参数，可能为空。parameters 是便于展示的名称、取值和说明，可能包括检查范围等上下文。不要展示 reason，也不要补造默认算法参数。
 3. execution 工具执行结果。展示 tool、params、metrics、distribution 和解读。verification 为 pending 时标记“已执行，待验证”。收到同一轮 verification 后更新角标。执行完毕不能直接标为验证通过。

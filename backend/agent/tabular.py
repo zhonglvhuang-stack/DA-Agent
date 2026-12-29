@@ -9,6 +9,7 @@ from datetime import date, datetime, time
 from zipfile import ZipFile
 
 import openpyxl
+import pandas as pd
 import xlrd
 from defusedxml import ElementTree
 from fastapi import HTTPException
@@ -253,3 +254,164 @@ def parse_table(raw, fmt, index=None):
     except Exception as exc:
         # 第三方工作簿解析库对损坏文件可能抛出不同类型的异常。
         raise HTTPException(422, "工作簿损坏、加密或扩展名与内容不符") from exc
+
+
+def reserved_role(name):
+    """输入字段名，输出编号、标签或时间等保留角色，普通字段返回空值。
+    所有检测入口共用的保留字段策略，支持大小写、下划线、驼峰和中文。"""
+    key = re.sub(
+        r"[^a-z0-9\u4e00-\u9fff]+",
+        "_",
+        re.sub(r"([a-z])([A-Z])", r"\1_\2", name.strip()).lower(),
+    ).strip("_")
+    tokens = set(key.split("_"))
+    if (
+        tokens
+        & {
+            "truth",
+            "label",
+            "labels",
+            "target",
+            "class",
+            "outcome",
+            "injected",
+            "anomaly",
+            "outlier",
+            "potability",
+            "quality",
+            "groundtruth",
+            "fraud",
+        }
+        or key in {"y_true", "y_pred", "y_test", "prediction", "isfraud"}
+        or re.search(r"标签|真值|注入|异常标记|预测结果|是否异常", key)
+    ):
+        return "label"
+    if (
+        tokens
+        & {
+            "id",
+            "uuid",
+            "rank",
+            "isbn",
+            "isbn13",
+            "code",
+            "zip",
+            "postcode",
+            "zipcode",
+            "key",
+            "serial",
+            "phone",
+            "unnamed",
+        }
+        or key.endswith(
+            (
+                "ordernumber",
+                "invoiceno",
+                "identifier",
+                "编号",
+                "编码",
+                "序号",
+                "学号",
+                "_number",
+                "_no",
+            )
+        )
+        or key
+        in {"index", "row_index", "level_0", "number", "no", "uid", "sku", "rowid"}
+    ):
+        return "identifier"
+    if key in {
+        "date",
+        "time",
+        "date_time",
+        "timestamp",
+        "datetime",
+        "日期",
+        "时间",
+        "时间戳",
+    }:
+        return "time"
+    if tokens & {"year", "month", "quarter", "weekday"} or key in {"年份", "月份"}:
+        return "calendar"
+
+
+def measures(types):
+    """输入列类型，输出排除编号、标签和时间字段的数值列。"""
+    return [
+        k
+        for k, t in types.items()
+        if t in ("integer", "number") and not reserved_role(k)
+    ]
+
+
+def describe_upload(table):
+    """输入当前工作表，输出本表可用模式、数值候选列和已解析的类型。"""
+    info = table.describe()
+    # 仅当其余值都可识别为数字时，才把占位符当作缺失，保留文本列中的字面值。
+    markers = {"?", "na", "n/a", "nan", "null"}
+    normalize = set()
+    for i, k in enumerate(table.fields):
+        if info["types"][k] != "text" or reserved_role(k):
+            continue
+        kind = infer_type(
+            row[i] for _, row in table.records if row[i].lower() not in markers
+        )
+        if kind in ("integer", "number"):
+            normalize.add(i)
+            info["types"][k] = kind
+    if normalize:
+        table.records = [
+            (
+                n,
+                tuple(
+                    "" if i in normalize and val.lower() in markers else val
+                    for i, val in enumerate(row)
+                ),
+            )
+            for n, row in table.records
+        ]
+    fields = measures(info["types"])
+    return {
+        **info,
+        "numeric_columns": fields,
+        "modes": upload_modes(fields, info["rows"]),
+    }
+
+
+def upload_modes(fields, rows):
+    """输入候选数值列和行数，输出可用于预览和目录的治理模式。"""
+    modes = ["diagnose"]
+    if len(fields) >= 2 and rows >= 2:
+        modes.append("completion")
+    if fields:
+        modes.append("anomaly")
+    return modes
+
+
+def row_keys(rows, profile):
+    """输入原始行和字段名，输出有效的业务 row_id，缺失或重复时统一使用源行号。"""
+    if profile.get("method") != "upload":
+        return [r["row_id"] for r in rows]
+    if "row_id" in profile["fields"]:
+        index = profile["fields"].index("row_id")
+        keys = [row[index] for _, row in rows]
+        if all(keys) and len(keys) == len(set(keys)):
+            return keys
+    return [n for n, _ in rows]
+
+
+def frame_for(rows, profile):
+    """输入预置记录或上传记录，输出原序 DataFrame，缺失数值保留为 NaN。"""
+    if profile.get("method") == "upload":
+        frame = pd.DataFrame([row for _, row in rows], columns=profile["fields"])
+        frame["row_id"] = row_keys(rows, profile)
+        types = profile["types"]
+    else:
+        frame = pd.DataFrame(rows)
+        types = {k: "number" for k in profile["fields"]}
+    for name, kind in types.items():
+        if name == "row_id":
+            continue
+        series = frame[name].replace("", None)
+        frame[name] = series.astype(float) if kind in ("number", "integer") else series
+    return frame

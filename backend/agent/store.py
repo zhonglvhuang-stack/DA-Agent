@@ -33,6 +33,10 @@ class TaskStore(ABC):
         """输入编号，输出供状态轮询使用的记录。"""
         return self.read_record(task_id)
 
+    @abstractmethod
+    def case_tasks(self):
+        """输入当前任务库，输出按最近更新排序的案例编号和任务摘要。"""
+
     def timeline(self, task_id):
         """输入任务编号，输出不含原始数据和自由文本的事件序列。"""
         lines = (
@@ -108,6 +112,25 @@ class FileStore(TaskStore):
     def __init__(self, root: Path):
         """输入：输出根目录。输出：文件存储实例。"""
         self.root = root
+
+    def case_tasks(self):
+        """输入离线目录，输出与数据库一致的任务索引，不返回原始请求。"""
+        rows = []
+        for path in self.root.glob("*/task.json"):
+            tid = path.parent.name
+            if (
+                not re.fullmatch(r"[0-9a-f]{32}", tid)
+                or path.resolve() != path.absolute()
+            ):
+                continue
+            state = self.read_summary(tid)
+            request = state["request"]
+            key = request.get("dataset_id") or request["case_id"]
+            updated = datetime.fromtimestamp(path.stat().st_mtime, UTC)
+            rows.append(
+                (key, tid, request["mode"], state["status"], state["stage"], updated)
+            )
+        return sorted(rows, key=lambda row: (row[-1], row[1]), reverse=True)
 
     def read_trace(self, task_id, fmt):
         """输入：任务编号、格式。输出：离线实录正文。"""

@@ -8,9 +8,19 @@ from urllib.parse import urlsplit
 from dotenv import load_dotenv
 
 from agent.mysql_store import MySQLStore
+from agent.ports import Modules
 from api.routes import create_app
 from experiments.movie import movie_cases
-from mocks.team import TEAM
+from mocks.team import (
+    list_cases,
+    load_dataset,
+    profile_dataframe,
+    render_report,
+    run_rule_checks,
+)
+from tools.anomaly.report import detect_for_a, prepare_anomaly
+from tools.completion import prepare_completion, run_completion
+from tools.verifier import verify_result
 
 ROOT = (
     Path(__file__).resolve().parent
@@ -50,8 +60,21 @@ def lan_settings():
 
 # 不填联调电脑 IP 时保持本机模式。前端页面来源与访问者的 IP 可能不同。
 clients, origins = lan_settings()
-# 组员交接时在这里用 dataclasses.replace(TEAM, run_completion=真实函数) 逐个替换。
-# app 是 Uvicorn 加载的 FastAPI 应用。MySQLStore 保存任务，TEAM 提供队友模块。
+# A 保留现有读取和报告入口，生产任务使用 C 补全和 D 检测、验证。
+TEAM = Modules(
+    list_cases=list_cases,
+    load_dataset=load_dataset,
+    profile_dataframe=profile_dataframe,
+    run_rule_checks=run_rule_checks,
+    prepare_completion=prepare_completion,
+    run_completion=run_completion,
+    prepare_anomaly=prepare_anomaly,
+    run_anomaly=detect_for_a,
+    verify_result=verify_result,
+    render_report=render_report,
+    source="integrated",
+    integrated=True,
+)
 app = create_app(
     MySQLStore(),
     TEAM,

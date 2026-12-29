@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from dataclasses import replace
+from functools import partial
 from statistics import quantiles
 
 from agent.tabular import infer_type
@@ -107,14 +108,32 @@ def totals(issues):
     return dict(counts)
 
 
-def upload_modules(team, table, info):
+def upload_modules(team, table, info, label_column=None):
     """输入已校验的上传表和通用模块，输出本次任务独享的数据源与规则工具。"""
+    records = table.records
+    prepare = team.prepare_anomaly
+    if label_column:
+        # 在画像、规则预检及模型分析之前隔离真值，D 的外层接口只在预测完毕后评分。
+        i = info["fields"].index(label_column)
+        truth = [int(float(row[i])) for _, row in records]
+        records = [(n, row[:i] + row[i + 1 :]) for n, row in records]
+        info = {
+            **info,
+            "fields": [k for k in info["fields"] if k != label_column],
+            "types": {k: v for k, v in info["types"].items() if k != label_column},
+            "columns": info["columns"] - 1,
+            "numeric_columns": [
+                k for k in info["numeric_columns"] if k != label_column
+            ],
+        }
+
+        prepare = partial(team.prepare_anomaly, truth=truth)
 
     def load(uid):
         """输入数据集编号，输出选表时绑定的记录和元数据。"""
         if uid != info["dataset_id"]:
             raise ValueError("数据集编号不一致")
-        return table.records, info
+        return records, info
 
     return replace(
         team,
@@ -122,5 +141,6 @@ def upload_modules(team, table, info):
         load_dataset=load,
         profile_dataframe=profile,
         run_rule_checks=rules,
-        verify_result=verify,
+        prepare_anomaly=prepare,
+        verify_result=team.verify_result if team.integrated else verify,
     )

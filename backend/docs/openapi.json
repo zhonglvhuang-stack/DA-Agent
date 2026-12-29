@@ -486,6 +486,52 @@
         }
       }
     },
+    "/api/cases/all": {
+      "get": {
+        "summary": "全量查询预置案例、上传数据和历史案例（管理员）",
+        "description": "输入是否展开全部任务，输出全局案例目录、任务数量和最近更新的任务。",
+        "operationId": "all_cases_api_cases_all_get",
+        "security": [
+          {
+            "ModelAdminToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "include_tasks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Tasks"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseCatalog"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/tasks": {
       "post": {
         "summary": "提交治理任务，可指定 model_id",
@@ -535,6 +581,34 @@
                     "mode": "diagnose",
                     "goal": "检查缺失、重复和数值离群点",
                     "params": {}
+                  }
+                },
+                "real_completion": {
+                  "summary": "真实缺失补全（替换上传编号和列名）",
+                  "value": {
+                    "dataset_id": "ds_00000000000000000000000000000000",
+                    "mode": "completion",
+                    "goal": "补全传感器缺失读数",
+                    "params": {
+                      "numeric_columns": [
+                        "x",
+                        "y"
+                      ],
+                      "rank": 1,
+                      "seed": 42,
+                      "n_iter_max": 250
+                    }
+                  }
+                },
+                "labeled_anomaly": {
+                  "summary": "异常检测并按真实标签评分（替换上传编号和列名）",
+                  "value": {
+                    "dataset_id": "ds_00000000000000000000000000000000",
+                    "mode": "anomaly",
+                    "goal": "定位异常并评分",
+                    "params": {
+                      "label_column": "is_anomaly"
+                    }
                   }
                 }
               }
@@ -862,6 +936,175 @@
         ],
         "title": "Body_upload_api_datasets_upload_post"
       },
+      "CaseCatalog": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "task_count": {
+            "type": "integer",
+            "title": "Task Count"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CaseEntry"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "task_count",
+          "items"
+        ],
+        "title": "CaseCatalog"
+      },
+      "CaseEntry": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "preset",
+              "upload",
+              "history"
+            ],
+            "title": "Kind"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "case_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Id"
+          },
+          "dataset_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "modes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Modes"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available",
+            "description": "是否已登记且原件初检可用，提交前以预览为准"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason",
+            "default": ""
+          },
+          "file_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Type"
+          },
+          "rows": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows"
+          },
+          "columns": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Columns"
+          },
+          "sheet_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sheet Index"
+          },
+          "task_count": {
+            "type": "integer",
+            "title": "Task Count",
+            "default": 0
+          },
+          "latest_task": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TaskEntry"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tasks": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/TaskEntry"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tasks",
+            "description": "仅 include_tasks=true 时返回，最近更新在前"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "name",
+          "source",
+          "modes",
+          "available"
+        ],
+        "title": "CaseEntry"
+      },
       "ConfigChanges": {
         "properties": {
           "base_url": {
@@ -1133,6 +1376,13 @@
             "type": "array",
             "title": "Modes"
           },
+          "numeric_columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Numeric Columns"
+          },
           "status": {
             "type": "string",
             "title": "Status"
@@ -1304,6 +1554,13 @@
             "type": "array",
             "title": "Modes"
           },
+          "numeric_columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Numeric Columns"
+          },
           "status": {
             "type": "string",
             "title": "Status"
@@ -1465,7 +1722,8 @@
           "params": {
             "additionalProperties": true,
             "type": "object",
-            "title": "Params"
+            "title": "Params",
+            "description": "补全支持 numeric_columns、rank、seed、n_iter_max，可选 missing_rate 做遮蔽实验。异常检测支持 numeric_columns 和 label_column。"
           }
         },
         "additionalProperties": false,
@@ -1475,6 +1733,40 @@
           "goal"
         ],
         "title": "Task"
+      },
+      "TaskEntry": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id"
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "task_id",
+          "mode",
+          "status",
+          "stage",
+          "updated_at"
+        ],
+        "title": "TaskEntry"
       },
       "ValidationError": {
         "properties": {

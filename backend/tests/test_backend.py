@@ -65,7 +65,8 @@ def test_full_path(tmp_path, body):
         if body["mode"] == "diagnose":
             assert [i["evidence"] for i in state["issues"]] == ["r2", "r4"]
         elif body["mode"] == "completion":
-            assert sum(v == 0 for row in state["result"]["prediction"] for v in row) == 2
+            # 联调样例已扩为 12 行，模拟工具零填充数随遮蔽比例变化。
+            assert sum(v == 0 for row in state["result"]["prediction"] for v in row) == 5
         else:
             assert state["result"]["row_ids"][state["result"]["labels"].index(1)] == "n4"
     assert all(p.read_bytes() == content for p, content in originals.items())

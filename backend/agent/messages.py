@@ -21,6 +21,19 @@ TITLES = {
     "report": "治理报告",
 }
 LABELS = {
+    "execution": "工具执行成功",
+    "mask": "可见掩码与输入一致",
+    "finite_prediction": "预测值均为有限数",
+    "visible_unchanged": "原有观测值保持不变",
+    "special.evaluation_mask_ok": "评测范围正确",
+    "special.imputation_mask": "补全位置正确",
+    "special.mapping": "行号与列名一致",
+    "special.validation": "补全专项检查通过",
+    "binary_labels": "预测标签合法",
+    "finite_scores": "分数与告警一致",
+    "metric_scope": "评测指标与真值范围一致",
+    "d_evidence": "原始行与字段证据有效",
+    "required_input": "验证输入完整",
     "totals": "各类问题数量与画像一致",
     "record_count": "记录数一致",
     "source": "原始记录一致",
@@ -186,6 +199,22 @@ class Messages:
                 params.append(
                     metric(k, "随机种子", v, description="固定抽样过程，便于重复实验。")
                 )
+        for key, label, description in (
+            ("rank", "分解秩", "控制低秩分解的复杂度。"),
+            ("n_iter_max", "最大迭代次数", "达到上限前可提前收敛。"),
+            ("numeric_columns", "数值列", "参与本次计算的字段。"),
+            ("label_column", "真实标签列", "只在预测完成后用于评分。"),
+        ):
+            if key in plan.params:
+                value = plan.params[key]
+                params.append(
+                    metric(
+                        key,
+                        label,
+                        "、".join(value) if isinstance(value, list) else value,
+                        description=description,
+                    )
+                )
         if not params:
             params = [
                 metric("rows", "检查范围", p["rows"], " 条", "参与检查的原始记录数。"),
@@ -203,7 +232,15 @@ class Messages:
             parameters=params,
             context={"rows": p["rows"], "fields": p["fields"]},
         )
-        if p.get("method") == "upload":
+        if plan.tool == "run_completion":
+            detail = (
+                "只对人工遮蔽的已知值计算误差。"
+                if "missing_rate" in plan.params
+                else "对数值列中的真实缺失位置生成预测，保持原有观测值。"
+            )
+        elif plan.tool == "run_anomaly":
+            detail = "按原始行号返回异常分数和预测标签。只有明确指定真实标签列才计算评测指标。"
+        elif p.get("method") == "upload":
             detail = "逐列统计空值，按全部字段判重。"
             if p["iqr_outliers"]:
                 detail += f"对 {len(p['iqr_outliers'])} 个适用数值列按 1.5 倍四分位距检查离群点。"
@@ -281,6 +318,39 @@ class Messages:
                     metric("issues", "规则记录", len(result["issues"]), " 条")
                 )
                 detail = "规则记录数表示本次检查返回的条目数，不等同于异常行数。"
+        elif result.get("source") == "C":
+            extra["parameters"] = result["parameters"]
+            extra["feature_names"] = result["feature_names"]
+            extra["completion_mode"] = result["mode"]
+            metrics.append(
+                metric(
+                    "imputed_cell_count",
+                    "预测位置",
+                    result["imputed_cell_count"],
+                    " 个",
+                )
+            )
+            detail = f"TensorLy 生成 {result['imputed_cell_count']} 个预测值。"
+            if result["n_evaluated"]:
+                detail += f"其中 {result['n_evaluated']} 个有已知真值，可用于评测。"
+            else:
+                detail += "真实缺失位置没有真值，无法评估误差。"
+        elif result.get("source") == "D":
+            stats = result["summary"]
+            extra["summary"] = stats
+            metrics.append(metric("total_rows", "输入记录", stats["total_rows"], " 行"))
+            if result["verified"]:
+                metrics.extend(
+                    [
+                        metric("alert_count", "优先核查", stats["alert_count"], " 行"),
+                        metric(
+                            "review_count", "全部待复核", stats["review_count"], " 行"
+                        ),
+                    ]
+                )
+                detail = f"共 {stats['review_count']} 行待复核，其中 {stats['alert_count']} 行优先核查。异常分数用于排序。"
+            else:
+                detail = result.get("reason") or "检测未得到可验证的预测。"
         elif tool == "run_completion":
             metrics.append(
                 metric("rows", "返回行数", len(result.get("prediction", [])))
@@ -302,16 +372,32 @@ class Messages:
         metrics = []
         if valid:
             labels = {
+                "accuracy": "准确率",
+                "n_evaluated": "参与评测的单元格数",
                 "mae": "平均绝对误差",
                 "rmse": "均方根误差",
                 "f1": "F1 分数",
                 "precision": "精确率",
                 "recall": "召回率",
             }
-            for k, v in (result.get("metrics") or {}).items():
+            for k, v in (verdict.get("metrics") or result.get("metrics") or {}).items():
                 if k.lower() in labels and type(v) in (float, int):
                     metrics.append(metric(k, labels[k.lower()], v))
-        self.data(passed=valid, checks=checks, action=action, metrics=metrics)
+        examples = {}
+        if valid and result.get("source") == "C":
+            examples["imputed_cells"] = result.get("imputed_cells", [])[:10]
+        if valid and result.get("source") == "D":
+            examples["relationships"] = result["relationships"]
+            examples["review_rows"] = [
+                {
+                    k: i[k]
+                    for k in ("row_id", "priority", "column", "anomaly_type", "score")
+                }
+                for i in result["issues"][:10]
+            ]
+        self.data(
+            passed=valid, checks=checks, action=action, metrics=metrics, **examples
+        )
         scope = (
             "统计可复现，字段赋值原因仍需结合业务规则核实。"
             if valid and "counts" in verdict.get("checks", {})

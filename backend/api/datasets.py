@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.routing import APIRoute
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from agent.tabular import MAX_BYTES
 
@@ -21,6 +21,7 @@ class DatasetInfo(BaseModel):
     sheet: str | None
     encoding: str | None
     modes: list[str]
+    numeric_columns: list[str] = Field(default_factory=list)
     status: str
 
 

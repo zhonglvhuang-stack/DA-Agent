@@ -14,13 +14,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 
 from agent import PROJECT_NAME
-from agent.datasets import Datasets
+from agent.datasets import Datasets, validate_selection
 from agent.messages import Messages, location, subscribe
 from agent.model_configs import ConfigError, ConfigView, ModelConfigs
 from agent.mysql_store import MySQLStore, StorageError
 from agent.store import FINAL, TaskStore
 from agent.upload_tools import upload_modules
 from agent.workflow import run_task
+from api.cases import CaseCatalog, case_catalog
 from api.datasets import dataset_router
 from api.model_configs import config_router, require_admin
 from contracts import ModelCatalog, ModelOption, Task
@@ -107,7 +108,7 @@ def create_app(
             return await call_next(request)
 
     # 正式服务只查 MySQL。测试和 demo.py 使用 FileStore 时可以给模拟服务器传入测试数据。
-    datasets = Datasets(store)
+    datasets = Datasets(store, team.integrated)
     app.include_router(dataset_router(datasets))
     configs = ModelConfigs(store) if isinstance(store, MySQLStore) else None
     if configs:
@@ -182,6 +183,19 @@ def create_app(
         """输入：无。输出：已登记案例及各自支持的模式。"""
         return team.list_cases() + [item for item, _ in additional_cases]
 
+    @app.get(
+        "/api/cases/all",
+        summary="全量查询预置案例、上传数据和历史案例（管理员）",
+        dependencies=[Depends(require_admin)],
+        response_model_exclude_none=True,
+    )
+    async def all_cases(response: Response, include_tasks: bool = False) -> CaseCatalog:
+        """输入是否展开全部任务，输出全局案例目录、任务数量和最近更新的任务。"""
+        response.headers["Cache-Control"] = "no-store"
+        return await asyncio.to_thread(
+            case_catalog, await cases(), datasets, store, include_tasks
+        )
+
     # Swagger 在没有 Vue 前端时可直接切换三组样例。
     sample_path = Path(__file__).resolve().parents[1] / "fixtures" / "requests.json"
     examples = {
@@ -197,6 +211,29 @@ def create_app(
             "params": {},
         },
     }
+    examples["real_completion"] = {
+        "summary": "真实缺失补全（替换上传编号和列名）",
+        "value": {
+            "dataset_id": "ds_" + "0" * 32,
+            "mode": "completion",
+            "goal": "补全传感器缺失读数",
+            "params": {
+                "numeric_columns": ["x", "y"],
+                "rank": 1,
+                "seed": 42,
+                "n_iter_max": 250,
+            },
+        },
+    }
+    examples["labeled_anomaly"] = {
+        "summary": "异常检测并按真实标签评分（替换上传编号和列名）",
+        "value": {
+            "dataset_id": "ds_" + "0" * 32,
+            "mode": "anomaly",
+            "goal": "定位异常并评分",
+            "params": {"label_column": "is_anomaly"},
+        },
+    }
 
     @app.post("/api/tasks", status_code=202, summary="提交治理任务，可指定 model_id")
     async def submit(
@@ -209,7 +246,13 @@ def create_app(
             table, info = await asyncio.to_thread(
                 datasets.read, task.dataset_id, task.sheet_index
             )
-            modules = upload_modules(team, table, info)
+            if task.mode not in info["modes"]:
+                raise HTTPException(422, "该工作表不支持所选模式，请检查数值列和记录数")
+            if task.mode != "diagnose":
+                await asyncio.to_thread(validate_selection, task, info, table.records)
+            modules = await asyncio.to_thread(
+                upload_modules, team, table, info, task.params.get("label_column")
+            )
             task = task.model_copy(update={"sheet_index": info["sheet_index"]})
         else:
             case = next(

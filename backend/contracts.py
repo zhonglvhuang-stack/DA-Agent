@@ -49,8 +49,9 @@ class Task(Strict):
         min_length=1, max_length=500
     )  # 用户描述的治理目标，规划器会将它发给模型。
     params: dict = Field(
-        default_factory=dict
-    )  # 补全时提供 missing_rate 和 seed，其他模式用空字典。
+        default_factory=dict,
+        description="补全支持 numeric_columns、rank、seed、n_iter_max，可选 missing_rate 做遮蔽实验。异常检测支持 numeric_columns 和 label_column。",
+    )
 
     @model_validator(mode="after")
     def validate_params(self):
@@ -59,21 +60,54 @@ class Task(Strict):
             raise ValueError("case_id 和 dataset_id 必须且只能提供一个")
         if self.sheet_index is not None and not self.dataset_id:
             raise ValueError("仅上传的 Excel 支持选择工作表")
-        if self.dataset_id and self.mode != "diagnose":
-            raise ValueError("上传的数据集目前支持 diagnose 质量诊断")
+        params = self.params
+        columns = params.get("numeric_columns", [])
+        if "numeric_columns" in params and (
+            not isinstance(columns, list)
+            or not 1 <= len(columns) <= 200
+            or any(not isinstance(c, str) or not c.strip() for c in columns)
+            or len(set(columns)) != len(columns)
+        ):
+            raise ValueError("numeric_columns 应为不重复的数值列名列表")
         if self.mode == "completion":
-            if set(self.params) != {"missing_rate", "seed"} or self.params[
-                "missing_rate"
-            ] not in (
-                0.1,
-                0.2,
-                0.3,
+            if set(params) - {
+                "numeric_columns",
+                "missing_rate",
+                "rank",
+                "seed",
+                "n_iter_max",
+            }:
+                raise ValueError("不支持的补全参数")
+            if (self.case_id or "missing_rate" in params) and (
+                params.get("missing_rate") not in (0.1, 0.2, 0.3)
+                or "seed" not in params
             ):
                 raise ValueError("遮蔽率仅允许 0.1、0.2、0.3，必须同时提供 seed")
-            if type(self.params["seed"]) is not int:
-                raise ValueError("seed 必须为整数")
-        elif self.params:
-            raise ValueError("诊断与固定异常实验只接受空参数")
+            if columns and len(columns) < 2:
+                raise ValueError("补全至少需要两列数值")
+            for key, lo, hi in [
+                ("rank", 1, 200),
+                ("seed", 0, 2**32 - 1),
+                ("n_iter_max", 1, 1000),
+            ]:
+                if key in params and (
+                    type(params[key]) is not int or not lo <= params[key] <= hi
+                ):
+                    raise ValueError(f"{key} 必须是 {lo} 到 {hi} 的整数")
+        elif self.mode == "anomaly":
+            if set(params) - {"numeric_columns", "label_column"}:
+                raise ValueError("不支持的异常检测参数")
+            if "label_column" in params:
+                label = params["label_column"]
+                if (
+                    not isinstance(label, str)
+                    or not label.strip()
+                    or label == "row_id"
+                    or label in columns
+                ):
+                    raise ValueError("真实标签必须独立于检测列和行标识")
+        elif params:
+            raise ValueError("诊断只接受空参数")
         return self
 
 

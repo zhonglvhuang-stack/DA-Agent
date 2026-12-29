@@ -17,3 +17,4 @@ class Modules:
     verify_result: Callable
     render_report: Callable
     source: str = "mock"
+    integrated: bool = False

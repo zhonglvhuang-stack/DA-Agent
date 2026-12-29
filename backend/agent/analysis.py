@@ -1,6 +1,7 @@
 """规划前提出待核实问题，验证结束后解释结果。事实字段由后端填写。"""
 
 from collections import Counter
+from typing import Literal
 
 from pydantic import Field, ValidationError
 
@@ -19,8 +20,15 @@ class Hypothesis(Strict):
     suggestion: str = Field(min_length=1, max_length=500)
 
 
+class Relationship(Strict):
+    type: Literal["sum", "product", "upper_bound", "regression"]
+    target: str = Field(min_length=1, max_length=128)
+    features: list[str] = Field(min_length=1, max_length=10)
+
+
 class Analysis(Strict):
     candidate_issues: list[Hypothesis] = Field(max_length=20)
+    relationships: list[Relationship] = Field(default_factory=list, max_length=32)
 
 
 class Explanation(Strict):
@@ -92,6 +100,8 @@ async def analyze(task, profile, issues, provider, record):
         if reply is None:
             raise Rejected("候选问题分析失败：" + record["attempts"][-1]["error"])
         proposed = reply.candidate_issues
+        if task.mode == "anomaly":
+            record["relationships"] = [r.model_dump() for r in reply.relationships]
     else:
         # 离线模式按本次画像重建，回放旧计划时也不复用旧统计。
         proposed = [
@@ -152,6 +162,33 @@ def verified_summary(task, result, verdict, source):
         counts = Counter(i["issue"] for i in result["issues"])
         facts["issue_counts"] = dict(counts)
         summary = f"规则检查返回 {sum(counts.values())} 条问题记录，未修改原始数据。"
+    elif result.get("source") == "C":
+        facts.update(
+            method=result["method"],
+            completion_mode=result["mode"],
+            rows=result["input_shape"][0],
+            columns=result["input_shape"][1],
+            imputed_cell_count=result["imputed_cell_count"],
+            metrics=result["metrics"],
+        )
+        if result["mode"] == "real_completion":
+            summary = f"已为 {result['imputed_cell_count']} 个真实缺失位置生成预测，已有值保持不变。没有真值，无法计算误差。原文件未改写。"
+        else:
+            metrics = result["metrics"]
+            summary = (
+                f"人工遮蔽 {metrics['n_evaluated']} 个已知值，平均绝对误差 {metrics['mae']:.3g}，"
+                f"均方根误差 {metrics['rmse']:.3g}。真实缺失项不参与评分。"
+            )
+    elif result.get("source") == "D":
+        s = result["summary"]
+        facts.update(**s, metrics=result["metrics"])
+        summary = f"共检测 {s['total_rows']} 行，建议复核 {s['review_count']} 行，其中 {s['alert_count']} 行优先核查。"
+        if not result["metrics"]:
+            summary += "未提供真实异常标签，无法计算准确率。"
+        else:
+            summary += (
+                f"按指定的真实标签评测，准确率 {result['metrics']['accuracy']:.2%}。"
+            )
     elif task.mode == "completion":
         matrix = result["prediction"]
         facts.update(
