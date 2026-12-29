@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ArrowLeft, Database, Rows3, Copy, CircleDashed, ScanSearch } from '@lucide/vue'
 import type { sections } from '../router'
@@ -15,13 +15,18 @@ import ReportView from './ReportView.vue'
 const props = defineProps<{ section: typeof sections[number] }>()
 const store = useWorkbench()
 const route = useRoute()
+const TeamDiagnosis = import.meta.env.MODE === 'offline' ? null : defineAsyncComponent(() => import('./TeamDiagnosis.vue'))
+const handoff = computed(() => route.query.source === 'b' && ['/profile', '/diagnosis'].includes(route.path))
 const tab = ref(0)
+const BenchmarkView = defineAsyncComponent(() => import('./BenchmarkView.vue'))
+const benchmark = computed(() => props.section.path === '/evaluation' && tab.value === 2)
+if (props.section.path === '/evaluation' && route.query.tab === 'benchmark') tab.value = 2
 const result = computed(() => store.result)
 const issuesRequested = route.query.row && route.query.sample === store.caseId
 if (props.section.path === '/diagnosis' && issuesRequested) tab.value = 1
 if (props.section.path === '/experiments' && route.query.tab === '1') tab.value = 1
 
-watch(() => store.caseId, () => { void store.loadResult() }, { immediate: true })
+watch([() => store.caseId, handoff], () => { if (!TeamDiagnosis || !handoff.value) void store.loadResult() }, { immediate: true })
 
 const metrics = computed(() => {
   const data = result.value
@@ -36,8 +41,10 @@ const metrics = computed(() => {
 </script>
 
 <template>
+  <TeamDiagnosis v-if="TeamDiagnosis && handoff" />
+  <template v-else>
   <PageHeading :title="section.title" :description="section.description" />
-  <section class="card overview" aria-label="当前案例">
+  <section v-if="!benchmark" class="card overview" aria-label="当前案例">
     <div class="card-heading">
       <div class="context">
         <Database :size="18" />
@@ -56,21 +63,23 @@ const metrics = computed(() => {
     <div class="switcher" role="group" :aria-label="section.title">
       <button v-for="(name, i) in section.tabs" :key="name" :aria-pressed="tab === i" @click="tab = i">{{ name }}</button>
     </div>
-    <h2 class="sr-only">{{ section.tabs[tab] }}</h2>
-    <div v-if="store.busy" class="feedback" role="status">正在自动预演，请稍候…</div>
+    <h2 v-if="!benchmark" class="sr-only">{{ section.tabs[tab] }}</h2>
+    <BenchmarkView v-if="benchmark" />
+    <div v-else-if="store.busy" class="feedback" role="status">正在自动预演，请稍候…</div>
     <div v-else-if="store.error" class="feedback" role="alert">
       <p>{{ store.error }}</p>
       <button class="secondary" @click="store.loadResult(store.progress === 'failed')">重试</button>
     </div>
     <div v-else-if="result" :key="store.resultId" class="result-body">
       <ProfileView v-if="section.path === '/profile'" :tab="tab" :result="result" />
-      <DiagnosisView v-else-if="section.path === '/diagnosis'" :tab="tab" :result="result" @select="tab = $event" />
+      <DiagnosisView v-else-if="section.path === '/diagnosis'" :tab="tab" :result="result" />
       <ExperimentsView v-else-if="section.path === '/experiments'" :tab="tab" :result="result" />
       <EvaluationView v-else-if="section.path === '/evaluation'" :tab="tab" :result="result" />
       <ReportView v-else :tab="tab" :result="result" :result-id="store.resultId" />
     </div>
     <div v-else class="feedback" role="status">正在读取本地示例…</div>
   </section>
+  </template>
 </template>
 
 <style scoped>

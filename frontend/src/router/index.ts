@@ -11,7 +11,7 @@ export const sections = [
     description: '查看数据质量问题，定位相关记录并追踪智能体的判断过程。' },
   { path: '/experiments', title: '算法实验', icon: FlaskConical, tabs: ['缺失值补全', '异常检测', '治理前后对比'],
     description: '查看算法处理结果，对比治理前后的数据变化。' },
-  { path: '/evaluation', title: '实验评测', icon: ChartColumn, tabs: ['基线结果', '改进结果对比'],
+  { path: '/evaluation', title: '实验评测', icon: ChartColumn, tabs: ['基线结果', '改进结果对比', '智能体基准评测'],
     description: '对照基线指标，评估不同方法的治理效果。' },
   { path: '/reports', title: '治理报告', icon: FileText, tabs: ['报告预览', '报告下载'],
     description: '汇总数据质量问题、处理方法与验证结果。' },

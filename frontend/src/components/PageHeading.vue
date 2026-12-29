@@ -1,11 +1,19 @@
 <script setup lang="ts">
+import { useRoute } from 'vue-router'
+import { standalone } from '../stores/connection'
+const route = useRoute()
 defineProps<{ title: string, description: string }>()
 </script>
 
 <template>
   <div class="heading">
     <h1>{{ title }}</h1>
-    <p>{{ description }}</p>
+    <p>{{ description }}
+      <RouterLink v-if="!standalone && ['/profile', '/diagnosis'].includes(route.path)"
+        :to="{ path: route.path, query: route.query.source === 'b' ? {} : { source: 'b' } }">
+        {{ route.query.source === 'b' ? '返回当前工作区' : '查看 B 的交接数据' }}
+      </RouterLink>
+    </p>
   </div>
 </template>
 
