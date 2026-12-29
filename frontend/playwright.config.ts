@@ -1,6 +1,8 @@
 import { defineConfig } from '@playwright/test'
 
-const baseURL = 'http://localhost:4173'
+const port = Number(process.env.DA_TEST_PORT ?? 4173)
+if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('DA_TEST_PORT 应为有效端口号。')
+const baseURL = 'http://localhost:' + port
 
 export default defineConfig({
   testDir: './tests',
@@ -12,7 +14,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   webServer: {
-    command: 'npm run preview -- --port 4173 --strictPort',
+    command: 'npm run preview -- --port ' + port + ' --strictPort',
     url: baseURL,
   },
 })

@@ -1,4 +1,4 @@
-import { expect, type Page, type Route } from '@playwright/test'
+import { expect, test, type Page, type Route } from '@playwright/test'
 
 export const cases = [
   { case_id: 'demo_01', name: '数值实验', source: 'synthetic', modes: ['diagnose', 'completion', 'anomaly'], reason: '' },
@@ -14,17 +14,18 @@ export const models = {
 }
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 export const link = (page: Page, name: string) => page.getByRole('navigation').getByRole('link', { name, exact: true })
-export async function backend(page: Page, handle?: (route: Route, path: string, verb: string) => Promise<void>) {
+export async function backend(page: Page, handle?: (route: Route, path: string, verb: string) => Promise<void>, stream = false) {
   const calls: string[] = []
   const secrets: string[] = []
   const errors: string[] = []
+  const origin = test.info().project.use.baseURL
   page.on('pageerror', error => errors.push(error.message))
   await page.route('**/*', async route => {
     const request = route.request()
     const url = new URL(request.url())
     const path = url.pathname
     const verb = request.method()
-    if (url.origin !== 'http://localhost:4173') {
+    if (url.origin !== origin) {
       errors.push('Unexpected origin ' + url.origin)
       return route.abort()
     }
@@ -34,6 +35,7 @@ export async function backend(page: Page, handle?: (route: Route, path: string, 
     if (path === '/health') return route.fulfill({ json: { status: 'ok', source: 'mock', planner_source: 'live' } })
     if (path === '/api/cases') return route.fulfill({ json: cases })
     if (path === '/api/models') return route.fulfill({ json: models })
+    if (!stream && path.endsWith('/stream')) return route.fulfill({ status: 404 })
     if (handle) return handle(route, path, verb)
     errors.push('Unexpected request ' + path)
     return route.fulfill({ status: 404 })

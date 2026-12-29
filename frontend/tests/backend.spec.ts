@@ -82,7 +82,7 @@ test('提交补全参数和指定模型，只创建一次，查询到完成后�
   await page.locator('#online-model').selectOption('team-other')
   await page.getByRole('radio', { name: '缺失补全' }).check()
   await page.getByText('补全参数（选填）').click()
-  await page.getByLabel('缺失比例').fill('0.2')
+  await page.getByLabel('缺失比例').selectOption('0.2')
   await page.getByLabel('随机种子').fill('0')
   await page.locator('#online-goal').fill('检验补全')
   await submit(page)
@@ -98,7 +98,8 @@ test('提交补全参数和指定模型，只创建一次，查询到完成后�
   await expect(page.locator('pre')).not.toContainText('禁止出现在页面')
   for (const [section, value] of [['数据画像', '120'], ['算法实验', '服务端补全'], ['实验评测', '1.25']]) {
     await link(page, section).click()
-    await expect(page.locator('dd')).toHaveText(value)
+    await expect(page.getByRole('heading', { name: section, exact: true }).first()).toBeVisible()
+    await expect(page.locator('article.block dd')).toHaveText(value)
   }
   await link(page, '治理报告').click()
   await button(page, '预览 Markdown').click()
@@ -254,6 +255,7 @@ test('HTTP 200 的网页、错误详情、错误编号与格式混用都不应�
     { json: { detail: 'not ready' } },
     { json: { task_id: 'wrong-id', report: 'not ours' } },
     { json: { detail: 'not markdown' } },
+    { body: '# 双列一致性诊断报告\n\n' + 'a'.repeat(32), contentType: 'text/markdown' },
   ]
   const api = await backend(page, async (route, path) => {
     if (path.endsWith('/report')) return route.fulfill(files.shift()!)
@@ -263,7 +265,8 @@ test('HTTP 200 的网页、错误详情、错误编号与格式混用都不应�
   page.on('download', file => downloads.push(file.suggestedFilename()))
   await recover(page, 'my-task')
   await page.getByRole('link', { name: '查看报告' }).click()
-  for (const [format, error] of [['JSON', '网页'], ['JSON', '报告内容异常'], ['JSON', '编号不一致'], ['Markdown', 'Markdown 文件']]) {
+  for (const [format, error] of [['JSON', '网页'], ['JSON', '报告内容异常'], ['JSON', '编号不一致'],
+    ['Markdown', 'Markdown 文件'], ['Markdown', '编号不一致']]) {
     await button(page, '下载 ' + format).click()
     await expect(page.getByRole('alert')).toContainText(error)
   }
