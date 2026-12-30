@@ -2,15 +2,12 @@
 
 ## 给 A 的接入步骤
 
-入口为 [reports/render.py](../reports/render.py) 中的 `render_report(record)`，仅使用 Python 标准库。它返回 `{"json": str, "md": str}`，可直接接入 A 分支 `7285055` 的冻结数据类 `agent.ports.Modules`。JSON 和 Markdown 的明细使用同一份公开快照，函数不修改原始任务、写数据库或访问模型。现有 A 服务的配置未更改。
+入口为 [reports/render.py](../reports/render.py) 中的 `render_report(record)`，仅使用 Python 标准库。它返回 `{"json": str, "md": str}`，已在 A 分支 `e1c8f4b` 的本地副本中通过 `agent.ports.Modules` 验证。JSON 和 Markdown 的明细使用同一份公开快照，渲染器不修改原始任务、写数据库或访问模型。现有 A 服务的配置未更改。
 
-在集成分支合入根目录的 `reports/` 包，确保仓库根目录在 Python 搜索路径中。例如启动目录是 `backend/` 时，可以在启动进程的环境中将仓库根目录加入 `PYTHONPATH`。在组装正式模块时使用以下方式替换报告函数。模拟测试可继续使用原 TEAM。
+在集成分支合入根目录的 `reports/` 包，确保仓库根目录在 Python 搜索路径中。例如启动目录是 `backend/` 时，可以在启动进程的环境中将仓库根目录加入 `PYTHONPATH`。A 的 `backend/main.py` 当前从 `mocks.team` 导入报告函数。正式接入时从该导入列表移除 `render_report`，改用下面的导入。保留 `TEAM = Modules(..., render_report=render_report, ...)` 的现有绑定。这样不会改动模拟模块自身的函数。
 
 ```python
-from dataclasses import replace
 from reports.render import render_report
-
-team = replace(team, render_report=render_report)
 ```
 
 `workflow.publish` 继续负责生成状态快照，`store.save` 负责同一次保存，下载接口继续使用 `GET /api/tasks/{task_id}/report?format=json` 及 `format=md`。E 不新增 HTTP 服务。当前线上下载的仍是 A 服务中已入库的报告。
@@ -32,8 +29,19 @@ team = replace(team, render_report=render_report)
 
 - C 分支 `08b8692`。支持 `result` 为 `CompletionResult`、其 `.report` 字典或 `{"report": ...}`。只从报告读取 `imputed_cells[].row_id/column_name/predicted_value`。调用 C 的补全工具时需要显式传原始行标识和列名，C 的位置索引不能作为稳定标识。原生缺失不计算 MAE、RMSE。受控遮蔽时将 `calculate_metrics` 返回的 `n_evaluated/mae/rmse` 合并到 `result.metrics`，没有正分母就不展示误差。不要传入隐藏真值矩阵。
 - D 分支 `ced947d`。接收 `detect_for_a(..., as_json=False)` 的字典，要求 `status=succeeded`、`verified=true`。全表 `predictions` 包含 `row_id/predicted_label/score`，`issues` 仅含复核行，`additional_evidence` 保留为同一行的补充依据。优先核查属于待复核的子集。兼容 A 旧版 `row_ids/scores/labels` 和 D 的 `rows[].label`。
-- 真值开关沿用前端约定。D 的独立输出不会自动声明标签来源。只有 A 或 D 已确认独立真实标签齐全时，才在结果或任务层提供 `has_ground_truth: true`。缺失或冲突时不开放 Precision、Recall、F1 等效果指标。
-- C 的补全对比、D 的真实有标签效果、A 服务正式注入和入库下载仍需对应团队环境验收。当前只完成历史响应和结构样例验证。
+- A 的集成版 C 结果带有 `row_ids`、`feature_names`、`prediction` 和 `imputed_mask`。报告核对矩阵形状与预测位置总数。遮蔽评测以 `metrics.n_evaluated` 为分母，原始缺失位置不参评。
+- D 的独立结果须声明真值。`e1c8f4b` 的上传任务也可通过末次调用确认。要求 `request.params.label_column` 与最后一个已验证的 `run_anomaly` 参数一致，`verification.checks.metric_scope` 和其余检查通过，D 返回已验证的成功结果和指标。显式无真值或声明冲突时隐藏效果指标。
+
+## 本地复测
+
+在 E 仓库根目录，用已配好 A 后端依赖的 Python 执行。把路径换成 A 分支副本的实际目录。第一次使用 E 的渲染器，第二次保留 A 原有渲染器。
+
+```powershell
+python -B scripts/check_a_integration.py ../DA-Agent-A/backend
+python -B scripts/check_a_integration.py ../DA-Agent-A/backend --original
+```
+
+脚本使用 FastAPI TestClient、临时文件存储、模拟规划器和真实 C、D 算法，覆盖真实补全、遮蔽评测、带标签和无标签检测、待复核、规则诊断。逐项验证事件序号、终态、下载链接和两种报告的明细。数据只含合成记录，不连接团队 MySQL，不验证外部模型。团队部署需另行核对实际注入和入库下载。
 
 ## 本地复测
 
