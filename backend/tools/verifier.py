@@ -7,6 +7,7 @@ import numpy as np
 from .anomaly.detectors import MIN_ROWS, checked_params
 from .anomaly.features import validate_row_ids
 from .anomaly.validation import scene_checks
+from .rule_checks import run_rule_checks
 
 
 def _finite(value):
@@ -240,14 +241,14 @@ def verify_anomaly(ctx, result):
 
 
 def verify_rules(ctx, result, checks):
-    """输入 B 规则和原始行标识，输出 D 证据检查及上传诊断的原表复算结果。"""
+    """输入 B 规则和原始行标识，输出 D 证据检查及预置和上传诊断的复算结果。"""
     profile = ctx["profile"]
     upload = profile.get("method") == "upload"
     ids = [r[0] if upload else r["row_id"] for r in ctx["rows"]]
     issues = []
     for item in result["issues"]:
         fields = item["field"] if isinstance(item["field"], list) else [item["field"]]
-        refs = item["evidence"] if upload else [item["evidence"]]
+        refs = item["evidence"] if profile.get("source") == "B" else [item["evidence"]]
         if not fields or not refs:
             raise ValueError("缺少字段或源行号")
         for col in fields:
@@ -266,12 +267,43 @@ def verify_rules(ctx, result, checks):
         },
         {"status": "succeeded", "issues": issues},
     )
-    if upload and verdict["passed"]:
-        from agent import upload_tools
-
-        original = upload_tools.verify(ctx, result, checks)
-        original["checks"]["d_evidence"] = verdict["checks"]["evidence"]
-        return original
+    if profile.get("source") == "B" and verdict["passed"]:
+        # 画像与规则应有相同分组数量。对同一列的不同格式规则分别核对。
+        expected = {("duplicate", None, None): profile["duplicates"]}
+        expected.update(
+            {("missing", k, None): v for k, v in profile["missing"].items()}
+        )
+        expected.update(
+            {("iqr_outlier", k, None): v for k, v in profile["iqr_outliers"].items()}
+        )
+        expected.update(
+            {
+                ("type_or_format_error", f["field"], f["rule"]): f["count"]
+                for f in profile["format_checks"]
+            }
+        )
+        actual = {
+            (
+                i["issue"],
+                None if i["issue"] == "duplicate" else i["field"],
+                i.get("rule"),
+            ): i["count"]
+            for i in result["issues"]
+        }
+        checks = {
+            "record_count": len(ids) == profile["rows"],
+            "totals": len(actual) == len(result["issues"])
+            and actual == {k: v for k, v in expected.items() if v},
+            "d_evidence": verdict["checks"]["evidence"],
+            "evidence": result["issues"] == run_rule_checks(ctx["rows"], profile),
+        }
+        return {
+            "passed": all(checks.values()),
+            "checks": checks,
+            "reason": None if all(checks.values()) else "B 规则数量或证据复算不一致",
+            "iqr_fields": list(profile["iqr_outliers"]),
+            "iqr_skipped": profile["iqr_skipped"],
+        }
     return verdict
 
 

@@ -820,7 +820,8 @@
             "schema": {
               "enum": [
                 "json",
-                "md"
+                "md",
+                "xlsx"
               ],
               "type": "string",
               "default": "json",
@@ -832,8 +833,13 @@
           "200": {
             "description": "Successful Response",
             "content": {
-              "application/json": {
-                "schema": {}
+              "text/markdown": {},
+              "application/json": {},
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
               }
             }
           },

@@ -1,6 +1,6 @@
 # DA-Agent 后端
 
-可独立运行五人 Vue 方案中 A 的任务控制流程。开发环境使用 Python 3.12。FastAPI 将原始文件、任务快照、报告、调试实录保存到本地磁盘，MySQL 管理任务摘要、事件与文件索引。详见[存储与前端接口](docs/storage.md)。独立演示 demo.py 仍将结果保存至 outputs。main.py 已接入 C 的 TensorLy 补全和 D 的异常检测、验证。demo.py 仍用于模拟联调。
+可独立运行五人 Vue 方案中 A 的任务控制流程。开发环境使用 Python 3.12。FastAPI 将原始文件、任务快照、报告、调试实录保存到本地磁盘，MySQL 管理任务摘要、事件与文件索引。详见[存储与前端接口](docs/storage.md)。独立演示 demo.py 仍将结果保存至 outputs。main.py 已接入 [B 的读取、数据画像和四类规则检查](docs/b-integration.md)、C 的 TensorLy 补全和 D 的异常检测、验证。demo.py 仍用于模拟联调。
 
 请先阅读 [C、D 集成和前端参数说明](docs/cd-integration.md)。首次安装或更新后在 backend 执行 `python -m pip install -r requirements.txt`。工具源码和依赖清单都在 backend 内。
 
@@ -20,7 +20,7 @@
 
 ## 上传与诊断
 
-先 POST /api/datasets/upload，再 GET /api/datasets/{dataset_id}/preview。用 dataset_id 替代 case_id，按预览返回的 modes 提交 diagnose、completion 或 anomaly 任务，可按 sheet_index 选表。上传文件支持 CSV、TSV、XLSX 和 XLS，检查真实缺失、整行重复及数值离群，不改写原表。详见 [Vue 上传适配提示词](docs/vue-upload-prompt.md)。启动时会自动创建 governance_datasets 表。原件位于 STORAGE_ROOT/uploads/文件类型/，使用随机编号命名。预览接口沿用局域网访问限制，持有数据集编号的获准设备可以读取预览，当前没有按用户隔离。模型会接收任务目标、文件名、列名、统计摘要和聚合证据。
+先 POST /api/datasets/upload，再 GET /api/datasets/{dataset_id}/preview。用 dataset_id 替代 case_id，按预览返回的 modes 提交 diagnose、completion 或 anomaly 任务，可按 sheet_index 选表。上传文件支持 CSV、TSV、XLSX 和 XLS，检查真实缺失、业务字段重复、类型或格式异常及数值离群，不改写原表。详见 [Vue 上传适配提示词](docs/vue-upload-prompt.md)。启动时会自动创建 governance_datasets 表。原件位于 STORAGE_ROOT/uploads/文件类型/，使用随机编号命名。预览接口沿用局域网访问限制，持有数据集编号的获准设备可以读取预览，当前没有按用户隔离。模型会接收任务目标、文件名、列名、统计摘要和聚合证据。
 
 ## 任务消息流
 
@@ -106,7 +106,11 @@ python -m pytest -q
 | GET /api/tasks/{task_id}/timeline | 获取阶段时间、轮数、工具耗时和验证状态 |
 | GET /api/tasks/{task_id} | 建议每两秒查一次。queued 和 running 继续轮询，succeeded、needs_review、failed 停止 |
 | GET /api/tasks/{task_id}/result | 终态后获取执行记录。待复核与失败任务不发布未验证的工具输出 |
-| GET /api/tasks/{task_id}/report?format=md | format 可用 md 或 json。待复核只提供诊断说明，失败或未完成时返回 409 |
+| GET /api/tasks/{task_id}/report?format=md | format 可用 md、json 或 xlsx。待复核只提供诊断说明，未就绪的格式返回 409 |
+
+三种模式验证成功后，最后一条报告消息的 `data.downloads.xlsx` 和任务状态的 `excel_url` 指向同一个文件。文件保存在服务器，沿用 governance_files 元数据及完整性校验。历史任务无链接时不显示 Excel 按钮。[前端适配提示词](docs/vue-excel-prompt.md)
+
+原始数据页仅标记命中格，不新增列，不套用附表样式。诊断标黄并附「问题明细」。真实补全只在所选列的缺失格写入预测值并标绿，附「补全明细」。模拟遮蔽保留原值，附「遮蔽实验对照」。异常检测按优先级标红或标黄，附「异常标记」和「复核清单」。仅附表使用蓝色表头、隔行底色、筛选和冻结首行。XLSX 在副本上保留原有样式和其他工作表，附表同名时加序号。CSV、TSV 和旧版 XLS 以默认网格导出所选表，旧版 XLS 不保留其他页或格式。上传文件始终不覆盖。
 
 仅 demo.py 生成独立的 outputs/<task_id>/ 目录。events.jsonl 记录阶段和时间，task.json 记录完整决策，report.json 和 report.md 来自同一快照。可将 [接口定义](docs/openapi.json) 和 [模块交接说明](docs/handoff.md) 发给队友。
 

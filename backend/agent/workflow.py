@@ -13,7 +13,7 @@ from contracts import TOOLS, Plan
 MAX_ROUNDS = 3  # 一次任务最多规划 3 轮。单轮内的 JSON 格式重试不占下一轮。
 
 
-def publish(store: TaskStore, state, team, status, message):
+def publish(store: TaskStore, state, team, status, message, rows=None):
     """输入：任务、报告模块、终态和原因。输出：无，生成报告并最后发布终态。"""
     # snapshot 是交给 E 生成报告的本次状态副本，待复核时会删去不宜发布的字段。
     snapshot = dict(state, status=status, stage="done", message=message)
@@ -31,14 +31,26 @@ def publish(store: TaskStore, state, team, status, message):
                 "message",
             )
         }
-    # reports 同时包含 json 和 md 两份文本，由 store 和任务状态一起保存。
+    # 报告与 Excel 在同一个终态提交，复核时不发布数据文件。
     note(
         "生成业务报告",
         "仅发布已验证结果，待复核时只交付诊断信息。",
         fields=list(snapshot),
         status=status,
     )
+    excel = None
+    if status == "succeeded" and state["result"].get("source") in ("B", "C", "D"):
+        from agent.excel import export_result
+
+        excel = export_result(
+            rows, state["profile"], state["result"], team.export_table
+        )
+        state["excel_url"] = snapshot["excel_url"] = (
+            f"/api/tasks/{state['task_id']}/report?format=xlsx"
+        )
     reports = team.render_report(snapshot)
+    if excel is not None:
+        reports["xlsx"] = excel
     store.save(state, status, "done", message, reports)
 
 
@@ -323,7 +335,11 @@ async def _run_task(store, state, task, team, provider, replay_id, messages):
                     messages.text(text[len(messages.sent) :])
                 messages.end(final=text)
             await asyncio.to_thread(
-                store.save, state, "running", "report", "根据已验证结果生成两种报告"
+                store.save,
+                state,
+                "running",
+                "report",
+                "根据已验证结果生成报告和数据文件",
             )
             # 生成报告
             await asyncio.to_thread(
@@ -333,6 +349,7 @@ async def _run_task(store, state, task, team, provider, replay_id, messages):
                 team,
                 "succeeded",
                 "任务已通过验证",
+                rows,
             )
             return
         raise Rejected("已达到 3 轮上限，停止执行")

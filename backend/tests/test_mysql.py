@@ -181,6 +181,12 @@ def test_integrated_tools_mysql(database):
     with TestClient(create_app(MySQLStore(), team)) as client:
         for path, state in saved:
             assert client.get(path + "/report?format=json").json() == state
+            excel = database.download(state["task_id"], "reports", "xlsx")
+            raw = excel.read_bytes()
+            assert raw.startswith(b"PK") and client.get(state["excel_url"]).content == raw
+            excel.write_bytes(b"!" + raw[1:])
+            assert client.get(state["excel_url"]).status_code == 503
+            excel.write_bytes(raw)
             assert client.get(path + "/timeline").json()["tools"][-1]["passed"] is True
 
 

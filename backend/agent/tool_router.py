@@ -79,11 +79,12 @@ def execute_plan(plan, task, history, team, rows, profile):
     data, params = deepcopy(rows), deepcopy(plan.params)
     if plan.tool == "run_rule_checks":
         return {
+            **({"source": "B"} if profile.get("source") == "B" else {}),
             "issues": invoke(
                 "run_rule_checks",
                 team.run_rule_checks,
                 {"rows": data, "profile": deepcopy(profile)},
-            )
+            ),
         }
     inputs = {"rows": data, "profile": deepcopy(profile), "params": params.copy()}
     try:

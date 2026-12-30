@@ -67,6 +67,8 @@ def evidence_catalog(profile, issues):
         outliers = profile.get("iqr_outliers", {}).get(field, 0)
         if type(outliers) is int and outliers > 0:
             facts.append({"issue": "iqr_outlier", "field": field, "count": outliers})
+    for check in profile.get("format_checks", []):
+        facts.append({"issue": "type_or_format_error", **check})
     duplicates = profile.get("duplicates", 0)
     if type(duplicates) is int and duplicates > 0:
         facts.append(
@@ -111,6 +113,7 @@ async def analyze(task, profile, issues, provider, record):
                     "missing": "字段缺失可能影响统计完整性。",
                     "iqr_outlier": "数值超出四分位距围栏，可能存在离群观测。",
                     "duplicate": "重复记录可能导致重复计数。",
+                    "type_or_format_error": f"字段「{fact.get('field')}」{fact.get('description', '格式异常')}，请核实。",
                 }.get(fact["issue"], "规则提示的问题可能影响数据使用。"),
                 suggestion="核对原始记录和字段定义。",
             )
@@ -132,7 +135,7 @@ async def analyze(task, profile, issues, provider, record):
 def verified_summary(task, result, verdict, source):
     """输入：通过验证的目标工具输出。输出：仅含合计数和验证范围的摘要，不包含预测或实验真值。"""
     facts = {"mode": task.mode, "source": source, "checks": list(verdict["checks"])}
-    if task.mode == "diagnose" and source == "upload":
+    if task.mode == "diagnose" and result.get("source") == "B":
         counts = totals(result["issues"])
         facts.update(
             iqr_fields=verdict["iqr_fields"], iqr_skipped=verdict["iqr_skipped"]
@@ -141,10 +144,19 @@ def verified_summary(task, result, verdict, source):
             k: counts.get(k, 0) for k in ("missing", "duplicate", "iqr_outlier")
         }
         facts["groups"] = [
-            {"field": i["field"], "issue": i["issue"], "count": i["count"]}
+            {
+                k: i[k]
+                for k in ("field", "issue", "count", "rule", "description")
+                if k in i
+            }
             for i in result["issues"]
         ]
         summary = f"缺失单元格 {counts.get('missing', 0)} 个，重复记录 {counts.get('duplicate', 0)} 条。"
+        if counts.get("type_or_format_error"):
+            facts["issue_counts"]["type_or_format_error"] = counts[
+                "type_or_format_error"
+            ]
+            summary += f"类型或格式规则命中 {counts['type_or_format_error']} 次。"
         if facts["iqr_fields"]:
             summary += f"在 {len(facts['iqr_fields'])} 个适用数值列中发现可疑离群值 {counts.get('iqr_outlier', 0)} 个。"
         else:

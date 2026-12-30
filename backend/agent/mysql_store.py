@@ -141,6 +141,10 @@ class MySQLStore(TaskStore):
             if reports is not None:
                 for fmt in ("json", "md"):
                     self.files.put(cur, task_id, "reports", fmt, reports[fmt], retired)
+                if "xlsx" in reports:
+                    self.files.put(
+                        cur, task_id, "reports", "xlsx", reports["xlsx"], retired
+                    )
             if trace and self.trace_enabled:
                 for fmt in ("json", "html"):
                     if trace.get(fmt) is not None:
@@ -227,6 +231,7 @@ def summary(snapshot):
             "model_id",
             "source",
             "planner_source",
+            "excel_url",
             "stage",
             "status",
             "message",

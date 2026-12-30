@@ -22,8 +22,8 @@ main.py 将 C、D 工具函数直接登记在 Modules 中。工具函数按下�
 | --- | --- | --- |
 | B | list_cases() | 公开的 case_id、name、source、modes、reason 字典列表 |
 | B | load_dataset(case_id) | 测试行列表与文件元信息二元组，保留 row_id |
-| B | profile_dataframe(rows, meta) | 至少提供 rows 数量和 fields 字段名列表，可带 file、missing、duplicates、issues |
-| B | run_rule_checks(rows, profile) | 问题字典列表，包含 issue、file、field、evidence、description |
+| B | profile_dataframe(rows, meta) | 字段类型、缺失率、数值分布、重复统计和格式风险。详见 [B 接入说明](b-integration.md) |
+| B | run_rule_checks(rows, profile) | 分组问题，含 issue、issue_type、file、field、count、evidence、severity、description 和 recommended_action |
 | C | prepare_completion(rows, profile, params) | 遮蔽后的 MaskedTable 与可见掩码 |
 | C | run_completion(masked, mask, params) | 真实补全或人工遮蔽实验的 prediction、imputed_mask、feature_names、row_ids 等 |
 | D | prepare_anomaly(rows, profile, params) | 带稳定行号的 DataFrame 和候选关系 |

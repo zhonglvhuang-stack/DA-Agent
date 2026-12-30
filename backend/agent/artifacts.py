@@ -6,7 +6,11 @@ import re
 from pathlib import Path
 from uuid import uuid4
 
-FORMATS = {"reports": {"md", "json"}, "traces": {"json", "html"}, "snapshots": {"json"}}
+FORMATS = {
+    "reports": {"md", "json", "xlsx"},
+    "traces": {"json", "html"},
+    "snapshots": {"json"},
+}
 NAMES = {"reports": "report", "traces": "runtime", "snapshots": "task"}
 
 
@@ -64,7 +68,7 @@ class Artifacts:
         """输入事务、文件内容和旧版本回收队列，输出已落盘并登记的新版本。"""
         version = uuid4().hex
         path = self.path(task, category, fmt, version)
-        data = text.encode("utf8")
+        data = text if isinstance(text, bytes) else text.encode("utf8")
         row = (
             version,
             path.relative_to(self.root).as_posix(),

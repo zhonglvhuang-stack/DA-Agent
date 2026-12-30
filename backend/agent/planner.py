@@ -65,6 +65,7 @@ def profile_context(profile, issues):
             "duplicates",
             "iqr_outliers",
             "iqr_skipped",
+            "format_checks",
         )
         if key in profile
     }
@@ -72,7 +73,15 @@ def profile_context(profile, issues):
     evidence = [
         {
             k: item[k]
-            for k in ("issue", "file", "field", "evidence", "description")
+            for k in (
+                "issue",
+                "file",
+                "field",
+                "evidence",
+                "description",
+                "count",
+                "rule",
+            )
             if k in item
         }
         for item in issues

@@ -3,6 +3,8 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from agent.tabular import Table
+
 
 @dataclass(frozen=True)
 class Modules:
@@ -18,3 +20,4 @@ class Modules:
     render_report: Callable
     source: str = "mock"
     integrated: bool = False
+    export_table: Table | None = None

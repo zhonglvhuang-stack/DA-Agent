@@ -11,15 +11,12 @@ from agent.mysql_store import MySQLStore
 from agent.ports import Modules
 from api.routes import create_app
 from experiments.movie import movie_cases
-from mocks.team import (
-    list_cases,
-    load_dataset,
-    profile_dataframe,
-    render_report,
-    run_rule_checks,
-)
+from mocks.team import render_report
 from tools.anomaly.report import detect_for_a, prepare_anomaly
 from tools.completion import prepare_completion, run_completion
+from tools.loader import list_cases, load_dataset
+from tools.profiler import profile_dataframe
+from tools.rule_checks import run_rule_checks
 from tools.verifier import verify_result
 
 ROOT = (
@@ -60,7 +57,7 @@ def lan_settings():
 
 # 不填联调电脑 IP 时保持本机模式。前端页面来源与访问者的 IP 可能不同。
 clients, origins = lan_settings()
-# A 保留现有读取和报告入口，生产任务使用 C 补全和 D 检测、验证。
+# 生产任务直接使用 B 读取、画像和规则，C 补全，D 检测和验证。
 TEAM = Modules(
     list_cases=list_cases,
     load_dataset=load_dataset,

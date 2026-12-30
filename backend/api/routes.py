@@ -88,6 +88,7 @@ def create_app(
         allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", *origins],
         allow_methods=["GET", "POST", "PATCH", "DELETE"],
         allow_headers=["Content-Type", "X-Admin-Token", "Last-Event-ID"],
+        expose_headers=["Content-Disposition"],
     )
     if lan_clients is not None:
         # CORS 只约束浏览器读取响应。对所有外部请求还要检查实际连接地址。
@@ -337,6 +338,7 @@ def create_app(
                 "source",
                 "planner_source",
                 "model_id",
+                "excel_url",
             )
             if key in state
         }
@@ -375,23 +377,48 @@ def create_app(
             raise HTTPException(409, "任务尚未结束")
         return state
 
-    @app.get("/api/tasks/{task_id}/report")
-    async def report(task_id: str, format: Literal["json", "md"] = "json"):
+    @app.get(
+        "/api/tasks/{task_id}/report",
+        response_class=Response,
+        responses={
+            200: {
+                "content": {
+                    "text/markdown": {},
+                    "application/json": {},
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                        "schema": {"type": "string", "format": "binary"}
+                    },
+                }
+            }
+        },
+    )
+    async def report(task_id: str, format: Literal["json", "md", "xlsx"] = "json"):
         """输入：任务编号和格式。输出：已验证报告或待复核诊断说明文件。"""
         state = await get_record(task_id)
         if state["status"] not in ("succeeded", "needs_review"):
             raise HTTPException(409, "暂无报告")
+        if format == "xlsx" and (
+            state["status"] != "succeeded" or not state.get("excel_url")
+        ):
+            raise HTTPException(409, "该任务没有可下载的 Excel 结果")
         try:
-            if isinstance(store, MySQLStore):
-                path = await asyncio.to_thread(
-                    store.download, task_id, "reports", format
-                )
+            if isinstance(store, MySQLStore) or format == "xlsx":
+                if isinstance(store, MySQLStore):
+                    path = await asyncio.to_thread(
+                        store.download, task_id, "reports", format
+                    )
+                else:
+                    path = store.folder(task_id) / "report.xlsx"
+                    if not path.is_file():
+                        raise FileNotFoundError
                 return FileResponse(
                     path,
                     filename=f"{state['task_id']}.{format}",
-                    media_type="application/json"
-                    if format == "json"
-                    else "text/markdown",
+                    media_type={
+                        "json": "application/json",
+                        "md": "text/markdown",
+                        "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    }[format],
                     headers={
                         "Cache-Control": "no-store",
                         "X-Content-Type-Options": "nosniff",

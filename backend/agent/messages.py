@@ -154,6 +154,21 @@ class Messages:
             iqr_outliers=p.get("iqr_outliers", {}),
             distribution=p.get("distribution", []),
             **(
+                {
+                    k: p[k]
+                    for k in (
+                        "columns",
+                        "numeric_summary",
+                        "missing_summary",
+                        "missing_cells",
+                        "duplicate_summary",
+                        "format_checks",
+                    )
+                }
+                if p.get("source") == "B"
+                else {}
+            ),
+            **(
                 {k: p[k] for k in ("sheet", "sheet_index", "types", "iqr_skipped")}
                 if p.get("method") == "upload"
                 else {}
@@ -240,8 +255,8 @@ class Messages:
             )
         elif plan.tool == "run_anomaly":
             detail = "按原始行号返回异常分数和预测标签。只有明确指定真实标签列才计算评测指标。"
-        elif p.get("method") == "upload":
-            detail = "逐列统计空值，按全部字段判重。"
+        elif p.get("source") == "B":
+            detail = "逐列统计空值，核对类型和格式，并按业务字段判重。"
             if p["iqr_outliers"]:
                 detail += f"对 {len(p['iqr_outliers'])} 个适用数值列按 1.5 倍四分位距检查离群点。"
             else:
@@ -275,12 +290,13 @@ class Messages:
         ]
         extra = {}
         if tool == "run_rule_checks":
-            if p.get("method") == "upload":
+            if p.get("source") == "B":
                 counts = issue_totals(result["issues"])
                 extra["groups"] = result["issues"]
                 for key, label, unit in [
                     ("missing", "缺失单元格", " 个"),
                     ("duplicate", "重复记录", " 条"),
+                    ("type_or_format_error", "类型或格式规则命中", " 次"),
                     ("iqr_outlier", "可疑离群值", " 个"),
                 ]:
                     if key != "iqr_outlier" or p["iqr_outliers"]:
@@ -289,7 +305,7 @@ class Messages:
                     "，".join(
                         m["label"] + " " + m["display_value"] for m in metrics[1:]
                     )
-                    + "。重复记录按首次出现之后的行数计算。每组最多列出 10 个源行号。"
+                    + "。重复记录按首次出现之后的行数计算。每组最多列出 10 个源行标识。"
                 )
             elif p.get("method") == "pairs":
                 cells = result["issues"][0]["cells"]
@@ -426,7 +442,12 @@ class Messages:
                 downloads={
                     fmt: f"/api/tasks/{self.task}/report?format={fmt}"
                     for fmt in ("md", "json")
-                },
+                }
+                | (
+                    {"xlsx": state["excel_url"]}
+                    if status == "succeeded" and state.get("excel_url")
+                    else {}
+                ),
             )
             self.end()
         self.meta = {}

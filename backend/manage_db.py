@@ -38,6 +38,8 @@ def import_records(store, directory):
         reports = None
         if snapshot["status"] in ("succeeded", "needs_review"):
             reports = {fmt: source.read_report(task_id, fmt) for fmt in ("json", "md")}
+            if snapshot.get("excel_url") and snapshot["status"] == "succeeded":
+                reports["xlsx"] = path.with_name("report.xlsx").read_bytes()
         trace = {}
         if store.trace_enabled:
             for fmt in ("json", "html"):

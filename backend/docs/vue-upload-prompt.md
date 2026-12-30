@@ -38,7 +38,7 @@ const { data: task } = await api.post('/api/tasks', {
 沿用 `GET /api/tasks/{task_id}/stream` 的消息事件和断线续传。上传与预览展示在任务开始前，不增加流式消息条数。协议详见同目录 vue-stream-prompt.md。
 
 - 第 1 条 analysis 的 data 增加 sheet、sheet_index、types 和 iqr_skipped。iqr_skipped 是被跳过的数值列与原因的映射。分开展示跳过和已检查为零的列。
-- 规则检查的 execution 增加 data.groups，每项有 issue、field、count、evidence 和 file。missing 为缺失单元格，duplicate 为重复记录，iqr_outlier 为可疑离群值。field 可能是字段数组。evidence 最多 10 个源行号，count 是整组数量。三种计数可能重叠，不可相加当作问题行数。
+- 规则检查的 execution 增加 data.groups，每项有 issue、field、count、evidence 和 file。missing 为缺失单元格，duplicate 为多出的重复行，iqr_outlier 为可疑离群值，type_or_format_error 为类型或格式规则命中次数。后者还可展示 rule 和 description，数量分档等业务约定需要人工核对。field 可能是字段数组。evidence 最多 10 个源行号，count 是整组数量。不同计数可能重叠，不可相加当作问题行数。详见 [B 的字段说明](b-integration.md)。
 - 只在报告卡片收到 downloads 后提供下载。该流程只读，避免提示“数据已修复”。
 - 失败优先显示响应中的 message 或 detail。HTTP 413 表示超限，415 表示格式不支持，422 表示表头、内容、选表或参数不合规，404 表示编号不存在，503 表示文件或存储异常。不要自动重新创建任务。
 

@@ -163,6 +163,8 @@ class FileStore(TaskStore):
         if reports is not None:
             for fmt in ("json", "md"):
                 (directory / f"report.{fmt}").write_text(reports[fmt], encoding="utf-8")
+            if "xlsx" in reports:
+                (directory / "report.xlsx").write_bytes(reports["xlsx"])
         if trace:
             for fmt, body in trace.items():
                 if body is not None:

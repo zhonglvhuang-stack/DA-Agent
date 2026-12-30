@@ -4,7 +4,7 @@ import csv
 import io
 import math
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, time
 from zipfile import ZipFile
 
@@ -18,6 +18,7 @@ MAX_BYTES = 10 * 1024 * 1024
 MAX_ROWS = 50000
 MAX_COLS = 200
 MAX_CELLS = 500000
+MISSING_MARKERS = frozenset({"?", "na", "n/a", "nan", "null"})
 FORMATS = {"csv", "tsv", "xlsx", "xls"}
 
 
@@ -28,6 +29,12 @@ class Table:
     sheets: list
     sheet_index: int | None
     encoding: str | None
+    padding: dict = field(default_factory=dict)
+    # 只供任务内导出使用，保留首尾空白、占位符和原始行号，不进入模型输入。
+    originals: list = field(default_factory=list, repr=False)
+    workbook_bytes: bytes | None = field(default=None, repr=False)
+    header: list = field(default_factory=list)
+    header_line: int = 1
 
     def describe(self):
         """输入当前表，输出给前端的结构和推断类型，保留原始文本值。"""
@@ -85,7 +92,8 @@ def clean(value):
 
 def collect(lines, sheets=None, index=None, encoding=None):
     """输入带源行号的数据流，输出表头和带源行号的有效记录。"""
-    fields, records = [], []
+    fields, records, originals = [], [], []
+    padding = {}
     characters = 0
     for n, cells in lines:
         if n > MAX_ROWS + 1:
@@ -112,6 +120,8 @@ def collect(lines, sheets=None, index=None, encoding=None):
             if len(values) != len(set(values)):
                 raise HTTPException(422, "列名重复，请调整表头后上传")
             fields = values
+            header = list(cells[: len(fields)])
+            header_line = n
             continue
         if sheets:
             # Excel 稀疏行可能省略尾部空单元格。
@@ -120,12 +130,31 @@ def collect(lines, sheets=None, index=None, encoding=None):
             raise HTTPException(422, f"第 {n} 行列数与表头不符")
         if (len(records) + 1) * len(fields) > MAX_CELLS:
             raise HTTPException(413, "数据表最多支持 50 万个单元格")
+        # 预览和 C/D 仍使用去空格后的值。B 只需要清理前的计数和定位信息。
+        for k, raw, value in zip(fields, cells, values):
+            if value and isinstance(raw, str) and raw != value:
+                hit = padding.setdefault(k, {"count": 0, "evidence": []})
+                hit["count"] += 1
+                if len(hit["evidence"]) < 10:
+                    hit["evidence"].append(n)
         records.append((n, tuple(values)))
+        raw_row = list(cells[: len(fields)])
+        originals.append((n, raw_row + [None] * (len(fields) - len(raw_row))))
     if not records:
         raise HTTPException(
             422, "请提供表头和至少一行有效数据，Excel 可指定 sheet_index"
         )
-    return Table(fields, records, sheets or [], index, encoding)
+    return Table(
+        fields,
+        records,
+        sheets or [],
+        index,
+        encoding,
+        padding,
+        originals,
+        header=header,
+        header_line=header_line,
+    )
 
 
 def delimited(raw, fmt):
@@ -201,7 +230,9 @@ def modern_excel(raw, index):
                     raise HTTPException(422, "请将所选工作表的公式粘贴为值后上传")
                 yield n, [c.value for c in row]
 
-        return collect(lines(), names, index)
+        table = collect(lines(), names, index)
+        table.workbook_bytes = raw
+        return table
     finally:
         book.close()
 
@@ -348,7 +379,7 @@ def describe_upload(table):
     """输入当前工作表，输出本表可用模式、数值候选列和已解析的类型。"""
     info = table.describe()
     # 仅当其余值都可识别为数字时，才把占位符当作缺失，保留文本列中的字面值。
-    markers = {"?", "na", "n/a", "nan", "null"}
+    markers = MISSING_MARKERS
     normalize = set()
     for i, k in enumerate(table.fields):
         if info["types"][k] != "text" or reserved_role(k):
