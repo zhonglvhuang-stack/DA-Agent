@@ -3,13 +3,13 @@ import { ref } from 'vue'
 import { CloudUpload, FileSpreadsheet, X } from '@lucide/vue'
 import { useDataset } from '../stores/dataset'
 import { workbook } from '../api/datasets'
+import DatasetPreview from './DatasetPreview.vue'
 
 const props = defineProps<{ locked: boolean }>()
 const dataset = useDataset()
 const input = ref<HTMLInputElement>()
 const drag = ref(false)
 const sheet = ref(0)
-const types: Record<string, string> = { integer: '整数', number: '数值', text: '文本', empty: '空列', datetime: '日期时间' }
 function pick(files: FileList | null | undefined) {
   drag.value = false
   if (props.locked || !files?.length) return
@@ -65,28 +65,7 @@ function changeSheet(event: Event) {
         <button type="button" :disabled="locked" @click="dataset.select(dataset.file, sheet)">重新上传</button>
       </div>
     </div>
-    <template v-if="dataset.data">
-      <div class="line between spaced">
-        <h3>数据预览</h3>
-        <span class="muted">全表 {{ dataset.data.rows }} 行 · {{ dataset.data.columns }} 列
-          <template v-if="dataset.data.encoding"> · {{ dataset.data.encoding }}</template>
-          · 预览 {{ dataset.data.rowsPreview.length }} 行
-        </span>
-      </div>
-      <p class="muted narrow">左右滑动查看更多字段</p>
-      <div class="table-wrap">
-        <table aria-label="上传数据预览">
-          <thead><tr><th>源行号</th>
-            <th v-for="(name,i) in dataset.data.fields" :key="name">{{ name }}<small>{{ types[dataset.data.types[i]] || '未标注' }}</small></th>
-          </tr></thead>
-          <tbody><tr v-for="(row,i) in dataset.data.rowsPreview" :key="i">
-            <td>{{ dataset.data.lines[i] }}</td>
-            <td v-for="(item,j) in row" :key="j"><span v-if="item === ''" class="empty">空值</span><template v-else>{{ item }}</template></td>
-          </tr></tbody>
-        </table>
-      </div>
-      <p v-if="!dataset.ready" class="message warn">此文件暂未开放治理，请检查文件或更换工作表。</p>
-    </template>
+    <DatasetPreview />
   </section>
 </template>
 
@@ -101,11 +80,4 @@ details { margin-top: 6px; }
 .info span:first-child { flex: 1 1 150px; min-width: 0; }
 .line .control { width: auto; max-width: 100%; font-size: 14px; }
 .line input.control { width: 86px; }
-.table-wrap { max-height: 340px; margin-top: 10px; }
-.table-wrap th { position: sticky; top: 0; }
-.table-wrap td, .table-wrap th { max-width: 320px; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 96px; }
-th small { display: block; }
-.narrow { display: none; }
-@media (max-width: 650px) { .narrow { display: block; margin-top: 6px; } }
-.empty { color: #99611d; font-size: 12px; }
 </style>

@@ -34,7 +34,7 @@ export function issueTitle(issue: Finding, sample?: boolean) {
 
 export function overview(data: Diagnosis) {
   const locations = data.issues.flatMap(issue => issue.locations)
-  const byLine = locations.length > 0 && locations.every(item => item.preview != null)
+  const byLine = locations.some(item => item.lines.length) && locations.every(item => !item.ids.length)
   return [
     ['诊断问题', data.issues.length],
     ['高优先级问题', data.issues.some(issue => issue.severity !== '未标注')

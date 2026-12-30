@@ -19,10 +19,11 @@ import { backendExperiments, backendProfile } from '../utils/backendCharts'
 const AnomalyPanel = defineAsyncComponent(() => import('../components/AnomalyPanel.vue'))
 const tasks = useTasks()
 const runs = computed(() => tasks.state === 'complete' && tasks.result ? backendExperiments(tasks.result).detectors : [])
+const profile = computed(() => tasks.state === 'complete' && tasks.result ? backendProfile(tasks.result) : undefined)
+const fieldOrder = computed(() => profile.value?.fields.map(field => field.name))
 const total = computed(() => {
   if (!tasks.result || tasks.state !== 'complete') return
-  const profile = backendProfile(tasks.result)
-  if (profile.total != null) return profile.total
+  if (profile.value?.total != null) return profile.value.total
   const report = taskLayers(tasks.result).find(v => v.verified === true && Array.isArray(v.predictions))
   if (report && runs.value.length && Array.isArray(report.predictions)) return report.predictions.length
 })
@@ -103,8 +104,8 @@ const extra = computed(() => taskSections(tasks.result, '/diagnosis', tasks.stat
       <p v-if="tasks.state === 'review'" class="note">任务待复核。原始记录、异常分数和预测标记已隐藏，请查看问题清单中的公开依据。</p>
       <template v-else-if="tasks.result && tasks.state === 'complete' && !tasks.busy && !tasks.paused">
         <IqrSummary v-if="model.iqr.groups.length" :groups="model.iqr.groups" :key="tasks.current?.id" />
-        <AnomalyPanel v-if="iqrRows.issues.length" :data="iqrRows" :runs="[]" :total="total" statistical />
-        <AnomalyPanel :data="model.anomalies" :runs="runs" :total="total"
+        <AnomalyPanel v-if="iqrRows.issues.length" :data="iqrRows" :runs="[]" :total="total" :field-order="fieldOrder" statistical />
+        <AnomalyPanel :data="model.anomalies" :runs="runs" :total="total" :field-order="fieldOrder"
           :separate="!!model.iqr.groups.length" :source="tasks.progress?.source" />
       </template>
       <p v-else class="note">暂时没有可展示的已完成检测结果。</p>

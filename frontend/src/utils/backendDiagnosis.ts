@@ -1,4 +1,4 @@
-import { object, type JsonObject } from '../api/http'
+import { object, type JsonObject } from './json'
 import type { Preview } from '../api/datasets'
 import type { Diagnosis, Evidence, Finding, SourceRecord } from '../types/diagnosis'
 import { diagnosticLabel, diagnosticEntries, diagnosticValue, publicText, taskLayers } from './taskResults'
@@ -22,6 +22,12 @@ const kinds = new Map(Object.entries({
 const levels = new Map(Object.entries({
   high: '高', error: '高', critical: '严重', medium: '中', moderate: '中', warning: '中', low: '低', info: '低',
 }))
+const formatRules = new Map([
+  ['mixed_numeric', '数值混入文本'], ['invalid_date', '日期异常'], ['whitespace', '首尾空白'],
+])
+export function formatRuleLabel(value: unknown) {
+  return formatRules.get(publicText(value))
+}
 export function issueKind(value: unknown) {
   if (/^check joint distribution of /i.test(publicText(value))) return '字段联合分布'
   return normalized(value, kinds)
@@ -88,7 +94,7 @@ function finding(raw: unknown, links: JsonObject[], file: string): Finding {
     id: publicText(data.issue_id ?? data.id),
     review: data.requires_human_review === true, actual: publicText(data.actual_value) || undefined,
     kind: issueKind(data.issue_type ?? data.type ?? data.kind ?? data.category ?? data.issue),
-    title: publicText(data.title),
+    title: publicText(data.title) || formatRuleLabel(data.rule) || '',
     severity: normalized(data.severity ?? data.level, levels),
     distribution: Array.isArray(data.distribution) ? data.distribution : undefined,
     locations,
@@ -124,17 +130,26 @@ function records(layers: JsonObject[], defaultFile: string): SourceRecord[] {
 // Uploaded rule groups use positive source line numbers, not row IDs or
 // positions in the preview. Blank lines may have been skipped during parsing.
 function uploadFinding(item: unknown, links: JsonObject[], file: string, preview?: Preview) {
-  if (!preview || !object(item) || fileOf(item) !== preview.filename || links.length ||
-    !['missing', 'duplicate', 'iqr_outlier'].includes(publicText(item.issue)) ||
-    !Array.isArray(item.evidence) || !item.evidence.length ||
-    !item.evidence.every(n => Number.isSafeInteger(n) && n > 0) || rowIds(item).length ||
-    item.location != null || item.locations != null) {
+  if (!object(item) || !fileOf(item) || (file && fileOf(item) !== file) || links.length ||
+    !['missing', 'duplicate', 'iqr_outlier', 'type_or_format_error'].includes(publicText(item.issue ?? item.issue_type)) ||
+    ['row_id', 'row_ids', 'source_row_id', 'source_row_ids', 'location', 'locations', 'line', 'line_number',
+      'row', 'row_number', 'row_index'].some(key => item[key] != null)) {
     return finding(item, links, file)
   }
+  const lines = item.source_lines ?? item.evidence
+  if (!Array.isArray(lines) || !lines.length || !lines.every(n => Number.isSafeInteger(n) && n > 0)) {
+    return finding(item, links, file)
+  }
+  // A report may include both the original evidence and normalized source_lines.
+  // Keep any other evidence intact and never bind a contradictory preview.
+  const positions = unique(lines.map(String))
+  if (item.source_lines != null && item.evidence != null &&
+    (!Array.isArray(item.evidence) || !item.evidence.every(n => typeof n === 'number') ||
+      unique(item.evidence.map(String)).join(',') !== positions.join(','))) return finding(item, links, file)
   const issue = finding({ ...item, evidence: undefined }, links, file)
   const part = issue.locations[0]
-  part.lines = unique(item.evidence.slice(0, 10).map(String))
-  part.preview = previewRows(preview, part.lines)
+  part.lines = positions
+  if (preview && part.file === preview.filename) part.preview = previewRows(preview, part.lines)
   return issue
 }
 
@@ -245,13 +260,19 @@ export function backendDiagnosis(body: JsonObject | undefined, review: boolean, 
       linked.set(id, group)
     } else unmatched.push(entry)
   }
-  const profile = layers.map(layer => layer.profile).find(object)
-  const upload = !review && preview && body?.source === 'upload' &&
+  const profile = layers.map(layer => layer.profile ?? layer.data_profile).find(object)
+  // The upload protocol defines evidence as physical lines even after the
+  // preview is gone. Only a matching live preview may supply cell values.
+  const uploaded = !review && body?.source === 'upload'
+  const sourceFile = (profile && fileOf(profile)) || file
+  const upload = uploaded && preview && (!sourceFile || sourceFile === preview.filename) &&
     (profile?.sheet_index == null || profile.sheet_index === preview.sheet) ? preview : undefined
-  const issues = items.map((item, i) => uploadFinding(item, linked.get(ids[i]) ?? [], file, upload))
+  const issues = items.map((item, i) => uploaded
+    ? uploadFinding(item, linked.get(ids[i]) ?? [], sourceFile || preview?.filename || '', upload)
+    : finding(item, linked.get(ids[i]) ?? [], file))
   const rows = review ? [] : records(layers, file)
   const data: Diagnosis = { issues, review, records: rows }
-  if (upload && object(body?.explanation)) {
+  if (uploaded && object(body?.explanation)) {
     data.taskRecommendation = publicText(body.explanation.recommendation)
   }
   const rules: IqrRule[] = []

@@ -1,9 +1,7 @@
 import { configuredBackend } from '../stores/connection'
+import { object } from '../utils/json'
+export { object, type JsonObject } from '../utils/json'
 
-export type JsonObject = Record<string, unknown>
-export function object(value: unknown): value is JsonObject {
-  return value !== null && typeof value === 'object' && !Array.isArray(value)
-}
 export function string(value: unknown): value is string {
   return typeof value === 'string' && !!value.trim()
 }
@@ -78,19 +76,27 @@ function problem(status: number, body: unknown, fileError?: string) {
   }
 }
 
+export type ReportFormat = 'json' | 'md' | 'xlsx'
+const excelMime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+const excelErrors: Record<number, string> = {
+  404: 'Excel 文件不存在。', 409: '当前任务没有可下载的 Excel 文件。', 503: '文件存储暂不可用，请稍后重试。',
+}
+
 interface RequestOptions {
   signal: AbortSignal
   method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
   body?: object
   adminToken?: string
   timeout?: number
-  report?: 'json' | 'md'
+  report?: ReportFormat
   dataset?: boolean
 }
 
 export async function request(path: string, options: RequestOptions): Promise<unknown> {
   if (!apiBase) throw new ApiError('后端地址无效，请检查 VITE_API_BASE_URL。')
-  const headers = new Headers({ Accept: options.report === 'md' ? 'text/markdown, text/plain, application/octet-stream' : 'application/json' })
+  const excel = options.report === 'xlsx'
+  const headers = new Headers({ Accept: excel ? excelMime
+    : options.report === 'md' ? 'text/markdown, text/plain, application/octet-stream' : 'application/json' })
   const form = options.body instanceof FormData ? options.body : undefined
   if (options.body && !form) headers.set('Content-Type', 'application/json')
   if (options.adminToken !== undefined) {
@@ -114,7 +120,8 @@ export async function request(path: string, options: RequestOptions): Promise<un
         404: '文件编号不存在或已过期，请重新选择文件。', 413: '文件或表格超过大小限制。', 415: '不支持这种文件格式。',
         422: '请检查表头、文件内容与工作表序号。', 503: '文件读取或存储服务暂时不可用。',
       }
-      const message = options.dataset ? problem(response.status, detail, fileErrors[response.status])
+      const message = excel && excelErrors[response.status] ? excelErrors[response.status]
+        : options.dataset ? problem(response.status, detail, fileErrors[response.status])
         : problem(response.status, detail)
       throw new ApiError(message + '（HTTP ' + response.status + '）', response.status)
     }
@@ -123,6 +130,9 @@ export async function request(path: string, options: RequestOptions): Promise<un
       return
     }
     const mime = response.headers.get('Content-Type')?.toLowerCase() ?? ''
+    if (excel && mime.split(';')[0].trim() !== excelMime) {
+      throw new ApiError('未收到有效的 Excel 文件，请稍后重试下载。')
+    }
     if (mime.includes('text/html')) {
       throw new ApiError('收到网页而非接口数据，请检查后端地址和代理配置。')
     }

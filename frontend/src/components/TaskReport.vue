@@ -1,18 +1,25 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { Download, Eye } from '@lucide/vue'
-import { report } from '../api/tasks'
-import { explain } from '../api/http'
+import { report, type ReportLinks, type TaskRequest } from '../api/tasks'
+import { explain, type ReportFormat } from '../api/http'
 
 const props = defineProps<{ id: string, caseId: string, datasetId?: string, sheetIndex?: number, review: boolean,
-  truth: boolean | undefined, downloads?: Partial<Record<'md' | 'json', string>> }>()
+  truth: boolean | undefined, downloads?: ReportLinks, mode?: TaskRequest['mode'], controlled?: boolean }>()
+const excelLabel = computed(() => {
+  if (props.controlled) return '下载实验对照 Excel'
+  if (props.mode === 'diagnose') return '下载诊断结果 Excel'
+  if (props.mode === 'completion') return '下载补全后 Excel'
+  if (props.mode === 'anomaly') return '下载异常检测 Excel'
+  return '下载 Excel'
+})
 const controller = new AbortController()
 const pending = ref(false)
 const error = ref('')
 const preview = ref('')
 onBeforeUnmount(() => controller.abort())
 
-async function read(format: 'json' | 'md', view = false) {
+async function read(format: ReportFormat, view = false) {
   if (pending.value) return
   pending.value = true
   error.value = ''
@@ -21,7 +28,7 @@ async function read(format: 'json' | 'md', view = false) {
   try {
     const file = await report(props, format, signal)
     signal.throwIfAborted()
-    if (view) {
+    if (format === 'md' && view) {
       const content = await file.text()
       signal.throwIfAborted()
       preview.value = content
@@ -54,6 +61,9 @@ async function read(format: 'json' | 'md', view = false) {
       <button v-if="!downloads || downloads.md" class="secondary" :disabled="pending" @click="read('md', true)"><Eye :size="16" />预览 Markdown</button>
       <button v-if="!downloads || downloads.json" class="primary" :disabled="pending" @click="read('json')"><Download :size="16" />下载 JSON</button>
       <button v-if="!downloads || downloads.md" class="secondary" :disabled="pending" @click="read('md')"><Download :size="16" />下载 Markdown</button>
+      <button v-if="!review && downloads?.xlsx" class="secondary" :disabled="pending" @click="read('xlsx')">
+        <Download :size="16" />{{ excelLabel }}
+      </button>
     </div>
     <p v-if="pending" role="status" class="message">正在获取报告…</p>
     <p v-if="error" role="alert" class="message bad">{{ error }}</p>

@@ -4,39 +4,59 @@ import { ChartNoAxesColumn, ChartPie } from '@lucide/vue'
 import { useRouter } from 'vue-router'
 import type { ProfileData } from '../types/charts'
 import { percent } from '../utils/numbers'
+import { categoryColor, issueColors, ringStyle, splitLine, valueLabel } from '../utils/chartStyle'
 import ChartSurface from './ChartSurface.vue'
 
 const props = defineProps<{ profile: ProfileData, handoffCase?: string }>()
 const router = useRouter()
-const colors = ['#376ff0', '#12a891', '#f69a44', '#8c65de', '#e36368', '#5287aa']
+const width = ref(480)
 const page = ref(0)
 const pageSize = 6
 watch(() => props.profile, () => { page.value = 0 })
-const fields = computed(() => props.profile.fields.slice(page.value * pageSize, (page.value + 1) * pageSize))
+const fields = computed(() => {
+  const start = page.value * pageSize
+  return props.profile.fields.slice(start, start + pageSize).map((field, i) => ({
+    ...field, color: categoryColor(start + i),
+    text: field.rate > 0 && field.rate < 0.0005 ? '<0.1%' : percent(field.rate),
+  }))
+})
 const total = computed(() => props.profile.issues.reduce((sum, issue) => sum + issue.count, 0))
-const fieldsText = computed(() => fields.value.map(field => field.name + ' ' + percent(field.rate)).join('，'))
+const fieldsText = computed(() => fields.value.map(field => field.name + ' ' + field.text).join('，'))
 const typesText = computed(() => props.profile.issues.map(item => item.name + ' ' + item.count + ' 项').join('，'))
 const rates = computed(() => ({
-  grid: { top: 12, bottom: 30, left: 86, right: 54 },
-  xAxis: { type: 'value', max: 100, interval: 50, axisLabel: { formatter: '{value}%' },
-    splitLine: { lineStyle: { type: 'dashed', color: '#dee6f3' } } },
-  yAxis: { type: 'category', inverse: true, data: fields.value.map(f => f.name), axisLine: { show: false },
-    axisTick: { show: false }, axisLabel: { width: 76, overflow: 'truncate', interval: 0, color: '#435677' } },
+  grid: { top: 12, bottom: 8, left: 3, right: 4, containLabel: true },
+  xAxis: { type: 'value', min: 0, max: 100, interval: 50, splitLine,
+    axisLabel: { formatter: '{value}%', hideOverlap: true } },
+  yAxis: [
+    { type: 'category', inverse: true, data: fields.value.map(f => f.name), axisLine: { show: false },
+      axisTick: { show: false }, axisLabel: { width: Math.min(126, Math.round(width.value * 0.4)),
+        overflow: 'truncate', interval: 0, color: '#405575' } },
+    // Keep the color key visible for zero rates without giving empty bars a length.
+    { type: 'category', position: 'right', inverse: true, data: fields.value.map(f => f.text),
+      axisLine: { show: false }, axisTick: { show: false }, axisPointer: { show: false },
+      axisLabel: { interval: 0, margin: 10,
+        formatter: (rate: string, i: number) => fields.value[i].rate > 0
+          ? '{dot' + i + '|●}{rate|' + rate + '}' : '{dot' + i + '|○}{zero|' + rate + '}',
+        rich: {
+          ...Object.fromEntries(fields.value.map(({ color }, i) => ['dot' + i, { color, width: 10, fontSize: 14 }])),
+          rate: { width: 47, align: 'right', fontWeight: valueLabel.fontWeight, color: valueLabel.color },
+          zero: { width: 47, align: 'right', color: '#61728b' },
+        } } },
+  ],
   tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: ([item]: { dataIndex: number }[]) => {
     const field = fields.value[item.dataIndex]
     const detail = field.total && field.missing != null ? '\n缺失 ' + field.missing + ' / ' + field.total + ' 行' : ''
-    return field.name + '  ' + percent(field.rate) + detail
+    return field.name + '  ' + field.text + detail
   } },
-  series: [{ type: 'bar', barMaxWidth: 17, itemStyle: { borderRadius: 4 }, showBackground: true,
-    backgroundStyle: { color: '#f1f5fc', borderRadius: 4 },
-    label: { show: true, position: 'right', formatter: ({ dataIndex }: { dataIndex: number }) => percent(fields.value[dataIndex].rate) },
-    data: fields.value.map(item => item.rate * 100) }],
+  series: [{ type: 'bar', barMaxWidth: 17, itemStyle: { borderRadius: [0, 5, 5, 0] }, showBackground: true,
+    backgroundStyle: { color: '#f1f5fc', borderRadius: [0, 5, 5, 0] },
+    data: fields.value.map(item => ({ value: item.rate * 100, itemStyle: { color: item.color } })) }],
 }))
 const donut = computed(() => ({
-  color: colors,
+  color: issueColors(props.profile.issues),
   tooltip: { formatter: '{b}  {c} 项 · {d}%' },
   series: [{ type: 'pie', radius: ['62%', '86%'], label: { show: false },
-    itemStyle: { borderWidth: 3, borderColor: '#fff', borderRadius: 5 },
+    itemStyle: ringStyle(props.profile.issues.map(item => item.count)),
     data: props.profile.issues.map(item => ({ name: item.name, value: item.count })) }],
 }))
 function showIssues(i: number) {
@@ -50,7 +70,8 @@ function showIssues(i: number) {
     <section v-if="profile.fields.length">
       <h3><ChartNoAxesColumn :size="18" />字段缺失率</h3>
       <p>{{ profile.total != null ? '全表 ' + profile.total + ' 行' : '按后端字段统计' }} · {{ profile.fields.length }} 个有统计的字段</p>
-      <ChartSurface :option="rates" :label="'字段缺失率，' + fieldsText" :style="{ height: Math.max(195, fields.length * 36 + 44) + 'px' }" />
+      <ChartSurface :option="rates" :label="'字段缺失率，' + fieldsText" @resize="width = $event"
+        :style="{ height: Math.max(195, fields.length * 36 + 44) + 'px' }" />
       <div v-if="profile.fields.length > pageSize" class="pager">
         <button class="inline-link" :disabled="page === 0" @click="page--">上一组字段</button>
         <span>{{ page + 1 }} / {{ Math.ceil(profile.fields.length / pageSize) }}</span>
@@ -67,7 +88,7 @@ function showIssues(i: number) {
         </div>
         <div class="legend">
           <button v-for="(item, i) in profile.issues" :key="item.name" :disabled="!profile.fromList" @click="showIssues(i)">
-            <i :style="{ background: colors[i % colors.length] }"></i>
+            <i :style="{ background: donut.color[i] }"></i>
             <span>{{ item.name }}</span><b>{{ item.count }} 项</b><small>{{ total ? percent(item.count / total) : '—' }}</small>
           </button>
         </div>

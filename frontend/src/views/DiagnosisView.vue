@@ -59,6 +59,7 @@ const execution = computed<Execution>(() => {
 
 <template>
   <AnomalyPanel v-if="tab === 3" :data="data" :runs="runs" :total="result.table.rows.length"
+    :field-order="[result.table.keyLabel, result.table.groupLabel, result.table.valueLabel]"
     :range="display(result.lower) + ' ～ ' + display(result.upper) + ' ' + result.table.unit" />
   <DiagnosticIssues v-else-if="tab !== 2" :data="data" :tab="tab" :initial-row="initialRow" />
   <ExecutionTimeline v-else :execution="execution" sample />

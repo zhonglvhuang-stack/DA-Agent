@@ -6,6 +6,7 @@ import {
   SlidersHorizontal, WandSparkles,
 } from '@lucide/vue'
 import PageHeading from '../components/PageHeading.vue'
+import ResultHistory from '../components/ResultHistory.vue'
 import ProgressPanel from '../components/ProgressPanel.vue'
 import { useWorkbench } from '../stores/workbench'
 
@@ -29,7 +30,9 @@ async function end() {
 </script>
 
 <template>
-  <PageHeading title="数据治理工作台" description="一次启动，依次诊断数据、标记异常、按需补全、验证并生成报告。" />
+  <PageHeading title="数据治理工作台" description="一次启动，依次诊断数据、标记异常、按需补全、验证并生成报告。">
+    <ResultHistory :archive="store.archive" sample />
+  </PageHeading>
   <form class="card" aria-labelledby="config-title" @submit.prevent="start(true)">
     <div class="card-heading">
       <h2 id="config-title"><SlidersHorizontal :size="21" />任务配置</h2>

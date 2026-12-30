@@ -4,6 +4,7 @@ import { client } from '../api/client'
 import { messageOf } from '../api/governance'
 import { pollTask } from '../api/pollTask'
 import type { CaseSummary, Result } from '../types/governance'
+import { createHistory } from '../utils/resultHistory'
 
 export const modes = [
   { id: 'diagnose', name: '真实诊断', description: '识别数据质量问题',
@@ -22,6 +23,7 @@ export interface PreviewRecord {
 }
 
 export const useWorkbench = defineStore('workbench', () => {
+  const archive = createHistory('sample')
   const cases = ref<CaseSummary[]>([])
   const catalogError = ref('')
   const caseId = ref('')
@@ -112,7 +114,16 @@ export const useWorkbench = defineStore('workbench', () => {
       if (data.table.id !== selected.id) throw new Error('返回结果与当前案例不一致。')
       result.value = data
       resultId.value = id
-      if (automatic) progress.value = 'completed'
+      if (automatic) {
+        progress.value = 'completed'
+        // Demo task IDs restart at each page load. Keep separate executions distinct.
+        const savedAt = Date.now()
+        void archive.save({
+          kind: 'sample', id: id + '-' + savedAt, savedAt, mode: 'sample', name: selected.name,
+          target: { caseId: selected.id }, summary: data.table.rows.length + ' 行 · ' + data.issues.length + ' 项问题',
+          body: { ...data, input: undefined },
+        })
+      }
     } catch (cause) {
       if (controller.signal.aborted) return
       error.value = messageOf(cause)
@@ -123,7 +134,7 @@ export const useWorkbench = defineStore('workbench', () => {
   }
 
   return {
-    cases, catalogError, caseId, currentCase, dataset, goal, example, history, stage,
+    cases, catalogError, caseId, currentCase, dataset, goal, example, history, archive, stage,
     progress, busy, result, resultId, error, loadCases, selectCase, setDraft, start, end, loadResult,
   }
 })

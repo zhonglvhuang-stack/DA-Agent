@@ -13,11 +13,17 @@ const selected = ref<number>()
   <div class="flow">
     <ol aria-label="智能治理流程">
       <li v-for="(step, i) in steps" :key="i" :class="step.state">
-        <button type="button" :aria-expanded="selected === i" :aria-current="step.state === 'running' ? 'step' : undefined"
+        <button type="button" :class="{ graded: step.checks }" :aria-expanded="selected === i" :aria-current="step.state === 'running' ? 'step' : undefined"
           @click="selected = selected === i ? undefined : i">
           <span class="mark"><Check v-if="step.state === 'done'" :size="20" /><component v-else :is="icons[i]" :size="20" /></span>
           <span><strong>{{ stageNames[i] }}</strong><small>{{ step.label }}</small>
-            <span v-if="step.summary" class="summary">{{ step.summary }}</span>
+            <span v-if="step.checks" class="summary breakdown" :title="step.summary">
+              <span>总行数</span><b>{{ step.checks.total }}</b>
+              <span>待核查</span><b>{{ step.checks.review }}</b>
+              <span>优先核查</span><b>{{ step.checks.high }}</b>
+              <span>普通核查</span><b>{{ step.checks.ordinary }}</b>
+            </span>
+            <span v-else-if="step.summary" class="summary">{{ step.summary }}</span>
           </span>
         </button>
         <ChevronRight v-if="i < steps.length - 1" class="arrow" :size="17" />
@@ -43,6 +49,14 @@ strong, small { display: block; }
 strong { color: #203756; font-size: 14px; font-weight: 600; }
 small { font-size: 12px; margin-top: 3px; color: var(--accent); }
 .summary { display:block; margin-top:4px; font-size:12px; line-height:1.5; color:#566986; }
+.breakdown { display:grid; grid-template-columns:auto auto; column-gap:8px; line-height:1.45; font-variant-numeric:tabular-nums; }
+.breakdown b { text-align:right; color:#203756; }
+.breakdown b:nth-of-type(2) { color:#245bc5; }
+.breakdown b:nth-of-type(3) { color:#b52e47; }
+.breakdown b:last-child { color:#99560c; }
+@media(max-width:350px), (min-width:971px) and (max-width:1070px) {
+  .graded .mark { display:none; }
+}
 .mark { flex-shrink:0 }
 button:focus-visible { outline:2px solid var(--blue);outline-offset:2px }
 .arrow { position: absolute; top: calc(50% - 9px); right: -20px; color: #9bafcc; }

@@ -3,14 +3,16 @@ import { computed, defineAsyncComponent } from 'vue'
 import type { Result } from '../types/governance'
 import { display, percent } from '../utils/numbers'
 import { sampleDetectors, sampleFills } from '../utils/chartData'
+import { categoryColor } from '../utils/chartStyle'
 
 const SampleChart = defineAsyncComponent(() => import('../components/SampleChart.vue'))
 const RowPlot = defineAsyncComponent(() => import('../components/RowPlot.vue'))
-const props = defineProps<{ result: Result, tab: number }>()
+const props = defineProps<{ result: Result, tab: number, saved?: boolean }>()
 const table = computed(() => props.result.table)
 const comparisons = computed(() => [
-  { name: '合成参考值', data: props.result.missing.map(row => row.reference!) },
-  ...props.result.fills.map(item => ({ name: item.method, data: props.result.missing.map(() => Number(item.value.toFixed(2))) })),
+  { name: '合成参考值', color: categoryColor(3), data: props.result.missing.map(row => row.reference!) },
+  ...props.result.fills.map((item, i) => ({ name: item.method, color: categoryColor(i),
+    data: props.result.missing.map(() => Number(item.value.toFixed(2))) })),
 ])
 const fills = computed(() => sampleFills(props.result))
 const detectors = computed(() => sampleDetectors(props.result).reverse())
@@ -21,9 +23,30 @@ const flagged = computed(() => new Set(props.result.issues.map(issue => String(i
 <template>
   <template v-if="tab === 0">
     <template v-if="result.missing.length">
+      <section class="sample-fills" aria-label="样例补全明细">
+        <div class="toolbar">
+          <h3>样例补全明细</h3>
+          <span class="note">共 {{ result.missing.length }} 个缺失位置 · 按方案分别模拟</span>
+        </div>
+        <div class="table-wrap">
+          <table aria-label="样例补全前后对比" class="stack-table">
+            <thead><tr>
+              <th>样例行号</th><th>{{ table.keyLabel }}</th><th>字段</th><th>补全前</th>
+              <th v-for="fill in result.fills" :key="fill.method">{{ fill.method }}</th>
+            </tr></thead>
+            <tbody>
+              <tr v-for="row in result.missing" :key="row.index">
+                <td>第 {{ row.index }} 行</td><td :data-label="table.keyLabel">{{ row.key }}</td>
+                <td data-label="字段">{{ table.valueLabel }}</td><td data-label="补全前">缺失</td>
+                <td v-for="fill in result.fills" :key="fill.method" :data-label="fill.method">{{ display(fill.value) }} {{ table.unit }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
       <RowPlot :runs="fills" sample>
         <template #default="{ row }">
-          <RouterLink v-if="flagged.has(row.id)" class="inline-link"
+          <RouterLink v-if="!saved && flagged.has(row.id)" class="inline-link"
             :to="{ path: '/diagnosis', query: { row: row.id, sample: table.id } }">定位证据</RouterLink>
         </template>
       </RowPlot>
@@ -78,5 +101,6 @@ const flagged = computed(() => new Set(props.result.issues.map(issue => String(i
 </template>
 
 <style scoped>
+.sample-fills { margin-bottom: 24px; }
 .compare { margin-top: 26px; }
 </style>

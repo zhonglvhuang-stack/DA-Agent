@@ -5,8 +5,10 @@ import {
   SlidersHorizontal, Unplug, WandSparkles, X,
 } from '@lucide/vue'
 import PageHeading from '../components/PageHeading.vue'
+import ResultHistory from '../components/ResultHistory.vue'
 import TaskPanel from '../components/TaskPanel.vue'
 import DatasetUpload from '../components/DatasetUpload.vue'
+import DatasetPreview from '../components/DatasetPreview.vue'
 import { useDataset } from '../stores/dataset'
 import { useConnection } from '../stores/connection'
 import { useCatalog } from '../stores/catalog'
@@ -18,9 +20,10 @@ const connection = useConnection()
 const catalog = useCatalog()
 const tasks = useTasks()
 const dataset = useDataset()
-const sourceTitle = computed(() => dataset.active ? dataset.data?.filename : catalog.current?.name)
+const sourceTitle = computed(() => dataset.preset ? dataset.preset.title + ' · ' + dataset.preset.filename
+  : dataset.active ? dataset.data?.filename : catalog.current?.name)
 function chooseSource(upload: boolean) {
-  if (dataset.active === upload || connection.sending) return
+  if (dataset.manualUpload === upload || connection.sending) return
   tasks.clearCurrent()
   dataset.reset()
   dataset.active = upload
@@ -31,12 +34,25 @@ function chooseSource(upload: boolean) {
 const confirmation = ref<HTMLDialogElement>()
 const panel = ref<InstanceType<typeof TaskPanel>>()
 const attempted = ref(false)
+function choosePreset(id: string) {
+  if (connection.sending || dataset.preset?.id === id) return
+  attempted.value = false
+  const sample = dataset.presets.find(item => item.id === id)
+  if (sample || dataset.preset) {
+    tasks.clearCurrent()
+    dataset.reset()
+    dataset.active = !!sample
+    catalog.goal = ''
+  }
+  if (sample) void dataset.load(sample.id)
+  else catalog.selectCase(id)
+}
 const locked = computed(() => catalog.loading || tasks.busy)
 // Reconcile the selected option after Vue has updated the asynchronous option lists.
 const archived = computed(() => catalog.cases.length > 0 && !!catalog.caseId && !catalog.current)
 const caseChoice = computed({
-  get: () => catalog.current?.id ?? (archived.value ? catalog.caseId : ''),
-  set: (id: string) => catalog.selectCase(id),
+  get: () => dataset.preset?.id ?? catalog.current?.id ?? (archived.value ? catalog.caseId : ''),
+  set: choosePreset,
 })
 const modelChoice = computed({
   get: () => catalog.directory.models.length ? catalog.modelId : '',
@@ -67,7 +83,9 @@ async function send() {
 </script>
 
 <template>
-  <PageHeading title="数据治理工作台" description="选择一份数据，确认治理目标后开始。工作台会按后端支持的步骤执行。" />
+  <PageHeading title="数据治理工作台" description="选择一份数据，确认治理目标后开始。工作台会按后端支持的步骤执行。">
+    <ResultHistory :archive="tasks.archive" />
+  </PageHeading>
   <form class="card" aria-labelledby="backend-title" @submit.prevent="review">
     <div class="line between">
       <h2 id="backend-title"><SlidersHorizontal :size="21" />任务配置</h2>
@@ -101,33 +119,38 @@ async function send() {
       <span class="caption">数据来源</span>
       <div class="sources" role="group" aria-label="数据来源">
         <button v-for="(label, i) in ['预置案例', '上传文件']" :key="label" type="button" :disabled="connection.sending"
-          :aria-pressed="dataset.active === Boolean(i)" @click="chooseSource(Boolean(i))">{{ label }}</button>
+          :aria-pressed="dataset.manualUpload === Boolean(i)" @click="chooseSource(Boolean(i))">{{ label }}</button>
       </div>
     </div>
-    <DatasetUpload v-if="dataset.active" :locked="connection.sending" />
-    <div v-if="dataset.active && catalog.choices.length > 1" class="spaced">
-      <span class="caption">本次任务</span>
-      <div class="sources operations" role="group" aria-label="上传任务类型">
-        <button v-for="item in catalog.choices" :key="item.id" type="button"
-          :disabled="locked" :aria-pressed="catalog.selectedOperation?.id === item.id"
-          @click="catalog.operation = item.id; attempted = false">{{ item.title }}</button>
-      </div>
+    <DatasetUpload v-if="dataset.manualUpload" :locked="connection.sending" />
+    <div v-else-if="dataset.presets.length" class="presets spaced" role="group" aria-label="DCA-Bench 预置案例">
+      <button v-for="sample in dataset.presets" :key="sample.id" type="button"
+        :aria-pressed="dataset.preset?.id === sample.id" :disabled="catalog.loading || connection.sending"
+        @click="choosePreset(sample.id)">
+        <Database :size="18" />
+        <span>{{ sample.title }}</span>
+        <small>{{ sample.rows.toLocaleString() }} 行 · {{ sample.columns }} 列</small>
+      </button>
     </div>
     <div class="columns spaced">
-      <div v-if="!dataset.active" class="field-body">
+      <div v-if="!dataset.manualUpload" class="field-body">
         <label class="caption" for="online-case">数据案例</label>
         <div class="pick">
           <Database :size="18" />
-          <select id="online-case" class="control" v-model="caseChoice" :disabled="catalog.loading || connection.sending || !catalog.cases.length">
+          <select id="online-case" class="control" v-model="caseChoice" :disabled="catalog.loading || connection.sending || (!catalog.cases.length && !dataset.presets.length)">
             <option value="" disabled>{{ catalog.cases.length ? '选择后端案例' : '等待案例目录' }}</option>
             <option v-if="archived" :value="catalog.caseId" disabled>历史案例 · {{ catalog.caseId }}</option>
             <option v-for="item in catalog.cases" :key="item.id" :value="item.id" :disabled="!item.modes.length">
               {{ item.name }}
             </option>
+            <optgroup v-if="dataset.presets.length" label="DCA-Bench">
+              <option v-for="sample in dataset.presets" :key="sample.id" :value="sample.id">{{ sample.title }}</option>
+            </optgroup>
           </select>
           <ChevronDown :size="17" />
         </div>
-        <p v-if="catalog.current" class="muted">{{ catalog.current.id }} · {{ sourceName(catalog.current.source) }}</p>
+        <p v-if="dataset.preset" class="muted">DCA-Bench · {{ dataset.preset.filename }}</p>
+        <p v-else-if="catalog.current" class="muted">{{ catalog.current.id }} · {{ sourceName(catalog.current.source) }}</p>
         <p v-else-if="archived" class="muted">案例已不在当前目录，仅可查询历史任务。</p>
       </div>
       <div class="field-body">
@@ -152,7 +175,31 @@ async function send() {
         <p v-else-if="catalog.directory.models.some(item => item.configured)" class="muted">当前没有可用的默认配置，请手动选择。</p>
       </div>
     </div>
-    <p v-if="catalog.scope" class="message" aria-label="本次治理范围">{{ catalog.scope }}</p>
+    <template v-if="dataset.preset">
+      <p v-if="dataset.busy" class="message" role="status">正在核对案例数据…</p>
+      <p v-else-if="dataset.error" class="message bad" role="alert">
+        {{ dataset.error }}
+        <button type="button" @click="dataset.load(dataset.preset.id)">重新预览</button>
+      </p>
+      <details v-else-if="dataset.data" :key="dataset.preset.id" class="spaced">
+        <summary>查看源数据前 {{ dataset.data.rowsPreview.length }} 行</summary>
+        <p class="muted">{{ dataset.preset.filename === 'WaterPotability.csv'
+          ? 'Potability 表示水质分类，不能作为异常标签。'
+          : '两份股票表仅代码不同，日期、数值和缺失位置相同。请分表核查。' }}</p>
+        <DatasetPreview />
+      </details>
+    </template>
+    <div v-if="dataset.active && catalog.choices.length > 1" class="spaced">
+      <span class="caption">本次任务</span>
+      <div class="sources operations" role="group" :aria-label="dataset.preset ? '案例任务类型' : '上传任务类型'">
+        <button v-for="item in catalog.choices" :key="item.id" type="button"
+          :disabled="locked" :aria-pressed="catalog.selectedOperation?.id === item.id"
+          @click="catalog.operation = item.id; attempted = false">{{ item.title }}</button>
+      </div>
+    </div>
+    <p v-if="catalog.scope" class="message" aria-label="本次治理范围">
+      <strong v-if="dataset.preset && catalog.health?.planner === 'live'">实时运行 · </strong>{{ catalog.scope }}
+    </p>
     <p v-if="!dataset.active && catalog.current?.reason" class="message warn">{{ catalog.current.reason }}</p>
     <div v-if="catalog.controlled" class="columns spaced">
       <label class="field-body"><span class="caption">遮蔽比例</span>
@@ -239,6 +286,17 @@ async function send() {
 </template>
 
 <style scoped>
+.presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.presets button { display: grid; grid-template-columns: auto 1fr; align-items: center; text-align: left;
+  column-gap: 10px; border: 1px solid var(--line); border-radius: 9px; padding: 10px 14px; font-size: 14px; font-weight: 600; }
+.presets svg { grid-row: span 2; color: var(--blue); }
+.presets small { color: #61738f; font-size: 12px; line-height: 1.8; font-weight: 400; }
+.presets button:hover:enabled, .presets [aria-pressed=true] { background: #f2f7ff; color: var(--blue); border-color: var(--blue); }
+@media (max-width: 650px) {
+  .presets { grid-template-columns: 1fr; gap: 6px; }
+  .presets button { display: flex; padding: 9px 12px; }
+  .presets small { margin-left: auto; }
+}
 .numeric { height:auto; min-height:86px; }
 .sources { display: flex; border-radius: 9px; padding: 3px; background: #f0f4fb; }
 .operations { width: fit-content; flex-wrap: wrap; gap: 3px; margin-top: 6px; }

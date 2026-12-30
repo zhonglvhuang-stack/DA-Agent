@@ -1,6 +1,66 @@
 import { expect, test, type Page } from '@playwright/test'
 import { compare, parseBatch, summarize, threshold } from '../src/utils/benchmark'
 import { backend, button, link, recover } from './backend-fixtures'
+import { hintLevels } from '../src/types/benchmark'
+
+function baselineFile() {
+  // Two synthetic cases on different platforms with asymmetric decisions.
+  const newCounts = (success: number, partially: number, failed: number) =>
+    ({ success, partially, failed, total: success + partially + failed })
+  const one = newCounts(1, 0, 0), partial = newCounts(0, 1, 0), failed = newCounts(0, 0, 1)
+  return {
+    stamp: 'baseline-test', generated_at: '2026-12-30', test_stamp: 'fixture', judge_model: 'test-judge',
+    test_model_id: 'test-model', total_units: 8, completed_units: 8, expected_units: 8, missing_units: 0,
+    overall: { ...newCounts(4, 1, 3), strict_success_rate: 0.5, success_rate_incl_partial: 0.625 },
+    by_hint: { '-1': newCounts(0, 0, 2), '0': newCounts(1, 1, 0), '1': newCounts(1, 0, 1), '2': newCounts(2, 0, 0) },
+    by_platform: { Alpha: newCounts(1, 1, 2), Beta: newCounts(3, 0, 1) },
+    by_platform_hint: {
+      Alpha: { '-1': failed, '0': partial, '1': failed, '2': one },
+      Beta: { '-1': failed, '0': one, '1': one, '2': one },
+    },
+    by_case: {
+      'Q-01': { platform: 'Alpha', hints: { '-1': 'failed', '0': 'partially', '1': 'failed', '2': 'success' },
+        reference_answer: 'PRIVATE_REFERENCE', prompt: 'PRIVATE_PROMPT' },
+      'Q-02': { platform: 'Beta', hints: { '-1': 'failed', '0': 'success', '1': 'success', '2': 'success' } },
+    },
+    judge_usage: { raw: 'PRIVATE_USAGE' }, cost_estimate: 'PRIVATE_COST',
+  }
+}
+
+test('B 汇总的一案四档是四条裁决，缺少改进版时没有配对、分数或运行状态', () => {
+  const parsed = parseBatch(baselineFile())
+  expect(parsed.baseline?.rows).toHaveLength(2)
+  expect(parsed.cases).toHaveLength(8)
+  expect(parsed.cases.slice(0, 4).map(c => c.level)).toEqual(hintLevels)
+  expect(parsed.cases.every(c => c.version === 'baseline' && c.score == null && !c.runtime && !c.verification)).toBe(true)
+  expect(summarize(parsed, 'baseline')).toMatchObject({ total: 8, evaluated: 8, live: 0,
+    counts: { success: 4, partially: 1, failed: 3 } })
+  expect(compare(parsed).pairs).toEqual([])
+  expect(JSON.stringify(parsed)).not.toContain('PRIVATE_')
+})
+
+test('B 汇总逐级核对交叉表、分母及比例，损坏批次不能降级为零分', () => {
+  const raw = baselineFile()
+  for (const field of ['by_hint', 'by_case', 'by_platform', 'by_platform_hint', 'overall'] as const) {
+    expect(() => parseBatch({ ...raw, [field]: {} })).toThrow()
+  }
+  const invalid = [
+    { total_units: 7 }, { completed_units: 7 }, { expected_units: 9 }, { missing_units: 1 }, { cases: [] },
+    { overall: { ...raw.overall, strict_success_rate: 0.4 } },
+    { by_hint: { ...raw.by_hint, '0': raw.by_hint['1'] } },
+    { by_platform: { ...raw.by_platform, Beta: raw.by_platform.Alpha } },
+    { by_platform_hint: { ...raw.by_platform_hint, Alpha: raw.by_platform_hint.Beta } },
+    { by_case: { ...raw.by_case, ' Q-01': raw.by_case['Q-01'] } },
+  ]
+  for (const change of invalid) expect(() => parseBatch({ ...raw, ...change })).toThrow()
+  for (const value of ['skipped', 'unknown', 'pending', ''] as const) {
+    const data = baselineFile()
+    data.by_case['Q-01'].hints['1'] = value
+    expect(() => parseBatch(data)).toThrow(/裁决/)
+  }
+  const { hints } = raw.by_case['Q-01']
+  expect(() => parseBatch({ ...raw, by_case: { a: { platform: 'Alpha', hints: { ...hints, '3': 'failed' } } } })).toThrow()
+})
 
 const config = { id: 'v1', evaluator: 'example', seed: 2 }
 const base = { case_id: 'QA-001', prompt_level: 0, version: 'baseline', run_source: 'live',
@@ -18,6 +78,47 @@ async function load(page: Page, data: unknown) {
   await page.locator('.bench input[type=file]').setInputFiles({ name: 'benchmark_summary.json',
     mimeType: 'application/json', buffer: Buffer.from(typeof data === 'string' ? data : JSON.stringify(data)) })
 }
+
+test('B 汇总与配对批次切换，按平台、提示等级、裁决联动筛选，移动端保留完整分母', async ({ page }) => {
+  const api = await backend(page)
+  await open(page)
+  const raw = baselineFile()
+  await load(page, { batches: [raw, batch([base, improved]), raw] })
+  const panel = page.getByRole('region', { name: '基线评测' })
+  const bench = page.locator('.bench')
+  await expect(bench).toContainText('自动评审模型 test-judge')
+  await expect(bench).toContainText('测试模型 test-model')
+  await expect(panel.locator('dd')).toHaveText(['2', '8', '50.00%', '62.50%'])
+  await expect(panel).toContainText('4 / 8 条')
+  await expect(panel).toContainText('5 / 8 条')
+  await expect(bench).not.toContainText(/PRIVATE_|真实运行|维度均分|得分对比|提升幅度/)
+  const matrix = panel.getByRole('table', { name: '基线案例明细' })
+  await expect(matrix.locator('tbody tr')).toHaveCount(2)
+  await expect(matrix.locator('tbody tr').first().locator('td')).toHaveText(['Alpha', '失败', '部分成功', '失败', '成功'])
+  await panel.getByLabel('筛选提示等级').selectOption('0')
+  await panel.getByLabel('筛选评测结果').selectOption('partially')
+  await expect(panel).toContainText('匹配 1 个案例 · 1 条裁决')
+  await expect(matrix.locator('tbody tr')).toHaveCount(1)
+  await panel.getByLabel('筛选数据平台').selectOption('Beta')
+  await expect(panel).toContainText('没有符合条件的案例')
+  await page.getByLabel('选择评测批次').selectOption('2')
+  await expect(panel).toContainText('匹配 2 个案例 · 8 条裁决')
+  await panel.getByLabel('搜索评测案例').fill('q-02')
+  await expect(matrix.locator('tbody tr')).toHaveCount(1)
+  await panel.getByText('重置筛选').click()
+  await page.setViewportSize({ width: 360, height: 800 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  await expect(matrix.locator('tbody tr')).toHaveCount(2)
+  await page.getByLabel('选择评测批次').selectOption('1')
+  await expect(panel).toHaveCount(0)
+  await expect(bench).toContainText('QA-001')
+  await load(page, { ...raw, total_units: 9 })
+  await expect(bench.getByRole('alert')).toContainText('完成数')
+  await expect(bench).not.toContainText(/QA-001|Q-01/)
+  expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toMatch(/Q-01|test-judge|PRIVATE_/)
+  expect(api.calls.every(c => c.startsWith('GET '))).toBe(true)
+  api.verify()
+})
 
 test('评分区间边界和权重只校验，不覆盖原判或补全缺失值', () => {
   expect([0, 0.449999, 0.45, 0.849999, 0.85, 1].map(threshold)).toEqual(

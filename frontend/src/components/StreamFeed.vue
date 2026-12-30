@@ -83,6 +83,7 @@ watch(() => [tasks.cards, tasks.canReport, tasks.state], async () => {
           <p v-else class="muted">结果未通过完整验证，已隐藏处理明细。</p>
           <p v-if="card.stage === 'report' && card.data.kind === 'review'" class="message warn">待人工复核 · 诊断说明</p>
           <TaskReport v-if="card.stage === 'report' && index === visible.length - 1 && tasks.canReport && tasks.downloads"
+            :mode="tasks.progress?.mode" :controlled="tasks.progress?.controlled"
             :id="tasks.current.id" :case-id="tasks.current.caseId" :dataset-id="tasks.current.datasetId"
             :sheet-index="tasks.current.sheetIndex" :review="tasks.state === 'review' || card.data.kind === 'review'"
             :truth="tasks.progress?.truth" :downloads="tasks.downloads" />

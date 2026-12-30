@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { backend, button, link, recover } from './backend-fixtures'
+import { chartColors, pointColors, rankedFieldColors } from '../src/utils/chartStyle'
 
 // Synthetic data only. The preview is deliberately reversed and partial.
 const ids = [0, 'R02', 'R03', 'R04', 'R05', 'R06', 'R07', 'R08', 'R09', 'R10', 'R11', 'R12']
@@ -57,8 +58,56 @@ async function simulate(page: Page, result: object = fixture) {
   return api
 }
 
+test('字段缺失率分页配色、零值和满刻度均与实际统计一致', async ({ page }) => {
+  const names = ['ph', 'Hardness', 'Solids', 'Chloramines', 'Sulfate', 'Conductivity', 'Organic_carbon', 'Trihalomethanes']
+  const counts = [15, 0, 100, 0, 24, 0, 0.01, 5]
+  const api = await simulate(page, {
+    profile: { row_count: 10000, columns: names.map((name, i) => ({ name, missing_count: 100 * counts[i] })) },
+    issue_counts: { missing: 1, outlier: 999 },
+  })
+  await visit(page, '数据画像')
+  const chart = image(page, /^字段缺失率/)
+  const dots = chart.locator('svg text').filter({ hasText: /^[●○]$/ })
+  const colors = () => dots.evaluateAll(nodes => nodes.map(node => node.getAttribute('fill')))
+  await expect(dots).toHaveCount(6)
+  await expect(dots).toHaveText(['●', '○', '●', '○', '●', '○'])
+  const first = await colors()
+  expect(new Set(first).size).toBe(6)
+  const widths = await Promise.all(first.map(color => chart.locator('svg path[fill="' + color + '"]')
+    .evaluate(el => el.getBoundingClientRect().width)))
+  expect(widths[2]).toBeGreaterThan(0)
+  expect(widths.map(width => Math.round(100 * width / widths[2]))).toEqual(counts.slice(0, 6))
+  await expect(chart.locator('svg')).toContainText('100.0%')
+  await page.setViewportSize({ width: 360, height: 820 })
+  await button(page, '下一组字段').click()
+  await expect(dots).toHaveCount(2)
+  await expect(dots).toHaveText(['●', '●'])
+  await expect(chart.locator('svg')).toContainText('<0.1%')
+  await expect(chart.locator('svg')).toContainText('Trihalomethanes')
+  expect(new Set([...first, ...await colors()]).size).toBe(8)
+  await button(page, '上一组字段').click()
+  await expect(dots).toHaveCount(6)
+  expect(await colors()).toEqual(first)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  api.verify()
+})
+
+test('字段排行沿用画像中的颜色，宽表和未收录字段在同一组内避免撞色', () => {
+  const columns = Array.from({ length: chartColors.length + 1 }, (_, i) => 'field' + i)
+  const names = [columns[4], columns[1], columns[0], columns.at(-1)!, 'extra']
+  const colors = rankedFieldColors(names, columns)
+  expect(colors.get(columns[4])).toBe(chartColors[4])
+  expect(colors.get(columns[1])).toBe(chartColors[1])
+  expect(new Set(colors.values()).size).toBe(names.length)
+  expect(rankedFieldColors([...names].reverse(), columns)).toEqual(colors)
+})
+
 test('样例画像按全表和问题数独立统计，图例跳转、补全证据和检测说明跟随选择', async ({ page }) => {
   await page.goto('/profile')
+  await button(page, '数据分布').click()
+  const groups = image(page, /^记录数/).locator('svg path[fill]:not([fill=none])')
+  await expect(groups).toHaveCount(4)
+  expect(new Set(await groups.evaluateAll(nodes => nodes.map(node => node.getAttribute('fill')))).size).toBe(4)
   await button(page, '字段统计').click()
   await expect(image(page, /^字段缺失率/)).toHaveAccessibleName(/订单金额 11\.1%/)
   await expect(image(page, /^问题分布/)).toHaveAccessibleName(/缺失值 2 项/)
@@ -122,6 +171,10 @@ test('当前任务与独立基准实时切换，检测指标只读明确真值�
   const api = await simulate(page)
   await visit(page, '实验评测')
   await expect(image(page, /^MAE.*均值法 4\.25/)).toHaveAccessibleName(/TensorLy 1.72.*RMSE.*5.92.*2.41/)
+  for (const color of chartColors.slice(0, 2)) {
+    // Two methods and one legend marker share each metric's color.
+    await expect(image(page, /^MAE.*均值法 4\.25/).locator('svg path[fill="' + color + '"]')).toHaveCount(3)
+  }
   await expect(image(page, /^精确率/)).toHaveAccessibleName(/IQR 67.*Isolation Forest 80.*F1.*Isolation Forest 77/)
   await expect(image(page, /^MAE.*均值法 4\.8/)).toHaveAccessibleName(/TensorLy 1\.43/)
   await page.getByLabel('基准评测范围').selectOption({ index: 1 })
@@ -149,6 +202,7 @@ test('只有局部预览或未对齐数组时不编造图表，不凭阈值打�
   await expect(image(page, /^字段缺失率/)).toHaveCount(0)
   await visit(page, '算法实验')
   await expect(image(page, /^异常检测散点图/)).toHaveAccessibleName(/row_id X 异常分数 0.95 · 未提供标记/)
+  await expect(image(page, /^异常检测散点图/).locator('svg path[fill="' + pointColors.unknown + '"]')).toHaveCount(1)
   await expect(image(page, /^补全前后热力图/)).toHaveCount(0)
   await expect(page.getByLabel('只看疑似异常')).toHaveCount(0)
   await expect(button(page, '定位原始记录')).toHaveCount(0)

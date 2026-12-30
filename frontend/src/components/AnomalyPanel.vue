@@ -11,10 +11,11 @@ import EvidenceDetail from './EvidenceDetail.vue'
 
 const props = defineProps<{
   data: Diagnosis, runs: DetectorRun[], total?: number, range?: string
-  statistical?: boolean, separate?: boolean, source?: string
+  statistical?: boolean, separate?: boolean, source?: string, fieldOrder?: string[]
 }>()
 const method = ref(0)
 const run = computed(() => props.runs[method.value])
+const checks = computed(() => run.value?.checks)
 const model = computed(() => anomalyData(props.data, run.value))
 const records = computed(() => model.value.rows)
 const alerts = computed(() => records.value.filter(row => row.types.length))
@@ -38,7 +39,8 @@ const filtered = computed(() => {
   const rows = (scope.value === 'all' ? records.value : alerts.value).filter(r =>
     (!term || r.id.toLowerCase().includes(term) || r.file.toLowerCase().includes(term)) &&
     (!kind.value || r.types.includes(kind.value)) && (!field.value || r.fields.includes(field.value)) &&
-    (scope.value !== 'review' || r.review))
+    (scope.value !== 'review' || r.review) && (scope.value !== 'high' || r.priority === 'high') &&
+    (scope.value !== 'ordinary' || r.priority === 'review'))
   if (sort.value !== 'original') rows.sort((a,b) => {
     if (a.score == null || b.score == null) return Number(a.score == null)-Number(b.score == null)
     return (a.score-b.score) * (sort.value === 'desc' ? -1 : 1)
@@ -47,7 +49,8 @@ const filtered = computed(() => {
 })
 const pages = computed(() => Math.max(1,Math.ceil(filtered.value.length/size)))
 const visible = computed(() => filtered.value.slice((page.value-1)*size,page.value*size))
-const label = (r: AlertRow) => r.review ? '待核查' : r.types.length ? '疑似异常' : r.flagged === false ? '未标记' : '未提供判定'
+const label = (r: AlertRow) => r.priority === 'high' ? '优先核查' : r.priority === 'review' ? '普通核查'
+  : r.review ? '待核查' : r.types.length ? '疑似异常' : r.flagged === false ? '未标记' : '未提供判定'
 const rowName = (r: AlertRow) => (r.line ? '源文件行 ' : props.data.sample ? '样例行 ' : 'row_id ') + r.id
 function reset() {
   q.value = field.value = kind.value = ''
@@ -89,7 +92,17 @@ async function open(row: AlertRow, fromChart = false) {
     </p>
     <p class="note" v-if="range">参考范围 {{ range }}，超出范围仅作标记，原值保留。</p>
     <p v-else-if="run?.threshold != null" class="note">分数参考阈值 {{ run.threshold }}，仅按明确返回的标记或规则证据识别异常。</p>
-    <div v-if="records.length" class="metrics" aria-label="异常数据概览">
+    <template v-if="checks">
+      <div class="metrics checks" aria-label="异常数据概览">
+        <div><span>数据总行数</span><b>{{ checks.total }}</b></div>
+        <div><span>待核查总数</span><b>{{ checks.review }}</b></div>
+        <div><span>优先核查</span><b>{{ checks.high }}</b></div>
+        <div><span>普通核查</span><b>{{ checks.ordinary }}</b></div>
+      </div>
+      <p class="note">待核查总数包含优先核查和普通核查。每行只计一次，核查建议需结合原始数据确认。</p>
+    </template>
+    <p v-else-if="checks === null" class="notice">核查汇总与逐行证据不一致或不完整，已隐藏分级统计。请核对原始报告。</p>
+    <div v-else-if="records.length" class="metrics" aria-label="异常数据概览">
       <div><span>数据总行数</span><b>{{ total ?? '—' }}</b></div>
       <div><span>疑似异常行</span><b>{{ alerts.length }}</b></div>
       <div><span>异常占比</span><b>{{ complete && total ? percent(alerts.length / total) : '—' }}</b></div>
@@ -98,21 +111,27 @@ async function open(row: AlertRow, fromChart = false) {
     </div>
     <p v-if="model.conflicts" class="notice">{{ model.conflicts }} 条记录的检测值存在冲突，已隐藏冲突分数和标记。</p>
     <p v-if="records.length && !alerts.length && !complete" class="notice">没有可确认的异常标记。缺少判定时只展示原有分数和观测值。</p>
-    <p v-if="records.length" class="note">按来源和行标识去重，源文件行号单独定位。{{ complete ? '同一行可涉及多种类型和字段。' : '仅统计返回的证据，缺少全量判定时不计算占比。' }}</p>
-    <p v-else class="notice">{{ model.groups.length ? '缺少可定位的行标识，请查看统计依据。'
+    <p v-if="records.length && checks === undefined" class="note">按来源和行标识去重，源文件行号单独定位。{{ complete ? '同一行可涉及多种类型和字段。' : '仅统计返回的证据，缺少全量判定时不计算占比。' }}</p>
+    <p v-else-if="!records.length" class="notice">{{ model.groups.length ? '缺少可定位的行标识，请查看统计依据。'
       : separate ? '本次任务未返回独立算法的逐行检测结果。' : '暂无可展示的异常记录或逐行检测结果。' }}</p>
     <details v-for="(issue,i) in model.groups" :key="i">
       <summary>{{ issue.kind }} · {{ issue.locations[0].fields.join('、') }} · 查看统计依据</summary>
       <EvidenceDetail :issue="issue" :index="model.records" />
     </details>
     <template v-if="records.length">
-      <AnomalyCharts :rows="records" :run="run" @select="open($event,true)"
+      <AnomalyCharts :rows="records" :run="run" :selected-field="field" :field-order="fieldOrder" @select="open($event,true)"
         @kind="reset(); kind = $event" @field="reset(); field = $event" />
       <h3>记录明细</h3>
       <div class="filters">
         <input type="search" v-model="q" placeholder="搜索行标识或文件名" aria-label="搜索异常记录">
         <select v-model="scope" aria-label="记录范围">
-          <option value="alerts">疑似异常</option><option value="review">待核查</option><option value="all">全部记录</option>
+          <template v-if="checks">
+            <option value="alerts">全部待核查（{{ checks.review }}）</option>
+            <option value="high">优先核查（{{ checks.high }}）</option>
+            <option value="ordinary">普通核查（{{ checks.ordinary }}）</option>
+          </template>
+          <template v-else><option value="alerts">疑似异常</option><option value="review">待核查</option></template>
+          <option value="all">全部记录</option>
         </select>
         <select v-model="kind" aria-label="异常类型">
           <option value="">全部类型</option><option v-for="t in kinds" :key="t">{{ t }}</option>
@@ -136,7 +155,7 @@ async function open(row: AlertRow, fromChart = false) {
               <td data-label="原始值"><span :class="{ alert: r.types.length && r.value != null }">{{ r.value ?? '—' }}</span></td>
               <td v-if="!statistical" data-label="异常分数">{{ r.score ?? '—' }}</td>
               <td data-label="类型">{{ r.types.join('、') || '—' }}</td>
-              <td data-label="状态"><span :class="r.review ? 'review' : r.types.length ? 'alert' : ''">{{ label(r) }}</span></td>
+              <td data-label="状态"><span :class="r.priority === 'high' ? 'alert' : r.review ? 'review' : r.types.length ? 'alert' : ''">{{ label(r) }}</span></td>
               <td data-label="证据"><button class="inline-link" @click="open(r)">查看详情</button></td>
             </tr>
           </tbody>
@@ -175,6 +194,11 @@ async function open(row: AlertRow, fromChart = false) {
 .metrics b {display:block;margin-top:6px;font-size:22px;color:#183355;font-variant-numeric:tabular-nums}
 .metrics div:nth-child(2) b,.alert {color:#c32c47}
 .metrics div:last-child b,.review {color:#a15c0b}
+.metrics.checks {grid-template-columns:repeat(4,minmax(0,1fr))}
+.checks div:nth-child(2) b {color:#245bc5}
+.checks div:nth-child(3) {background:#fff1f2}
+.checks div:nth-child(3) b {color:#b52e47}
+.checks div:last-child {background:#fff7e9}
 .alert,.review {background:#fff0f2;border-radius:5px;padding:3px 6px}
 .review {background:#fff4de}
 .filters {margin:15px 0}
@@ -191,8 +215,8 @@ dialog {margin:0 0 0 auto;border:0;padding:0;max-width:100%;width:590px;height:1
 dialog section {padding:10px 22px 28px}
 dialog::backdrop {background:#15274960}
 @media(max-width:750px) {
-  .metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .metrics div:first-child {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+  .metrics,.metrics.checks {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metrics:not(.checks) div:first-child {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
   .metrics b {font-size:19px}
   .filters select {flex:1 1 42%;max-width:100%}
   dialog section {padding-inline:14px}

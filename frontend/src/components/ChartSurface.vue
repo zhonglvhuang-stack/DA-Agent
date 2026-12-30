@@ -4,6 +4,7 @@ import { init, use, type ECharts, type EChartsCoreOption } from 'echarts/core'
 import { BarChart, PieChart, ScatterChart, BoxplotChart, HeatmapChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent, LegendComponent, VisualMapContinuousComponent, MarkLineComponent } from 'echarts/components'
 import { SVGRenderer } from 'echarts/renderers'
+import { chartColors } from '../utils/chartStyle'
 
 use([BarChart, PieChart, ScatterChart, BoxplotChart, HeatmapChart, GridComponent, TooltipComponent, LegendComponent,
   VisualMapContinuousComponent, MarkLineComponent, SVGRenderer])
@@ -19,7 +20,7 @@ const observer = new ResizeObserver(([entry]) => {
 function draw() {
   chart?.setOption({
     animation: false,
-    color: ['#3d72ed', '#0fa88c', '#9161de', '#ed9743', '#d44e60'],
+    color: chartColors,
     textStyle: { fontFamily: 'Microsoft YaHei, sans-serif', color: '#516483' },
     ...props.option,
     tooltip: { trigger: 'item', ...props.option.tooltip, renderMode: 'richText', confine: true },

@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, LocateFixed } from '@lucide/vue'
 import type { FillRun, DetectorRun, ScatterPoint, FillCell } from '../types/charts'
 import ChartSurface from './ChartSurface.vue'
 import { display } from '../utils/numbers'
+import { pointColors, splitLine } from '../utils/chartStyle'
 
 const props = defineProps<{ runs: (FillRun | DetectorRun)[], sample?: boolean }>()
 const size = ref(18)
@@ -21,13 +22,14 @@ const selected = ref(0)
 const filtered = ref(false)
 const run = computed(() => props.runs[runIndex.value])
 const heat = computed(() => 'cells' in run.value)
+const checks = computed(() => 'points' in run.value ? run.value.checks : undefined)
 const heading = computed(() => heat.value ? '补全前后热力图' : '异常检测散点图')
 const rows = computed(() => {
   const data = run.value
   return 'cells' in data ? data.cells : data.points
 })
 function special(item: FillCell | ScatterPoint) {
-  return 'before' in item ? item.before === null || item.masked : item.flagged === true
+  return 'before' in item ? item.before === null || item.masked : !!item.priority || item.flagged === true
 }
 const marked = computed(() => rows.value.filter(special))
 const shown = computed(() => filtered.value ? marked.value : rows.value)
@@ -37,6 +39,8 @@ const visible = computed(() => shown.value.slice(start.value, start.value + size
 const active = computed(() => shown.value[selected.value])
 const current = computed(() => selected.value - start.value)
 const threshold = computed(() => 'points' in run.value ? run.value.threshold : undefined)
+const hasNormal = computed(() => 'points' in run.value && run.value.points.some(p => p.value != null && p.flagged === false))
+const hasUnknown = computed(() => 'points' in run.value && run.value.points.some(p => p.value != null && p.flagged == null))
 const measure = computed(() => 'points' in run.value ? run.value.axis : '')
 const unit = computed(() => measure.value === '异常分数' ? '' : run.value.unit)
 const label = (item: FillCell | ScatterPoint) => (props.sample ? '第 ' + item.id + ' 行' : 'row_id ' + item.id)
@@ -60,7 +64,8 @@ function cellText(value: number | null, masked = false) {
 }
 function detail(item: FillCell | ScatterPoint) {
   if ('before' in item) return '补全前 ' + cellText(item.before, item.masked) + ' → 补全后 ' + cellText(item.after)
-  const flag = item.flagged === true ? '疑似异常' : item.flagged === false ? '未标记异常' : '未提供标记'
+  const flag = item.priority === 'high' ? '优先核查' : item.priority === 'review' ? '普通核查'
+    : item.flagged === true ? '疑似异常' : item.flagged === false ? '未标记异常' : '未提供标记'
   const observed = item.observed == null ? '' : ' · 观测值 ' + display(item.observed) + ' ' + run.value.unit
   return measure.value + ' ' + cellText(item.value) + observed + (item.value == null ? '' : ' · ' + flag)
 }
@@ -114,13 +119,15 @@ const scatterOption = computed(() => {
     grid: { top: 36, bottom: 36, left: 53, right: 12 }, tooltip: tooltip.value, xAxis: xAxis.value,
     yAxis: { type: 'value', name: [measure.value, unit.value].filter(Boolean).join(' / '),
       axisLabel: { hideOverlap: true, width: 47, overflow: 'truncate' },
-      splitLine: { lineStyle: { type: 'dashed', color: '#e2eaf6' } } },
+      splitLine },
     series: [{ type: 'scatter',
       markLine: threshold.value == null ? undefined : { silent: true, symbol: 'none', label: { show: false },
-        lineStyle: { color: '#de7e2b', type: 'dashed' }, data: [{ yAxis: threshold.value }] },
+        lineStyle: { color: pointColors.review, type: 'dashed' }, data: [{ yAxis: threshold.value }] },
       data: points.map((item, i) => ({
         value: [i, item.value], symbol: item.flagged ? 'diamond' : 'circle',
-        symbolSize: item.flagged ? 16 : 11, itemStyle: { color: item.flagged ? '#e16c33' : '#3973ee',
+        symbolSize: item.flagged ? 16 : 11, itemStyle: {
+          color: item.priority === 'review' ? pointColors.review
+            : item.flagged ? pointColors.flagged : item.flagged === false ? pointColors.normal : pointColors.unknown,
           opacity: 1, borderWidth: i === current.value ? 2 : 0, borderColor: '#17345f' },
       })),
     }],
@@ -142,16 +149,24 @@ const scatterOption = computed(() => {
         <span><i class="empty"></i>缺失 / 遮蔽</span>
         <span v-if="Number.isFinite(extent.min)">{{ display(extent.min) }} <i class="gradient"></i> {{ display(extent.max) }} {{ unit }}</span>
       </template>
-      <template v-else>
-        <span><i class="dot"></i>{{ measure }}</span>
-        <span v-if="marked.length"><i class="diamond"></i>疑似异常 {{ marked.length }} 条</span>
-        <span v-if="threshold != null">阈值 {{ display(threshold) }}</span>
+      <template v-else-if="checks">
+        <span>共 {{ checks.total }} 行，待核查 {{ checks.review }} 行</span>
+        <span><i class="diamond"></i>优先核查 {{ checks.high }} 行</span>
+        <span><i class="dot ordinary"></i>普通核查 {{ checks.ordinary }} 行</span>
+        <span v-if="checks.total > checks.review"><i class="dot"></i>未标记</span>
       </template>
-      <label v-if="marked.length"><input v-model="filtered" type="checkbox">{{ heat ? '只看缺失或遮蔽' : '只看疑似异常' }}</label>
+      <span v-else-if="checks === null">核查明细与汇总未能对应，暂不展示分级统计。</span>
+      <template v-else>
+        <span v-if="hasNormal"><i class="dot"></i>未标记异常</span>
+        <span v-if="marked.length"><i class="diamond"></i>疑似异常 {{ marked.length }} 条</span>
+        <span v-if="hasUnknown"><i class="dot unknown"></i>未提供标记</span>
+        <span v-if="threshold != null"><i class="threshold"></i>阈值 {{ display(threshold) }}</span>
+      </template>
+      <label v-if="marked.length && checks !== null"><input v-model="filtered" type="checkbox">{{ heat ? '只看缺失或遮蔽' : checks ? '只看待核查' : '只看疑似异常' }}</label>
     </div>
-    <ChartSurface :option="heat ? heatOption : scatterOption" :label="description"
+    <ChartSurface v-if="shown.length" :option="heat ? heatOption : scatterOption" :label="description"
       :class="heat ? 'matrix' : 'chart scatter'" @select="pick" />
-    <div class="readout">
+    <div v-if="shown.length" class="readout">
       <div v-if="active" class="identity" aria-live="polite">
         <LocateFixed :size="16" /><strong>{{ label(active) }}</strong><span>{{ detail(active) }}</span>
         <slot :row="active" :run="run" />
@@ -164,7 +179,7 @@ const scatterOption = computed(() => {
         <button class="icon-button" aria-label="下一条数据" :disabled="selected + 1 >= shown.length" @click="selected++"><ChevronRight :size="17" /></button>
       </div>
     </div>
-    <div class="range">
+    <div v-if="shown.length" class="range">
       <span>横轴为{{ sample ? '样例行号' : '原行标识' }} · 显示 {{ start + 1 }}–{{ start + visible.length }} / {{ shown.length }} 条</span>
       <template v-if="shown.length > size">
         <button class="inline-link" :disabled="!page" @click="selected = start - size">上一组</button>
@@ -186,8 +201,11 @@ input { margin: 0; width: 15px; height: 15px; accent-color: var(--blue); }
 i { width: 10px; height: 10px; flex: none; }
 .empty { background: #ffedd6; border: 1px solid #efb46a; border-radius: 2px; }
 .gradient { width: 72px; border-radius: 3px; background: linear-gradient(90deg,#e0f3ff,#85c9fb,#4386ec,#2454bc); }
-.dot { background: #3973ee; border-radius: 50%; }
-.diamond { background: #e16c33; transform: rotate(45deg); }
+.dot { background: v-bind('pointColors.normal'); border-radius: 50%; }
+.unknown { background: v-bind('pointColors.unknown'); }
+.ordinary { background: v-bind('pointColors.review'); }
+.diamond { background: v-bind('pointColors.flagged'); transform: rotate(45deg); }
+.threshold { width: 16px; height: 0; border-top: 2px dashed v-bind('pointColors.review'); }
 .matrix { height: 148px; }
 .readout { flex-wrap: wrap; justify-content: space-between; background: #f4f8ff; padding: 11px 13px; border-radius: 9px; margin-top: 8px; }
 .identity { min-width: 0; flex-wrap: wrap; gap: 6px 12px; color: #3e5477; line-height: 1.6; }

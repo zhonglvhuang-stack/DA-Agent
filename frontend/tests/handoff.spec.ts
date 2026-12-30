@@ -96,7 +96,7 @@ test('D 全量预测和复核证据分开，预测标签不开放效果指标', 
   await recover(page, 'anomaly-test')
   await page.getByRole('link', { name: '查看任务结果' }).waitFor()
   await link(page, '算法实验').click()
-  await expect(page.getByRole('img', { name: /^异常检测散点图/ })).toHaveAccessibleName(/row_id 0.*row_id x 异常分数 1.2.*疑似异常/)
+  await expect(page.getByRole('img', { name: /^异常检测散点图/ })).toHaveAccessibleName(/row_id 0.*row_id x 异常分数 1.2.*优先核查/)
   await link(page, '智能诊断').click()
   await button(page, '查看证据').click()
   await expect(page.getByRole('dialog')).toContainText('实际值 14')

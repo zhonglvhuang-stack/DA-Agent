@@ -7,6 +7,7 @@ import type { BenchmarkCase, Verdict, Version } from '../types/benchmark'
 import { display, outcomes, sources, summarize, verdicts, versions } from '../utils/benchmark'
 import BenchmarkCharts from '../components/BenchmarkCharts.vue'
 import BenchmarkDrawer from '../components/BenchmarkDrawer.vue'
+import BaselinePanel from '../components/BaselinePanel.vue'
 
 const store = useBenchmark()
 const input = ref<HTMLInputElement>()
@@ -17,7 +18,7 @@ const unpaired = ref(false)
 const page = ref(1)
 const size = 6
 const detail = shallowRef<BenchmarkCase>()
-const stats = computed(() => store.batch && summarize(store.batch, version.value))
+const stats = computed(() => store.batch && !store.batch.baseline && summarize(store.batch, version.value))
 const unmatched = computed(() => store.batch?.cases.filter(c => c.unpaired).length ?? 0)
 const incomplete = computed(() => store.batch?.cases.filter(c => c.warnings.length || c.reviews.some(r => r.warnings.length)).length)
 const rows = computed(() => {
@@ -50,14 +51,16 @@ function choose() {
   <div class="bench">
     <div class="spread">
       <h2><ChartNoAxesCombined :size="21" />DCA-Bench <span class="sr-only">智能体基准评测</span>
-        <span class="tag" :class="{ sample: store.sample }">{{ store.sample ? '合成测试数据' : '本地只读' }}</span>
+        <span class="tag" :class="{ sample: store.sample }">{{ store.sample ? '合成测试数据' : store.usingPreset ? '预置基线' : '本地只读' }}</span>
       </h2>
       <RouterLink to="/" class="text-action"><ArrowLeft :size="15" />返回工作台</RouterLink>
     </div>
     <div class="spread">
       <p v-if="store.sample" class="hint">仅供交互测试，所有案例与评分均为合成数据，不代表真实实验表现。</p>
-      <p v-else class="hint">本地读取脱敏后的 benchmark_summary.json。刷新即清空，选新文件会替换当前批次。</p>
+      <p v-else-if="store.usingPreset" class="hint">B · 正式基线 · b9a03c3。预置汇总可直接查看，无需启动任务。</p>
+      <p v-else class="hint">本地读取 summary.json 或 benchmark_summary.json。手动导入的文件仅在本次页面会话中保留。</p>
       <div v-if="!standalone" class="actions">
+        <button v-if="store.hasPreset && !store.usingPreset" class="quiet" :disabled="store.busy" @click="store.showPreset">查看预置基线</button>
         <button v-if="store.batches.length" class="quiet" @click="store.clear">清空批次</button>
         <button class="secondary" :disabled="store.busy" @click="store.toggleSample"><FlaskConical :size="15" />
           {{ store.sample ? '返回本地批次' : '查看合成样例' }}</button>
@@ -69,9 +72,9 @@ function choose() {
     <p v-else-if="store.error" role="alert" class="notice">{{ store.error }}</p>
     <div v-else-if="!store.batch" class="feedback">
       <FileJson :size="34" /><b>暂无评测批次</b>
-      <p>等待 C 提供评测汇总。无需先运行治理任务。</p>
+      <p>可读取 B 的四档基线汇总或同配置的配对评测文件。无需先运行治理任务。</p>
     </div>
-    <template v-else-if="stats">
+    <template v-else>
       <div class="meta">
         <div>
           <select v-if="!store.sample && store.batches.length > 1" v-model="store.selected" aria-label="选择评测批次">
@@ -80,11 +83,17 @@ function choose() {
           <b v-else>批次 {{ store.batch.id || '编号待提供' }}</b>
           <span>评测时间　{{ store.batch.time || '待提供' }}</span>
         </div>
-        <p>{{ store.batch.config || '批次配置待提供' }}</p>
+        <template v-if="store.batch.baseline">
+          <p>测试模型 {{ store.batch.baseline.model || '未提供' }} · 测试批次 {{ store.batch.baseline.run || '未提供' }}
+            · 自动评审模型 {{ store.batch.baseline.judge || '未提供' }}</p>
+          <p><template v-if="store.usingPreset">官方 Evaluator 采用多数票裁决。</template>此处展示自动评审结果，不能视为人工真值。</p>
+        </template>
+        <p v-else>{{ store.batch.config || '批次配置待提供' }}</p>
       </div>
       <p v-if="store.batch.rejected" class="notice">已排除 {{ store.batch.rejected }} 条缺少有效案例编号或版本的记录。</p>
-      <p v-if="!store.batch.cases.length" class="feedback">该批次暂无有效案例</p>
-      <template v-else>
+      <BaselinePanel v-if="store.batch.baseline" :summary="store.batch.baseline" :preset="store.usingPreset" />
+      <p v-else-if="!store.batch.cases.length" class="feedback">该批次暂无有效案例</p>
+      <template v-else-if="stats">
         <div class="spread">
           <h3>批次概览</h3>
           <div class="toggle" aria-label="概览版本">

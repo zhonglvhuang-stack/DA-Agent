@@ -1,3 +1,5 @@
+import type { ReviewCounts, ReviewPriority } from '../utils/reviewCounts'
+
 export interface FieldRate {
   name: string
   rate: number
@@ -24,6 +26,7 @@ export interface FillCell extends RowRef {
 }
 
 export interface ScatterPoint extends RowRef {
+  priority?: ReviewPriority
   value: number | null
   flagged?: boolean
   observed?: number
@@ -41,6 +44,7 @@ export interface FillRun extends Scope {
 }
 
 export interface DetectorRun extends Scope {
+  checks?: ReviewCounts | null
   source?: string
   axis: '异常分数' | '观测值'
   points: ScatterPoint[]

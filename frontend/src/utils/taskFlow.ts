@@ -3,6 +3,7 @@ import { object, type JsonObject } from '../api/http'
 import { useTasks } from '../stores/tasks'
 import { taskLayers } from './taskResults'
 import { backendExperiments } from './backendCharts'
+import { reviewText } from './reviewCounts'
 import { remoteSteps } from './flow'
 
 function count(value: unknown) {
@@ -39,7 +40,13 @@ export function useTaskFlow() {
     if (detectors.length === 1 && items[1].state === 'done') {
       const points = detectors[0].points
       const unique = new Set(points.map(p => JSON.stringify([p.file, p.id])))
-      if (points.length && unique.size === points.length && points.every(p => p.flagged != null)) {
+      const checks = detectors[0].checks
+      if (checks) {
+        items[1].checks = checks
+        items[1].summary = reviewText(checks)
+      } else if (checks === null) {
+        items[1].summary = '核查统计待确认'
+      } else if (points.length && unique.size === points.length && points.every(p => p.flagged != null)) {
         items[1].summary = '标记 ' + points.filter(p => p.flagged).length + ' / ' + points.length + ' 行'
       }
     }
@@ -57,7 +64,8 @@ export function useTaskFlow() {
       items[3].summary = checked.filter(c => c.status === 'passed').length + ' / ' + checked.length + ' 项通过'
     }
     if (tasks.canReport && tasks.downloads) {
-      items[4].summary = [tasks.downloads.json && 'JSON', tasks.downloads.md && 'Markdown'].filter(Boolean).join(' · ')
+      items[4].summary = [tasks.downloads.json && 'JSON', tasks.downloads.md && 'Markdown',
+        tasks.downloads.xlsx && 'Excel'].filter(Boolean).join(' · ')
     }
     return items
   })

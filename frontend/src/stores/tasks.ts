@@ -4,6 +4,8 @@ import { apiBase, ApiError, explain, object, validId, type JsonObject } from '..
 import { delay } from '../api/pollTask'
 import { subscribe, type Message, type Channel } from '../api/stream'
 import * as tasks from '../api/tasks'
+import { completionDetails, legacySummary, presetHistory, savedTask } from '../utils/savedTask'
+import { createHistory } from '../utils/resultHistory'
 import { useCatalog } from './catalog'
 import { useDataset } from './dataset'
 import { useConnection } from './connection'
@@ -11,6 +13,8 @@ import { useConnection } from './connection'
 interface Job extends tasks.Target {
   id: string
   title: string
+  mode?: tasks.TaskRequest['mode']
+  controlled?: boolean
 }
 const sessionKey = 'da-task:' + apiBase
 function remember(job?: Job) {
@@ -29,6 +33,10 @@ export const useTasks = defineStore('remote-tasks', () => {
   const dataset = useDataset()
   const recent = ref<Job[]>([])
   const current = shallowRef<Job>()
+  const archive = createHistory(apiBase, id => {
+    // Avoid re-creating a deleted local copy by auto-restoring it on reload.
+    if (current.value?.id === id) remember()
+  }, presetHistory(apiBase), legacySummary)
   const otherCase = ref('')
   const target = computed<tasks.Target>(() => dataset.active
     ? { caseId: '', datasetId: dataset.data?.id, sheetIndex: dataset.data?.sheet } : { caseId: catalog.caseId })
@@ -44,18 +52,32 @@ export const useTasks = defineStore('remote-tasks', () => {
   const channel = ref<Channel>()
   const cards = ref<Message[]>([])
   const reportCard = computed(() => cards.value.at(-1)?.stage === 'report' ? cards.value.at(-1) : undefined)
-  const downloads = computed(() => {
+  const downloads = computed<tasks.ReportLinks | undefined>(() => {
+    const id = current.value?.id
+    if (!id || !result.value || polling.value || paused.value) return
     const card = reportCard.value
-    const paths = card?.data.downloads
-    if (card?.status !== 'completed' && card?.status !== 'needs_review' || !object(paths)) return
+    const fallback = state.value === 'complete' ? progress.value?.excelUrl : undefined
+    if (channel.value === 'fallback') {
+      // Polling has no report card. Keep the legacy text downloads alongside an optional workbook.
+      if (fallback) return { md: tasks.reportPath(id, 'md'), json: tasks.reportPath(id, 'json'), xlsx: fallback }
+      return
+    }
+    if (card?.status !== 'completed' && card?.status !== 'needs_review') return
     if (state.value === 'review' && card.data.kind !== 'review') return
+    const paths = object(card.data.downloads) ? card.data.downloads : {}
     const md = typeof paths.md === 'string' ? paths.md : undefined
     const json = typeof paths.json === 'string' ? paths.json : undefined
-    return md || json ? { md, json } : undefined
+    const xlsx = state.value === 'complete' && card.status === 'completed' && card.data.kind !== 'review'
+      ? tasks.excelAddress(id, paths.xlsx) ?? fallback : undefined
+    return md || json || xlsx ? { md, json, xlsx } : undefined
   })
   const canReport = computed(() => !!result.value && !polling.value && (state.value === 'complete' || state.value === 'review')
     && (channel.value !== 'ended' || !!downloads.value))
   const busy = computed(() => connection.sending || polling.value)
+  const completion = computed(() => {
+    if (!current.value || state.value !== 'complete' || !result.value || busy.value || paused.value) return
+    return completionDetails(result.value, current.value.datasetId)
+  })
   let pending: AbortController | undefined
   let revision = 0
   let restored = false
@@ -133,11 +155,17 @@ export const useTasks = defineStore('remote-tasks', () => {
           }
           const response = await tasks.result(id, signal, job, update)
           signal.throwIfAborted()
-          progress.value = response.progress
+          progress.value = { ...response.progress, mode: response.progress.mode ?? job.mode,
+            controlled: response.progress.controlled || job.controlled === true }
           hiddenMetrics.value = response.hiddenMetrics
           result.value = response.body
           if (end) cards.value = messages
           remember(current.value)
+          if (progress.value.state === 'complete') {
+            const name = job.datasetId ? [dataset.preset?.title, dataset.data?.filename].filter(Boolean).join(' · ')
+              : catalog.current?.name
+            void archive.save(savedTask(current.value, name ?? '', response.body, progress.value))
+          }
           return
         }
         if (Date.now() >= until) { paused.value = true; return }
@@ -178,6 +206,8 @@ export const useTasks = defineStore('remote-tasks', () => {
     } finally { connection.sending = false }
     const job: Job = 'case_id' in input ? { id, title, caseId: input.case_id }
       : { id, title, caseId: '', datasetId: input.dataset_id, sheetIndex: input.sheet_index }
+    job.mode = input.mode
+    job.controlled = input.params?.missing_rate != null
     recent.value = [job, ...recent.value.filter(item => item.id !== id)].slice(0, 10)
     if (revision === submittedAt && sameTarget(job, target.value)) await track(job, true)
   }
@@ -213,9 +243,11 @@ export const useTasks = defineStore('remote-tasks', () => {
       if (validId(job.datasetId)) {
         if (job.sheetIndex != null && (typeof job.sheetIndex !== 'number' || !Number.isSafeInteger(job.sheetIndex) || job.sheetIndex < 0)) return
         dataset.active = true
+        catalog.goal = ''
         await dataset.load(job.datasetId, typeof job.sheetIndex === 'number' ? job.sheetIndex : undefined)
         if (dataset.active && dataset.data?.id === job.datasetId && dataset.data.sheet === job.sheetIndex) {
-          void track({ id: job.id, title: '恢复文件诊断', ...target.value }, true)
+          const title = '恢复上次任务 · ' + (dataset.preset?.title ?? dataset.data.filename)
+          void track({ id: job.id, title, ...target.value }, true)
         }
         return
       }
@@ -226,7 +258,7 @@ export const useTasks = defineStore('remote-tasks', () => {
     } catch { /* Ignore corrupt browser state. */ }
   }
   return {
-    history, current, progress, result, hiddenMetrics, polling, paused, uncertain, error, state, canReport, busy,
+    history, archive, current, progress, result, completion, hiddenMetrics, polling, paused, uncertain, error, state, canReport, busy,
     clearCurrent, pause, submit, recover, restore, cards, downloads, channel, reportCard, otherCase, openOriginal,
   }
 })

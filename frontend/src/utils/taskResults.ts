@@ -1,4 +1,4 @@
-import { object, type JsonObject } from '../api/http'
+import { object, type JsonObject } from './json'
 import type { DistributionRow } from '../types/diagnosis'
 
 // Only descend through task envelopes. A row's own id, status or scores do not
@@ -211,7 +211,7 @@ export function diagnosticLabel(key: string) {
 }
 export function diagnosticValue(value: unknown): unknown {
   if (typeof value === 'string' && (credentialValue.test(value) || hasDetectionScore(value))) return undefined
-  if (Array.isArray(value)) return value.map(diagnosticValue).filter(item => item != null)
+  if (Array.isArray(value)) return value.map(diagnosticValue)
   if (!object(value)) return value
   const entries = Object.entries(value).filter(([key]) => Object.hasOwn(diagnosticFields, key))
     .map(([key, item]) => [key, diagnosticValue(item)] as const).filter(([, item]) => item != null)
@@ -246,6 +246,12 @@ const detectionMethods = new Map([
   ['mad', 'MAD（中位数绝对偏差）'],
 ])
 
+const reasonLabels = new Map([
+  ['missing', '缺失问题'], ['iqr', 'IQR 离群'], ['tail', '尾部分布异常'], ['density', '密度异常'],
+  ['lof', 'LOF 局部离群'], ['rolling_mad', '滚动 MAD 离群'], ['cadence', '时间间隔异常'],
+  ['regression_residual', '回归残差异常'],
+])
+
 // D can attach several methods to a single alert. Keep corroborating methods
 // on that alert, without exposing raw payloads or counting extra predictions.
 function methodEvidence(item: JsonObject) {
@@ -267,7 +273,7 @@ function diagnosticEntry(item: unknown, includeCells: boolean) {
   if (object(item) && object(entry) && item.row_id != null && publicText(item.anomaly_type)) {
     entry.issue_type = 'numeric_outlier'
     const type = publicText(item.anomaly_type)
-    entry.title = detectionMethods.has(type.toLowerCase()) ? type.toUpperCase() : type
+    entry.title = reasonLabels.get(type.toLowerCase()) ?? (detectionMethods.has(type.toLowerCase()) ? type.toUpperCase() : type)
     entry.severity = item.priority === 'high' ? 'high' : '待核查'
     if (includeCells) {
       entry.requires_human_review = true

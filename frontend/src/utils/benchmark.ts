@@ -1,4 +1,7 @@
-import type { BenchmarkBatch, BenchmarkCase, Dimension, Judgement, Pair, Verdict, Version } from '../types/benchmark'
+import { hintLevels, type BenchmarkBatch, type BenchmarkCase, type Dimension, type Judgement,
+  type Pair, type Verdict, type Version } from '../types/benchmark'
+import { baselineSummary } from './baseline'
+import { object, type JsonObject as Dict } from './json'
 
 export const versions = { baseline: '基线', improved: '改进版' }
 export const verdicts = { success: '成功', partially: '部分成功', failed: '失败', skipped: '跳过', pending: '待提供' }
@@ -13,8 +16,6 @@ export const display = (n?: number) => n == null ? '—' : String(n)
 export const change = (n: number) => (n > 0 ? '+' : '') + display(n)
 export const threshold = (n: number) => n < 0.45 ? 'failed' : n < 0.85 ? 'partially' : 'success'
 
-type Dict = Record<string, unknown>
-const object = (v: unknown): v is Dict => v !== null && typeof v === 'object' && !Array.isArray(v)
 const number = (v: unknown) => typeof v === 'number' && v >= 0 && v <= 1 ? v : undefined
 // Never serialize input objects to the UI. Only approved scalars survive this adapter.
 function clean(v: unknown): string {
@@ -76,6 +77,13 @@ function judgement(row: Dict): Judgement {
 }
 
 export function parseBatch(raw: unknown): BenchmarkBatch {
+  if (object(raw) && 'by_case' in raw) {
+    const baseline = baselineSummary(raw, clean)
+    const cases = baseline.rows.flatMap(row => hintLevels.map(level => ({
+      case_id: row.id, prompt_level: level, version: 'baseline', status: row.hints[level],
+    })))
+    return { ...parseBatch({ batch_id: raw.stamp, evaluated_at: raw.generated_at, cases }), baseline }
+  }
   if (!object(raw) || !Array.isArray(raw.cases)) throw new Error('需要包含 cases 数组的评测批次。')
   const configs = new Map<string, number>()
   const config = raw.config ?? raw.config_id

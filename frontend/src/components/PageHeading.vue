@@ -7,7 +7,7 @@ defineProps<{ title: string, description: string }>()
 
 <template>
   <div class="heading">
-    <h1>{{ title }}</h1>
+    <div class="title-line"><h1>{{ title }}</h1><slot /></div>
     <p>{{ description }}
       <RouterLink v-if="!standalone && ['/profile', '/diagnosis'].includes(route.path)"
         :to="{ path: route.path, query: route.query.source === 'b' ? {} : { source: 'b' } }">
@@ -26,6 +26,7 @@ defineProps<{ title: string, description: string }>()
   content: ''; position: absolute; inset: 0 -16px 0 auto; width: 53%; z-index: -1;
   background: url('../assets/data-stack.svg') center right / contain no-repeat;
 }
+.title-line { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
 p { margin-top: 7px; color: #5c6e8d; font-size: 15px; line-height: 1.6; max-width: 58%; }
 @media (max-width: 1000px) {
   .heading { min-height: 121px; }

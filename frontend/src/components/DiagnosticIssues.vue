@@ -98,7 +98,7 @@ async function closed() {
                 <span v-if="issue.locations[0].ids.length" class="sub">
                   {{ data.sample ? '样例行号' : '原行标识' }} {{ issue.locations[0].ids.slice(0, 5).join('、') }}{{ issue.locations[0].ids.length > 5 ? '…' : '' }}
                 </span>
-                <span v-else-if="issue.locations[0].preview" class="sub">来源行号 {{ issue.locations[0].lines.join('、') }}</span>
+                <span v-if="issue.locations[0].lines.length" class="sub">来源行号 {{ issue.locations[0].lines.slice(0, 10).join('、') }}{{ issue.locations[0].lines.length > 10 ? '…' : '' }}</span>
                 <span v-if="issue.locations.length > 1" class="sub">共 {{ issue.locations.length }} 处证据</span>
               </td>
               <td><button class="inline-link inspect" aria-haspopup="dialog" @click="open(i, $event)"><FileSearch :size="15" />查看证据</button></td>

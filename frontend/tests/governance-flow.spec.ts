@@ -62,6 +62,7 @@ test('一次确认生成同一任务的五阶段摘要，移动端查看报告�
   await expect(flow.locator('small')).toHaveText(['已执行', '已执行', '已执行', '缺失补全通过', '可查询报告'])
   await expect(flow).toContainText('标记 1 / 2 行')
   await expect(flow).toContainText('补全 1 处')
+  await expect(page.getByRole('table', { name: '逐格补全明细' }).locator('tbody td')).toHaveText(['r', 'x', '缺失', '7'])
   await page.setViewportSize({ width: 375, height: 810 })
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(await overflow()).toBe(0)

@@ -2,6 +2,8 @@ import { object, type JsonObject } from '../api/http'
 import { publicText, taskLayers } from './taskResults'
 import { backendDiagnosis, issueKind } from './backendDiagnosis'
 import { countIssues, hasDetection, hasErrors } from './chartData'
+import { realCompletion } from './completion'
+import { reviewPlan } from './reviewCounts'
 import type { DetectorRun, FieldRate, FillCell, FillRun, MethodScore, ProfileData, ScatterPoint, ScoreGroup } from '../types/charts'
 
 function finite(value: unknown): number | undefined {
@@ -134,22 +136,7 @@ function detectorGroups(input: unknown) {
 
 export function backendExperiments(body: JsonObject) {
   const sources = taskLayers(body).flatMap(layer => [layer, layer.experiments, layer.experiment].filter(object))
-  const profile = sources.map(s => s.profile).find(object)
-  function completion(item: JsonObject) {
-    if (item.mode !== 'real_completion' || item.status !== 'succeeded' || !Array.isArray(item.imputed_cells)) return
-    if (item.imputed_cell_count != null && item.imputed_cell_count !== item.imputed_cells.length) return
-    const seen = new Set<string>()
-    const cells = []
-    for (const c of item.imputed_cells) {
-      if (!object(c) || !idOf(c) || !columnName(c) || finite(c.predicted_value) == null) return
-      const key = JSON.stringify([idOf(c), columnName(c)])
-      if (seen.has(key)) return
-      seen.add(key)
-      cells.push({ row_id: idOf(c), column_name: columnName(c), before: null, after: c.predicted_value })
-    }
-    // C's missing_rate describes native missingness, not an experimental mask.
-    return { method: methodName(item), file: fileOf(item) || (profile && fileOf(profile)), cells }
-  }
+  const profile = sources.map(s => s.profile ?? s.data_profile).find(object)
   function predictions(item: JsonObject) {
     if (item.status !== 'succeeded' || item.verified !== true || !Array.isArray(item.predictions) ||
       !object(item.summary) || item.summary.total_rows !== item.predictions.length) return
@@ -174,10 +161,29 @@ export function backendExperiments(body: JsonObject) {
     return { source: item.source, file: fileOf(item) || (profile && fileOf(profile)), threshold: item.threshold, method: methodName(item),
       points: row_ids.map((row_id, i) => ({ row_id, score: scores[i], is_anomaly: Array.isArray(labels) ? labels[i] : undefined })) }
   }
-  const fills = sources.flatMap(item => [completion(item), item.completion, item.imputation, item.changes])
-    .map(fillGroups).find(items => items.length) ?? []
-  const detectors = sources.flatMap(item => [predictions(item), item.anomaly, item.anomalies, aligned(item)])
-    .map(detectorGroups).find(items => items.length) ?? []
+  const completion = realCompletion(body)
+  const fills = completion?.fromReport || completion?.error ? fillGroups(completion)
+    : sources.flatMap(item => [item.completion, item.imputation, item.changes]).map(fillGroups).find(items => items.length)
+      ?? fillGroups(completion)
+  let detectors: DetectorRun[] = []
+  for (const item of sources) {
+    const plan = reviewPlan(item, profile)
+    const predicted = predictions(item)
+    if (predicted && plan?.file) predicted.file = plan.file
+    detectors = [predicted, item.anomaly, item.anomalies, aligned(item)].map(detectorGroups).find(items => items.length) ?? []
+    if (!detectors.length && plan === null && item.verified === true && item.status === 'succeeded' &&
+      Array.isArray(item.predictions)) {
+      detectors.push({ ...scope(item, item), source: publicText(item.source), checks: null, axis: '异常分数', points: [] })
+    }
+    if (!detectors.length) continue
+    if (plan !== undefined) {
+      for (const run of detectors) {
+        run.checks = predicted && plan && detectors.length === 1 ? plan.counts : null
+        if (run.checks && plan) for (const point of run.points) point.priority = plan.priorities.get(point.id)
+      }
+    }
+    break
+  }
   return { fills, detectors }
 }
 

@@ -1,16 +1,39 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { Activity, ArrowRight, CirclePause, Copy, RefreshCw, Search } from '@lucide/vue'
+import { object, type JsonObject } from '../api/http'
+import { useDataset } from '../stores/dataset'
 import { states } from '../api/tasks'
 import { useTasks } from '../stores/tasks'
 import { useConnection } from '../stores/connection'
 import GovernanceFlow from './GovernanceFlow.vue'
 import { useTaskFlow } from '../utils/taskFlow'
 import StreamFeed from './StreamFeed.vue'
+import DcaReview from './DcaReview.vue'
+import CompletionDetails from './CompletionDetails.vue'
+import SaveStatus from './SaveStatus.vue'
 
 const tasks = useTasks()
 const steps = useTaskFlow()
 const connection = useConnection()
+const dataset = useDataset()
+const history = shallowRef<JsonObject>({})
+function loadHistory(event: Event) {
+  if (!import.meta.env.DEV || !dataset.preset || !(event.target as HTMLDetailsElement).open) return
+  void fetch('/__local/dca-tasks', { credentials: 'omit', cache: 'no-store', redirect: 'error' })
+    .then(res => res.ok ? res.json() : undefined)
+    .then(data => { if (object(data)) history.value = data })
+    .catch(() => { /* The local replay index is optional. */ })
+}
+const replays = computed(() => {
+  const sample = dataset.preset
+  const entry = sample && history.value[sample.id]
+  if (!object(entry)) return []
+  return (['anomaly', 'completion'] as const).flatMap(mode => {
+    const id = entry[mode]
+    return typeof id === 'string' && /^[a-f0-9]{32}$/.test(id) ? [{ id, mode }] : []
+  })
+})
 const entry = ref('')
 const panel = ref<HTMLElement>()
 const copyHint = ref('')
@@ -50,6 +73,7 @@ defineExpose({ focus: () => panel.value?.focus() })
           <span class="muted">任务编号 <span class="mono">{{ tasks.current.id }}</span></span>
           <button class="link" @click="copyId(tasks.current.id)"><Copy :size="14" />复制编号</button>
           <span v-if="copyHint" class="muted">{{ copyHint }}</span>
+          <SaveStatus :archive="tasks.archive" :id="tasks.state === 'complete' ? tasks.current.id : undefined" />
         </div>
         <div v-if="tasks.progress" class="line status-line muted">
           <span v-if="tasks.progress.status && tasks.state !== 'failed' && tasks.state !== 'review'">状态 {{ tasks.progress.status }}</span>
@@ -81,14 +105,23 @@ defineExpose({ focus: () => panel.value?.focus() })
         <button @click="tasks.uncertain = false; tasks.error = ''">已核对，允许再次提交</button>
       </template>
     </div>
+    <DcaReview v-if="tasks.current" :key="'review-' + tasks.current.id" />
+    <CompletionDetails v-if="tasks.completion" :details="tasks.completion" />
     <StreamFeed v-if="tasks.current" :key="tasks.current.id" />
-    <details class="spaced">
+    <details class="spaced" @toggle="loadHistory">
       <summary>按任务编号查询</summary>
       <form class="lookup" @submit.prevent="tasks.recover(entry)">
         <input v-model="entry" class="control" aria-label="任务编号" placeholder="输入你有权查看的任务编号" :disabled="connection.sending" required>
         <button class="secondary" :disabled="connection.sending || !entry.trim()"><Search :size="16" />查询</button>
       </form>
-      <p class="muted">下方只显示最近 10 次提交中属于当前来源的任务。切换任务只停止当前页面的订阅。</p>
+      <p class="muted">下方显示最近 10 次提交中属于当前来源的任务。页面顶部的「历史结果」可查看已保存的结果。</p>
+      <div v-if="replays.length && dataset.ready" class="line spaced">
+        <span class="muted">本机历史任务</span>
+        <button v-for="item in replays" :key="item.id" type="button" class="link" :disabled="tasks.busy"
+          @click="tasks.recover(item.id)">
+          {{ item.mode === 'anomaly' ? '回看异常检测' : '回看真实补全' }}
+        </button>
+      </div>
       <button v-for="job in tasks.history" :key="job.id" class="entry" :disabled="connection.sending" @click="tasks.recover(job.id)">
         <b>{{ job.title }}</b><span>{{ job.id }}</span>
       </button>

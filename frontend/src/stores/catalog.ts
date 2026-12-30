@@ -24,7 +24,12 @@ export const useCatalog = defineStore('remote-catalog', () => {
   const errors = ref<string[]>([])
   const loading = computed(() => connection.state === 'loading')
   const caseId = ref('')
-  const modelId = ref('')
+  const modelOverride = ref<string>()
+  const modelId = computed({
+    get: () => modelOverride.value ?? (dataset.preset
+      ? directory.value.models.find(m => m.id === 'deepseekv4.1-flash' && m.configured)?.id ?? '' : ''),
+    set: (value: string) => { modelOverride.value = value },
+  })
   const goal = ref('')
   const numeric = ref<string[]>([])
   const label = ref('')
@@ -67,7 +72,13 @@ export const useCatalog = defineStore('remote-catalog', () => {
   const defaultGoal = computed(() => {
     if (controlled.value) return '人工遮蔽已知值并评估补全误差，仅对遮蔽且有真值的位置评分。'
     if (mode.value === 'anomaly') return '先执行规则诊断，再使用独立异常检测工具标记可疑记录。保留原值，验证结果并生成报告。'
-    if (mode.value === 'completion') return '仅补全原始缺失位置，保留所有观测值，验证结果并生成报告。'
+    if (mode.value === 'completion') {
+      const filename = dataset.preset?.filename
+      if (filename === 'A_data.csv' || filename === 'AAL_data.csv') {
+        return '请对照原表核实 2017-07-31（源行号 1251）同一行的 Open 和 Low 两处空值。本次没有人工遮蔽。仅补全原始缺失位置，保留包括离群值在内的全部观测，验证结果并报告预测价格是否符合当日高低价约束。'
+      }
+      return '仅补全原始缺失位置，保留所有观测值，验证结果并生成报告。'
+    }
     if (mode.value === 'diagnose') return dataset.active ? '检查缺失值、重复记录和数值离群点' : '诊断缺失值、重复记录和数值离群点，验证结果并生成报告。'
     return '先诊断数据质量，再检测并标记异常，仅补全原始缺失值，最后验证结果并生成治理报告。'
   })
@@ -94,7 +105,7 @@ export const useCatalog = defineStore('remote-catalog', () => {
     dataset.reset()
     dataset.active = false
     selectCase(cases.value.find(item => item.modes.length)?.id ?? '')
-    modelId.value = ''
+    modelOverride.value = undefined
     goal.value = notice.value = ''
   }
 

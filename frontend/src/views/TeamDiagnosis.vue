@@ -79,7 +79,8 @@ function changeCase(event: Event) {
         <p class="note">问题数按规则清单统计。每项只定位 B 提供的示例 row_id，实际影响范围以判定依据为准。</p>
         <details class="spaced" :key="current.id">
           <summary>异常数据</summary>
-          <AnomalyPanel :data="current.diagnosis" :runs="[]" :total="current.charts.total" />
+          <AnomalyPanel :data="current.diagnosis" :runs="[]" :total="current.charts.total"
+            :field-order="current.charts.fields.map(field => field.name)" />
         </details>
         <DiagnosticIssues :key="route.fullPath" :data="current.diagnosis" :tab="0" />
       </template>

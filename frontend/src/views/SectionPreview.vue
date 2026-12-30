@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { ArrowLeft, Database, Rows3, Copy, CircleDashed, ScanSearch } from '@lucide/vue'
 import type { sections } from '../router'
 import PageHeading from '../components/PageHeading.vue'
+import ResultHistory from '../components/ResultHistory.vue'
 import { useWorkbench } from '../stores/workbench'
 import { percent } from '../utils/numbers'
 import ProfileView from './ProfileView.vue'
@@ -44,7 +45,9 @@ const metrics = computed(() => {
 <template>
   <TeamDiagnosis v-if="TeamDiagnosis && handoff" />
   <template v-else>
-  <PageHeading :title="section.title" :description="section.description" />
+  <PageHeading :title="section.title" :description="section.description">
+    <ResultHistory :archive="store.archive" sample />
+  </PageHeading>
   <section v-if="!benchmark" class="card overview" aria-label="当前案例">
     <div class="card-heading">
       <div class="context">

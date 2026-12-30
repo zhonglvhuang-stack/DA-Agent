@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { sections } from '../router'
 import { useCatalog } from '../stores/catalog'
 import { useTasks } from '../stores/tasks'
@@ -18,7 +18,8 @@ const TeamDiagnosis = defineAsyncComponent(() => import('./TeamDiagnosis.vue'))
 const section = computed(() => sections.find(item => item.path === route.path))
 const tasks = useTasks()
 const dataset = useDataset()
-void catalog.refresh().then(() => tasks.restore())
+// A hard reload on /reports must finish the initial route change before starting SSE replay.
+void Promise.all([catalog.refresh(), useRouter().isReady()]).then(() => tasks.restore())
 window.addEventListener('pagehide', tasks.pause)
 watch(() => route.path, () => {
   if (tasks.channel && ['connecting', 'live', 'retry'].includes(tasks.channel)) tasks.pause()

@@ -4,6 +4,7 @@ import { ArrowRight, Workflow, CirclePlay } from '@lucide/vue'
 import { useWorkbench } from '../stores/workbench'
 
 import GovernanceFlow from './GovernanceFlow.vue'
+import SaveStatus from './SaveStatus.vue'
 import { sampleSteps } from '../utils/flow'
 
 defineEmits<{ end: [] }>()
@@ -37,6 +38,7 @@ defineExpose({ focusStep })
       <p v-if="store.progress === 'failed'" role="alert">{{ store.error }}</p>
       <p v-else-if="store.progress === 'completed' && store.result" aria-live="polite">
         已检查 {{ store.result.table.rows.length }} 条合成记录，发现 {{ store.result.issues.length }} 项问题。
+        <SaveStatus :archive="store.archive" :id="store.archive.saved || store.archive.saving" />
       </p>
       <p v-else aria-live="polite">{{ stages[store.stage].detail }}</p>
       <div v-if="store.progress === 'failed'" class="controls">

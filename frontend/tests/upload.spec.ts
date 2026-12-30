@@ -1,5 +1,21 @@
 import { expect, test, type Page } from '@playwright/test'
 import { backend, button, submit } from './backend-fixtures'
+import { sampleWarnings } from '../src/utils/dcaSamples'
+import { backendDiagnosis } from '../src/utils/backendDiagnosis'
+
+test('上传规则不把行索引、标识、跨文件或含无效值的证据转换为物理行号', () => {
+  const item = { file: 'test.csv', issue: 'type_or_format_error', rule: 'invalid_date', evidence: [7] }
+  const issues = [item, { ...item, source_lines: [11], evidence: undefined }, { ...item, row_index: 1 },
+    { ...item, row_id: 0 }, { ...item, file: 'other.csv' }, { ...item, evidence: [7, null] },
+    { ...item, evidence: [7, false] }, { ...item, issue: 'unrecognized' }, { ...item, evidence: [0] }]
+  const body = { source: 'upload', profile: { file: 'test.csv' }, issues }
+  const data = backendDiagnosis(body, false).data
+  expect(data.issues.map(i => i.locations[0].lines)).toEqual([['7'], ['11'], [], [], [], [], [], [], []])
+  expect(data.issues[3].locations[0].ids).toEqual(['0'])
+  expect(data.issues[0].title).toBe('日期异常')
+  expect(data.issues[0].locations[0].basis).toContain('invalid_date')
+  expect(backendDiagnosis({ ...body, source: 'case' }, false).data.issues[0].locations[0].lines).toEqual([])
+})
 
 const upload = '/api/datasets/upload'
 const fixture = (id: string, sheet?: number) => ({
@@ -11,6 +27,116 @@ const fixture = (id: string, sheet?: number) => ({
 })
 const select = async (page: Page, name = '中文.csv', buffer = Buffer.from('编号,金额\n0001,0')) =>
   page.locator('input[type=file]').setInputFiles({ name, mimeType: 'application/octet-stream', buffer })
+
+test('样例的补全复核只检查可定位的原始缺失位置，区分已观测值和人工遮蔽', () => {
+  const result = {
+    source: 'C', mode: 'real_completion', status: 'succeeded', row_ids: [7, 8],
+    feature_names: ['Trihalomethanes', 'Open', 'Low', 'High'], prediction: [[-2, 18, 17, 15], [-3, 14, 10, 15]],
+    imputed_cells: [
+      { row_position: 0, row_id: 7, column_name: 'Trihalomethanes', predicted_value: -2 },
+      { row_position: 0, row_id: 7, column_name: 'Open', predicted_value: 18 },
+      { row_position: 0, row_id: 7, column_name: 'Low', predicted_value: 17 },
+      { row_position: 1, row_id: 8, column_name: 'Open', predicted_value: 14 },
+      { row_position: 1, row_id: 7, column_name: 'Trihalomethanes', predicted_value: -3 },
+    ],
+  }
+  expect(sampleWarnings([result], 'WaterPotability.csv').map(w => w.line)).toEqual([7])
+  expect(sampleWarnings([result], 'AAL_data.csv').map(w => w.field)).toEqual(['Open', 'Low'])
+  expect(sampleWarnings([result], 'other.csv')).toEqual([])
+  expect(sampleWarnings([{ ...result, mode: 'controlled_completion' }], 'A_data.csv')).toEqual([])
+})
+
+const ids = ['a', 'b', 'c'].map(letter => 'ds_' + letter.repeat(32))
+async function installPresets(page: Page) {
+  await page.addInitScript(content => {
+    document.addEventListener('readystatechange', () => {
+      if (document.readyState !== 'interactive') return
+      const tag = document.createElement('meta')
+      tag.name = 'da-dca-samples'
+      tag.content = content
+      document.head.appendChild(tag)
+    })
+  }, ids.join(','))
+}
+
+test('DCA-Bench 在预置案例中，重复选择不重发，错表和过期均不允许提交', async ({ page }) => {
+  await installPresets(page)
+  const api = await backend(page, async (route, path, verb) => {
+    expect(verb).toBe('GET')
+    const id = path.split('/')[3]
+    expect(path).toBe('/api/datasets/' + id + '/preview')
+    if (id === ids[2]) return route.fulfill({ status: 404, json: {} })
+    const fields = Array.from({ length: 10 }, (_, i) => '字段' + i)
+    const row = Object.fromEntries(fields.map(k => [k, '1']))
+    return route.fulfill({ json: { ...fixture(id), filename: 'WaterPotability.csv', rows: 3276,
+      columns: fields.length, fields, preview: [row, row], modes: ['anomaly', 'completion'] } })
+  })
+  await page.setViewportSize({ width: 360, height: 810 })
+  await button(page, '上传文件').click()
+  const group = page.getByRole('group', { name: 'DCA-Bench 预置案例' })
+  await expect(group).toHaveCount(0)
+  await button(page, '预置案例').click()
+  const water = group.getByRole('button', { name: /水质检测/ })
+  await water.click()
+  await expect(water).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('#online-case')).toHaveValue(ids[0])
+  await expect(button(page, '预置案例')).toHaveAttribute('aria-pressed', 'true')
+  await expect(button(page, '开始数据治理')).toBeEnabled()
+  await page.getByText('查看源数据前 2 行').click()
+  await expect(page.getByRole('table', { name: '案例数据预览' })).toBeVisible()
+  await water.click()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  await group.getByRole('button', { name: /股票 A / }).click()
+  await expect(page.getByRole('alert')).toContainText('样例名称或行列数')
+  await expect(button(page, '开始数据治理')).toBeDisabled()
+  await expect(page.getByRole('table', { name: '案例数据预览' })).toHaveCount(0)
+  await group.getByRole('button', { name: /股票 AAL/ }).click()
+  await expect(page.getByRole('alert')).toContainText('已过期')
+  await expect(button(page, '开始数据治理')).toBeDisabled()
+  expect(api.calls.filter(path => path.includes('/api/datasets/'))).toEqual(
+    ids.map(id => 'GET /api/datasets/' + id + '/preview?limit=20'))
+  api.verify()
+})
+
+test('预置文件从下拉框直接新建在线任务，刷新复用编号，切回普通案例后清空结果', async ({ page }) => {
+  await installPresets(page)
+  const fields = ['Date', 'Open', 'High', 'Low', 'Close', 'Volume', 'Name']
+  const row = Object.fromEntries(fields.map(name => [name, '1']))
+  const requests: unknown[] = []
+  const api = await backend(page, async (route, path) => {
+    if (path === '/api/datasets/' + ids[1] + '/preview') {
+      return route.fulfill({ json: { ...fixture(ids[1]), filename: 'A_data.csv', rows: 1258, fields,
+        columns: fields.length, numeric_columns: fields.slice(1, 6), modes: ['anomaly', 'completion'], preview: [row, row] } })
+    }
+    if (path === '/api/tasks') {
+      requests.push(route.request().postDataJSON())
+      return route.fulfill({ status: 202, json: { task_id: 'new-stock' } })
+    }
+    return route.fulfill({ json: { status: 'succeeded', task_id: 'new-stock', request: { dataset_id: ids[1], mode: 'completion' } } })
+  })
+  await page.locator('#online-case').selectOption(ids[1])
+  await expect(page.getByRole('button', { name: /股票 A / })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('#online-model')).toHaveValue('')
+  await page.locator('#online-model').selectOption('team-other')
+  await button(page, '真实缺失补全').click()
+  await button(page, '开始数据治理').click()
+  await expect(page.getByRole('dialog')).toContainText('A_data.csv')
+  await expect(page.getByRole('dialog')).toContainText('源行号 1251')
+  expect(requests).toEqual([])
+  await button(page, '确认提交').click()
+  await expect(page.getByRole('link', { name: '查看任务结果' })).toBeVisible()
+  await page.reload()
+  await expect(page.locator('#online-case')).toHaveValue(ids[1])
+  await expect(page.locator('#online-goal')).toHaveValue('')
+  await expect(page.getByRole('link', { name: '查看任务结果' })).toBeVisible()
+  await page.locator('#online-case').selectOption('demo_01')
+  await expect(page.locator('.job')).not.toContainText('new-stock')
+  await expect(page.getByRole('group', { name: '案例任务类型' })).toHaveCount(0)
+  expect(requests).toEqual([{ dataset_id: ids[1], mode: 'completion', model_id: 'team-other', params: {},
+    goal: expect.stringContaining('仅补全原始缺失位置') }])
+  expect(api.calls.filter(call => call.includes('/upload'))).toEqual([])
+  api.verify()
+})
 
 test('换工作表会清除示例与列参数，检测标签不参与特征，真实治理不自动遮蔽数据', async ({ page }) => {
   const requests: unknown[] = []
@@ -140,7 +266,7 @@ test('分阶段验证后显示 D 复核记录，仅在标签列及验证范围�
   await page.getByText('高级参数设置', { exact: true }).click()
   await page.getByLabel('真实标签列').selectOption('编号')
   await submit(page)
-  await expect(page.locator('[data-stage=execution]')).toContainText('4 行待复核，含 1 行优先核查')
+  await expect(page.locator('[data-stage=execution]')).toContainText('共 40 行，待核查 4 行（优先核查 1 行，普通核查 3 行）')
   const check = page.locator('[data-stage=verification]')
   await expect(check).toContainText('准确率')
   await expect(check.getByRole('table').locator('tbody td')).toHaveText(['0','优先核查','金额','iqr','1.3'])
@@ -227,6 +353,54 @@ test('上传诊断按源行号匹配预览，空行、范围外行号及其他�
   await expect(dialog).toContainText('归档.csv')
   await expect(table).toHaveCount(0)
   await expect(dialog).not.toContainText(/0001|<b>文本/)
+  api.verify()
+})
+
+test('订单七组规则在实时诊断与历史记录沿用相同的源行号，业务标识单独保留', async ({ page }) => {
+  const lines = [4, 6, 7, 8, 9, 10, 11]
+  const rules = ['', '', 'whitespace', 'mixed_numeric', 'invalid_date', '', '']
+  const issues = lines.map((n, i) => ({
+    issue: rules[i] ? 'type_or_format_error' : ['missing', 'duplicate'][i] || 'iqr_outlier',
+    field: '金额', file: '中文.csv', rule: rules[i], evidence: [n], ...(i === 3 ? { source_lines: [n] } : {}),
+  }))
+  const api = await backend(page, async (route, path) => {
+    if (path === upload || path.endsWith('/preview')) return route.fulfill({ json: {
+      ...fixture('orders'), source_lines: lines, preview: lines.map(n => ({ 编号: '业务-' + (40 - n), 金额: '金额-' + n })),
+    } })
+    if (path === '/api/tasks') return route.fulfill({ status: 202, json: { task_id: 'check-orders' } })
+    const all = [...issues, { ...issues[2], row_id: '007' }, { ...issues[2], evidence: [7, -1] },
+      { ...issues[2], evidence: [7, null] }]
+    return route.fulfill({ json: { status: 'succeeded', source: 'upload', request: { dataset_id: 'orders' },
+      ...(path.endsWith('/result') ? { profile: { file: '中文.csv' }, issues: all, result: { issues: all } } : {}) } })
+  })
+  await button(page, '上传文件').click()
+  await select(page)
+  await submit(page)
+  await page.getByRole('link', { name: '查看任务结果' }).click()
+  for (const saved of [false, true]) {
+    if (saved) {
+      await button(page, '历史结果').click()
+      await page.locator('.history-dialog .open').click()
+      await page.locator('.history-dialog .tabs').getByText('诊断结果').click()
+    }
+    const view = saved ? page.locator('.history-dialog') : page.locator('.remote')
+    const rows = view.locator('table[aria-label="问题清单"] tbody tr')
+    await expect(rows).toHaveCount(10)
+    for (const [i, n] of lines.entries()) {
+      await expect(rows.nth(i)).toContainText('来源行号 ' + n)
+      await rows.nth(i).getByText('查看证据').click()
+      const drawer = view.locator('dialog.evidence-drawer[open]')
+      await expect(drawer.locator('dd').last()).toHaveText(String(n))
+      if (rules[i]) await expect(drawer).toContainText(rules[i])
+      if (saved) {
+        await expect(drawer).toContainText('未附带原始预览')
+        await expect(drawer).not.toContainText('业务-')
+      } else await expect(drawer.locator('td.highlight')).toHaveText('金额-' + n)
+      await drawer.getByLabel('关闭证据详情').click()
+    }
+    await expect(rows.nth(7)).toContainText('原行标识 007')
+    for (const i of [7, 8, 9]) await expect(rows.nth(i)).not.toContainText('来源行号')
+  }
   api.verify()
 })
 

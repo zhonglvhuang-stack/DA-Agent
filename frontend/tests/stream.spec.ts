@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { createServer } from 'node:http'
 import { backend, button, cases, models, recover, submit } from './backend-fixtures'
 
-function replay(task_id: string, rounds = 1, end = 'succeeded') {
+function replay(task_id: string, rounds = 1, end = 'succeeded', excel = false) {
   const frames: string[] = []
   const frame = (event: string, fields: object) => {
     const event_id = frames.length + 1
@@ -22,11 +22,18 @@ function replay(task_id: string, rounds = 1, end = 'succeeded') {
     frame('message.end', { ...scope, status, text: '定稿 ' + title })
   }
   card('analysis', '质量分析', 0, { file: 'sample.csv', fields: ['编号', '金额'], rows: 640,
-    metrics: [{ label: '缺失率', display_value: '2.5%', value: .025 }], types: { 编号: 'text' }, iqr_skipped: { 编号: '无有效值' } })
+    metrics: [{ label: '缺失率', display_value: '2.5%', value: .025 }], types: { 编号: 'text' }, iqr_skipped: { 编号: '无有效值' },
+    ...excel && { columns: [{ name: '金额', null_count: 1 }], missing_cells: 1,
+      missing_summary: { 金额: { null_count: 1, row_ids_sample: [0] } }, duplicate_summary: { duplicate_groups: 3 },
+      numeric_summary: { 金额: { mean: 23.4 } }, format_checks: [{ field: '编号', rule: 'whitespace', count: 13 }] },
+  })
   for (let round = 1; round <= rounds; round++) {
     card('plan', '检查计划', round, { tool: '检查列', params: { seed: 0, api_key: '不能外露' }, reason: '禁止展示' })
     card('execution', '执行工具', round, { verification: 'pending', tool: '列检查', groups: [
       { issue: 'duplicate', field: ['编号', '金额'], count: 12, evidence: [1, 22, 39] },
+      ...excel ? ['mixed_numeric', 'invalid_date', 'whitespace'].map(rule => ({
+        issue: 'type_or_format_error', field: '编号', count: 45, rule, evidence: Array.from({ length: 11 }, (_, i) => i + 1),
+      })) : [],
     ] })
     const ok = round === rounds && end === 'succeeded'
     card('verification', '验证结果', round, { passed: ok, checks: [{ label: '列数一致', passed: ok }] }, ok ? 'completed' : 'rejected')
@@ -34,7 +41,8 @@ function replay(task_id: string, rounds = 1, end = 'succeeded') {
   if (end !== 'failed') {
     card('conclusion', '治理结论', 0)
     const path = '/api/tasks/' + task_id + '/report?format='
-    card('report', '报告就绪', 0, { kind: end === 'needs_review' ? 'review' : 'report', downloads: { md: path + 'md', json: path + 'json' } })
+    card('report', '报告就绪', 0, { kind: end === 'needs_review' ? 'review' : 'report',
+      downloads: { md: path + 'md', json: path + 'json', ...excel && { xlsx: path + 'xlsx' } } })
   }
   frame('task.end', { status: end, message: '服务端已停止执行' })
   return frames
@@ -113,23 +121,34 @@ test('按轮次更新、待复核和失败分支，切换案例清空卡片', as
   const api = await backend(page, async (route, path) => {
     const task = path.split('/')[3]
     const state = task === 'two' ? 'succeeded' : task === 'review' ? 'needs_review' : 'failed'
-    if (path.endsWith('/stream')) return route.fulfill({ contentType: sse, body: replay(task, task === 'two' ? 2 : 1, state).join('') })
-    return route.fulfill({ json: { status: state, request: { case_id: 'demo_01' } } })
+    if (path.endsWith('/stream')) return route.fulfill({ contentType: sse, body: replay(task, task === 'two' ? 2 : 1, state, true).join('') })
+    return route.fulfill({ json: { status: state, request: { case_id: 'demo_01', mode: 'diagnose' } } })
   }, true)
   const cards = page.locator('.messages article')
   await recover(page, 'two')
   await expect(cards).toHaveCount(9)
   await expect(cards.nth(2)).toContainText('验证未通过')
   await expect(cards.nth(5)).toContainText('验证通过')
+  await expect(cards.last().getByRole('button', { name: '下载诊断结果 Excel' })).toHaveCount(1)
+  await cards.first().getByText('字段统计与格式检查').click()
+  await expect(cards.first().getByRole('table', { name: '数值统计' })).toContainText('23.4')
+  await expect(cards.first().getByRole('table', { name: '字段统计' }).locator('td').nth(4)).toHaveText('—')
+  await expect(cards.first().getByRole('table', { name: '格式检查' })).toContainText('首尾空白')
+  await expect(cards.nth(2)).toContainText(/数值混入文本.*日期异常.*首尾空白/s)
+  const group = cards.nth(2).locator('tbody tr').last()
+  await expect(group.locator('td').nth(3)).toHaveText('45')
+  await expect(group.locator('td').last()).toHaveText('1、2、3、4、5、6、7、8、9、10')
   const verdict = page.getByRole('list', { name: '智能治理流程' }).locator('small').nth(3)
   await expect(verdict).toHaveText('验证已通过')
   await recover(page, 'review')
   await expect(cards).toHaveCount(6)
   await expect(cards.last()).toContainText('待人工复核')
+  await expect(page.getByRole('button', { name: /Excel/ })).toHaveCount(0)
   await expect(verdict).toHaveText('阶段待复核')
   await expect(cards.nth(2)).not.toContainText('列检查')
   await recover(page, 'failed')
   await expect(cards).toHaveCount(4)
+  await expect(page.getByRole('button', { name: /Excel/ })).toHaveCount(0)
   await expect(verdict).not.toContainText('通过')
   await expect(button(page, '下载 JSON')).toHaveCount(0)
   await page.locator('#online-case').selectOption('demo_02')

@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import type { BenchmarkBatch, BenchmarkCase, Version } from '../types/benchmark'
 import { change, compare, dimensions, display, outcomes, summarize, verdicts, versions } from '../utils/benchmark'
+import { chartColors, pointColors, ringStyle, splitLine } from '../utils/chartStyle'
 import ChartSurface from './ChartSurface.vue'
 
 const props = defineProps<{ batch: BenchmarkBatch, version: Version }>()
@@ -15,10 +16,14 @@ const totals = computed(() => {
   const pairs = data.value.pairs
   return [pairs.filter(p => p.delta > 0).length, pairs.filter(p => !p.delta).length, pairs.filter(p => p.delta < 0).length]
 })
+const outcomeColors = {
+  success: chartColors[1], partially: pointColors.review, failed: pointColors.flagged,
+  skipped: pointColors.unknown, pending: chartColors[3],
+}
 const pie = computed(() => ({
-  color: ['#0aa58b', '#f0a23f', '#d85b6c', '#92a4c2', '#9364db'],
+  color: outcomes.map(key => outcomeColors[key]),
   series: [{ type: 'pie', radius: ['62%', '87%'], label: { show: false }, stillShowZeroSum: false,
-    itemStyle: { borderWidth: 2, borderColor: '#fff', borderRadius: 3 },
+    itemStyle: ringStyle(outcomes.map(key => stats.value.counts[key])),
     data: outcomes.map(key => ({ name: verdicts[key], value: stats.value.counts[key] })) }],
 }))
 function bars(labels: string[], rows: { baseline?: number, improved?: number }[]) {
@@ -27,10 +32,9 @@ function bars(labels: string[], rows: { baseline?: number, improved?: number }[]
     xAxis: { type: 'category', data: labels, axisTick: { show: false }, axisLabel: {
       interval: 0, width: labels.length > 3 ? 40 : 58, overflow: 'truncate', hideOverlap: true, fontSize: 11 },
       axisLine: { lineStyle: { color: '#dae3f3' } } },
-    yAxis: { type: 'value', min: 0, max: 1, interval: 0.25, splitLine: { lineStyle: { color: '#eef2fa' } } },
-    color: ['#9fb8f7', '#346bec'],
+    yAxis: { type: 'value', min: 0, max: 1, interval: 0.25, splitLine },
     series: (['baseline', 'improved'] as const).map(k => ({ name: versions[k], type: 'bar',
-      barMaxWidth: 23, itemStyle: { borderRadius: [4, 4, 0, 0] }, data: rows.map(r => r[k] ?? null) })),
+      barMaxWidth: 23, itemStyle: { borderRadius: [5, 5, 0, 0] }, data: rows.map(r => r[k] ?? null) })),
   }
 }
 const scores = computed(() => bars(visible.value.map(p => p.improved.id),
@@ -60,7 +64,7 @@ const meanLabel = computed(() => data.value.means.map(m => [m.key, display(m.bas
             :label="'评测结果分布 · ' + outcomes.map(k => verdicts[k] + ' ' + stats.counts[k]).join('，')" />
           <div><strong>{{ stats.total }}</strong>案例</div>
         </div>
-        <div class="keys"><span v-for="k in outcomes" :key="k" :class="k">{{ verdicts[k] }} {{ stats.counts[k] }}</span></div>
+        <div class="keys"><span v-for="k in outcomes" :key="k" :style="{ '--dot': outcomeColors[k] }">{{ verdicts[k] }} {{ stats.counts[k] }}</span></div>
       </template>
       <p v-else class="blank">当前版本暂无可统计案例</p>
     </article>
@@ -107,8 +111,8 @@ h3 { font-size: 15px; display: flex; align-items: center; justify-content: space
 small, p, .keys, .legend, details, .pair-heading { font-size: 12px; color: #596d8e; font-weight: 400; }
 .legend, .keys { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; justify-content: center; }
 .legend { margin-top: 17px; }
-.legend::before, i, .keys span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: #9fb8f7; }
-i { background: #346bec; margin-left: 10px; }
+.legend::before, i, .keys span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: v-bind('chartColors[0]'); }
+i { background: v-bind('chartColors[1]'); margin-left: 10px; }
 .bars { height: 185px; }
 .ring { position: relative; margin: 3px auto 6px; }
 .pie { height: 176px; }
@@ -116,8 +120,6 @@ i { background: #346bec; margin-left: 10px; }
 .ring strong { color: #233a60; font-size: 25px; }
 .keys { gap: 8px 13px; }
 .keys span::before { background: var(--dot); margin-right: 5px; border-radius: 50%; }
-.success { --dot: #0aa58b; } .partially { --dot: #f0a23f; } .failed { --dot: #d85b6c; }
-.skipped { --dot: #92a4c2; } .pending { --dot: #9364db; }
 article p { text-align: center; line-height: 1.9; }
 .blank { display: grid; min-height: 155px; place-items: center; }
 .pairs { margin-top: 20px; }

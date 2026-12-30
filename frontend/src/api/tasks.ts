@@ -1,4 +1,4 @@
-import { ApiError, object, pathId, request, validId, type JsonObject } from './http'
+import { ApiError, object, pathId, request, validId, type JsonObject, type ReportFormat } from './http'
 import { missingRates, rateHint, type wireMode } from './catalog'
 import { containsReviewOutput, diagnosticResult, groundTruth, hasDetectionScore, publicResult, publicText, taskLayers } from '../utils/taskResults'
 import { executionOf, resultExecution } from '../utils/execution'
@@ -127,9 +127,21 @@ export async function progress(id: string, signal: AbortSignal, target: Target) 
   return progressOf(await request('/api/tasks/' + pathId(id), { signal }), id, target)
 }
 // Keep only the explicit task target. Never use the current form or a nested algorithm's mode.
-function taskMode(layers: JsonObject[]) {
+function taskMode(layers: JsonObject[]): TaskRequest['mode'] | undefined {
   const mode = layers.map(layer => layer.request).find(object)?.mode ?? layers[0]?.mode
   if (mode === 'diagnose' || mode === 'anomaly' || mode === 'completion' || mode === 'governance') return mode
+}
+export type ReportLinks = Partial<Record<ReportFormat, string>>
+export function reportPath(id: string, format: ReportFormat) {
+  return '/api/tasks/' + pathId(id) + '/report?format=' + format
+}
+// Excel is an optional artifact. Only accept the exact relative URL issued for this task.
+export function excelAddress(id: string, value: unknown) {
+  if (typeof value === 'string' && value === reportPath(id, 'xlsx')) return value
+}
+function controlledCompletion(layers: JsonObject[]) {
+  return layers.some(layer => layer.mode === 'controlled_completion' ||
+    (object(layer.request) && object(layer.request.params) && layer.request.params.missing_rate != null))
 }
 export function progressOf(response: unknown, id: string, target: Target) {
   const check = inspect(response, id, target)
@@ -140,6 +152,7 @@ export function progressOf(response: unknown, id: string, target: Target) {
     state: check.state, status: label(data.status ?? data.state), stage: label(data.stage ?? data.phase),
     source: label(data.source), truth, failure: check.failure, message: safeMessage(message, check.state, truth),
     mode: taskMode(check.layers), execution: executionOf(check.layers, check.state),
+    controlled: controlledCompletion(check.layers), excelUrl: excelAddress(id, data.excel_url),
   }
 }
 
@@ -163,7 +176,7 @@ function emptyEnvelope(data: JsonObject, layers: JsonObject[]) {
   const wrappers = ['result', 'output', 'data']
   if (!wrappers.some(key => key in body)) return false
   return layers.every(layer => Object.entries(layer).every(([key, value]) => {
-    if (['task_id', 'id', 'status', 'state', 'case_id', 'request'].includes(key)) return true
+    if (['task_id', 'id', 'status', 'state', 'case_id', 'request', 'excel_url'].includes(key)) return true
     return wrappers.includes(key) && (value == null || object(value) || (Array.isArray(value) && !value.length))
   }))
 }
@@ -184,12 +197,14 @@ export async function result(id: string, signal: AbortSignal, target: Target, up
     : { body: diagnosticResult(check.layers, state === 'review'), hiddenMetrics: false }
   const execution = resultExecution(check.layers, state, update.execution)
   const mode = taskMode(check.layers) ?? update.mode
-  return { ...safe, progress: { ...update, state, failure, truth, message, execution, mode } }
+  const controlled = update.controlled || controlledCompletion(check.layers)
+  const excelUrl = state === 'complete' ? excelAddress(id, envelope(check.data).excel_url) ?? update.excelUrl : undefined
+  return { ...safe, progress: { ...update, state, failure, truth, message, execution, mode, controlled, excelUrl } }
 }
 
 interface ReportContext extends Target {
   id: string
-  downloads?: Partial<Record<'md' | 'json', string>>
+  downloads?: ReportLinks
   review: boolean
   truth: boolean | undefined
 }
@@ -209,9 +224,16 @@ function checkReport(data: JsonObject, context: ReportContext) {
   if (publicResult(data, truth).hiddenMetrics) throw new ApiError(unsupportedScores)
 }
 
-export async function report(context: ReportContext, format: 'json' | 'md', signal: AbortSignal) {
+export async function report(context: ReportContext, format: ReportFormat, signal: AbortSignal) {
   const { id } = context
-  const path = '/api/tasks/' + pathId(id) + '/report?format=' + format
+  if (format === 'xlsx') {
+    const url = excelAddress(id, context.downloads?.xlsx)
+    if (context.review || !url) throw new ApiError('当前任务没有可下载的 Excel 文件。')
+    const file = await request(url, { signal, report: format, timeout: 60000 })
+    if (!(file instanceof Blob) || !file.size) throw new ApiError('未收到有效的 Excel 文件。')
+    return file
+  }
+  const path = reportPath(id, format)
   const address = context.downloads ? context.downloads[format] : path
   if (!address || !address.startsWith('/') || address.startsWith('//') || address.includes('\\')) {
     throw new ApiError('报告地址无效，请核对下载信息。')

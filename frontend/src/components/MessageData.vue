@@ -4,11 +4,21 @@ import type { Message } from '../api/stream'
 import { object, type JsonObject } from '../api/http'
 import { distributionFields, distributionRows, hasDetectionScore, publicText } from '../utils/taskResults'
 import JointDistribution from './JointDistribution.vue'
-import { issueKind } from '../utils/backendDiagnosis'
+import { formatRuleLabel, issueKind } from '../utils/backendDiagnosis'
+import { reviewCounts, reviewText } from '../utils/reviewCounts'
 
 const SampleChart = defineAsyncComponent(() => import('./SampleChart.vue'))
 const props = defineProps<{ card: Message, restricted: boolean, truth: boolean, verified?: boolean }>()
 const d = computed(() => props.card.data)
+function formatRule(row: JsonObject) {
+  return formatRuleLabel(row.rule) ?? show(row.rule)
+}
+function rate(value: unknown) {
+  return typeof value === 'number' && value >= 0 && value <= 1 ? +(value * 100).toFixed(2) + '%' : '—'
+}
+function sample(value: unknown) {
+  return show(Array.isArray(value) ? value.slice(0, 10) : value)
+}
 function show(value: unknown): string {
   if (typeof value === 'boolean') return value ? '是' : '否'
   if (Array.isArray(value)) return value.map(show).join('、') || '—'
@@ -36,6 +46,14 @@ const attributes = computed(() => {
     ['执行计划', a.label], ['工具', a.tool], ['耗时（毫秒）', a.elapsed_ms ?? a.duration_ms],
     ['返回数量', a.count], ['后续操作', a.action],
   ]
+  if (props.card.stage === 'analysis') {
+    fields.push(['缺失单元格', a.missing_cells])
+    if (object(a.duplicate_summary)) {
+      const duplicates = a.duplicate_summary
+      fields.push(['涉及重复的行', duplicates.duplicate_rows], ['重复组数', duplicates.duplicate_groups])
+      if (!props.restricted) fields.push(['重复行示例', sample(duplicates.row_ids)])
+    }
+  }
   if (!props.restricted) {
     if (object(a.params)) fields.push(['调用参数', a.params])
     if (a.context) fields.push(['检查范围', a.context])
@@ -43,11 +61,9 @@ const attributes = computed(() => {
       fields.push(['补全方式', a.completion_mode === 'real_completion' ? '真实缺失补全' : '遮蔽评测'], ['参与字段', a.feature_names])
     }
     if (a.tool === 'run_anomaly' && object(a.summary)) {
-      const { total_rows: total, alert_count: high, review_count: review } = a.summary
-      if (typeof total === 'number' && typeof high === 'number' && typeof review === 'number'
-        && [total, high, review].every(Number.isSafeInteger) && 0 <= high && high <= review && review <= total) {
-        fields.push(['核查范围', total + ' 行中有 ' + review + ' 行待复核，含 ' + high + ' 行优先核查'])
-      }
+      const counts = reviewCounts(a.summary)
+      if (counts) fields.push(['核查范围', reviewText(counts)])
+      else if (Object.hasOwn(a.summary, 'review_count')) fields.push(['核查范围', '核查统计待确认'])
     }
     if (props.verified && object(a.relationships)) {
       const relation = a.relationships
@@ -62,6 +78,13 @@ const cells = computed(() => props.verified ? items(d.value.imputed_cells).slice
 const reviews = computed(() => props.verified ? items(d.value.review_rows).slice(0, 10) : [])
 const issues = computed(() => items(d.value.issues))
 const groups = computed(() => items(d.value.groups))
+const profile = computed(() => {
+  const a = props.card.stage === 'analysis' ? d.value : {}
+  return {
+    columns: items(a.columns), missing: items(a.missing_summary),
+    numeric: items(a.numeric_summary), formats: items(a.format_checks),
+  }
+})
 const distribution = computed(() => props.restricted ? [] : distributionRows(d.value.distribution))
 const chart = computed(() => distribution.value.filter(row => row.count != null))
 const checks = computed(() => items(d.value.checks))
@@ -78,6 +101,41 @@ const checks = computed(() => items(d.value.checks))
     <dl v-if="attributes.length">
       <template v-for="[name,v] in attributes" :key="name"><dt>{{ name }}</dt><dd>{{ show(v) }}</dd></template>
     </dl>
+    <details v-if="profile.columns.length || profile.missing.length || profile.numeric.length || profile.formats.length">
+      <summary>字段统计与格式检查</summary>
+      <div v-if="profile.columns.length" class="table-wrap">
+        <table aria-label="字段统计"><thead><tr><th>字段</th><th>类型</th><th>非空</th><th>缺失</th><th>缺失率</th><th>不同值</th></tr></thead>
+          <tbody><tr v-for="(col,i) in profile.columns" :key="i">
+            <td>{{ show(col.name ?? col.key) }}</td><td>{{ show(col.dtype ?? col.kind) }}</td>
+            <td>{{ show(col.non_null) }}</td><td>{{ show(col.null_count) }}</td>
+            <td>{{ rate(col.null_rate) }}</td><td>{{ show(col.unique_count) }}</td>
+          </tr></tbody>
+        </table>
+      </div>
+      <div v-if="profile.missing.length" class="table-wrap">
+        <table aria-label="缺失统计"><thead><tr><th>缺失字段</th><th>数量</th><th>缺失率</th><th v-if="!restricted">行标识示例</th></tr></thead>
+          <tbody><tr v-for="(field,i) in profile.missing" :key="i">
+            <td>{{ show(field.key) }}</td><td>{{ show(field.null_count) }}</td><td>{{ rate(field.null_rate) }}</td>
+            <td v-if="!restricted">{{ sample(field.row_ids_sample) }}</td>
+          </tr></tbody>
+        </table>
+      </div>
+      <div v-if="profile.numeric.length" class="table-wrap">
+        <table aria-label="数值统计"><thead><tr><th>数值字段</th><th>数量</th><th>均值</th><th>标准差</th>
+          <th>最小值</th><th>Q1</th><th>中位数</th><th>Q3</th><th>最大值</th></tr></thead>
+          <tbody><tr v-for="(field,i) in profile.numeric" :key="i">
+            <td v-for="key in ['key','count','mean','std','min','q1','median','q3','max']" :key="key">{{ show(field[key]) }}</td>
+          </tr></tbody>
+        </table>
+      </div>
+      <div v-if="profile.formats.length" class="table-wrap">
+        <table aria-label="格式检查"><thead><tr><th>字段</th><th>格式问题</th><th>命中次数</th></tr></thead>
+          <tbody><tr v-for="(row,i) in profile.formats" :key="i">
+            <td>{{ show(row.field) }}</td><td>{{ formatRule(row) }}</td><td>{{ show(row.count) }}</td>
+          </tr></tbody>
+        </table>
+      </div>
+    </details>
     <div v-if="cells.length" class="table-wrap">
       <table aria-label="补全位置示例">
         <caption>已验证的补全位置 · 最多展示 10 处</caption>
@@ -88,11 +146,11 @@ const checks = computed(() => items(d.value.checks))
       </table>
     </div>
     <div v-if="reviews.length" class="table-wrap">
-      <table aria-label="待复核记录示例">
-        <caption>已验证的复核记录 · 最多展示 10 行，分数仅用于排序</caption>
+      <table aria-label="待核查记录示例">
+        <caption>已验证的待核查记录 · 最多展示 10 行，分数仅用于排序</caption>
         <thead><tr><th>行标识</th><th>核查级别</th><th>字段</th><th>类型</th><th>分数</th></tr></thead>
         <tbody><tr v-for="(row,i) in reviews" :key="i">
-          <td>{{ show(row.row_id) }}</td><td>{{ row.priority === 'high' ? '优先核查' : '待复核' }}</td>
+          <td>{{ show(row.row_id) }}</td><td>{{ row.priority === 'high' ? '优先核查' : row.priority === 'review' ? '普通核查' : '待核查' }}</td>
           <td>{{ show(row.column) }}</td><td>{{ show(row.anomaly_type) }}</td><td>{{ show(row.score) }}</td>
         </tr></tbody>
       </table>
@@ -114,8 +172,10 @@ const checks = computed(() => items(d.value.checks))
       <p class="muted">各组可能重叠，不能相加作为问题行数。每组最多展示 10 个源行号。</p>
       <div class="table-wrap">
         <table aria-label="问题分组"><thead><tr><th>类型</th><th>文件</th><th>涉及字段</th><th>总数量</th><th>源行号示例</th></tr></thead>
-          <tbody><tr v-for="(row,i) in groups" :key="i"><td>{{ issueKind(row.issue) }}</td><td>{{ show(row.file) }}</td><td>{{ show(row.field) }}</td>
-            <td>{{ show(row.count) }}</td><td>{{ show(Array.isArray(row.evidence) ? row.evidence.slice(0,10) : row.evidence) }}</td></tr></tbody>
+          <tbody><tr v-for="(row,i) in groups" :key="i"><td>{{ issueKind(row.issue ?? row.issue_type) }}
+            <template v-if="(row.issue ?? row.issue_type) === 'type_or_format_error' && row.rule"> · {{ formatRule(row) }}</template>
+          </td><td>{{ show(row.file) }}</td><td>{{ show(row.field) }}</td>
+            <td>{{ show(row.count) }}</td><td>{{ sample(row.evidence) }}</td></tr></tbody>
         </table>
       </div>
     </template>

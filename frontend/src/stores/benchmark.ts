@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { computed, ref, shallowRef } from 'vue'
 import type { BenchmarkBatch } from '../types/benchmark'
 import { parseBatch } from '../utils/benchmark'
+import { BaselineError } from '../utils/baseline'
 import { sampleBatch } from '../mocks/benchmark'
 import { standalone } from './connection'
 
@@ -11,21 +12,36 @@ export const useBenchmark = defineStore('benchmark', () => {
   const sample = ref(standalone)
   const busy = ref(false)
   const error = ref('')
+  const preset = !standalone && document.getElementById('da-benchmark')?.textContent
+  const usingPreset = ref(false)
   const batch = computed(() => sample.value ? sampleBatch : batches.value[selected.value])
   let revision = 0
 
   function clear() {
     revision++
-    busy.value = sample.value = false
+    usingPreset.value = busy.value = sample.value = false
     error.value = ''
     selected.value = 0
     batches.value = []
   }
+  function showPreset() {
+    if (!preset) return
+    clear()
+    try {
+      const data = parseBatch(JSON.parse(preset))
+      if (!data.baseline) throw Error()
+      batches.value = [data]
+      usingPreset.value = true
+    } catch {
+      error.value = '预置基线未通过校验，请重新读取完整的 summary.json。'
+    }
+  }
+  showPreset()
   async function read(file: File) {
     if (standalone) return
     const current = ++revision
     busy.value = true
-    sample.value = false
+    usingPreset.value = sample.value = false
     error.value = ''
     batches.value = []
     selected.value = 0
@@ -42,8 +58,9 @@ export const useBenchmark = defineStore('benchmark', () => {
       const loaded: BenchmarkBatch[] = items.map(parseBatch)
       batches.value = loaded
       selected.value = 0
-    } catch {
-      if (current === revision) error.value = '读取失败，请核对 JSON 格式和 cases 数组。支持单批次或 batches 数组。'
+    } catch (cause) {
+      if (current === revision) error.value = cause instanceof BaselineError ? '读取失败。' + cause.message
+        : '读取失败，请核对 JSON 格式。支持 by_case 汇总、cases 批次或 batches 数组。'
     } finally {
       if (current === revision) busy.value = false
     }
@@ -52,5 +69,6 @@ export const useBenchmark = defineStore('benchmark', () => {
     sample.value = !sample.value
     error.value = ''
   }
-  return { batches, selected, batch, sample, busy, error, read, clear, toggleSample }
+  return { batches, selected, batch, sample, busy, error, read, clear, toggleSample,
+    hasPreset: !!preset, usingPreset, showPreset }
 })

@@ -15,7 +15,7 @@ const props = defineProps<{
 const sections = computed(() => props.issue.locations.map(item => {
   const matches = props.review ? [] : item.ids.map(id => ({ id, ...locate(props.index, item.file, id) }))
   const preview = props.review ? undefined : item.preview
-  const byLine = !!preview
+  const byLine = !item.ids.length && item.lines.length > 0
   const rows = preview ? preview.map(row => ({ key: row.line, values: row.values }))
     : matches.flatMap(match => match.row ? [{ key: match.id, values: match.row.values }] : [])
   const rowLabel = byLine ? '来源行号' : props.sample ? '行号' : 'row_id'
@@ -47,7 +47,7 @@ const sections = computed(() => props.issue.locations.map(item => {
       <JointDistribution v-if="!review && i === 0 && issue.distribution?.length"
         :rows="issue.distribution" :fields="part.fields" expanded />
       <template v-if="!review">
-        <h3><ScanLine :size="17" />{{ part.byLine ? '上传文件预览' : '原始记录' }} <small v-if="part.total">已定位 {{ part.rows.length }} / {{ part.total }} 条</small></h3>
+        <h3><ScanLine :size="17" />{{ part.byLine ? '源文件记录' : '原始记录' }} <small v-if="part.total && (!part.byLine || part.preview)">已定位 {{ part.rows.length }} / {{ part.total }} 条</small></h3>
         <div v-if="part.rows.length" class="table-wrap" tabindex="0">
           <table aria-label="原始记录" class="stack-table">
             <thead><tr><th>{{ part.rowLabel }}</th><th v-for="col in part.columns" :key="col">{{ col }}</th></tr></thead>
@@ -59,7 +59,8 @@ const sections = computed(() => props.issue.locations.map(item => {
           </table>
         </div>
         <p v-for="entry in part.unresolved" :key="entry.id" class="note">{{ entry.id }} · {{ entry.reason }}</p>
-        <p v-if="part.byLine && part.rows.length < part.total" class="note">预览未能匹配全部源行，请按来源行号核对原文件。</p>
+        <p v-if="part.byLine && !part.preview" class="note">未附带原始预览，请按来源行号核对原文件。</p>
+        <p v-else-if="part.byLine && part.rows.length < part.total" class="note">预览未能匹配全部源行，请按来源行号核对原文件。</p>
         <p v-else-if="!part.byLine && !part.ids.length" class="note">未提供原行标识，无法定位记录。请根据上方依据复核。</p>
       </template>
       <template v-if="part.suggestions.length || !taskRecommendation">

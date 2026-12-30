@@ -3,12 +3,14 @@ import type { TaskState } from '../api/tasks'
 import type { JsonObject } from '../api/http'
 import type { Message } from '../api/stream'
 import type { Execution } from '../types/diagnosis'
+import type { ReviewCounts } from './reviewCounts'
 
 export interface FlowStep {
   state: 'idle' | 'running' | 'warn' | 'done' | 'error'
   label: string
   detail: string
   summary?: string
+  checks?: ReviewCounts
   to?: string
 }
 const destinations = ['/diagnosis', '/diagnosis?tab=anomalies', '/experiments', undefined, '/reports']

@@ -1,5 +1,6 @@
 import type { Diagnosis, Evidence, Finding } from '../types/diagnosis'
 import type { DetectorRun } from '../types/charts'
+import type { ReviewPriority } from './reviewCounts'
 import { indexRecords, locate, unique } from './diagnosis'
 
 export interface AlertRow {
@@ -15,6 +16,7 @@ export interface AlertRow {
   coordinate?: number
   flagged?: boolean
   review: boolean
+  priority?: ReviewPriority
 }
 
 function scope(file: string, id: string, line: boolean) {
@@ -52,6 +54,7 @@ export function anomalyData(data: Diagnosis, detector?: DetectorRun) {
     }
     seenPoints.add(row.key)
     row.flagged = point.flagged
+    row.priority = point.priority
     row.coordinate = coordinate
     row.score = detector.axis === '异常分数' ? coordinate : undefined
     row.value = value?.toString()
@@ -63,6 +66,7 @@ export function anomalyData(data: Diagnosis, detector?: DetectorRun) {
       const ids = byLine ? part.lines : part.ids
       if (!ids.length) groups.push({ ...issue, locations: [part] })
       for (const id of ids) {
+        if (detector?.checks && (byLine || !alerts.get(scope(part.file || (files.length === 1 ? files[0] : ''), id, false))?.priority)) continue
         const row = rowFor(part.file, id, byLine)
         const one: Evidence = byLine ? { ...part, lines: [id], preview: part.preview?.filter(r => r.line === id) }
           : { ...part, ids: [id], lines: ids.length === 1 ? part.lines : [] }
@@ -84,7 +88,10 @@ export function anomalyData(data: Diagnosis, detector?: DetectorRun) {
     if (!row.line && row.fields.length === 1) {
       row.value ??= locate(records, row.file, row.id).row?.values[row.fields[0]]
     }
-    if (row.flagged && !row.types.length) row.types.push('算法标记')
+    if (row.priority) {
+      row.review = true
+      if (!row.types.length) row.types.push('未提供原因')
+    } else if (row.flagged && !row.types.length) row.types.push('算法标记')
   }
   return { rows: [...alerts.values()], groups, records, conflicts: conflicts.size }
 }
