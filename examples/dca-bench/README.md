@@ -35,11 +35,12 @@ for path in sorted(root.glob("*/*.csv")):
     report = detect_for_a(frame)
     if not report["verified"]:
         raise RuntimeError(report["reason"])
-    lines = {2, 2077, 3016} if path.parent.name == "water" else {691, 1251}
+    lines = {2, 11, 20, 2077, 3016} if path.parent.name == "water" else {2, 691, 1251}
     print(path.name, report["summary"])
-    for issue in report["issues"]:
-        if issue["row_id"] in lines:
-            print(issue)
+    for group in ("missing_values", "review_candidates", "anomalies"):
+        for item in report[group]:
+            if item["row_id"] in lines:
+                print(group, item)
 
 a = pd.read_csv(root / "stocks/A_data.csv").set_index("Date")
 aal = pd.read_csv(root / "stocks/AAL_data.csv").set_index("Date")

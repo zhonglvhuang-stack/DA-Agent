@@ -135,12 +135,66 @@ def _metrics(truth, predicted):
             "tp": tp, "fp": fp, "tn": tn, "fn": fn}
 
 
+def _split_findings(report, frame, result):
+    """缺失按单元格定位。普通复核与预测异常按行互斥，两者均可与缺失重叠。"""
+    base, ranked = result["rows"], result["adaptive"]["rows"]
+    semantic = result["semantic"]
+    final, evidence = semantic["rows"], semantic["evidence"]
+    methods = result["plan"]["methods"]
+    # 自动推断的间隔变化等提示只供复核，不能排在实际告警证据之前。
+    priority = {"rule": 0, "statistical": 1, "needs_review": 2}
+    ordered = dict(sorted(methods.items(), key=lambda item: priority[item[1]["category"]]))
+    missing_only = missing_alert = missing_review = 0
+    for i in final.index[final.review]:
+        prediction = report["predictions"][i]
+        row_id = prediction["row_id"]
+        hits = list(_semantic_hits(frame, i, semantic["log"]["checks"], evidence))
+        if ranked.at[i, "alert"] and not base.at[i, "alert"]:
+            hits.append(_adaptive_hit(frame, i, ranked))
+        has_missing = False
+        for hit in _base_hits(frame, i, ordered, base):
+            if hit["anomaly_type"] == "missing":
+                report["missing_values"].append({"row_id": row_id, "column": hit["column"]})
+                has_missing = True
+            else:
+                hits.append(hit)
+
+        if prediction["predicted_label"]:
+            target = report["anomalies"]
+            missing_alert += int(has_missing)
+        elif has_missing and not hits:
+            missing_only += 1
+            continue
+        else:
+            target = report["review_candidates"]
+            missing_review += int(has_missing)
+        if not hits:
+            hits.append(_detail("adaptive", "fusion", "fusion"))
+        target.append({
+            "row_id": row_id, "score": prediction["score"],
+            "priority": "high" if prediction["predicted_label"] else "review",
+            **hits[0], "additional_evidence": hits[1:],
+        })
+
+    alerts, reviews = len(report["anomalies"]), len(report["review_candidates"])
+    report["summary"].update(
+        missing_rows=missing_only + missing_alert + missing_review,
+        missing_cells=len(report["missing_values"]), missing_only_count=missing_only,
+        missing_and_anomaly_count=missing_alert, missing_and_review_count=missing_review,
+        statistical_review_count=reviews, anomaly_count=alerts, anomaly_rate=alerts / len(frame),
+        unflagged_count=len(frame) - missing_only - alerts - reviews)
+
+
 def format_anomaly_result(frame, result, *, label_column=None):
-    """输出全部预测和待复核证据。只用明确指定且未参与检测的标签列评估。"""
+    """输出全部预测，分开整理缺失位置、普通复核和预测异常。只用显式真值评估。"""
     status = result["status"]
-    summary = {"total_rows": len(frame), "alert_count": None, "review_count": None}
+    summary = {"total_rows": len(frame), "missing_rows": None, "missing_cells": None,
+               "missing_only_count": None, "missing_and_anomaly_count": None,
+               "missing_and_review_count": None, "statistical_review_count": None,
+               "anomaly_count": None, "anomaly_rate": None, "unflagged_count": None}
     report = {"status": status, "verified": False, "reason": None, "summary": summary,
-              "predictions": [], "metrics": None, "relationships": None, "issues": []}
+              "predictions": [], "metrics": None, "relationships": None,
+              "anomalies": [], "review_candidates": [], "missing_values": []}
     if status in ("needs_review", "failed"):
         report["reason"] = result["verification"]["reason"]
         return report
@@ -180,22 +234,7 @@ def format_anomaly_result(frame, result, *, label_column=None):
         "proposed": log["proposed"], "accepted": log["accepted"], "fallback": log["fallback"],
         "checks": [{k: check[k] for k in public if k in check} for check in log["checks"]],
     }
-    methods = result["plan"]["methods"]
-    # 仅决定同一行中各条证据的显示次序，复核优先级使用最终检测结果。
-    ordered = dict(sorted(methods.items(), key=lambda pair: pair[1]["category"] != "rule"))
-    for i in final.index[final.review]:
-        hits = list(_semantic_hits(frame, i, log["checks"], evidence))
-        if ranked.at[i, "alert"] and not base.at[i, "alert"]:
-            hits.append(_adaptive_hit(frame, i, ranked))
-        hits.extend(_base_hits(frame, i, ordered, base))
-        if not hits:
-            hits.append(_detail("adaptive", "fusion", "fusion"))
-        report["issues"].append({
-            "row_id": _value(frame.at[i, "row_id"]), "score": float(final.at[i, "score"]),
-            "priority": "high" if final.at[i, "alert"] else "review",
-            **hits[0], "additional_evidence": hits[1:],
-        })
-    summary.update(alert_count=alerts, review_count=reviews)
+    _split_findings(report, frame, result)
     report["verified"] = True
     return report
 

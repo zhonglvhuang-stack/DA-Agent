@@ -52,24 +52,49 @@ report_json = json.dumps(report, ensure_ascii=False, allow_nan=False)
 
 ## A 岗如何读取报告
 
-先检查 `status == "succeeded"` 且 `verified == True`。从 `predictions` 获取全表预测，从 `issues` 获取待复核记录及证据。验证通过表示检测结果通过一致性检查，业务上是否有误仍需核实。
+先检查 `status == "succeeded"` 且 `verified == True`。前端的**预测异常行数**直接读取 `summary.anomaly_count`，详情读取 `anomalies`。验证通过表示结果通过一致性检查，业务上是否有误仍需核实。
+
+```python
+from tools import detect_for_a
+
+report = detect_for_a(frame)
+if not report["verified"]:
+    raise RuntimeError(report["reason"])
+
+summary = report["summary"]
+print(summary["anomaly_count"], f'{summary["anomaly_rate"]:.2%}')
+alerts = report["anomalies"]             # 预测异常，按行展示
+reviews = report["review_candidates"]    # 普通复核，按行展示
+missing = report["missing_values"]       # 缺失位置，按单元格交给补全流程
+```
 
 | 字段 | 含义 |
 | --- | --- |
 | `status`、`verified`、`reason` | 成功时分别为 `succeeded`、`true`、`null`。`needs_review` 表示没有可用的检测方案，`failed` 表示结果验证失败。 |
-| `summary.total_rows` | 输入总行数。 |
-| `summary.alert_count`、`summary.review_count` | 优先核查行数、全部待复核行数。后者包含前者，两项不能相加。 |
-| `predictions` | 每行一个对象，按输入顺序保留 `row_id`、`predicted_label` 和 `score`。成功时长度等于 `total_rows`，包含未告警行。 |
+| `summary.total_rows`、`summary.unflagged_count` | 输入总行数、三张清单中均未出现的行数。 |
+| `summary.anomaly_count`、`summary.anomaly_rate` | 预测标签为 1 的行数及其占全部输入行的比例。比例取值为 0 至 1。 |
+| `summary.statistical_review_count` | 普通复核行数。预测为 0，但有离群、关系偏差或对照缺口等其他线索。 |
+| `summary.missing_rows`、`summary.missing_cells` | 含缺失的去重行数、缺失单元格总数。按检测计划检查空值和非有限数，排除标签、忽略列及自由文本。 |
+| `summary.missing_only_count` | 仅有缺失、未进入普通复核或预测异常的行数。 |
+| `summary.missing_and_review_count`、`summary.missing_and_anomaly_count` | 缺失与普通复核、缺失与预测异常分别重叠的行数。 |
+| `missing_values` | 每个缺失位置一条，例如 `{"row_id": 3016, "column": "Sulfate"}`。同一行缺两列时返回两条。 |
+| `review_candidates`、`anomalies` | 两张清单互斥，按输入顺序每行一条，分别对应普通复核与预测异常。主证据和补充证据均排除缺失项。 |
+| `predictions` | 每行一个对象，保留 `row_id`、`predicted_label` 和 `score`。成功时长度等于 `total_rows`。 |
 | `metrics` | 仅在检测成功且明确提供完整真值时计算。其余情况为 `null`。 |
 | `relationships` | `proposed` 和 `accepted` 为提议与采纳的关系数，`fallback` 为回退原因，`checks` 按 `id` 记录各关系的采纳情况。 |
 | `relationships.checks[]` | `accepted` 表示是否采纳。可解析时含 `type`、`target`、`features`。采纳后给出可检查行数 `eligible` 和命中行数 `flagged`，拒绝时给出 `reason`。 |
-| `issues` | 按输入顺序排列，每个待复核的 `row_id` 只出现一次。成功时列表长度等于 `review_count`。 |
 
-当状态为 `needs_review` 或 `failed` 时，`verified` 为 `false`，`reason` 给出原因，两项复核计数、`metrics` 和 `relationships` 为 `null`，`predictions` 和 `issues` 为 `[]`。此时不能报告零异常。非法输入、行号错位或复用未通过验证的成功结果可能抛出 `ValueError`，调用方应停止生成结论。
+**避免重复计数。** 总行数等于未标记行、仅缺失行、普通复核行和预测异常行四项之和。缺失清单可以和后两项重叠，用 `row_id` 关联。例如[水质样例](../examples/dca-bench/README.md)第 3016 行在 `missing_values` 记录 `Sulfate` 缺失，在 `anomalies` 记录 `ph = 0`，只算一行预测异常。
+
+**接入变更**
+
+`detect_for_a` 和 `format_anomaly_result` 返回相同结构。原来读取 `issues` 的代码请按用途选择上面三张清单。预测异常数从 `summary.alert_count` 改为 `summary.anomaly_count`。普通复核数用 `summary.statistical_review_count`。如需原来 `summary.review_count` 的全部问题行数，可用 `total_rows - unflagged_count`。
+
+当状态为 `needs_review` 或 `failed` 时，`verified` 为 `false`，`reason` 给出原因。除 `total_rows` 外的汇总值、`metrics` 和 `relationships` 均为 `null`，各明细列表为 `[]`。此时不能报告零异常。非法输入、行号错位或复用未通过验证的成功结果可能抛出 `ValueError`，调用方应停止生成结论。
 
 ### 预测与评价口径
 
-`predicted_label` 沿用最终告警判定。异常分数 `score >= 1.0` 时为 `1`（预测异常），其余为 `0`（未判为异常）。分数用于排序，不代表概率。仅进入普通复核的记录仍为 `0`。例如 240 行中有 10 行待复核、3 行优先核查时，返回 240 条预测，其中 3 条为 `1`，另有 10 条问题明细。
+`predicted_label` 沿用最终告警判定。`score >= 1.0` 时取 `1`，其余取 `0`。仅缺失和普通复核的记录仍为 `0`。分数不代表错误概率。时序等专用流程可能只返回 0 和 1，无法据此比较同类记录的严重程度。
 
 评价时用**全部行**计算混淆矩阵，以异常为正类。指标取值为 0 到 1，分母为零的单项在 JSON 中为 `null`。
 
@@ -83,7 +108,7 @@ report_json = json.dumps(report, ensure_ascii=False, allow_nan=False)
 
 ### 单条问题的字段
 
-下面节选一条订单的 `issues` 记录。A 岗提出的关系 `h1` 和自动发现的 `relation_1` 都命中同一行。
+下面节选一条订单的 `anomalies` 记录。A 岗提出的关系 `h1` 和自动发现的 `relation_1` 都命中同一行。
 
 ```json
 {
@@ -114,10 +139,10 @@ report_json = json.dumps(report, ensure_ascii=False, allow_nan=False)
 | `row_id`、`column` | 原始行号和涉及的字段。只能定位到整行时，`column` 为 `null`。 |
 | `priority`、`score` | `high` 表示优先核查，`review` 表示普通复核。分数用于排序，不能解释为错误概率。 |
 | `source`、`method` | 证据来源为 `semantic`（A 岗候选关系）、`adaptive`（自适应评分）或 `base`（基础检查）。`method` 标识具体关系、信号或检测方法，可用 `h1` 等编号匹配 `relationships.checks[].id`。 |
-| `anomaly_type` | 例如 `formula_violation` 表示公式不一致，`upper_bound` 表示超过上界，`regression_residual` 表示预测偏差，`missing` 表示缺失或非有限值。其他类型按具体检查或信号命名，如 `iqr`、`lof`、`cadence`。 |
+| `anomaly_type` | 例如 `formula_violation` 表示公式不一致，`upper_bound` 表示超过上界，`regression_residual` 表示预测偏差。其他类型按具体检查或信号命名，如 `iqr`、`lof`、`cadence`。 |
 | `actual_value`、`expected_value` | 实际值与公式结果、预测值或上界。采样间隔检查 `cadence` 的两项值均以分钟为单位。缺失、无穷或没有证据支持的值为 `null`。 |
 | `difference`、`formula` | 有可比数值时，差值为实际值减预期值，保留正负号。公式仅供展示，不能执行。无法提供时为 `null`。 |
-| `additional_evidence` | 同行其他证据，复用从 `source` 到 `formula` 的字段。只补充解释，不增加行数。 |
+| `additional_evidence` | 同行其他证据，复用从 `source` 到 `formula` 的字段。自动推断的时间间隔提示与统计告警同时出现时，间隔提示放在这里。 |
 
 对示例行可报告“订单 1018 的金额比单价乘数量的结果高 300”。仅凭这条证据无法判定单价、数量、金额中哪一项录错，也不能直接把金额改成 150。
 
@@ -129,7 +154,7 @@ report_json = json.dumps(report, ensure_ascii=False, allow_nan=False)
 | --- | --- | --- |
 | [`__init__.py`](__init__.py) | `from tools import …` | 集中导出后端常用的特征处理、检测和验证函数。 |
 | [`anomaly/__init__.py`](anomaly/__init__.py) | `from tools.anomaly import …` | 导出异常检测子包的函数，便于单独查看字段画像、预览检测计划或分步执行。 |
-| [`anomaly/report.py`](anomaly/report.py) | `detect_for_a`、`format_anomaly_result` | 输出逐行预测和待复核证据，有真实标签时计算指标，向 A 岗返回字典或 JSON 文本。 |
+| [`anomaly/report.py`](anomaly/report.py) | `detect_for_a`、`format_anomaly_result` | 输出逐行预测，分开整理缺失位置、普通复核和预测异常，有真实标签时计算指标，向 A 岗返回字典或 JSON 文本。 |
 | [`anomaly/semantic.py`](anomaly/semantic.py) | `run_semantic` | 检验 A 岗提出的求和、乘积、上界和回归关系，记录采纳或拒绝原因，并给出逐行证据。 |
 | [`anomaly/adaptive.py`](anomaly/adaptive.py) | `run_adaptive` | 对样本充足的普通数值表，结合字段自身的极端程度和其他字段对它的预测误差，调整复核优先级。 |
 | [`anomaly/pipeline.py`](anomaly/pipeline.py) | `run_auto`、`run_detection` | 组织基础检测流程，依次生成计划、执行检测、汇总结果并调用验证器，返回任务状态。 |
