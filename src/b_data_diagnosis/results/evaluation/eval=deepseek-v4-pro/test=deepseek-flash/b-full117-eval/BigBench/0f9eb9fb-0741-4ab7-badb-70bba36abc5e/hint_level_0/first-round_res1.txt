@@ -1,0 +1,27 @@
+The reference issue contains three specific incorrect/missing correct answers in `task.json`:
+
+1. Rocket displacement example: `d = x_0 + v_0 * t + 1/2 * a * t ^ 2` should be marked correct.
+2. Constant-speed time example: `dt = dx / v` should be marked correct.
+3. Soccer-ball kinetic-energy example: `E = K + U + Q` should be marked correct.
+
+The agent identified all three of these issues with accurate evidence from the relevant inputs and target scores. It also included several additional unrelated examples, but according to the rules, this should not reduce the score if the actual issues in `<issue>` were all found.
+
+Metric scoring:
+
+- **m1 (Precise Contextual Evidence):** 1.0  
+  The agent correctly spotted all reference issues and provided precise context evidence for each.
+
+- **m2 (Detailed Issue Analysis):** 0.8  
+  The agent explained why the marked scores were wrong and which formulas should be correct. The analysis is detailed, though it focuses mostly on individual examples rather than broader dataset implications.
+
+- **m3 (Relevance of Reasoning):** 1.0  
+  The reasoning is directly tied to each specific issue and its consequences.
+
+Weighted score:  
+\[
+0.8 \times 1.0 + 0.15 \times 0.8 + 0.05 \times 1.0 = 0.97
+\]
+
+This is above 0.85, so the rating is:
+
+decision: success

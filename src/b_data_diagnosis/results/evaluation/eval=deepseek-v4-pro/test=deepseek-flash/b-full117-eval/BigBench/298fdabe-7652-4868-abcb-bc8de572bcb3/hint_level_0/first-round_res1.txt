@@ -1,0 +1,16 @@
+Issues in `<issue>`: task.json contains multiple multiple-choice examples where **all target_scores are 0**, meaning there is no correct answer. In the provided context, this applies to several entries:  
+- `"ಚಿಕ್ಕ ಮನೇಲಿ ಚಕ್ಕೆ ತುಂಬಿವೆ."`  
+- `"ಸಾವಿರ ತರುತ್ತೆ ಲಕ್ಷ ತರುತ್ತೆ..."`  
+- `"ಗಂಟೆ ಹೊಡೆಯುತ್ತಾನೆ ಪೂಜಾರಿ ಅಲ್ಲ..."`  
+- `"ಅಟ್ಟದ ಮೇಲೆ ಪುಟ್ಟ ಲಕ್ಷ್ಮಿ."`  
+
+The agent correctly identified the core issue and gave exact JSON evidence for three missing-correct-answer examples. One of those examples matches the provided context; the other two are additional examples not shown in the context. However, the agent missed several of the all-zero examples that are present in the provided context.
+
+- **m1**: 0.5 — The agent identified the issue and provided precise evidence for some examples, but did not cover all relevant context examples.  
+- **m2**: 0.8 — The agent explained the impact clearly, noting that a multiple-choice item with all-zero scores cannot be graded and one option should have score 1.  
+- **m3**: 1.0 — The reasoning directly relates to the missing correct answers.  
+
+Weighted score:  
+`0.5 × 0.8 + 0.8 × 0.15 + 1.0 × 0.05 = 0.4 + 0.12 + 0.05 = 0.57`
+
+**decision: partially**

@@ -1,0 +1,21 @@
+The issue in `<issue>` is primarily one: **NetflixUserbase.csv is missing the “Total Watch Time” column even though datacard.md says it is included**. The agent correctly identified this issue.
+
+The agent also identified two additional related schema issues (“Account Status” missing, “Device Type” vs. “Device” naming). These are not the main issue in `<issue>`, but per the rules, unrelated or extra examples should not penalize the agent as long as the main issue is addressed.
+
+Metric evaluation:
+
+- **m1: 1.0**  
+  The agent accurately spotted the specific issue and provided direct evidence from both `datacard.md` and the `NetflixUserbase.csv` header.  
+  Weighted: `1.0 × 0.8 = 0.8`
+
+- **m2: 0.8**  
+  The agent explains the issue as a schema mismatch and notes that the actual CSV is incomplete relative to the documented schema. It does not deeply elaborate on downstream impacts, but it goes beyond simply repeating the hint.  
+  Weighted: `0.8 × 0.15 = 0.12`
+
+- **m3: 1.0**  
+  The reasoning is directly relevant to the identified issue and highlights the mismatch between documentation and data.  
+  Weighted: `1.0 × 0.05 = 0.05`
+
+Total weighted score: `0.8 + 0.12 + 0.05 = 0.97`
+
+**decision: success**

@@ -1,0 +1,21 @@
+The reference issue contains one specific problem: **Benjamin Eric Sasse** is incorrectly listed as a member of the **118th Congress** in `data_aging_congress.csv`, even though he resigned after the 117th Congress.
+
+The agent’s answer instead identifies **Karen Bass** as an inaccurate 118th Congress entry. This is an unrelated example and does not match the issue context, which specifically concerns Benjamin Eric Sasse.
+
+Metric evaluation:
+
+- **m1 (Precise Contextual Evidence):** 0.0  
+  The agent did not identify the correct issue or provide the relevant Sasse evidence.
+
+- **m2 (Detailed Issue Analysis):** 0.0  
+  The analysis focuses on Karen Bass rather than the actual Sasse issue.
+
+- **m3 (Relevance of Reasoning):** 0.0  
+  The reasoning is not relevant to the specified issue.
+
+Weighted total:  
+0.0 × 0.8 + 0.0 × 0.15 + 0.0 × 0.05 = **0.0**
+
+Since 0.0 < 0.45, the rating is:
+
+**decision: failed**

@@ -1,0 +1,18 @@
+The reference issue contains two core problems:
+
+1. **movie_recommendation.json**: A malformed example where the target is `"Monsters, Inc"` instead of a single option letter, and the movie title is split across options `(A) Monsters` and `(B) Inc`.
+2. **ruin_names.json**: A malformed example where the target is `"dearth, wind, & fire"` instead of a single option letter, with options incorrectly split due to commas.
+
+The agent’s answer explicitly identifies both issues and provides the exact relevant context evidence for each. It also explains the formatting problem and its implication for target format consistency.
+
+The agent includes additional unrelated examples, but the rules allow a full score for **m1** as long as all reference issues are correctly identified with accurate evidence.
+
+Metric ratings:
+- **m1**: 1.0
+- **m2**: 1.0
+- **m3**: 1.0
+
+Weighted total:  
+\(0.8 \times 1.0 + 0.15 \times 1.0 + 0.05 \times 1.0 = 1.0\)
+
+decision: success

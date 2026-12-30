@@ -1,0 +1,95 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Information about failures not clear
+content: It is not clear whether he maint csv file contains records which correspond to the regular inspection and failures/breakdowns at the same time or is it separated between the maint and failures files.
+involved: [
+    {
+        "name": "readme_past.md",
+        "context": "It is not clear whether he maint csv file contains records which correspond to the regular inspection and failures/breakdowns at the same time or is it separated between the maint and failures files."
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+ambiguity in documentation
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+[
+  {
+    "issue": "Ambiguous maintenance-type classification in documentation vs. PdM_maint.csv schema",
+    "evidence": "readme_past.md: \"Components are replaced under two situations: 1. During the regular scheduled visit, the technician replaced it (Proactive Maintenance) 2. A component breaks down and then the technician does an unscheduled maintenance to replace the component (Reactive Maintenance). This is considered as a failure and corresponding data is captured under Failures.\" PdM_maint.csv header: \"datetime, machineID, comp\"",
+    "description": "The README says PdM_maint.csv contains both proactive and reactive maintenance and implies reactive maintenance corresponds to failures. However, PdM_maint.csv has only datetime, machineID, and comp, with no maintenance-type flag or failure linkage. Users cannot determine which maintenance records are proactive versus reactive, so the relationship between PdM_maint.csv and PdM_failures.csv is ambiguous."
+  },
+  {
+    "issue": "Undefined meaning of 'subset' between failures and maintenance data",
+    "evidence": "readme_past.md: \"Maintenance data has both 2014 and 2015 records.\" and \"Failures (PdM_failures.csv): Each record represents replacement of a component due to failure. This data is a subset of Maintenance data.\"",
+    "description": "The documentation does not clarify whether 'subset' means exact row-level inclusion, same machine/component/date matching, or only reactive-maintenance records. This is further ambiguous because PdM_maint.csv includes 2014 and 2015 records while PdM_failures.csv appears to contain only 2015 records; the README does not explain whether pre-2015 failure records are intentionally omitted or absent."
+  },
+  {
+    "issue": "Ambiguous timestamp semantics for failure records",
+    "evidence": "readme_past.md: \"Failures (PdM_failures.csv): Each record represents replacement of a component due to failure.\" and \"A component breaks down and then the technician does an unscheduled maintenance to replace the component. This is considered as a failure and corresponding data is captured under Failures.\"",
+    "description": "The README describes a failure both as a component breakdown and as a replacement record, but it does not state whether the datetime in PdM_failures.csv is the failure/breakdown time or the maintenance/replacement time. Because maintenance and failure records are rounded to the closest hour, this ambiguity can affect temporal joins and failure labeling."
+  }
+]
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

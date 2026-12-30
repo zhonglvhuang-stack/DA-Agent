@@ -1,0 +1,13 @@
+The reference issue is about examples in `task.json` that have no correct answer because all `target_scores` are `0`. The involved context contains multiple such all-zero examples.
+
+The agent correctly identified this issue and provided precise evidence for one of the all-zero examples, explaining the impact on the `multiple_choice_grade` metric. However, it only identified one of the affected examples and did not cover the other no-correct-answer instances present in the reference context, so its coverage of the issue is partial. The unrelated issues about fewer choices and duplicate examples are not penalized.
+
+Scores:
+- m1: 0.65 (correct issue category and evidence, but only partial coverage of affected examples)
+- m2: 0.9 (detailed explanation of impact and likely fix)
+- m3: 0.9 (reasoning directly relevant to the issue)
+
+Weighted sum:  
+0.65 × 0.8 + 0.9 × 0.15 + 0.9 × 0.05 = 0.52 + 0.135 + 0.045 = 0.70
+
+decision: partially

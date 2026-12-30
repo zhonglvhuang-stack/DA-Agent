@@ -1,0 +1,118 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Results higher than max score in simple_arithmetic
+content: See https://github.com/google/BIG-bench/blob/main/bigbench/benchmark_tasks/simple_arithmetic/results/scores_GPT_GPT-3-200B.json#L33
+    Possibly the problem is here https://github.com/google/BIG-bench/blob/main/bigbench/benchmark_tasks/simple_arithmetic/task.py#L95
+    should be {"exact_str_match": score / trials}?
+involved: [
+    {
+        "name": "simple_arithmetic/results/scores_GPT_GPT-3-200B.json",
+        "context": "{
+            "high_score": 1.0,
+            "low_score": 0.0,
+            "number_of_shots": 0,
+            "preferred_score": "exact_str_match",
+            "score_dict": {
+                "exact_str_match": 1.28
+            },
+            "subtask_description": "Exact string match arithmetic on 2 digits."
+            }"
+    },
+    {
+        "name": "simple_arithmetic/task.py",
+        "context": "score_data.append(
+                task.ScoreData(
+                    {"exact_str_match": score / self.num_trials},
+                    preferred_score="exact_str_match",
+                    subtask_description="Exact string match arithmetic on "
+                    + str(digits)
+                    + " digits.",
+                    low_score=0.0,
+                    high_score=1.0,
+                    number_of_shots=0,
+                )
+            )"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+Incorrect score value exceeding maximum in 'scores_GPT_GPT-3-200B.json', possibly due to score computation in 'task.py'
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+```json
+[
+  {
+    "issue": "Incorrect score exceeding the maximum high_score",
+    "evidence": "scores_GPT_GPT-3-200B.json contains subtasks with \"high_score\": 1.0 and \"preferred_score\": \"exact_str_match\", but the reported scores include \"exact_str_match\": 1.78 for \"Exact string match arithmetic on 1 digits.\" and \"exact_str_match\": 1.28 for \"Exact string match arithmetic on 2 digits.\"",
+    "description": "The 1-digit and 2-digit exact_str_match scores exceed the allowed maximum of 1.0. Since the preferred score is exact_str_match and high_score is 1.0, values 1.78 and 1.28 are invalid. This likely results from the score calculation in task.py dividing by self.num_trials while evaluating a different number of trials when max_examples is supplied."
+  },
+  {
+    "issue": "Score normalization uses self.num_trials instead of the actual number of trials",
+    "evidence": "task.py defines `def __init__(self, seed=42, num_trials=100, verbose=False):` and sets `self.num_trials = num_trials`. In evaluate_model it uses `if max_examples: trials = int(max_examples / 5)`, loops with `for _ in range(trials):`, but records the score as `{\"exact_str_match\": score / self.num_trials}`.",
+    "description": "The evaluator computes correctness over `trials` examples but normalizes by the fixed `self.num_trials` value rather than `trials`. If `max_examples` causes `trials > self.num_trials`, the exact_str_match score can exceed 1.0. The observed values 1.78 and 1.28 are consistent with 178 trials normalized by self.num_trials=100. This also likely corrupts the aggregate exact_str_match/normalized_aggregate_score in the same score file."
+  }
+]
+```
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

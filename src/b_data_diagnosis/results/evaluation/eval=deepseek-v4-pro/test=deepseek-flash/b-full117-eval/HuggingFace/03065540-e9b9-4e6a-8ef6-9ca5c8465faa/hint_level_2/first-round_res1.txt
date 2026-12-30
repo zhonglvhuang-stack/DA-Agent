@@ -1,0 +1,15 @@
+The issue identifies integer keys in YAML metadata under `class_label.names` in both `README.md` and `issue.md`.
+
+The agent’s answer:
+- Explicitly identifies the `README.md` issue with precise evidence showing the unquoted integer keys `0: B-long`, `1: B-short`, etc.
+- Also identifies the `issue.md` occurrence with relevant YAML snippet evidence and explains why retaining integer keys is problematic.
+- Provides a clear, issue-specific impact analysis: server-side transformation from integers to strings can cause normalization/validation failures.
+
+Ratings:
+- **m1**: 1.0 — The agent spotted all hinted issue locations and provided accurate contextual evidence.
+- **m2**: 1.0 — The analysis explains the implications of the integer-key issue in detail.
+- **m3**: 1.0 — The reasoning is directly relevant to the described issue.
+
+Weighted total: \(0.8 \times 1.0 + 0.15 \times 1.0 + 0.05 \times 1.0 = 1.0\)
+
+**decision: success**

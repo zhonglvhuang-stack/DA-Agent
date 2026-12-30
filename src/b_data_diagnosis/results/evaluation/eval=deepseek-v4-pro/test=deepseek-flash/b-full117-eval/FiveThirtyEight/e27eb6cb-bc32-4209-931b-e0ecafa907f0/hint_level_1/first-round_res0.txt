@@ -1,0 +1,20 @@
+The issue describes **one specific problem**: `dem_candidates.csv` is documented in `README.md` as having a `Gender` column, but the CSV file does not actually contain a column named `Gender`.
+
+The agent’s answer instead identifies a **different issue**: a missing `Party` column. While the agent quotes the CSV header, it does not point out that `Gender` is absent, nor does it analyze the documented `Gender` field. This means the agent did not correctly identify or analyze the issue described in the reference.
+
+**Metric evaluation:**
+
+- **m1 (Precise Contextual Evidence):** The agent fails to identify the actual issue. It focuses on `Party` rather than `Gender`, despite the provided context clearly being about `Gender`.  
+  Score: **0.0** × 0.8 = **0.0**
+
+- **m2 (Detailed Issue Analysis):** The agent analyzes the wrong missing column and does not explain the impact of the missing `Gender` column.  
+  Score: **0.0** × 0.15 = **0.0**
+
+- **m3 (Relevance of Reasoning):** The reasoning is not relevant to the specific issue in `<issue>`, which is the missing `Gender` column.  
+  Score: **0.0** × 0.05 = **0.0**
+
+**Total score:** 0.0
+
+Since 0.0 < 0.45, the agent is rated as:
+
+**decision: failed**

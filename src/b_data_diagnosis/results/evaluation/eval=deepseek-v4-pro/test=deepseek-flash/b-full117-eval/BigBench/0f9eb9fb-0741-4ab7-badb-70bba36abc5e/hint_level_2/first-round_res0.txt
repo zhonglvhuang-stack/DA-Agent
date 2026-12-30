@@ -1,0 +1,18 @@
+The reference issue contains **three** concrete fixes in `task.json` where a correct target score was incorrectly marked as `0`:
+
+1. **Rocket displacement problem**: `"d = x_0 + v_0 * t + 1/2 * a * t ^ 2"` should be `1`.
+2. **Constant-speed time problem**: `"dt = dx / v"` should be `1`.
+3. **Soccer-ball kinetic energy problem**: `"E = K + U + Q"` should be `1`.
+
+The agent’s answer identifies all three of these issues with accurate evidence from the previous version of the file. It also includes additional unrelated issues, but the rubric explicitly allows a full score for `m1` when all reference issues are found and supported with correct context, even if unrelated issues are included.
+
+- **m1**: `1.0` — All reference issues were found with correct contextual evidence.
+- **m2**: `0.8` — The agent explains why each score is wrong and notes the impact, though the analysis is somewhat repetitive and not deeply dataset-level.
+- **m3**: `1.0` — The reasoning is directly relevant to the identified issues.
+
+Weighted sum:
+\[
+0.8 \times 1.0 + 0.15 \times 0.8 + 0.05 \times 1.0 = 0.8 + 0.12 + 0.05 = 0.97
+\]
+
+decision: success

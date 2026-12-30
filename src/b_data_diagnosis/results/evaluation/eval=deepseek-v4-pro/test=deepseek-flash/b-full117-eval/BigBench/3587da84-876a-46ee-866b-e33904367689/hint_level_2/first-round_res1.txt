@@ -1,0 +1,14 @@
+The issue in `<issue>` is that `task.json` contains examples that do not satisfy the README’s stated guarantee that every input has a unique checkmate-in-one solution.
+
+The agent’s answer directly identifies this contradiction, quotes the relevant README context, and points to a specific `task.json` example. Although the example cited is not one of the exact examples shown in the reference context, it still correctly identifies the core issue: a `task.json` example that cannot be validated as a valid checkmate-in-one solution. The agent also explains why the example is invalid in concrete chess terms (`4.Nxe5` is illegal), showing detailed reasoning rather than merely repeating the hint.
+
+Ratings:
+
+- `m1`: **1.0** — The agent identified the issue and provided specific contextual evidence from README and task.json.
+- `m2`: **1.0** — The analysis explains how the invalid sequence prevents validation and contradicts the README filtering.
+- `m3`: **1.0** — The reasoning is directly relevant to the reported issue.
+
+Weighted score:  
+`1.0 * 0.8 + 1.0 * 0.15 + 1.0 * 0.05 = 1.0`
+
+decision: success

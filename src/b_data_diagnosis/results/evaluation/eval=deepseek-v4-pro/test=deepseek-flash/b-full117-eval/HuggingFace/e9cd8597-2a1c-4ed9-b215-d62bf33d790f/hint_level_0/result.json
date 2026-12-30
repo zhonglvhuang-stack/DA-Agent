@@ -1,0 +1,43 @@
+{
+  "scenario": "HuggingFace",
+  "case_id": "e9cd8597-2a1c-4ed9-b215-d62bf33d790f",
+  "hint_level": 0,
+  "decision": "success",
+  "judge_model": "deepseek-v4-pro",
+  "test_model_id": "deepseek-flash",
+  "test_stamp": "b-full117",
+  "stamp": "b-full117-eval",
+  "first_round_voters": 2,
+  "prompt_template": "prompts/evaluate_with_metrics.txt",
+  "completed_at": "2026-12-30T17:15:37+08:00",
+  "elapsed_s": 123.54,
+  "usage": [
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:14:55",
+      "prompt_tokens": 1514,
+      "completion_tokens": 5858,
+      "total_tokens": 7372,
+      "reasoning_tokens": 5567,
+      "cached_tokens": 1024
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:15:37",
+      "prompt_tokens": 1514,
+      "completion_tokens": 3145,
+      "total_tokens": 4659,
+      "reasoning_tokens": 2891,
+      "cached_tokens": 1408
+    }
+  ],
+  "cost_estimate": 0.0,
+  "answer_bytes": 823,
+  "prompt_chars": 6468
+}

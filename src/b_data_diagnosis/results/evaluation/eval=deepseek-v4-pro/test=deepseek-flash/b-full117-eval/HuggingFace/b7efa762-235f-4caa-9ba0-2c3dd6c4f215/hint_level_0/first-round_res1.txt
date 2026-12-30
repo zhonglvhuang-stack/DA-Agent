@@ -1,0 +1,17 @@
+The issue in the reference is a single mismatch: the license in `README.md` is `cc-by-nc-4.0`, while `tags.html` displays `mit`.
+
+The agent correctly identified this issue and provided precise evidence from both files, so it earns full credit for accurately spotting the actual issue. It also included an unrelated task-category issue, but per the rules, unrelated examples do not reduce the score as long as the main issue is correctly found with accurate context.
+
+Ratings:
+
+- **m1**: `1.0` — The license mismatch was correctly identified with direct evidence from `README.md` and `tags.html`.
+- **m2**: `0.9` — The agent explained the mismatch clearly and noted that both sources should state the same license, though it could have expanded slightly on the implications.
+- **m3**: `1.0` — The reasoning directly addresses the documented license mismatch.
+
+Weighted score:
+
+`0.8 × 1.0 + 0.15 × 0.9 + 0.05 × 1.0 = 0.8 + 0.135 + 0.05 = 0.985`
+
+This is greater than or equal to `0.85`, so the final rating is:
+
+decision: success

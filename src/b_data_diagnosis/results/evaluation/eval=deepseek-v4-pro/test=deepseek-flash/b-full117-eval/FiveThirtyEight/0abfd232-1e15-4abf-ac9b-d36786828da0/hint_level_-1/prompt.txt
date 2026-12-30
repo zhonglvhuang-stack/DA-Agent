@@ -1,0 +1,161 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Race (Unknown-White) in Biopics CSV
+content: I noticed that in the CSV of the biopics, every single line in which the race_known column was Unknown had the subject_race column as White; was it that White was the default race, or that you would guess (based on the subject's name and appearance, but without confirmation based on ancestry or self-reporting) that all 197 of the subjects were White? I realize that this wouldn't change the displays, because "Unknown" makes the race column meaningless, but it is a bit curious.
+
+Thanks for pointing this out. Where the race_known column was Unknown, I changed the subject_race column to be blank, instead of White.
+
+Our prevailing thought was this: without any indication otherwise and without confirmation on identification or ancestry, the assumption was that they were white. And because we ultimately decided to remove the unknown subjects from the count statistics, it did not effect the analysis. But to avoid confusion, we'll make it blank.
+
+Thanks again for your feedback!
+involved: [
+    {
+        "name": "biopics.csv",
+        "context": "All rows in which the race_known column was Unknown had the subject_race column as White"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+None
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+# Dataset Review Report: `biopics.csv` & `README.md`
+
+Below are the identified issues based on cross-checking the README documentation against the CSV content, plus internal consistency checks.
+
+---
+
+```json
+{
+    "issue": "Column name mismatch between README and CSV (year_released vs year_release)",
+    "evidence": "README.md says: '`year_released` | Year of release.' — but the CSV header line reads: 'title, site, country, year_release, box_office, director, ...'",
+    "description": "The README documents a variable called `year_released`, but the actual column header in biopics.csv is `year_release` (singular). This documentation/codebook mismatch will cause any pipeline or analyst referencing `year_released` to fail or silently return no data."
+},
+{
+    "issue": "Corrupted `director` field in the 'Burning Blue' row",
+    "evidence": "Burning Blue, http://www.imdb.com/title/tt1811307/, US, 2013, -, D.M.W. Greer With: Trent Ford, Tammy Blanchard, Morgan Spector, 1, DMW Greer, Military, Unknown, White, 0, Male, Trent Ford",
+    "description": "The `director` column contains the value 'D.M.W. Greer With: Trent Ford, Tammy Blanchard, Morgan Spector'. Cast/credit information ('With: ...') has been appended into the director field, likely from a Wikipedia-style infobox scrape. The director name should be just 'D.M.W. Greer'."
+},
+{
+    "issue": "Corrupted `lead_actor_actress` field in the 'Glory Road' row",
+    "evidence": "Glory Road, http://www.imdb.com/title/tt0385726/, US, 2006, $42.6M, James Gartner, 1, Don Haskins, Athlete, Unknown, White, 0, Male, With: Josh Lucas, Derek Luke, Austin Nichols",
+    "description": "The `lead_actor_actress` value begins with the prefix 'With:' and lists three actors, whereas the schema expects a single lead actor (Josh Lucas). This is inconsistent with every other row in the file and indicates a scraping/parsing error."
+},
+{
+    "issue": "Incorrect `subject_sex` value for 'Grace of Monaco' (Grace Kelly marked Male)",
+    "evidence": "Grace of Monaco, http://www.imdb.com/title/tt2095649/, US, 2014, -, Olivier Dahan, 1, Grace Kelly, Actress, Known, White, 0, Male, Nicole Kidman",
+    "description": "Grace Kelly is coded as `subject_sex = Male`, but Grace Kelly (Princess Grace of Monaco) is female. This is a clear factual/data entry error and corrupts any sex-based analysis (e.g., the 53.8% 'dude' statistic the article highlights)."
+},
+{
+    "issue": "`race_known = Unknown` contradicts an assertively populated `subject_race = White`",
+    "evidence": "127 Hours, http://www.imdb.com/title/tt1542344/, US/UK, 2010, $18.3M, Danny Boyle, 1, Aron Ralston, Athlete, Unknown, White, 0, Male, James Franco",
+    "description": "The README defines `race_known` as 'Indicates whether the subject's race was discernible based on background of self, parent, or grandparent.' Yet for many rows (e.g., Aron Ralston) `race_known = Unknown` while `subject_race = White` and `person_of_color = 0`. This is logically inconsistent — if the race is unknown, the subject_race field should not assert 'White'. This pattern appears extensively and effectively treats White as the default when race cannot be determined, which is a known source of racial bias."
+},
+{
+    "issue": "Inconsistent `person_of_color` coding for identical `subject_race` = 'Hispanic (Latin American)'",
+    "evidence": "Che: Part One, ..., 1, Che Guevara, Activist, Known, Hispanic (Latin American), 0, Male, Benicio Del Toro — contrasted with — Frida, ..., 1, Frida Kahlo, Artist, Known, Hispanic (Latin American), 1, Female, Salma Hayek",
+    "description": "The same race label 'Hispanic (Latin American)' is mapped to `person_of_color = 0` for Che Guevara (all four Che films), Romero, and Evita, but to `person_of_color = 1` for Frida Kahlo, Reinaldo Arenas, Pancho Villa, Emiliano Zapata, Juarez, Héctor Lavoe, and Miguel Piñero. Without a documented rule, this is an inconsistent classification that will distort any person-of-color analysis."
+},
+{
+    "issue": "Inconsistent `person_of_color` coding for `subject_race` = 'Multi racial'",
+    "evidence": "The Buddy Holly Story, http://www.imdb.com/title/tt0077280/, US, 1978, -, Steve Rash, 1, Buddy Holly, Singer, Known, Multi racial, 0, Male, Gary Busey — contrasted with — A Mighty Heart, http://www.imdb.com/title/tt0829459/, US/UK, 2007, $9.17M, Michael Winterbottom, 2, Mariane Pearl, Journalist, Known, Multi racial, 1, Female, Angelina Jolie",
+    "description": "The same 'Multi racial' label is sometimes coded `person_of_color = 0` (Buddy Holly, Siegfried Sassoon, Anna Leonowens, The Krays, Bettie Page, The Barretts, Novalyne Price) and sometimes coded `1` (Mariane Pearl, Basquiat, Charlie Parker, Grey Owl, Jimi Hendrix, Tina Turner). This is inconsistent and also raises accuracy concerns (e.g., Buddy Holly and the Brontë-adjacent poets are not historically mixed-race)."
+},
+{
+    "issue": "Same film ('Pandaemonium') has two different release years (2000 vs 2001)",
+    "evidence": "Pandaemonium, http://www.imdb.com/title/tt0210217/, UK, 2000, -, Julien Temple, 2, William Wordsworth, ... — and — Pandaemonium, http://www.imdb.com/title/tt0210217/, UK, 2001, -, Julien Temple, 2, Samuel Taylor Coleridge, ...",
+    "description": "Both rows point to the same film URL (tt0210217) but disagree on `year_release` (2000 vs 2001). Release year should be film-level metadata and must be identical across all rows belonging to the same film."
+},
+{
+    "issue": "'Burning Blue' appears to be a fictional drama, misclassified as a biopic",
+    "evidence": "Burning Blue, http://www.imdb.com/title/tt1811307/, US, 2013, -, D.M.W. Greer With: ..., 1, DMW Greer, Military, Unknown, White, 0, Male, Trent Ford",
+    "description": "Burning Blue (2013) is a fictional romantic drama about Navy pilots, not a biographical film; the 'subject' is listed as the director D.M.W. Greer himself. Its presence in a biopics dataset — combined with the embedded cast credit in the director field — suggests a misclassified/inaccurately scraped record. Additionally, the subject name uses 'DMW Greer' while the director field uses 'D.M.W. Greer', showing inconsistent name formatting for the same person."
+},
+{
+    "issue": "Questionable 'Multi racial' labels applied to clearly White historical subjects",
+    "evidence": "The Barretts of Wimpole Street, http://www.imdb.com/title/tt0024865/, US, 1934, -, Sidney Franklin, 2, Elizabeth Barrett, Author (poet), Known, Multi racial, 0, Female, Norma Shearer",
+    "description": "Elizabeth Barrett (Browning) and Robert Browning — 19th-century English poets — are labelled 'Multi racial' yet coded `person_of_color = 0`. Similar mislabeling appears for Anna Leonowens ('Anna and the King of Siam' / 'The King and I'), Siegfried Sassoon, The Krays, Bettie Page, and Novalyne Price. The 'Multi racial' subject_race value should be reviewed for accuracy, since most of these subjects are documented as White British/American."
+}
+```
+
+---
+
+### Summary of key findings
+
+| # | Issue | Severity |
+|---|-------|----------|
+| 1 | README/CSV column name mismatch (`year_released` vs `year_release`) | High |
+| 2 | Corrupted `director` field in **Burning Blue** | High |
+| 3 | Corrupted `lead_actor_actress` field in **Glory Road** | High |
+| 4 | Wrong `subject_sex` for Grace Kelly (Male) | High |
+| 5 | `race_known = Unknown` contradicts `subject_race = White` | Medium–High |
+| 6 | Inconsistent `person_of_color` for Hispanic (Latin American) | Medium |
+| 7 | Inconsistent `person_of_color` for Multi racial | Medium |
+| 8 | Conflicting `year_release` for **Pandaemonium** | Medium |
+| 9 | Fictional film misclassified as biopic (**Burning Blue**) | Medium |
+| 10 | Inaccurate 'Multi racial' race labels for White subjects | Medium |
+
+**Recommended priority fixes:** the column-name mismatch (#1) breaks reproducibility, and the three corrupted-row issues (#2–#4) directly invalidate values used in the article's headline statistics. Issues #5–#7 (race/person-of-color coding) should be documented with explicit coding rules before any demographic conclusions are drawn.
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

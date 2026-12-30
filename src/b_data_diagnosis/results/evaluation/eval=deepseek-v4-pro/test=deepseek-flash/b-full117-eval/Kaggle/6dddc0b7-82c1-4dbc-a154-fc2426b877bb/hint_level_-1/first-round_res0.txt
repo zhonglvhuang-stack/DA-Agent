@@ -1,0 +1,13 @@
+The reference issue describes a single problem: **negative values in `SouthAfricaCrimeStats.csv`**, especially for sexual offences around 2005–2007, which are unrealistic.
+
+The agent’s answer identifies several other potential data-quality issues, such as duplicate Province columns, zero-value conventions, rank ties, truncated names, missing documentation, and boundary changes. However, it does **not mention negative values anywhere**, nor does it provide evidence related to negative crime counts from 2005–2007.
+
+Metric evaluation:
+
+- **m1** (Precise Contextual Evidence): **0.0** — The agent failed to identify the actual issue and provided no relevant evidence for negative values.
+- **m2** (Detailed Issue Analysis): **0.0** — No analysis of negative values or their impact was provided.
+- **m3** (Relevance of Reasoning): **0.0** — The reasoning relates to unrelated issues, not the specified negative-value issue.
+
+Weighted total: **0.0**
+
+**decision: failed**

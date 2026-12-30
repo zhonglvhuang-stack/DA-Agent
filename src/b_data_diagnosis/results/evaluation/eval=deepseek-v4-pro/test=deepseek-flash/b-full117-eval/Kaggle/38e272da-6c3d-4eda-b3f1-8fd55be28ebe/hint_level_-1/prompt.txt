@@ -1,0 +1,128 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Meaning of cells split with comma is not clear
+content: In cells where there are two numbers split with a ',', what is the meaning of both numbers?
+For example, column 'prodes_2016', row 85 has 32,5.
+Are these two consecutive events in the same year?
+involved: [
+    {
+        "name": "tserof.csv",
+        "context": "In this file, some entry contain two numbers separated by comma, for example on row27: 0000.00.0268;APA do Tapajos;Yes;3.144t00;3.437t90;2.843t10;3.170t20;2.267. This is not clear what does this mean."
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+None
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+## Dataset Review — Findings
+
+```json
+[
+  {
+    "issue": "README claims 2012–2017 coverage but the CSV only contains 2012–2016",
+    "evidence": "readme.md: \"Summary: Area deforested by clearcut, in hectares, inside Federal conservation Units between 2012 and 2017 - PRODES System\"  |  tserof.csv header: \"code_cnuc;uc_name;monitoring_prodes;prodes_2016;prodes_2015;prodes_2014;prodes_2013;prodes_2012\"",
+    "description": "The README asserts the time span is 2012–2017, but the data file defines only five year columns (prodes_2012 through prodes_2016). There is no prodes_2017 column at all, so the documented coverage cannot be met and users filtering by year will silently get incomplete results. Either the README range should be corrected to 2012–2016 or the 2017 column must be supplied."
+  },
+  {
+    "issue": "Duplicate / conflicting header row inside the data file",
+    "evidence": "tserof.csv line 1: \"code_cnuc;uc_name;monitoring_prodes;prodes_2016;prodes_2015;prodes_2014;prodes_2013;prodes_2012\"\ntserof.csv line 2: \"cnuc;uc;prodes;2016;2015;2014;2013;2012\"",
+    "description": "Row 2 is a second, different set of column labels (cnuc/uc/prodes/2016…) rather than a record. It conflicts with the row-1 schema names (code_cnuc/uc_name/monitoring_prodes/prodes_2016…). Any standard reader (pandas, csv, etc.) will load row 2 as a data record, corrupting the code/name columns and forcing the year columns to mixed string types. The duplicate header must be removed and a single, unambiguous schema kept."
+  },
+  {
+    "issue": "Inconsistent numeric formatting (locale separators + stray spaces) makes the measures non-machine-readable",
+    "evidence": "tserof.csv: \"0000.00.0268;APA do Tapajos;Yes;3.144, 00;3.437, 90;2.843, 10;3.170, 20;2.267, 60\" and \"0000.00.0022;APA do Igarape Gelado;Yes;0, 1;;;9, 9;\" and \"0000.00.0044;ARIE Seringal Nova Esperanca;Yes;78, 4;89, 4;137;31, 4;236\"",
+    "description": "Values mix several formats in the same column: European/Brazilian decimals with a comma AND a space after it (\"3.144, 00\", \"0, 1\"), period thousands separators, and plain integers (\"137\", \"236\"). A naive parse yields strings, splits columns incorrectly on comma-delimited readers, or mis-scales values by 1000. Documentation also states the unit is hectares, but no unit is encoded in the file. Recommended: single canonical numeric format (e.g. 3144.00), no internal spaces, and unit declared in the header or a data dictionary."
+  },
+  {
+    "issue": "Ambiguous handling of zero vs. missing values for monitored units",
+    "evidence": "tserof.csv: \"0000.00.0056;ESEC de Jutai_Solimoes;Yes;;;;;\"  /  \"0000.00.0043;ARIE Projeto Dinamica Biologica de Fragmentos Florestais;Yes;;;;;\"  vs  \"0000.00.0118;FLONA do Jamari;Yes;;;0;;\"  and  \"0000.00.0249;RESEX Marinha de Gurupi_Piria;Yes;1, 2;;;;0\"",
+    "description": "Many rows are flagged monitoring_prodes = \"Yes\" yet have all five year cells blank, while other rows explicitly record \"0\" for a year. Because blanks are never defined in the README, it is impossible to tell whether a blank means 'zero deforestation', 'not measured', 'unit not yet created in that year', or 'data suppressed'. This produces internally inconsistent semantics (0 recorded sometimes, omitted other times) and will distort any aggregation. The README must define the missing-value convention and blanks/zeros must be applied consistently."
+  },
+  {
+    "issue": "License not specified — blocks legal reuse of the data",
+    "evidence": "readme.md: \"***License not specified.\"",
+    "description": "The README explicitly states the license is not specified. For an aggregated dataset republished from dados.gov.br / TerraBrasilis (PRODES), the absence of a license leaves reuse rights, attribution requirements and redistribution terms undefined, which is a governance blocker for downstream users. The original data source's license (or an explicit open license) should be recorded in the README/metadata."
+  },
+  {
+    "issue": "No data dictionary: 'monitoring_prodes' and missing/blank semantics undocumented; README context refers to 'Legal Amazon' but the file has no geographic attribute",
+    "evidence": "readme.md: \"Legal Amazon: Contains all nine states in the Amazon basin.\"  |  tserof.csv columns: \"code_cnuc;uc_name;monitoring_prodes;prodes_2016;...\"",
+    "description": "The README discusses the Legal Amazon region, but the CSV provides no state/municipality/biome column, so the region cannot be reconstructed or filtered from the data. Also, the column monitoring_prodes (values \"Yes\"/\"No\") is never defined in the README, and the year columns' descending order (2016 → 2012) is non-chronological, which invites column-shift errors. A data dictionary (column definitions, units, ordering, codes) should be added."
+  },
+  {
+    "issue": "Text field hygiene issues in conservation-unit names",
+    "evidence": "tserof.csv: \"0000.00.0005;APA da Bacia do Rio Sao Joao  Mico_Leao_Dourado;No;;;;;\"  and  \"0000.00.0014;APA de Cananeia_Iguape_Peruibe;No;;;;;\"",
+    "description": "Unit names contain double internal whitespace (\"Sao Joao  Mico_Leao_Dourado\") and use underscores in place of spaces/diacritics (\"Peruibe\" instead of \"Peruíbe\", \"Cananeia\", \"Iguape\"). This prevents reliable joining to the official ICMBio/CNUC name list and to other datasets. Names should be normalized (single space, diacritics preserved) while keeping the code_cnuc as the join key."
+  }
+]
+```
+
+### Summary of highest-priority items
+1. **Missing 2017 data vs. README claim** – coverage mismatch.
+2. **Duplicate header row** – breaks every standard parser.
+3. **Mixed numeric formats** – the deforestation area columns are not reliably numeric.
+4. **Undefined blank vs. 0 semantics** – makes totals unverifiable.
+5. **License not specified** – reuse/redistribution rights unclear.
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

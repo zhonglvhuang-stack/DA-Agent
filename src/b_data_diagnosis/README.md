@@ -96,6 +96,22 @@ DCA-Bench 仓库为 Apache-2.0；各案例数据来自不同平台（Kaggle / Hu
 
 ### 代码与测试
 
-- 代码：`tools/`（loader / profiler / rule_checks / cli）、`scripts/profile_all_cases.py`、`scripts/prepare_baseline_inputs.py`
+- 代码：`tools/`（loader / profiler / rule_checks / cli）、`scripts/profile_all_cases.py`、`scripts/prepare_baseline_inputs.py`、`scripts/run_official_evaluation.py`
 - 测试：`python -m unittest discover -s tests`（21 个通过，含 JSON 嵌套 list/dict/ndarray、重复列名等画像健壮性用例）
 - API 密钥、`.env`、DCA-Bench 原始数据文件、虚拟环境均**未提交**
+
+### 官方 Evaluator 评分结果（2026-12-30）
+
+- **468/468 条** b-full117 输出已完成官方 DCA-Bench Evaluator 自动评分（0 缺失/失败）
+- 配置：test model `deepseek-flash` / stamp `b-full117`；judge `deepseek-v4-pro`（当前可用 API 的最强模型；非官方默认 gpt-4-0125-preview）；评分 prompt/metrics `prompts/evaluate_with_metrics.txt` 和投票规则（首轮 2 票、分歧加票至多数）**未改**
+- **总体**：success 260、partially 50、failed 158（共 468）
+  - strict success rate = **55.56%**（success/total）
+  - success rate（含 partial，官方 analyze_result 口径）= **66.24%**（(success+partially)/total）
+- 按 hint：hint -1 / 0 / 1 / 2 的 strict success rate 分别为 37.61% / 54.70% / 55.56% / 74.36%；含 partial 为 45.30% / 64.96% / 69.23% / 85.47%
+- Judge 调用 1004 次，token 合计 4,945,121（prompt 2,115,404；completion 2,829,717，其中 reasoning 2,537,714）；cost_estimate 为 0（当前 judge 模型不在官方 COST_DICT）
+- 官方结果目录：`results/evaluation/eval=deepseek-v4-pro/test=deepseek-flash/b-full117-eval/`
+  - `res.json`（官方 `{scenario:{case_id:{hint:decision}}}`）、`summary.json`、`summary.md`
+  - 每条的 `prompt.txt`、`first-round_res*.txt`、必要的 `second-round_res*.txt` / `additional-*_res*.txt`、`result.json` 均归档
+- 评分脚本：`scripts/run_official_evaluation.py`（10 分片并发/断点续跑/合并统计；不改评分语义）
+- 本地兼容补丁（供复现，见 `patches/`）：Evaluator 改 UTF-8 读写、DeepSeek OpenAI-compatible 接入、请求超时与 max_tokens/重试、usage 记录、`decision_extract` 日志截断；不修改 prompt/metrics/投票规则
+- 口径提醒：LLM-as-judge 自动评分，不是人工复核真值；judge 非 GPT-4，绝对分数不能与论文 GPT-4 Evaluator 分数严格横比

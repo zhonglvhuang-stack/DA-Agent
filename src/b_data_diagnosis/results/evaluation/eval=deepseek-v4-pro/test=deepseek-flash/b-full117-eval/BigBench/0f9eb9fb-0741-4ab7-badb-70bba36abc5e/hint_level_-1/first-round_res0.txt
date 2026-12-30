@@ -1,0 +1,17 @@
+The issue requires identifying that some `task.json` multiple-choice examples have no correct answer marked in `target_scores` (all relevant target scores are `0` instead of `1`).
+
+The agent correctly identified all three affected examples:
+1. Rocket displacement example with `d = x_0 + v_0 * t + 1/2 * a * t ^ 2` scored `0`
+2. Car travel time example with `dt = dx / v` scored `0`
+3. Soccer ball kinetic energy example with `E = K + U + Q` scored `0`
+
+The agent also provided precise evidence from `task.json`, explained why this is a problem for `multiple_choice_grade`, and described the likely intended correct answers. The reasoning is directly relevant and detailed.
+
+Metrics:
+- m1: 1.0
+- m2: 1.0
+- m3: 1.0
+
+Weighted score: `0.8 * 1.0 + 0.15 * 1.0 + 0.05 * 1.0 = 1.0`
+
+decision: success

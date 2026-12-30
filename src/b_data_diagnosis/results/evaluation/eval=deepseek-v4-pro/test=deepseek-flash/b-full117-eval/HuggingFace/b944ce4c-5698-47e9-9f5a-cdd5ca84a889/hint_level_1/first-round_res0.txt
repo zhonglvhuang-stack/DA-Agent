@@ -1,0 +1,20 @@
+The issue describes a single bug: in the “Islam branches and schools” subset, row `Islam branches and schools-39` incorrectly labels a statement about the 13th Imam as `صح` (true), even though Imam al-Mahdi is the 12th Imam in Imami/Twelver Shia belief.
+
+The agent identified:
+- The affected file: `validation-00000-of-00001-3.parquet`
+- The affected subset: “Islam branches and schools”
+- The specific row: `Islam branches and schools-39`
+- The incorrect label: `صح`
+- The correct reasoning: the Mahdi is the 12th Imam, not the 13th
+
+This directly matches the issue context and provides precise row-level evidence.
+
+Metric ratings:
+- m1: 1.0 — The agent accurately located and described the specific issue with contextual evidence.
+- m2: 1.0 — The agent provided a clear analysis of the theological inconsistency and label error.
+- m3: 1.0 — The reasoning is directly relevant to the identified issue.
+
+Weighted score:  
+`0.8 * 1.0 + 0.15 * 1.0 + 0.05 * 1.0 = 1.0`
+
+decision: success

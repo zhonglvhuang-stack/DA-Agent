@@ -1,0 +1,18 @@
+The issue described in `<issue>` contains **one specific problem**: the uploaded dataset is missing the required `task_<task_type>.json` file according to the contribution guidelines in `DATASET_SUBMISSION.md`.
+
+The agent’s answer includes this exact issue and provides precise contextual evidence by quoting the file requirement from `DATASET_SUBMISSION.md`, listing the uploaded files, and showing that `task_<task_type>.json` is absent. It also mentions the README task description, which supports the need for a task configuration JSON. The additional `urls.json` issue is unrelated, but the rules allow full credit for `m1` if the target issue is correctly identified alongside unrelated issues.
+
+Ratings:
+- `m1`: **1.0** — correctly identified the target issue with accurate context evidence.
+- `m2`: **0.7** — provides a reasonable analysis of the missing task JSON and distinguishes it from `metadata.json`, though it does not deeply elaborate on broader impacts.
+- `m3`: **0.8** — reasoning directly connects the missing file to the contribution requirements and task definition.
+
+Weighted total:
+- `1.0 * 0.8 = 0.8`
+- `0.7 * 0.15 = 0.105`
+- `0.8 * 0.05 = 0.04`
+- Total = **0.945**
+
+Since `0.945 >= 0.85`, the rating is:
+
+**decision: success**

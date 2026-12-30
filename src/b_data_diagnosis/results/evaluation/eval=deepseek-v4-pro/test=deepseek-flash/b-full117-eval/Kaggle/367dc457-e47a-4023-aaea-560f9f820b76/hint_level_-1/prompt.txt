@@ -1,0 +1,120 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: some touch time values are negative or > 24
+content: I'm a newbie in data science. I found that in this data set there are 312 instances where TOUCH_TIME is negative, and 4 instances where TOUCH_TIME is greater than 24.
+
+I wondered why but couldn't find any explanation in the description. These is some problem with the data.
+involved: [
+    {
+        "name": "shot_logs.csv",
+        "context": " in this data set there are 312 instances where TOUCH_TIME is negative, and 4 instances where TOUCH_TIME is greater than 24. This is not realisitic in this basketball dataset."
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+None
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+# Dataset Review Findings
+
+I reviewed `readme.md` and `shot_logs.csv`. Below are the potential issues identified.
+
+```json
+[
+  {
+    "issue": "CSV column misalignment — unquoted commas inside MATCHUP and CLOSEST_DEFENDER fields",
+    "evidence": "Header: \"GAME_ID, MATCHUP, LOCATION, W, FINAL_MARGIN, SHOT_NUMBER, PERIOD, GAME_CLOCK, SHOT_CLOCK, DRIBBLES, TOUCH_TIME, SHOT_DIST, PTS_TYPE, SHOT_RESULT, CLOSEST_DEFENDER, CLOSEST_DEFENDER_PLAYER_ID, CLOSE_DEF_DIST, FGM, PTS, player_name, player_id\" (21 fields). First data row: \"21400899, MAR 04, 2015 - CHA @ BKN, A, W, 24, 1, 1, 1:09, 10.8, 2, 1.9, 7.7, 2, made, Anderson, Alan, 101187, 1.3, 1, 2, brian roberts, 203148\" (23 fields).",
+    "description": "The header declares 21 columns, but every data row splits into 23 fields because two values contain embedded commas that are not quoted: the MATCHUP value (e.g. \"MAR 04, 2015 - CHA @ BKN\") and the CLOSEST_DEFENDER value in \"Last, First\" form (e.g. \"Anderson, Alan\"). A standard CSV parser will shift all columns after MATCHUP, so columns like LOCATION, SHOT_CLOCK, DRIBBLES, TOUCH_TIME, CLOSE_DEF_DIST, FGM etc. are systematically misread. The file needs proper quoting/escaping (or a different delimiter) to be usable."
+  },
+  {
+    "issue": "Numerically impossible negative values in TOUCH_TIME",
+    "evidence": "\"21400625, JAN 21, 2015 - CHA vs. MIA, H, W, 2, 7, 4, 7:55, 9.0, 0, -4.3, 7.5, 2, made, ...\" and \"21400459, DEC 29, 2014 - CHA vs. MIL, H, L, -10, 12, 4, 7:34, 6.3, 0, -0.4, 4.1, 2, missed, ...\"",
+    "description": "The TOUCH_TIME column represents the time a player held the ball before shooting. It contains negative values such as -4.3 and -0.4, which are physically impossible. These values should either be null/NaN or a non-negative duration. This suggests a data entry/scraping error or a sentinel/placeholder value that was not cleaned."
+  },
+  {
+    "issue": "Truncated / incomplete final record in shot_logs.csv",
+    "evidence": "The file content ends with the partial row: \"21400355, DEC 15, 2014 - CHA @ CLE, A, L, -9, \" — trailing comma with no remaining fields supplied.",
+    "description": "The last line of the CSV terminates mid-record immediately after FINAL_MARGIN (-9) and a comma. All subsequent columns (SHOT_NUMBER, PERIOD, GAME_CLOCK, SHOT_CLOCK, DRIBBLES, TOUCH_TIME, SHOT_DIST, PTS_TYPE, SHOT_RESULT, CLOSEST_DEFENDER, ..., player_id) are missing. This indicates the file is truncated or that the final record is malformed, which will break parsers expecting a consistent column count."
+  },
+  {
+    "issue": "Inconsistent player name formatting between columns",
+    "evidence": "CLOSEST_DEFENDER values use \"Last, First\" Title Case (e.g. \"Anderson, Alan\", \"Bogdanovic, Bojan\", \"Young, Thaddeus\"), whereas player_name values are all lower-case full names (e.g. \"brian roberts\", \"bismack biyombo\", \"al jefferson\").",
+    "description": "The two name columns follow different conventions (\"Last, First\" vs. lowercase \"first last\"). This makes joining/looking up players by name unreliable, and indicates inconsistent normalization during scraping. A single canonical format should be used, or an ID-only convention adopted (player_id / CLOSEST_DEFENDER_PLAYER_ID are present and should be the join key)."
+  },
+  {
+    "issue": "README provides no data dictionary / column documentation",
+    "evidence": "\"The column titles are generally self-explanatory.\"",
+    "description": "The README asserts column titles are 'generally self-explanatory' and provides no definitions, units, allowed values, or missing-value conventions for the 21 columns (e.g., SHOT_CLOCK blank at end-of-period, TOUCH_TIME, CLOSE_DEF_DIST units, SHOT_RESULT categories). For a dataset meant to be used 'for evaluating who the best shooter is, who the best defender is', the lack of a documented schema — combined with the malformed CSV above — leaves consumers unable to validate loaded data. A column dictionary and notes on blank/sentinel values should be added."
+  },
+  {
+    "issue": "Dataset appears filtered to a small subset of players while README describes general league-wide shots",
+    "evidence": "README: \"Data on shots taken during the 2014-2015 season, who took the shot, where on the floor was the shot taken from ... Useful for evaluating who the best shooter is, who the best defender is ...\" — but every player_name in the supplied file is one of only three Charlotte Hornets players: \"brian roberts\", \"bismack biyombo\", \"al jefferson\".",
+    "description": "The README markets the dataset as general shot data usable for league-wide analysis ('who is the best shooter/defender'), yet the file content only contains shots by three Charlotte (CHA) players. This is a mismatch between the described scope and actual data completeness/scope; the README should explicitly state the dataset is limited to CHA players (or the file is incomplete relative to the description), otherwise downstream users will draw incorrect conclusions about coverage."
+  }
+]
+```
+
+**Summary of key problems:** the CSV itself has structural defects (unquoted commas causing column shift; a truncated last row; negative TOUCH_TIME), while the README has documentation gaps (no data dictionary) and a scope/completeness mismatch vs. the actual (CHA-only) player data.
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

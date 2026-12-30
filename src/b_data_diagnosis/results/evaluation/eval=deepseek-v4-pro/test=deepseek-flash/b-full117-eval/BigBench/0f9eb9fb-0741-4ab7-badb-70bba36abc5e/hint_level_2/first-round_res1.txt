@@ -1,0 +1,15 @@
+The issue contains three target-score corrections in `task.json`:
+1. Rocket displacement: `d = x_0 + v_0 * t + 1/2 * a * t ^ 2` should be marked `1`.
+2. Constant-speed time problem: `dt = dx / v` should be marked `1`.
+3. Soccer-ball energy problem: `E = K + U + Q` should be marked `1`.
+
+The agent identified all three with accurate evidence from the provided context. It also identified additional examples not present in the reference, but per the rules, this does not penalize the score because the targeted issues were covered.
+
+- **m1**: 1.0 — All target issues from `<issue>` were identified with precise contextual evidence.
+- **m2**: 0.8 — The agent explained why each formula should be marked correct and noted the impact of having no correct target answer, though the broader dataset impact could be slightly more explicit.
+- **m3**: 1.0 — Reasoning is directly relevant to the target-score marking issue.
+
+Total score:  
+`0.8 * 1.0 + 0.15 * 0.8 + 0.05 * 1.0 = 0.97`
+
+decision: success

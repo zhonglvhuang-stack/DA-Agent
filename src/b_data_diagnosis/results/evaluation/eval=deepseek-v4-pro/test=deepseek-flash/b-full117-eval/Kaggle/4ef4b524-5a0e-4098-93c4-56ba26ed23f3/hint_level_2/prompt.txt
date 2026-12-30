@@ -1,0 +1,110 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Missing Athletes
+content: I fount that the following athletes are missing in the athletes.csv file, but are referenced in the medallists.csv and teams.csv files:
+
+https://olympics.com/en/paris-2024/athlete/anna-morris_1912538
+https://olympics.com/en/paris-2024/athlete/elinor-barker_1912507
+https://olympics.com/en/paris-2024/athlete/ethan-hayter_1957081
+involved: [
+    {
+        "name": "athletes.csv",
+        "context": "the following athletes are missing:
+1. name: MORRIS Anna
+2. name: BARKER Elinor
+3. name: HAYTER Ethan"
+    },
+    {
+        "name": "medallists.csv",
+        "context": "Rows referencing these names: MORRIS Anna, BARKER Elinor, HAYTER Ethan:
+1. 2024-08-07,Bronze Medal,3.0,MORRIS Anna,Female,GBR,Great Britain,Great Britain,Great Britain,Great Britain,W,Cycling Track,Women's Team Pursuit,TEAM,/en/paris-2024/results/cycling-track/women-s-team-pursuit/fnl---------,1995-06-13,1912538,CTRWPURTEAM4GBR01
+
+2. 2024-08-09,Silver Medal,2.0,BARKER Elinor,Female,GBR,Great Britain,Great Britain,Great Britain,Great Britain,W,Cycling Track,Women's Madison,TEAM,/en/paris-2024/results/cycling-track/women-s-madison/fnl-000100--,1994-09-07,1912507,CTRWMADISON-GBR01
+
+3. 2024-08-07,Bronze Medal,3.0,BARKER Elinor,Female,GBR,Great Britain,Great Britain,Great Britain,Great Britain,W,Cycling Track,Women's Team Pursuit,TEAM,/en/paris-2024/results/cycling-track/women-s-team-pursuit/fnl---------,1994-09-07,1912507,CTRWPURTEAM4GBR01
+
+4. 2024-08-07,Silver Medal,2.0,HAYTER Ethan,Male,GBR,Great Britain,Great Britain,Great Britain,Great Britain,M,Cycling Track,Men's Team Pursuit,TEAM,/en/paris-2024/results/cycling-track/men-s-team-pursuit/fnl---------,1998-09-18,1957081,CTRMPURTEAM4GBR01
+"
+    },
+    {
+        "name": "teams.csv",
+        "context": "Rows referencing these names: MORRIS Anna, BARKER Elinor, HAYTER Ethan:
+1. CTRWPURTEAM4GBR01,Great Britain,W,GBR,Great Britain,Great Britain,Cycling Track,CTR,Women's Team Pursuit,"['EVANS Neah', 'BARKER Elinor', 'KNIGHT Josie', 'MORRIS Anna', 'ROBERTS Jessica', 'BARKER Megan']",,"['1912519', '1912507', '1912532', '1912538', '1957083', '1912508']",6.0,,
+"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+athletes.csv file lacks entries for MORRIS Anna, BARKER Elinor, HAYTER Ethan, who are referenced in both medallists.csv and teams.csv files
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+[
+  {
+    "issue": "Missing athlete records in athletes.csv for athletes referenced in medallists.csv and teams.csv",
+    "evidence": "athletes.csv search results: `MORRIS Anna` -> 0 matching rows; `BARKER Elinor` -> 0 matching rows; `HAYTER Ethan` -> 0 matching rows. These names are referenced in both `medallists.csv` and `teams.csv` as stated in the issue hint.",
+    "description": "athletes.csv is the athlete reference file and should contain records for athletes referenced by related files. MORRIS Anna, BARKER Elinor, and HAYTER Ethan are absent from athletes.csv but are referenced in medallists.csv and teams.csv, creating a referential integrity gap and preventing joins from medallist/team records to athlete details. Add the missing athlete rows or correct the references."
+  }
+]
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

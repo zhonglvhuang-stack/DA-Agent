@@ -1,0 +1,19 @@
+The issue in `<issue>` actually contains two prompt-related mistakes in `task.py`:
+
+1. The named corner is wrong: it should say **“bottom left”**, not **“bottom right”**.
+2. The example coordinates are wrong: it should give the bottom-left coordinate as **`1 {n_digits}`**, not **`{n_digits} 1`**.
+
+The agent’s answer does point to the relevant prompt lines and the coordinate-parsing code, and it gives a plausible impact explanation about models being misled by contradictory coordinates. However, it frames the problem mainly as a wrong y-coordinate origin and does not explicitly identify the actual “bottom left” naming fix or the correct example coordinate form. So it only partially captures the specific issue from `<issue>`.
+
+Metric ratings:
+
+- **m1**: 0.5 — relevant evidence is cited, but the issue is not fully/accurately characterized against the reference issue.
+- **m2**: 1.0 — the agent explains the potential impact in detail.
+- **m3**: 1.0 — the reasoning is directly relevant to the coordinate problem.
+
+Weighted sum:  
+\(0.5 \times 0.8 + 1.0 \times 0.15 + 1.0 \times 0.05 = 0.4 + 0.15 + 0.05 = 0.60\)
+
+Since \(0.45 \le 0.60 < 0.85\), the rating is **partially**.
+
+decision: partially

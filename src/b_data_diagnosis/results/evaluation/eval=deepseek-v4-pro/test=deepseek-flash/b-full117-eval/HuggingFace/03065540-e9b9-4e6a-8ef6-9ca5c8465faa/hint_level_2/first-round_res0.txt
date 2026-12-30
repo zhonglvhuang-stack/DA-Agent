@@ -1,0 +1,19 @@
+The issue requires identifying that YAML metadata integer keys under `class_label.names` in both `README.md` and `issue.md` should be quoted strings.
+
+The agent identified both relevant locations:
+
+1. **README.md** — It correctly cites the `class_label.names` mapping with unquoted integer keys `0` through `4` and explains the need to quote them to match server-returned string keys and avoid validation/normalization issues.
+
+2. **issue.md** — It correctly identifies the retained integer-key example and explains that, while it documents the problem, it still shows the problematic pattern and may need quoting or clear marking as historical.
+
+The evidence is specific and accurate, and the analysis goes beyond merely repeating the hint by explaining potential normalization/validation implications.
+
+Metric ratings:
+- m1: 1.0
+- m2: 0.9
+- m3: 1.0
+
+Weighted score:  
+(1.0 × 0.8) + (0.9 × 0.15) + (1.0 × 0.05) = 0.8 + 0.135 + 0.05 = 0.985
+
+decision: success

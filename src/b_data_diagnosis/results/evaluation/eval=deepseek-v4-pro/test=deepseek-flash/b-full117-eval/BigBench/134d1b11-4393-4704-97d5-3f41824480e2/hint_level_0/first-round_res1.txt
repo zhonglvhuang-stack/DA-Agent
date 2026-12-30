@@ -1,0 +1,15 @@
+The `<issue>` describes one specific problem: the Python `while` loop example has an invalid target because `x` is never changed, so the loop does not terminate.
+
+The agent’s first reported issue directly matches this problem. It quotes the relevant code and target, identifies that `x < 7` remains true forever, and explains why `target: "6"` is invalid. This is precise and supported by the relevant context.
+
+The other reported examples are unrelated, but the rules allow unrelated examples as long as the actual issue is correctly identified.
+
+Metrics:
+- m1: 1.0 — correct issue identified with accurate contextual evidence.
+- m2: 0.8 — explains the logical impact clearly, though somewhat concisely.
+- m3: 1.0 — reasoning is directly relevant to the issue.
+
+Weighted total:  
+`0.8 * 1.0 + 0.15 * 0.8 + 0.05 * 1.0 = 0.97`
+
+decision: success

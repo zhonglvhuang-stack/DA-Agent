@@ -1,0 +1,94 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Negative values in dataset
+content: There are sometimes negative values, often related to sexual offences around 2005-2007. These are not realistic.
+[E[]
+involved: [
+    {
+        "name": "SouthAfricaCrimeStats.csv",
+        "context": "Some entries from 2005 to 2007 are negative, which is not realistic as these numbers reflect the incident of crimes."
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+unrealistic dataset entries in a CSV file
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+{
+    "issue": "Unrealistic zero crime counts / missing values encoded as 0 in SouthAfricaCrimeStats.csv",
+    "evidence": "50758, Lentegeur 17 Community Reported Crimes, Western Cape, Mitchells Plain Cluster, Lentegeur, Station, 17 Community Reported Crimes, 0, 0, 0, 0, 0, 0, 0, 0, 3624, 6508...; 17623, Moffatview 17 Community Reported Crimes, Gauteng, Jhb Central Cluster, Moffatview, Station, 17 Community Reported Crimes, 0, 0, 0, 0, 0, 0, 0, 4284, 4499, 4752...; 21242, Tembisa South 17 Community Reported Crimes, Gauteng, Tembisa Cluster, Tembisa South, Station, 17 Community Reported Crimes, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1980...",
+    "description": "Several station/crime-category series contain long runs of exact zeros followed by large non-zero counts. This is unlikely to represent real reported community crimes for existing stations and appears to be missing data encoded as 0. The README does not document zeros as a missing-value sentinel, so these entries are unrealistic and could bias rankings/statistics."
+},
+{
+    "issue": "Unexplained abrupt discontinuities and resets in crime-count series",
+    "evidence": "24344, Kwamashu E 17 Community Reported Crimes... 125, 147, 83, 0, 0, 2523, 4208, 4403, 3638, 3696...; 7424, Mthatha 17 Community Reported Crimes... 8334, 6964, 7165, 6250, 7275, 8529, 8329, 7804, 2221, 3389...; 17388, Booysens 17 Community Reported Crimes... 16387, 15446, 13959, 12380, 12267, 12281, 9858, 5570, 5435, 4999...; 37222, Kanyamazane 17 Community Reported Crimes... 4402, 4637, 4405, 4236, 4270, 3879, 1634, 1701, 1241, 1162...",
+    "description": "Multiple series show very large year-to-year drops or jumps without any documented explanation, e.g. Kwamashu E going from 0 to 2523, Mthatha dropping from 7804 to 2221, Booysens from 16387 to 5570 over several years, and Kanyamazane from 3879 to 1634. These entries appear unrealistic or inconsistent unless caused by station boundary changes/splits, which are not recorded in the CSV or README."
+},
+{
+    "issue": "New-station rows start with zeros and then jump sharply, with no station-open/change metadata",
+    "evidence": "7377, Madeira 17 Community Reported Crimes, Eastern Cape, Mthatha Cluster, Madeira, Station, 17 Community Reported Crimes, 0, 0, 0, 0, 0, 0, 0, 0, 1357, 3410...; 49019, Belhar 17 Community Reported Crimes, Western Cape, Delft Cluster, Belhar, Station, 17 Community Reported Crimes, 0, 0, 791, 2638, 2807, 2717, 2583, 2530, 2719, 3081...",
+    "description": "Some stations have zeros for many years and then immediately large counts (Madeira: 1357 then 3410; Belhar: 791 then 2638). This may reflect station openings or data collection changes, but the dataset has no field explaining that. As provided, the entries are unrealistic/ambiguous and can mislead trend analysis."
+}
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

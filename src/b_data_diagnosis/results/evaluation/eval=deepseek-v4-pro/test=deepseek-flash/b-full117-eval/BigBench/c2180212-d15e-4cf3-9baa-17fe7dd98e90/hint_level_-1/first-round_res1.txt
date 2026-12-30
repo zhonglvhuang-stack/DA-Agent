@@ -1,0 +1,18 @@
+The issue in the reference is specifically about restoring the missing `task_prefix` in `task.json` because the README documents that the task prefix should contain the fruit example.
+
+The agent clearly identified this issue:
+- It noted that `task.json` lacks a `task_prefix` field at the top level.
+- It cited the README design consideration stating that `task_prefix` contains the fruit example.
+- It explained the consequence: without the prefix/demonstration, the task loses the calibration example defining the expected abstract-answer format.
+
+The additional unrelated issues in the agent’s answer do not affect the evaluation of whether the target issue was spotted.
+
+Metric scoring:
+- **m1**: 1.0 — The missing `task_prefix` issue was correctly identified with relevant contextual evidence.
+- **m2**: 1.0 — The agent explained the impact clearly, including how it changes task presentation and likely harms model performance.
+- **m3**: 1.0 — The reasoning directly addresses the missing prefix and its consequences.
+
+Weighted score:  
+0.8 × 1.0 + 0.15 × 1.0 + 0.05 × 1.0 = **1.0**
+
+decision: success

@@ -1,0 +1,17 @@
+The reference issue describes one main problem: `task.json` is missing the `task_prefix` field that should contain the fruit example described in the README. The agent’s answer identifies this missing `task_prefix` precisely, with specific evidence from both `README.md` and `task.json`. The second point about the fruit example being absent is related to the same underlying issue and does not hurt the evaluation.
+
+Ratings:
+
+- **m1: 1.0**  
+  The agent correctly spotted the missing `task_prefix` and provided accurate, specific contextual evidence. It accurately pointed out that `task.json` transitions from `"preferred_score"` directly to `"examples"` without a `task_prefix`.
+
+- **m2: 0.7**  
+  The agent explains the impact: the intended prompt prefix/example is not supplied to the model, and the configuration does not match the README. This is a reasonable analysis, though it could go further by discussing implications such as zero-shot evaluation or task interpretability.
+
+- **m3: 0.9**  
+  The reasoning directly relates to the issue and highlights relevant consequences, especially the mismatch between the README design and the actual `task.json` configuration.
+
+Weighted total:  
+`0.8 × 1.0 + 0.15 × 0.7 + 0.05 × 0.9 = 0.95`
+
+**decision: success**

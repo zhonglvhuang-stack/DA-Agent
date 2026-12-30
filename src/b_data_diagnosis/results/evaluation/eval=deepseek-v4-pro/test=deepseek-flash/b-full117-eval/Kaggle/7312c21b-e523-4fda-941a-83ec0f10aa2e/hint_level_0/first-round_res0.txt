@@ -1,0 +1,19 @@
+The issue described in the reference is specifically: **the sale unit is not clarified in the datacard**, causing confusion. The agent’s first identified issue directly matches this:
+
+- **Issue:** “Sales fields lack units and definitions”
+- **Evidence:** Correctly cites the datacard sentence listing `NA_Sales`, `EU_Sales`, `JP_Sales`, `Other_Sales`, `Global_Sales`
+- **Explanation:** Notes missing units/scale, unclear `Other_Sales`, and unclear whether `Global_Sales` is a sum of regional sales
+
+Although the agent also listed several other unrelated potential issues, the rules state that if all relevant issues are correctly identified with accurate context evidence, a full score should be given for `m1`.
+
+### Metric Ratings
+
+| Metric | Rating | Weight | Weighted Score |
+|---|---:|---:|---:|
+| m1: Precise Contextual Evidence | 1.0 | 0.8 | 0.8 |
+| m2: Detailed Issue Analysis | 1.0 | 0.15 | 0.15 |
+| m3: Relevance of Reasoning | 1.0 | 0.05 | 0.05 |
+
+**Total Weighted Score:** 1.0
+
+### Decision: success

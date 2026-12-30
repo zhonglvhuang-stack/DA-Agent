@@ -1,0 +1,208 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Add German and Italian language tags to dataset card
+content: since the language in this task includes German and Italian, so added German and Italian tags
+involved: [
+    {
+        "name": "README.md",
+        "context": "the tag in the begining of the file is: language:
+- ar
+- bg 
+- en
+- es
+- ro, but according to other parts in this file, the dataset also includes German and Italian"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+None
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+# Dataset Review Findings
+
+I've reviewed the three files (`README.md`, `dataset_infos.json`, `qa4mre.py`) and identified several issues:
+
+---
+
+## Issue 1: Incomplete `language` metadata in README
+
+**Evidence:**
+```yaml
+language:
+- ar
+- bg
+- en
+- es
+- ro
+```
+Found in `README.md` (YAML front matter). Meanwhile, `dataset_infos.json` contains configs `2011.main.DE`, `2011.main.IT`, `2012.main.DE`, and `2012.main.IT` (i.e. **German** and **Italian** are shipped), and `qa4mre.py` explicitly registers them in `BUILDER_CONFIGS`:
+```python
+Qa4mreConfig(year="2011", track="main", language="DE"),
+Qa4mreConfig(year="2011", track="main", language="IT"),
+Qa4mreConfig(year="2012", track="main", language="DE"),
+Qa4mreConfig(year="2012", track="main", language="IT"),
+```
+
+**Description:** The README's declared `language` list omits `de` and `it`, even though the dataset actually provides German and Italian splits. This is a metadata correctness issue — it will cause Hugging Face Dataset Viewer/filters and language-based tagging to misrepresent the dataset's contents.
+
+---
+
+## Issue 2: README "Data Splits" (and "Data Instances") tables are incomplete
+
+**Evidence (README.md, "Data Splits"):**
+```
+|    name    |train|
+|------------|----:|
+|2011.main.DE|  120|
+|2011.main.EN|  120|
+|2011.main.ES|  120|
+|2011.main.IT|  120|
+|2011.main.RO|  120|
+```
+
+**Description:** The `Data Splits` table only reports the five `2011.*` configurations (5 rows), but `dataset_infos.json` defines **20 configurations** total (5 for 2011, 7 main + 1 alzheimers for 2012, 5 main + 1 alzheimers + 1 entrance_exam for 2013). The `Data Instances` sections similarly list only the 2011 configurations. This under-documents the actual dataset and misleads users about available splits and per-config example counts (e.g. `2012.main.EN` has 160, `2013.main.EN` has 284, `2013.entrance_exam.EN` has 46).
+
+---
+
+## Issue 3: All "example" code blocks in README are empty
+
+**Evidence (README.md, repeated for each of: 2011.main.DE, 2011.main.EN, 2011.main.ES, 2011.main.IT, 2011.main.RO):**
+```
+An example of 'train' looks as follows.
+```
+
+```
+
+```
+```
+
+**Description:** Every "An example of 'train' looks as follows." section contains an empty fenced code block. No actual example instance is provided anywhere in the README, even though the dataset has a clear feature schema (`topic_id`, `document_str`, `answer_options`, etc.). Users cannot inspect a representative record from documentation alone.
+
+---
+
+## Issue 4: Homepage URL mismatch between README and code/dataset_infos.json
+
+**Evidence (README.md, "Dataset Description"):**
+```
+- **Homepage:** http://nlp.uned.es/clef-qa/repository/qa4mre.php
+```
+
+**Evidence (qa4mre.py):**
+```python
+homepage="http://nlp.uned.es/clef-qa/repository/pastCampaigns.php",
+```
+
+**Evidence (dataset_infos.json):**
+```json
+"homepage": "http://nlp.uned.es/clef-qa/repository/pastCampaigns.php"
+```
+
+**Description:** The README advertises a different homepage URL (`.../qa4mre.php`) than the one actually embedded in the dataset's `DatasetInfo` (`.../pastCampaigns.php`). One of them is stale; the metadata should be consistent across the card and the builder.
+
+---
+
+## Issue 5: Typo / mangled author names in the dataset citation string (qa4mre.py)
+
+**Evidence (qa4mre.py):**
+```python
+_CITATION = r"""
+@InProceedings{10.1007/978-3-642-40802-1_29,
+    author={Pe{\~{n}}as, Anselmoband Hovy, Eduardband Forner, Pamela and Rodrigo, {\'A}lvaro and Sutcliffe, Richard
+    and Morante, Roser},
+```
+
+**Description:** The author list is corrupted: `Anselmoband` and `Eduardband` are missing a space before "and", so the names "Anselmo" and "Eduard" are joined to the following word. Compare with the correct citation in the README (`Anselmo\nand Hovy, Eduard`). This malformed BibTeX will break citation parsing/tooling consuming `_CITATION`.
+
+---
+
+## Issue 6 (minor, code quality): `_TRACKS` for 2011 is not a tuple
+
+**Evidence (qa4mre.py):**
+```python
+"2011": {
+    "_TRACKS": ("main"),
+    ...
+},
+"2012": {
+    "_TRACKS": ("main", "alzheimers"),
+    ...
+},
+```
+
+**Description:** `("main")` evaluates to the string `"main"` (not a one-element tuple, which would be `("main",)`). The config validator then does `if track.lower() not in PATHS[year]["_TRACKS"]`, which performs a **substring** check on a string rather than tuple membership. It happens to work for the currently-defined value, but it silently accepts any substring of `"main"` (e.g. `"ma"`, `""`), and it is inconsistent with the 2012/2013 definitions. The trailing-comma should be restored for consistency and correctness.
+
+---
+
+### Summary of priority
+
+| # | Issue | Severity |
+|---|-------|----------|
+| 1 | `language` metadata missing `de`, `it` | High (metadata accuracy) |
+| 2 | Data Splits table missing 15 of 20 configs | High (documentation completeness) |
+| 3 | Empty example blocks | Medium |
+| 4 | Homepage URL mismatch | Medium |
+| 5 | Citation author typo in code | Medium |
+| 6 | `_TRACKS` tuple bug (2011) | Low |
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

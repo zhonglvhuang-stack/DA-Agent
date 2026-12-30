@@ -1,0 +1,21 @@
+The issue contains only one core problem: **ogbl-collab is not a heterogeneous graph, but `metadata.json` says `is_heterogeneous: true`**. The agent correctly identifies this issue in its first item, cites both `metadata.json` and `README.md`, and explains that the dataset has a single node type and single edge type, so the property should be `false`.
+
+The second issue about edge count in the README is unrelated to the given issue, but the rules state that unrelated additions should not penalize the agent if the actual issue is fully spotted.
+
+Rating breakdown:
+
+- **m1**: 1.0  
+  Weighted: `1.0 * 0.8 = 0.80`  
+  The agent precisely identified the target issue and provided relevant contextual evidence.
+
+- **m2**: 0.8  
+  Weighted: `0.8 * 0.15 = 0.12`  
+  The agent gave a clear explanation of why the property is incorrect, though it did not deeply discuss downstream impacts.
+
+- **m3**: 0.9  
+  Weighted: `0.9 * 0.05 = 0.045`  
+  The reasoning is directly relevant to the issue.
+
+Total score: `0.80 + 0.12 + 0.045 = 0.965`
+
+**decision: success**

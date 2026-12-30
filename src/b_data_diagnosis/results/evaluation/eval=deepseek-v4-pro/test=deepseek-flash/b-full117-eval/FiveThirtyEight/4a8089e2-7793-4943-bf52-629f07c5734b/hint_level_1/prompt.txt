@@ -1,0 +1,101 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Issues with data in the college-majors repo
+content: I think something went wrong during the data processing, the columns Men and Women somehow became misaligned, but I was able to match them up again by matching rows where Men + Women == Total.
+
+    Thankfully, the rest of the data seems to be aligned properly. Please look at the original data source and verify that the data has been aligned properly now.
+involved: [
+    {
+        "name": "recent-grads.csv",
+        "context": "All rows from the "recent-grads.csv" file where the values in the "Total" column are not equal to the sum of the values in the "Men" and "Women" columns."
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+data misalignment issue in CSV file
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+I found multiple data-misalignment issues, all in `recent-grads.csv`:
+
+```json
+[
+  {
+    "issue": "recent-grads.csv: Men/Women/ShareWomen misaligned between Actuarial Science and Astronomy rows",
+    "evidence": "Rank, Major_code, Major, Major_category, Total, Sample_size, Men, Women, ShareWomen\n7, 6202, ACTUARIAL SCIENCE, Business, 3777, 51, 832, 960, 0.535714286\n8, 5001, ASTRONOMY AND ASTROPHYSICS, Physical Sciences, 1792, 10, 2110, 1667, 0.441355573",
+    "description": "Row 7 has Total 3,777, but Men+Women = 832+960 = 1,792, which equals row 8's Total; 960/1,792 = 0.535714286. Row 8 has Total 1,792, but Men+Women = 2,110+1,667 = 3,777, which equals row 7's Total; 1,667/3,777 = 0.441355573. The sex and share fields are swapped/misaligned between these rows."
+  },
+  {
+    "issue": "recent-grads.csv: engineering rows have permuted Men/Women/ShareWomen values",
+    "evidence": "9, 2414, MECHANICAL ENGINEERING, Engineering, 91227, 1029, 12953, 2105, 0.139792801\n12, 2401, AEROSPACE ENGINEERING, Engineering, 15058, 147, 65511, 16016, 0.196450256",
+    "description": "Row 9 Total is 91,227, but Men+Women = 12,953+2,105 = 15,058, which is row 12's Total; 2,105/15,058 = 0.139792801. Row 12 Total is 15,058, but Men+Women = 65,511+16,016 = 81,527, which matches Electrical Engineering row 10's Total. These Men/Women/ShareWomen values belong to other majors, not the row's major."
+  },
+  {
+    "issue": "recent-grads.csv: sex/share misalignment continues in later rows and is not limited to adjacent rows",
+    "evidence": "21, 2102, COMPUTER SCIENCE, Computers & Mathematics, 128319, 1196, 1837, 2524, 0.578766338\n22, 1104, FOOD SCIENCE, Agriculture & Natural Resources, 4361, 36, 99743, 28576, 0.222695002\n41, 6201, ACCOUNTING, Business, 198633, 2042, 27392, 9306, 0.253583302\n49, 3607, PHARMACOLOGY, Biology & Life Science, 1762, 3, 94519, 104114, 0.524152583",
+    "description": "Row 21 Total is 128,319, but Men+Women = 1,837+2,524 = 4,361, which is row 22's Total; row 22 Total is 4,361, but Men+Women = 99,743+28,576 = 128,319. Similarly, row 41 Total is 198,633, but Men+Women = 27,392+9,306 = 36,698; row 49 Total is 1,762, but Men+Women = 94,519+104,114 = 198,633. The Men/Women/ShareWomen columns are not aligned with the row's major and Total, so any analysis using sex/share in recent-grads.csv is unreliable."
+  }
+]
+```
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

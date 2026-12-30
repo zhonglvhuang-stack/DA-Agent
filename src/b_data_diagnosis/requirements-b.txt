@@ -1,3 +1,4 @@
 pandas>=2.0
 numpy>=1.24
 pyarrow>=15.0  # 数据画像：Parquet 读取（scripts/profile_all_cases.py）
+openai>=1.0    # 官方 Evaluator：OpenAI 兼容客户端（DeepSeek judge）

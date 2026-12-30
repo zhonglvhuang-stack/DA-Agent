@@ -1,0 +1,17 @@
+The reference issue describes two prompt mistakes:
+1. The named example corner was wrong (should be “bottom left”).
+2. The example coordinates were wrong/not returned correctly.
+
+The agent identifies a prompt inconsistency and quotes the relevant old prompt line in `task.py`. However, it diagnoses the main issue as an incorrect **top-left** coordinate, claiming `1 1` should be bottom-left and top-left should be `1 <n_digits>`. This does not align with the reference, where the top-left coordinate remains `1 1` and the actual fix was to change the example corner/coordinate to “bottom left” / `1 <n_digits>`.
+
+The agent does notice the contradictory bottom-right example `{n_digits} 1`, but it does not explicitly identify that the example corner name and example coordinates are the actual bugs. So it only partially captures the issue.
+
+Ratings:
+- m1: 0.5 — quotes relevant prompt/code evidence but only partially and partly misdiagnoses the issue.
+- m2: 0.4 — gives some impact analysis, but the analysis is not accurately focused on the real bug.
+- m3: 0.6 — reasoning is relevant to prompt inconsistency but not fully aligned with the specific reference issue.
+
+Weighted score:
+0.5 × 0.8 + 0.4 × 0.15 + 0.6 × 0.05 = 0.49
+
+decision: partially

@@ -1,0 +1,43 @@
+{
+  "scenario": "Kaggle",
+  "case_id": "69355624-b4ea-4360-b8fb-2cd19217da62",
+  "hint_level": -1,
+  "decision": "failed",
+  "judge_model": "deepseek-v4-pro",
+  "test_model_id": "deepseek-flash",
+  "test_stamp": "b-full117",
+  "stamp": "b-full117-eval",
+  "first_round_voters": 2,
+  "prompt_template": "prompts/evaluate_with_metrics.txt",
+  "completed_at": "2026-12-30T17:56:32+08:00",
+  "elapsed_s": 42.5,
+  "usage": [
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:56:18",
+      "prompt_tokens": 2382,
+      "completion_tokens": 1948,
+      "total_tokens": 4330,
+      "reasoning_tokens": 1673,
+      "cached_tokens": 768
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:56:32",
+      "prompt_tokens": 2382,
+      "completion_tokens": 987,
+      "total_tokens": 3369,
+      "reasoning_tokens": 731,
+      "cached_tokens": 2304
+    }
+  ],
+  "cost_estimate": 0.0,
+  "answer_bytes": 3615,
+  "prompt_chars": 9686
+}

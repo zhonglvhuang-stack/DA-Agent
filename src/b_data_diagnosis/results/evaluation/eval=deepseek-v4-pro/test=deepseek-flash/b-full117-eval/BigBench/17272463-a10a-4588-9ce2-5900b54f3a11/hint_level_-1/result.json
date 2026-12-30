@@ -1,0 +1,79 @@
+{
+  "scenario": "BigBench",
+  "case_id": "17272463-a10a-4588-9ce2-5900b54f3a11",
+  "hint_level": -1,
+  "decision": "success",
+  "judge_model": "deepseek-v4-pro",
+  "test_model_id": "deepseek-flash",
+  "test_stamp": "b-full117",
+  "stamp": "b-full117-eval",
+  "first_round_voters": 2,
+  "prompt_template": "prompts/evaluate_with_metrics.txt",
+  "completed_at": "2026-12-30T17:09:23+08:00",
+  "elapsed_s": 952.19,
+  "usage": [
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "length",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 16:57:28",
+      "prompt_tokens": 4444,
+      "completion_tokens": 16384,
+      "total_tokens": 20828,
+      "reasoning_tokens": 16384,
+      "cached_tokens": 4352
+    },
+    {
+      "attempt": 2,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 32768,
+      "timestamp": "2026-12-30 17:01:29",
+      "prompt_tokens": 4444,
+      "completion_tokens": 17130,
+      "total_tokens": 21574,
+      "reasoning_tokens": 16829,
+      "cached_tokens": 4352
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:04:56",
+      "prompt_tokens": 4444,
+      "completion_tokens": 14386,
+      "total_tokens": 18830,
+      "reasoning_tokens": 14066,
+      "cached_tokens": 4352
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:07:10",
+      "prompt_tokens": 4444,
+      "completion_tokens": 9676,
+      "total_tokens": 14120,
+      "reasoning_tokens": 9386,
+      "cached_tokens": 4352
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:09:23",
+      "prompt_tokens": 4444,
+      "completion_tokens": 9890,
+      "total_tokens": 14334,
+      "reasoning_tokens": 9506,
+      "cached_tokens": 4352
+    }
+  ],
+  "cost_estimate": 0.0,
+  "answer_bytes": 5681,
+  "prompt_chars": 18236
+}

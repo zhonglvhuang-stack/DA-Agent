@@ -1,0 +1,104 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Inconsistent data
+content: Two schools ( P.S.253 and P.S.212 ) appear twice in the data, each time with different statistics
+involved: [
+    {
+        "name": "2016_School_Explorer.csv",
+        "context": ",,,"P.S. 253","332100010253","21K253",21,40.580084,-73.961946,"601 OCEANVIEW AVE BROOKLYN, NY 11235","BROOKLYN","11235","PK,0K,01,02,03,04,05","PK","05","No",0.8,"$32,595.45 ",23%,38%,0%,41%,41%,20%,95%,14%,99%,"Exceeding Target",98%,"Exceeding Target",97%,"Exceeding Target",95%,"Exceeding Target",84%,"Meeting Target",98%,"Exceeding Target","Meeting Target",2.56,2.97,145,12,0,0,2,7,0,0,0,9,150,30,0,0,7,14,0,0,1,23,121,15,0,0,5,8,0,0,0,9,125,35,0,0,15,13,0,0,3,27,108,9,0,0,1,4,0,0,0,5,109,26,0,0,11,9,0,0,1,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+
+,,,"P.S. 253","342700010253","27Q253",27,40.607296,-73.748812,"1307 CENTRAL AVE FAR ROCKAWAY, NY 11691","FAR ROCKAWAY","11691","PK,0K,01,02,03,04,05","PK","05","No",0.771,"NA",27%,2%,35%,58%,93%,3%,94%,20%,90%,"Meeting Target",87%,"Meeting Target",92%,"Meeting Target",75%,"Approaching Target",83%,"Approaching Target",90%,"Meeting Target","Meeting Target",2.29,2.57,105,1,0,0,0,0,0,0,0,0,106,10,0,0,6,0,0,0,1,0,81,6,0,0,4,0,0,0,0,0,86,3,0,0,2,0,0,0,0,0,67,2,0,0,2,0,0,0,0,2,70,6,0,2,4,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+
+----
+
+,,,"P.S. 212","343000010212","30Q212",30,40.753191,-73.8849,"34-25 82ND ST JACKSON HEIGHTS, NY 11372","JACKSON HEIGHTS","11372","0K,01,02,03,04,05","0K","05","No",0.627,"$51,243.16 ",14%,26%,1%,61%,62%,11%,95%,12%,96%,"Exceeding Target",95%,"Exceeding Target",95%,"Exceeding Target",88%,"Meeting Target",85%,"Meeting Target",95%,"Exceeding Target","Meeting Target",2.64,2.94,138,15,0,0,7,4,0,0,0,8,140,44,0,0,21,16,0,0,1,25,131,32,0,0,16,11,0,0,0,18,135,44,0,0,19,17,0,0,0,23,103,12,0,0,7,0,0,0,0,5,105,10,0,0,4,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+
+,,,"P.S. 212","321200010212","12X212",12,40.828715,-73.900452,"1180 TINTON AVE BRONX, NY 10456","BRONX","10456","PK,0K,01,02,03,04,05,06,07,08","PK","08","No",0.891,"$26,962.88 ",19%,1%,35%,61%,95%,1%,91%,35%,89%,"Approaching Target",90%,"Meeting Target",84%,"Approaching Target",84%,"Meeting Target",78%,"Approaching Target",90%,"Meeting Target","Meeting Target",2.15,2.26,28,0,0,0,0,0,0,0,0,0,28,1,0,0,0,0,0,0,0,0,39,2,0,0,1,0,0,0,0,0,39,1,0,0,1,0,0,0,0,0,33,1,0,0,1,0,0,0,0,1,35,0,0,0,0,0,0,0,0,0,51,0,0,0,0,0,0,0,0,0,55,1,0,0,1,0,0,0,0,0,57,2,0,0,1,0,0,0,0,2,61,2,0,0,2,0,0,0,0,2,53,0,0,0,0,0,0,0,0,0,57,1,0,0,1,0,0,0,0,0
+"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+Duplicate entries with varying data
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+[
+  {
+    "issue": "Potential duplicate/co-located school records with varying data at 185 1ST AVE",
+    "evidence": "Selected CSV fields: `P.S. 019 ASHER LEVY | 310100010019 | 01M019 | 1 | 40.729892 | -73.984231 | 185 1ST AVE NEW YORK, NY 10003 | ... | PK | 05`; `TECHNOLOGY, ARTS, AND SCIENCES STUDIO | 310100010301 | 01M301 | 1 | 40.729892 | -73.984231 | 185 1ST AVE NEW YORK, NY 10003 | ... | 06 | 08`",
+    "description": "Two records share the same address and exact coordinates but have different School Name, SED Code, Location Code, grade range, and performance data. This matches the hint 'Duplicate entries with varying data' and may indicate duplicate/co-located records that require a building ID or co-location flag to avoid double-counting or ambiguous joins."
+  },
+  {
+    "issue": "Multiple records with same address/coordinates but different school data at 600 E 6TH ST",
+    "evidence": "Selected CSV fields: `P.S. 064 ROBERT SIMON | 310100010064 | 01M064 | 1 | 40.723747 | -73.981602 | 600 E 6TH ST NEW YORK, NY 10009 | ... | PK | 05`; `EARTH SCHOOL | 310100010364 | 01M364 | 1 | 40.723747 | -73.981602 | 600 E 6TH ST NEW YORK, NY 10009 | ... | PK | 05`; `TOMPKINS SQUARE MIDDLE SCHOOL | 310100010839 | 01M839 | 1 | 40.723747 | -73.981602 | 600 E 6TH ST NEW YORK, NY 10009 | ... | 06 | 08`",
+    "description": "Three records share the same address and exact coordinates but differ in School Name, SED Code, Location Code, grades, and performance fields. This is a duplicate-site pattern with varying data; verify whether these are legitimate co-located schools and add a building/co-location identifier if so."
+  },
+  {
+    "issue": "Multiple records with same address/coordinates but different school data at 154 W 93RD ST",
+    "evidence": "Selected CSV fields: `M.S. 256 ACADEMIC & ATHLETIC EXCELLENCE | 310300010256 | 03M256 | 3 | 40.791685 | -73.97077 | 154 W 93RD ST NEW YORK, NY 10025 | ... | 06 | 08`; `COMMUNITY ACTION SCHOOL - MS 258 | 310300010258 | 03M258 | 3 | 40.791685 | -73.97077 | 154 W 93RD ST NEW YORK, NY 10025 | ... | 06 | 08`; `P.S. 333 MANHATTAN SCHOOL FOR CHILDREN | 310300010333 | 03M333 | 3 | 40.791685 | -73.97077 | 154 W 93RD ST NEW YORK, NY 10025 | ... | 0K | 08`",
+    "description": "Three school records share the same address and coordinates but have different Location Codes, SED Codes, names, grade ranges, and performance data. This is another potential duplicate-entry pattern with varying data; confirm whether these are distinct co-located schools and ensure the dataset distinguishes them by building or campus ID."
+  }
+]
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

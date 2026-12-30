@@ -1,0 +1,16 @@
+The issue contains one specific problem: **Sasse in Nebraska is missing from `senate_county_candidate.csv`**.
+
+The agent’s answer does **not** mention Sasse or Nebraska. It identifies other missing-candidate patterns (Georgia, Idaho, Louisiana), plus unrelated issues such as `Cook Suburbs` and leading whitespace in `Write-ins`. These may be similar in nature, but they do not provide the required contextual evidence for the referenced issue.
+
+Ratings:
+
+- **m1: 0.3** — The agent did not spot the actual referenced issue or provide the correct context for Sasse/Nebraska. It only found unrelated or general missing-candidate examples.
+- **m2: 0.4** — The agent explains the impact of missing candidate rows generally, but not for the specific Sasse/Nebraska issue.
+- **m3: 0.4** — The reasoning is partially relevant to missing candidate data, but it is not directly tied to the issue in `<issue>`.
+
+Weighted sum:  
+`0.3 * 0.8 + 0.4 * 0.15 + 0.4 * 0.05 = 0.24 + 0.06 + 0.02 = 0.32`
+
+Since `0.32 < 0.45`, the agent is rated as failed.
+
+**decision: failed**

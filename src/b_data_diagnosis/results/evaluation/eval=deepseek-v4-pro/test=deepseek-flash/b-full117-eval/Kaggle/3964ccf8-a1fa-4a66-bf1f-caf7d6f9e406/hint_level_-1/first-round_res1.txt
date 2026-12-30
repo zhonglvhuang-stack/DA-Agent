@@ -1,0 +1,26 @@
+There is **one core issue** in the `<issue>`:
+
+- The dataset metadata has the keyword `"geography and places > asia > india"`, but the dataset is about Pima Indians in the USA, so the country tag should be corrected to **USA**.
+
+The agent’s answer reviews the dataset but does **not mention** this geographic keyword issue at all. It discusses missing values, incomplete Croissant metadata fields, outliers, and class imbalance, but none of those are the issue specified in the reference.
+
+### Metric Ratings
+
+- **m1: Precise Contextual Evidence** — 0  
+  The agent did not identify the incorrect “India” tag or provide evidence pointing to the actual issue.
+
+- **m2: Detailed Issue Analysis** — 0  
+  The agent did not analyze the specific India/USA keyword issue or its implications.
+
+- **m3: Relevance of Reasoning** — 0  
+  The agent’s reasoning was unrelated to the specified issue.
+
+### Weighted Score
+
+\[
+0(0.8) + 0(0.15) + 0(0.05) = 0
+\]
+
+Since the score is below 0.45, the performance is rated as:
+
+**decision: failed**

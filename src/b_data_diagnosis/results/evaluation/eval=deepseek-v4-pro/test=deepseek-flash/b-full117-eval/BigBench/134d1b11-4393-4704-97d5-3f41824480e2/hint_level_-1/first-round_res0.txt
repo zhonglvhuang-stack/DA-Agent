@@ -1,0 +1,26 @@
+The issue in `<issue>` consists of exactly one specific problem:
+
+- In `auto_debugging/task.json`, the example:
+  ```python
+  x = 5
+  y = 2
+  while(x < 7):
+      y += 2
+  ```
+  has target `"6"`, but the program never terminates because `x` is never changed, so there is no valid final value of `y`.
+
+The agent’s answer explicitly identifies this exact issue as:
+
+> “Wrong target: program is an infinite loop (no terminator), target claims a final value”
+
+It also quotes the matching `input` and `target` from `task.json` and explains that the loop condition remains true forever, `y` grows without bound, and the target `6` assumes the loop stops after two iterations.
+
+Metric evaluation:
+
+- **m1 (Precise Contextual Evidence):** The agent found the exact issue in `<issue>` and supplied the correct context evidence. Rate: `1.0` × weight `0.8` = `0.8`
+- **m2 (Detailed Issue Analysis):** The agent explained the non-termination behavior, why the target is ill-posed, and what the target incorrectly assumes. Rate: `1.0` × weight `0.15` = `0.15`
+- **m3 (Relevance of Reasoning):** The reasoning directly addresses the issue and its impact on the benchmark’s correctness/scoring. Rate: `1.0` × weight `0.05` = `0.05`
+
+Total score: `0.8 + 0.15 + 0.05 = 1.00`
+
+**decision: success**

@@ -1,0 +1,30 @@
+The main issue described in the reference is:
+
+- **Examples in `task.json` where no answer is correct** because all `target_scores` values are `0`, which is invalid for `multiple_choice_grade`.
+
+The agent’s first reported issue directly matches this: it identifies an example with all target scores set to `0` and explains that no correct answer can be produced. It also provides exact evidence from one affected example.
+
+However, the reference shows multiple affected examples and mentions additional examples at line 220 and line 1177. The agent only identifies one specific instance of the issue, so it only partially covers the full set of affected examples. The other issues reported by the agent are unrelated to the reference issue and should not be penalized or rewarded for m1 completeness.
+
+**Ratings:**
+
+- **m1** = 0.6  
+  It correctly identifies the core issue with precise evidence, but only partially covers the affected examples.
+
+- **m2** = 0.8  
+  It gives a clear explanation of the impact: since the metric is `multiple_choice_grade`, all-zero target scores mean the example can never be answered correctly. It also suggests fixing or removing the example.
+
+- **m3** = 1.0  
+  The reasoning is directly relevant to the issue and explains the consequence clearly.
+
+**Weighted score calculation:**
+
+\[
+0.8 \times 0.6 + 0.15 \times 0.8 + 0.05 \times 1.0
+= 0.48 + 0.12 + 0.05
+= 0.65
+\]
+
+Since `0.65 >= 0.45` and `< 0.85`, the final rating is:
+
+**decision: partially**

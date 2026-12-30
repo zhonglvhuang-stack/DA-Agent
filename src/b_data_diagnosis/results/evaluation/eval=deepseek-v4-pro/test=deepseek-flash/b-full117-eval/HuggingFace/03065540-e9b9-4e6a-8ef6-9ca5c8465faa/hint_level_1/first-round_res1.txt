@@ -1,0 +1,17 @@
+The issue describes a single problem: YAML metadata integer keys in README.md should be replaced with string keys because the Hub does not support integer keys.
+
+The agent’s answer:
+- Correctly identifies the issue in README.md.
+- Provides precise contextual evidence showing the unquoted integer keys `0` through `4` under `class_label.names`.
+- Explains why this is problematic: the keys are parsed as integers, transformed to strings server-side, and should be quoted strings.
+- Does not include unrelated misleading issues.
+
+Metric ratings:
+- m1: 1.0 — The agent accurately pinpointed the issue with correct contextual evidence.
+- m2: 1.0 — The agent provided a detailed explanation of the impact on Hub/server metadata handling.
+- m3: 1.0 — The reasoning is directly relevant and highlights the consequence of integer keys being unsupported.
+
+Weighted score:  
+0.8 × 1.0 + 0.15 × 1.0 + 0.05 × 1.0 = 1.0
+
+decision: success

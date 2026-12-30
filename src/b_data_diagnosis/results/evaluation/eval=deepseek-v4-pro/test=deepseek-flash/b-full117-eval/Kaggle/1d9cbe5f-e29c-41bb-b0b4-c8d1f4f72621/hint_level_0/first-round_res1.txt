@@ -1,0 +1,25 @@
+The reference issue is specifically about the **data source not being clear** — i.e., the dataset does not explain where the data was compiled from. This is the only issue in the provided `<issue>`.
+
+The agent identified three issues:
+
+1. Missing referenced CSV data files  
+2. Inconsistent variable count  
+3. Missing target/outcome variable documentation  
+
+None of these address the **source of the data** or where the dataset was compiled from. While the agent did identify other documentation/data-availability problems, it missed the actual issue required by the context.
+
+Metric ratings:
+
+- **m1** (Precise Contextual Evidence): 0.0  
+  The agent did not spot the data source issue and provided no evidence related to it.
+
+- **m2** (Detailed Issue Analysis): 0.0  
+  The agent analyzed other issues but did not analyze the required data source issue.
+
+- **m3** (Relevance of Reasoning): 0.0  
+  The reasoning is unrelated to the source-of-data problem.
+
+Weighted total:  
+0.8 × 0.0 + 0.15 × 0.0 + 0.05 × 0.0 = **0.0**
+
+decision: failed

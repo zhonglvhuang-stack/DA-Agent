@@ -3,7 +3,7 @@
 状态：**本机可运行的 117 个 case × 4 档 hint = 468 次推理全部成功（live API），468 份原始输出非空且 `finish_reason=stop`；尚无 Evaluator 分数**。
 DCA-Bench 官方元数据共 221 个 case；本机有数据、可运行的 117 个已全部跑完，**不是官方 221 个的全量成绩**；评分是 C 岗的工作。
 
-> 仓库归档说明：本记录中的 `b-full117` 原始输出已同步到本目录下 `results/baseline/deepseek-flash/b-full117/`，日志在 `logs/`，数据画像报告在 `reports/profiles/summary.md`。下文出现的 `dca-bench/pipeline/output/...` 是 B 工作区原始路径。
+> 仓库归档说明：`b-full117` 原始输出在 `results/baseline/deepseek-flash/b-full117/`，官方 Evaluator 结果在 `results/evaluation/eval=deepseek-v4-pro/test=deepseek-flash/b-full117-eval/`，日志在 `logs/`，数据画像报告在 `reports/profiles/summary.md`，DCA-Bench 本地补丁在 `patches/dca-bench/`。正文中的 `dca-bench/...` 是 B 工作区原始路径。
 
 ## 0. 最新全量结果（`b-full117`，117 个 case，交 C 评分以此为准）
 
@@ -199,3 +199,78 @@ python -u -m pipeline.run_inference --provider langchain --model_name deepseek-f
 
 - 2026-12-28：主案例 `40c5354a` 冒烟 4 档全部 succeeded，stamp `b-smoke`，耗时 -1 档 80.7s、2 档末条 43.96s，其余未逐条记录；输出保留在 `pipeline/output/deepseek-flash/b-smoke/`。该批无 Evaluator 分数，12-29 已用最终配置在 `b-baseline10` 重跑。
 - 2026-12-29 16:04–16:20：`b-subset10` 中途尝试，仅 5 份有效 + 2 份 0 字节（已删），已作废；不要用于评分。
+
+## 8. 官方 Evaluator 评分结果（2026-12-30）
+
+状态：**b-full117 的 468 份原始输出已全部用官方 DCA-Bench Evaluator 完成自动评分，468/468 有结果、0 条缺失/失败**。这是 LLM-as-judge 自动评分，不是人工复核真值。
+
+### 8.1 配置与产物
+
+- **Evaluator 代码**：官方 `benchmark.api.Evaluator` + `pipeline.evaluator.openai_evaluator.OpenAIEvaluator` + `pipeline.evaluator.abstract_evaluator.Evaluator.evaluate`
+- **评分 prompt/metrics**：官方 `prompts/evaluate_with_metrics.txt`（**未修改**）
+- **投票规则**：官方 `first_round_voters=2`；首轮两票一致直接出结果；分歧则第二轮 2 票；仍无多数则每轮加 1 票直到出现多数（`decision ∈ {success, partially, failed}`）
+- **test model / stamp**：`deepseek-flash` / `b-full117`
+- **judge model**：`deepseek-v4-pro`（当前 DeepSeek API 可用的更强模型；**不是**官方默认的 `gpt-4-0125-preview`，因为当前只有 DeepSeek API 密钥）
+- **judge 调用参数**：temperature=0、初始 `max_tokens=16384`、`request_timeout=480s`、SDK max_retries=0（由本地重试循环接管；遇到空 `length` 输出时自动把 judge 预算升到 32768/65536）
+- **eval stamp**：`b-full117-eval`
+- **结果目录**：`dca-bench/pipeline/eval_log/eval=deepseek-v4-pro/test=deepseek-flash/b-full117-eval/`
+  - `res.json`：官方格式 `{scenario: {case_id: {hint: decision}}}`，共 117 case × 4 hint = 468 条
+  - `summary.json` / `summary.md`：按 hint / 平台 / case 的统计与 token 用量
+  - `<Platform>/<case_id>/hint_level_<h>/`：每条含 `prompt.txt`、`first-round_res*.txt`（及必要的 `second-round_res*.txt` / `additional-*_res*.txt`）、`result.json`
+- **运行时间**：2026-12-30 16:34 试评；16:52:30–18:07:02 为最终 10 分片并行批次（约 75 分钟）；单条实测 17–952 秒（多数 30–100 秒）
+- **评分脚本**：`scripts/run_official_evaluation.py`（只做 10 分片并发调度、断点续跑、结果合并/统计；不改官方 prompt/metrics/投票逻辑）
+- **校验**：468/468 个 `result.json`；117×4 res 条目；0 missing；所有条目都有 `prompt.txt`、`first-round_res0.txt`、`first-round_res1.txt`；0 个最终失败
+
+### 8.2 评分结果
+
+**总体（468 条）：success 260、partially 50、failed 158。**
+
+| 指标 | 数值 |
+|---|---:|
+| strict success rate（`success/total`） | **55.56%**（260/468） |
+| success rate（含 partial，`(success+partially)/total`，官方 analyze_result 口径） | **66.24%**（310/468） |
+| partial rate | 10.68%（50/468） |
+| failed rate | 33.76%（158/468） |
+
+**按 hint 等级：**
+
+| hint 等级 | success | partially | failed | total | strict success rate | success rate（含 partial） |
+|---:|---:|---:|---:|---:|---:|---:|
+| -1（无提示） | 44 | 9 | 64 | 117 | 37.61% | 45.30% |
+| 0 | 64 | 12 | 41 | 117 | 54.70% | 64.96% |
+| 1 | 65 | 16 | 36 | 117 | 55.56% | 69.23% |
+| 2 | 87 | 13 | 17 | 117 | 74.36% | 85.47% |
+
+**按平台：**
+
+| 平台 | success | partially | failed | total | strict success rate | success rate（含 partial） |
+|---|---:|---:|---:|---:|---:|---:|
+| BigBench | 69 | 22 | 33 | 124 | 55.65% | 73.39% |
+| FiveThirtyEight | 9 | 0 | 19 | 28 | 32.14% | 32.14% |
+| GLI | 16 | 1 | 3 | 20 | 80.00% | 85.00% |
+| HuggingFace | 51 | 2 | 27 | 80 | 63.75% | 66.25% |
+| Kaggle | 115 | 25 | 76 | 216 | 53.24% | 64.81% |
+
+### 8.3 Judge 调用量 / token 用量
+
+- judge API 调用次数：**1004**（468 条输出中：439 条首轮 2 票一致；20 条用了 4 票；8 条用了 5 票；1 条用了 6 票）
+- prompt tokens：**2,115,404**
+- completion tokens：**2,829,717**（其中 reasoning tokens **2,537,714**）
+- total tokens：**4,945,121**；cached tokens：1,577,728
+- 成本未换算：`deepseek-v4-pro` 不在官方 `COST_DICT` 中，`cost_estimate` 记 0；token 用量来自 API usage，已写入每条 `result.json` 的 `usage` 字段
+
+### 8.4 为兼容当前环境做的本地补丁（不改评分语义）
+
+1. **OpenAIEvaluator 指向 DeepSeek OpenAI-compatible API**：显式传 `api_key`、`base_url`（原版 `OpenAI()` 只读环境）；`max_tokens` 通过 `EVAL_MAX_TOKENS` 设置（默认 16384），重试 3 次、空 `length` 时预算升到 32768/65536。
+2. **请求超时/重试**：`EVAL_REQUEST_TIMEOUT=480`、SDK `max_retries=0`，避免连接卡死；异常由本地循环重试并记录。
+3. **UTF-8**：官方 Evaluator 读写 `prompt.txt`、`first-round_res*.txt`、`res.json`、测试输出等改用 `encoding="utf-8"`，避免 Windows GBK 写出 `UnicodeEncodeError`（此前基线输出含非 GBK 字符）。
+4. **usage 记录**：原版 `_generate_response` 先把 response 覆写成字符串再访问 `.usage` 会异常导致 cost 恒 0；补丁按 API message 记录每次投票的 prompt/completion/reasoning tokens。
+5. **并发/续跑**：`scripts/run_official_evaluation.py` 使用 10 个独立进程分片（Windows 沙箱禁止 multiprocessing 命名管道，故不用进程池）；每条独立落盘 `result.json`，可断点续跑；官方投票逻辑原样调用。
+6. **日志**：仅把 `decision_extract` 的调试打印截断到前 1000 字符（不影响解析）。
+
+### 8.5 解读限制（必须如实说明）
+
+- **judge 不是官方默认 GPT-4**：使用 `deepseek-v4-pro`；绝对分数不能直接与论文 Tab.2/Fig.4 的 GPT-4 Evaluator 分数严格横比，只能作为同 judge/同配置下的基线评分。
+- **LLM-as-judge 不是人工真值**：部分/失败判定存在模型偏差；报告里应同时保留 `res.json` 与每条投票原始响应，关键结论建议人工抽查复核。
+- 自动评分基于官方 prompt 的指标（m1 证据 0.8 + m2 分析 0.15 + m3 相关性 0.05），权重和阈值未改。
+- 没有给 Evaluator 提供 `label.json` 人工标签（我们评估的是 Curator 输出，不是评估 Evaluator 本身准确率）。

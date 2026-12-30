@@ -1,0 +1,20 @@
+The issue describes **one primary problem**: two columns starting with `Z` in `marketing_campaign.csv` (`Z_CostContact` and `Z_Revenue`) are missing descriptions in `datacard.md`.
+
+The agent’s answer:
+- Correctly identifies both missing columns: `Z_CostContact` and `Z_Revenue`.
+- Provides exact evidence from the CSV header and notes that `datacard.md` lists descriptions for `Complain` and `Response` but not for the two `Z` columns.
+- Explains the impact: incomplete data dictionary, users unable to determine meaning, type, allowed values, or whether the columns are metadata/constant fields.
+- Reasoning is directly relevant to the issue.
+
+Metric ratings:
+- **m1**: 1.0 — full score; all issues in the reference were spotted with precise contextual evidence.
+- **m2**: 1.0 — provides detailed analysis of the impact and implications.
+- **m3**: 1.0 — reasoning is directly tied to the described issue.
+
+Weighted total:
+- m1: `1.0 × 0.8 = 0.8`
+- m2: `1.0 × 0.15 = 0.15`
+- m3: `1.0 × 0.05 = 0.05`
+- Total: `1.0`
+
+decision: success

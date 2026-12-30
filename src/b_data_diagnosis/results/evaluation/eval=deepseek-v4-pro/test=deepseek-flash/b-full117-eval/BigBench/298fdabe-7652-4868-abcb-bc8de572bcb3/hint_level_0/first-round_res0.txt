@@ -1,0 +1,19 @@
+The issue describes multiple examples in `task.json` where `target_scores` contain only `0` scores, meaning no correct answer is marked.
+
+The provided context includes several such all-zero examples:
+- “ಚಿಕ್ಕ ಮನೇಲಿ ಚಕ್ಕೆ ತುಂಬಿವೆ…”
+- “ಸಾವಿರ ತರುತ್ತೆ ಲಕ್ಷ ತರುತ್ತೆ…”
+- “ಗಂಟೆ ಹೊಡೆಯುತ್ತಾನೆ ಪೂಜಾರಿ ಅಲ್ಲ…”
+- “ಅಟ್ಟದ ಮೇಲೆ ಪುಟ್ಟ ಲಕ್ಷ್ಮಿ…”
+
+The agent’s answer identifies the correct type of issue and gives specific evidence for three examples of missing correct answers. However, it only clearly matches one of the examples present in the provided context, and it does not cover all affected examples shown there. It also provides useful analysis about why all-zero `target_scores` is invalid for a multiple-choice task.
+
+Ratings:
+- m1: 0.5 — It identifies the issue and gives some precise evidence, but only partially covers the relevant context examples.
+- m2: 0.7 — It explains the impact reasonably well, noting that one choice should have score 1 and that all-zero scoring breaks multiple-choice grading.
+- m3: 0.9 — The reasoning is directly relevant to the reported issue.
+
+Weighted sum:  
+0.5 × 0.8 + 0.7 × 0.15 + 0.9 × 0.05 = 0.4 + 0.105 + 0.045 = 0.55
+
+decision: partially

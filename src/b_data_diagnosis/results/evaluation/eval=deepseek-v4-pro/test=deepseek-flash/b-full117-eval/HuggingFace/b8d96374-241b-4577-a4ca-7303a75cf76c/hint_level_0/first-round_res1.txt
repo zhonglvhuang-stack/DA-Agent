@@ -1,0 +1,17 @@
+The issue centers on **missing language metadata** in the dataset’s `README.md` YAML block.
+
+The agent’s first reported issue directly identifies this:
+- It notes that `Languages: English` exists only in prose.
+- It states that the YAML frontmatter lacks a `language` field.
+- It explains the consequence: automated consumers cannot discover the dataset language from metadata.
+
+This matches the target issue. The other reported issues are unrelated, but per the rules, they should not penalize the agent.
+
+Ratings:
+- **m1** = 1.0 → weighted: 0.8 × 1.0 = 0.80
+- **m2** = 0.8 → weighted: 0.15 × 0.8 = 0.12
+- **m3** = 1.0 → weighted: 0.05 × 1.0 = 0.05
+
+Total score: **0.97**
+
+decision: success

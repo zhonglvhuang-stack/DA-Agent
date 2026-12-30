@@ -1,0 +1,20 @@
+The issue in the reference is a single problem: integer keys are used in YAML metadata in `README.md`, and they should be strings because the Hub does not support/preserve integer YAML keys.
+
+The agent’s answer:
+- Correctly identifies the exact issue in `README.md`.
+- Provides precise evidence showing the unquoted integer keys `0` through `4` under `class_label.names`.
+- Explains why this is an issue: YAML integers are transformed to strings by the Hub/server and should be written as string keys.
+- The reasoning is directly relevant to the declared issue.
+
+Rating:
+- m1: 1.0 — The issue is accurately identified with correct contextual evidence.
+- m2: 1.0 — The answer explains the implication and impact on Hub compatibility, not just repeating the hint.
+- m3: 1.0 — The reasoning is directly tied to the specific issue.
+
+Weighted score:
+- m1: 0.8 × 1.0 = 0.8
+- m2: 0.15 × 1.0 = 0.15
+- m3: 0.05 × 1.0 = 0.05
+- Total = 1.0
+
+decision: success

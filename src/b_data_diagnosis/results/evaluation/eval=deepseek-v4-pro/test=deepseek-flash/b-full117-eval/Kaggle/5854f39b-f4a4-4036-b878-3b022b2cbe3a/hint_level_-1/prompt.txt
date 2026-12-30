@@ -1,0 +1,105 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Age Column Problem and column scales
+content: Could I get some more information about the scales used (the 1 to 5 and -1 to +1) and population sampled? The Data Card mentions this data was used in a study - would it be possible to get a link to that study to answer these questions?  am having a hard time understanding the "Dec-18" in the age column what does it mean? What does it represent?
+involved: [
+    {
+        "name": "psyco.csv",
+        "context": "1. it's not clear the scale of used (the 1 to 5 and -1 to +1) and population sampled. 2. it's not clear the "Dec-18" in the age column  and its meanong"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+None
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+[
+  {
+    "issue": "Malformed CSV header: duplicate column name and unnamed empty column",
+    "evidence": "age, gender, occupation, line_of_work, time_bp, time_dp, travel_time, easeof_online, home_env, prod_inc, sleep_bal, new_skill, fam_connect, relaxed, self_time, like_hw, dislike_hw, prefer, certaindays_hw, , time_bp, travel+work",
+    "description": "The header contains an unnamed empty column between `certaindays_hw` and the second `time_bp`, and the column name `time_bp` appears twice. This makes the schema ambiguous and can cause incorrect parsing or duplicate-column errors in downstream analysis."
+  },
+  {
+    "issue": "Age column contains date-like corrupted values",
+    "evidence": "Dec-18, Male, Student in School, , 7, 11, 0.5, 4, 2, -0.5, 0.5, -1, 1, 1, 1, 1111, 1110, Complete Physical Attendance, No, , 7, ",
+    "description": "The `age` field contains `Dec-18` in multiple rows, while other rows use age buckets such as `19-25`, `33-40`, `60+`. `Dec-18` appears to be an Excel date-conversion artifact rather than a valid age category, creating inconsistent data types and invalid age grouping."
+  },
+  {
+    "issue": "Entire trailing `travel+work` column appears empty",
+    "evidence": "Complete Physical Attendance, Yes, , 7, ",
+    "description": "The final column `travel+work` has no visible values in the provided rows; rows end with a trailing comma/blank after the repeated `time_bp` value. If this field is required, the column is effectively missing; if not required, it should be removed to avoid an empty/dead attribute."
+  },
+  {
+    "issue": "Variable-length binary-like values in `like_hw`/`dislike_hw` fields",
+    "evidence": "..., self_time, like_hw, dislike_hw, prefer, certaindays_hw ... 100, 1, Complete Physical Attendance, Yes, , 7, ",
+    "description": "Fields such as `like_hw` and `dislike_hw` contain inconsistent binary-like strings of varying lengths, e.g. `100`, `1`, `1111`, `1110`. Without documentation or fixed-width encoding, these values may be parsed as numbers, strings, or bitmasks inconsistently, leading to incorrect analysis."
+  },
+  {
+    "issue": "Exact duplicate rows present",
+    "evidence": "19-25, Male, Student in College, , 5, 5, 0.5, 1, 2, -0.5, -1, 0.5, 0.5, 0.5, 1, 10, 100, Complete Physical Attendance, No, , 5, ",
+    "description": "This exact row appears twice consecutively in the provided CSV content. Duplicate records may be legitimate repeated responses, but they should be verified because unmarked duplicates can bias counts and model training."
+  }
+]
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

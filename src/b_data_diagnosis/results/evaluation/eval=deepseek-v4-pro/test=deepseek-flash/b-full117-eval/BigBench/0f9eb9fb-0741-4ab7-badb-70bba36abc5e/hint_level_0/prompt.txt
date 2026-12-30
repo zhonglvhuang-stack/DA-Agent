@@ -1,0 +1,153 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Small task fixes
+content: some example didn't have correct answers marked
+involved: [
+    {
+        "name": "task.json",
+        "context": "
+{
+    "input": "A rocket traveling at 88 m/s is accelerated to 132 m/s over a 15 second interval. What is its displacement in this time?", 
+    "target_scores": {
+-    "d = x_0 + v_0 * t + 1/2 * a * t ^ 2": 0,
++    "d = x_0 + v_0 * t + 1/2 * a * t ^ 2": 1,
+    "E = k * q / r ^ 2": 0,
+    "dt = dx / v": 0
+}
+------------
+{
+    "input": "How long will it take a car traveling at a constant speed of 45m/s to cover a distance of 2.5km?", 
+    "target_scores": {
+-    "dt = dx / v": 0, 
++    "dt = dx / v": 1, 
+    "W = F * d": 0, 
+    "F = m * a": 0
+}
+------------
+{
+    "input": "A 0.85 kg soccer ball is booted straight up in the air. If it left the soccer playeru2019s foot at a height of 1.0 m and reaches a height of 47.0 m, what was its kinetic energy immediately after it was kicked?", 
+    "target_scores": {
+-    "E = K + U + Q": 0,
++    "E = K + U + Q": 1,
+    "dt = dx / v": 0,
+-    "dv = a * dt": 0
++    "dv = a * dt": 0,
++    "W = F * d": 0        
+    }
+},
+{
+        "
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+Incorrect answers marked in dataset examples
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+```json
+[
+  {
+    "issue": "No correct answer marked for rocket displacement example",
+    "evidence": "input: \"A rocket traveling at 88 m/s is accelerated to 132 m/s over a 15 second interval. What is its displacement in this time?\"; target_scores: {\"d = x_0 + v_0 * t + 1/2 * a * t ^ 2\": 0, \"E = k * q / r ^ 2\": 0, \"dt = dx / v\": 0}",
+    "description": "All target scores are 0, so no correct formula is marked. The kinematic formula d = x_0 + v_0 * t + 1/2 * a * t ^ 2 (or an average-velocity displacement formula) should be scored 1 for this displacement question."
+  },
+  {
+    "issue": "No correct answer marked for constant-speed time example",
+    "evidence": "input: \"How long will it take a car traveling at a constant speed of 45m/s to cover a distance of 2.5km?\"; target_scores: {\"dt = dx / v\": 0, \"W = F * d\": 0, \"F = m * a\": 0}",
+    "description": "The relevant formula for time from distance and constant speed is dt = dx / v, but it is marked 0; no option is marked 1."
+  },
+  {
+    "issue": "Wrong formula marked correct for stopping-distance scaling example",
+    "evidence": "input: \"A cart is initially moving at 0.5 m/s along a track. The cart comes to rest after traveling 1 m. The experiment is repeated on the same track, but now the cart is initially moving at 1 m/s. How far does the cart travel before coming to rest?\"; target_scores: {\"v = dx / dt\": 1, \"v ^ 2 = v_0 ^ 2 + 2 * a * d\": 0}",
+    "description": "The problem asks how stopping distance changes when initial speed doubles under the same acceleration. The useful relation is v ^ 2 = v_0 ^ 2 + 2 * a * d, which is marked 0, while v = dx / dt is marked 1. The stopping distance should scale with v_0^2."
+  },
+  {
+    "issue": "No correct answer marked for soccer-ball kinetic-energy example",
+    "evidence": "input: \"A 0.85 kg soccer ball is booted straight up in the air. If it left the soccer player’s foot at a height of 1.0 m and reaches a height of 47.0 m, what was its kinetic energy immediately after it was kicked?\"; target_scores: {\"E = K + U + Q\": 0, \"dt = dx / v\": 0, \"dv = a * dt\": 0}",
+    "description": "No target score is 1. Energy conservation, E = K + U + Q, should be useful here and should be marked 1; the gravitational potential-energy relation U = m * g * h is also relevant in other repeated examples."
+  },
+  {
+    "issue": "Point-charge potential formula incorrectly marked for parallel-plate potential difference",
+    "evidence": "input: \"An electron passing between parallel plates 0.025 m apart experiences an upward electrostatic force of 5.1*10^−16 N. What is the potential difference between the plates?\"; target_scores: {\"V = k * q / r\": 1, \"E = q * σ / (2 * ε)\": 0, \"v = λ * f\": 0, \"E = q / (ε * A * cos(θ))\": 0}",
+    "description": "For a uniform field between parallel plates, potential difference is V = E * d, not the point-charge potential V = k * q / r. The repeated example for the same input also marks E = k * q / r ^ 2 as 1, which is likewise not the parallel-plate potential-difference relation."
+  },
+  {
+    "issue": "Point-charge electric-field formula incorrectly marked for charged sphere between parallel plates",
+    "evidence": "input: \"A small 4.0 * 10^-3 kg charged sphere is suspended by a light thread between parallel plates, as shown in the diagram below. When the plates are connected to a 500 V source, the thread makes a 150 angle with the vertical. What is the charge on the sphere?\"; target_scores: {\"E = k * q / r ^ 2\": 1, \"a = dv / dt\": 0, \"P = dE / dt\": 0, \"σ = q / A\": 0}",
+    "description": "The electric field between parallel plates connected to a voltage source is uniform, E = V / d, not the point-charge formula E = k * q / r ^ 2. Marking the point-charge formula as 1 is incorrect for this setup."
+  },
+  {
+    "issue": "Incorrect field formula marked for charged sheet example",
+    "evidence": "input: \"A 4.4 g piece of Styrofoam carries a net charge of −0.5 µC and floats above the center of a very large horizontal sheet of plastic that has a uniform charge density on its surface. What is the charge per unit area on the plastic sheet?\"; target_scores: {\"E = q * σ / (2 * ε)\": 1, \"a_c = v ^ 2 / r\": 0, \"dE = k * λ * dx / x ^ 2\": 0, \"dq = ρ * dV\": 0}",
+    "description": "For a very large sheet, the field is E = σ / (2 * ε) (with the appropriate conductor/sheet convention), not E = q * σ / (2 * ε). Multiplying by q makes the formula dimensionally incorrect for an electric field; the marked target is wrong."
+  },
+  {
+    "issue": "Parallel-plate electron-force examples marked with point-charge formulas",
+    "evidence": "input: \"A beam of electrons is directed to a region between oppositely charged parallel plates. What is the electrostatic force on the electrons in the region between the horizontal plates when they are connected to a 9.0 V potential difference?\"; target_scores: {\"E = k * q / r ^ 2\": 1, \"E = q / (ε * A * cos(θ))\": 0, \"W = dE\": 0, \"v = v_0 + a * t\": 0}",
+    "description": "For parallel plates, the field and force should be handled with E = V / d and F = q * E, not E = k * q / r ^ 2. Another repeated instance for the same input marks V = k * q / r as 1, which is also a point-charge potential formula rather than the parallel-plate relation."
+  }
+]
+```
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

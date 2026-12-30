@@ -1,0 +1,20 @@
+The issue in the reference is specifically: **sale unit is not clarified in the datacard**, causing confusion.
+
+The agent’s answer includes this issue as the first item:
+
+- **Issue identified:** “Sales fields lack units and definitions”
+- **Evidence:** quotes the datacard line listing `NA_Sales`, `EU_Sales`, etc.
+- **Explanation:** states that the datacard does not specify units/scale, define `Other_Sales`, or clarify whether `Global_Sales` is a sum of regional sales, and notes the consequence that users cannot correctly interpret or compare sales values.
+
+This directly addresses the reference issue with correct contextual evidence. The additional unrelated issues do not reduce the rating, per the rules.
+
+**Metric ratings:**
+
+- **m1:** 1.0 — Accurately spotted the specific issue and provided precise evidence.
+- **m2:** 1.0 — Provided a clear explanation of the impact, not just a repetition of the hint.
+- **m3:** 1.0 — Reasoning is directly relevant to the sale-unit clarification problem.
+
+Weighted total:  
+\(0.8 \times 1.0 + 0.15 \times 1.0 + 0.05 \times 1.0 = 1.0\)
+
+**decision: success**

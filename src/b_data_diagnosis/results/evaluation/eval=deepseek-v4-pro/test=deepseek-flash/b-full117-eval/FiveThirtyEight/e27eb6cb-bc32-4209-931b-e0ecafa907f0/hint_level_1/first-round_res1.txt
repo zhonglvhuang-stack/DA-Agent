@@ -1,0 +1,21 @@
+Issue analysis: There is exactly one issue in the provided `<issue>`: the `dem_candidates.csv` file is missing the expected `Gender` column, even though `README.md` says it should be present.
+
+The agent’s answer identifies a missing column, but it identifies the wrong one: it claims the missing column is `Party`, not `Gender`. The agent provides header evidence related to missing party affiliation, which is unrelated to the specific issue. It does not mention the `Gender` column at all, nor does it connect the missing column to the README’s documented `Gender` field.
+
+Metric ratings:
+
+- **m1 (Precise Contextual Evidence)**: 0.0  
+  The agent did not identify the specific missing `Gender` column. Its evidence relates only to `Party`, which is not the issue.
+
+- **m2 (Detailed Issue Analysis)**: 0.0  
+  The analysis explains implications of a missing `Party` column, not the missing `Gender` column. It does not show understanding of the actual issue.
+
+- **m3 (Relevance of Reasoning)**: 0.0  
+  The reasoning is not directly relevant to the specific issue described.
+
+Weighted sum:  
+0.8 × 0.0 + 0.15 × 0.0 + 0.05 × 0.0 = 0.0
+
+This is below 0.45.
+
+**decision: failed**

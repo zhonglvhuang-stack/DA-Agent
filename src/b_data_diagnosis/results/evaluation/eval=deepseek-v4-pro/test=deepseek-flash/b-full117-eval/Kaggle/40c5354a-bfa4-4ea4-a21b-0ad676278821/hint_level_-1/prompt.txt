@@ -1,0 +1,116 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: typo at rows 17, 18
+content: for people using this dataset, I found a type in these 2 lines: he names of the Team and its Opponent are the same:
+
+Date Team Opponent Goal.Scored Ball.Possession
+
+17 17-06-2018 Costa Rica Costa Rica 0 50
+
+18 17-06-2018 Serbia Serbia 1 50
+involved: [
+    {
+        "name": "FIFA_2018_Stats.csv",
+        "context": "17-06-2018,Costa Rica,Costa Rica,0,50,10,3,3,4,5,1,18,2,83,428,107,18,2,0,0,No,,Group Stage,No,0,,
+17-06-2018,Serbia,Serbia,1,50,10,3,5,2,4,3,19,3,83,392,109,15,2,0,0,Yes,56,Group Stage,No,0,,"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+None
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+I reviewed both uploaded files for general data-integrity and consistency issues (no specific `<hint>` was supplied). I found the following potential issues:
+
+```json
+[
+  {
+    "issue": "Team and Opponent are identical for two rows on 17-06-2018",
+    "evidence": "17-06-2018, Costa Rica, Costa Rica, 0, 50, 10, 3, 3, 4, 5, 1, 18, 2, 83, 428, 107, 18, 2, 0, 0, No, , Group Stage, No, 0, , \n17-06-2018, Serbia, Serbia, 1, 50, 10, 3, 5, 2, 4, 3, 19, 3, 83, 392, 109, 15, 2, 0, 0, Yes, 56, Group Stage, No, 0, , ",
+    "description": "The CSV contains two match rows where Team equals Opponent: 'Costa Rica, Costa Rica' and 'Serbia, Serbia'. In a match-level dataset, Team and Opponent should be opposing sides. This corrupts the Costa Rica–Serbia match pairing and will break match-level joins/aggregations. The Opponent values should presumably be Serbia and Costa Rica respectively."
+  },
+  {
+    "issue": "1st Goal times are inconsistent with own-goal records in Poland–Senegal and Egypt–Russia",
+    "evidence": "19-06-2018, Poland, Senegal, 1, 57, 10, 4, 5, 1, 3, 3, 18, 1, 88, 552, 110, 8, 1, 0, 0, No, 37, Group Stage, No, 0, 1, 37\n19-06-2018, Senegal, Poland, 2, 43, 8, 2, 4, 2, 3, 3, 11, 3, 81, 328, 107, 15, 2, 0, 0, Yes, 60, Group Stage, No, 0, , \n19-06-2018, Russia, Egypt, 3, 47, 11, 3, 5, 3, 7, 0, 10, 0, 76, 380, 115, 11, 1, 0, 0, Yes, 59, Group Stage, No, 0, , \n19-06-2018, Egypt, Russia, 1, 53, 13, 1, 8, 4, 4, 0, 11, 1, 81, 438, 110, 10, 1, 0, 0, No, 47, Group Stage, No, 0, 1, 47",
+    "description": "The 1st Goal field appears to use the own-goal time for the team that conceded the own goal, rather than for the team credited with the goal. In Poland–Senegal, Poland has Own goals=1 at 37 and 1st Goal=37, but Poland's own goal is not Poland's first goal; Senegal's first goal should be 37, and Poland's first goal should be later. Similarly, Egypt has Own goals=1 at 47 and 1st Goal=47, but the 47th-minute own goal is Russia's first goal; Russia has 1st Goal=59, while Egypt's first goal should be later. This misstates scoring chronology."
+  },
+  {
+    "issue": "Own goal in France–Croatia final is attributed to the wrong team",
+    "evidence": "15-07-2018, France, Croatia, 4, 39, 8, 6, 1, 1, 2, 1, 14, 1, 75, 271, 99, 14, 2, 0, 0, Yes, 18, Final, No, 0, 1, 18\n15-07-2018, Croatia, France, 2, 61, 15, 3, 8, 4, 6, 1, 15, 3, 83, 547, 100, 13, 1, 0, 0, No, 28, Final, No, 0, , ",
+    "description": "The France row records Own goals=1 and Own goal Time=18, while also recording France's 1st Goal=18. That is internally inconsistent: the 18th-minute own goal was committed by Croatia and credited as France's goal. The Own goals=1/time=18 record should be on the Croatia row, not the France row."
+  },
+  {
+    "issue": "Brazil has Goal Scored=1 but 1st Goal is blank in Brazil–Belgium",
+    "evidence": "06-07-2018, Brazil, Belgium, 1, 57, 26, 9, 7, 10, 8, 1, 16, 2, 89, 557, 104, 14, 2, 0, 0, No, , Quarter Finals, No, 0, 1, 13\n06-07-2018, Belgium, Brazil, 2, 43, 8, 3, 3, 2, 4, 0, 15, 9, 83, 370, 105, 16, 2, 0, 0, Yes, 13, Quarter Finals, No, 0, , ",
+    "description": "The Brazil row has Goal Scored=1 but an empty 1st Goal field. Brazil's Own goals=1 at 13 is the own goal Brazil conceded, so it does not satisfy Brazil's own Goal Scored value. Brazil's scored goal came later, so 1st Goal should be populated. The current row is internally inconsistent because Goal Scored > 0 but 1st Goal is missing."
+  },
+  {
+    "issue": "Man of the Match is marked Yes for Germany in a 0–1 loss to Mexico",
+    "evidence": "17-06-2018, Germany, Mexico, 0, 60, 25, 9, 9, 7, 8, 1, 17, 3, 88, 595, 110, 10, 2, 0, 0, Yes, , Group Stage, No, 0, , \n17-06-2018, Mexico, Germany, 1, 40, 12, 4, 6, 2, 1, 2, 11, 9, 82, 281, 106, 15, 2, 0, 0, No, 35, Group Stage, No, 0, , ",
+    "description": "Germany is recorded with Goal Scored=0 and Man of the Match=Yes, while Mexico won 1–0 and is recorded as No. A losing player can theoretically win Man of the Match, but this combination is highly suspicious for a match-level field and likely indicates the award was assigned to the wrong team/row. This should be verified against the official match record."
+  }
+]
+```
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

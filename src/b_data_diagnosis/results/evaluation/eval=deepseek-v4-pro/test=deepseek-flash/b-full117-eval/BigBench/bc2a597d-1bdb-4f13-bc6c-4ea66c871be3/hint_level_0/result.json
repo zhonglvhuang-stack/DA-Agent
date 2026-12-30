@@ -1,0 +1,43 @@
+{
+  "scenario": "BigBench",
+  "case_id": "bc2a597d-1bdb-4f13-bc6c-4ea66c871be3",
+  "hint_level": 0,
+  "decision": "success",
+  "judge_model": "deepseek-v4-pro",
+  "test_model_id": "deepseek-flash",
+  "test_stamp": "b-full117",
+  "stamp": "b-full117-eval",
+  "first_round_voters": 2,
+  "prompt_template": "prompts/evaluate_with_metrics.txt",
+  "completed_at": "2026-12-30T17:18:20+08:00",
+  "elapsed_s": 54.64,
+  "usage": [
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:17:50",
+      "prompt_tokens": 2000,
+      "completion_tokens": 1776,
+      "total_tokens": 3776,
+      "reasoning_tokens": 1316,
+      "cached_tokens": 1280
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:18:20",
+      "prompt_tokens": 2000,
+      "completion_tokens": 2091,
+      "total_tokens": 4091,
+      "reasoning_tokens": 1634,
+      "cached_tokens": 1920
+    }
+  ],
+  "cost_estimate": 0.0,
+  "answer_bytes": 1597,
+  "prompt_chars": 8263
+}

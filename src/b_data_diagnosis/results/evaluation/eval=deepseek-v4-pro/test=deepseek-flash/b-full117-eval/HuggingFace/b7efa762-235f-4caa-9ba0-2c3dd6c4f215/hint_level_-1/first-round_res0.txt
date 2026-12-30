@@ -1,0 +1,18 @@
+The reference `<issue>` contains one main issue: the license in the README (`cc-by-nc-4.0`) does not match the license tag in `tags.html` (`mit`).
+
+The agent’s answer correctly identifies this issue and provides precise contextual evidence from both files. It also explains the significance: the two licenses have different reuse terms, and the inconsistency remains in the provided files.
+
+The agent additionally mentions an unrelated issue about `task_categories`, but according to the rules, unrelated issues/examples should not reduce the score if the main issue is correctly identified.
+
+Metric scoring:
+
+- **m1**: 1.0 — Correctly spotted the relevant license mismatch with accurate evidence.  
+  Weighted: `0.8 × 1.0 = 0.8`
+- **m2**: 1.0 — Provided a detailed explanation of the mismatch and its implications.  
+  Weighted: `0.15 × 1.0 = 0.15`
+- **m3**: 1.0 — Reasoning is directly relevant to the license mismatch.  
+  Weighted: `0.05 × 1.0 = 0.05`
+
+Total score: `0.8 + 0.15 + 0.05 = 1.0`
+
+**decision: success**

@@ -1,0 +1,128 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Variable meaning are not clear.
+content: Hello,
+I am currently working on a project using your dataset and I would like to know if you could give me more information about the following variables :
+-PROP_TYPE
+-P1_EMP_STATUS
+-P1_POLICY_REFUSED
+-OCC_STATUS
+-OWNERSHIP_TYPE
+-ROOF_CONSTRUCTION
+-WALL_CONSTRUCTION
+-HP1_ADDON_PRE_REN
+-HP2_ADDON_PRE_REN
+-HP3_ADDON_PRE_REN
+-POL_STATUS
+
+Thank you for your help,
+Also, Has anyone managed to figure out what the 'UNSPEC_HRP_PREM' stands for? It seems it is some sort of addition to the premium amount based on miscellaneous (unspecified) things and the 'HRP'? I haven't been able to find out what this HRP could mean.
+involved: [
+    {
+        "name": "home_insurance.csv",
+        "context": "in this file, a lot of variable are not explained, and this leads to confusion. For example, these variable abbreviation are not informative: -PROP_TYPE
+-P1_EMP_STATUS
+-P1_POLICY_REFUSED
+-OCC_STATUS
+-OWNERSHIP_TYPE"
+    },
+    {
+        "name": "readme.md",
+        "context": "In the readme, a lot of variables are not explained. such as P1_EMP_STATU, P1_POLICY_REFUSED, etc. "
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+variables in CSV file and README lacking clear definitions
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+[
+  {
+    "issue": "CSV variables lack clear definitions/codebook",
+    "evidence": "CSV header: `QUOTE_DATE, COVER_START, CLAIM3YEARS, P1_EMP_STATUS, P1_PT_EMP_STATUS, BUS_USE, CLERICAL, AD_BUILDINGS, RISK_RATED_AREA_B, SUM_INSURED_BUILDINGS, NCD_GRANTED_YEARS_B, AD_CONTENTS, RISK_RATED_AREA_C, SUM_INSURED_CONTENTS, NCD_GRANTED_YEARS_C, CONTENTS_COVER, BUILDINGS_COVER, SPEC_SUM_INSURED, SPEC_ITEM_PREM, UNSPEC_HRP_PREM, ... POL_STATUS, i, Police`",
+    "description": "The dataset exposes many abbreviated or domain-specific variables but provides no clear variable definitions in the supplied context. Without definitions, allowed values, data types, units, and identifier roles cannot be determined. This is especially problematic for fields such as `i`, `Police`, `MTA_FAP`, `MTA_APRP`, `P1_PT_EMP_STATUS`, `RISK_RATED_AREA_B`, and `UNSPEC_HRP_PREM`."
+  },
+  {
+    "issue": "Date formats are ambiguous and inconsistent",
+    "evidence": "Row values under `QUOTE_DATE, COVER_START`: `11/22/2007, 22/11/2007` and `11/23/2007, 23/11/2007`",
+    "description": "`QUOTE_DATE` appears to use MM/DD/YYYY while `COVER_START` appears to use DD/MM/YYYY. No date-format definition is provided. Dates such as `01/02/2008` would be ambiguous without explicit format rules."
+  },
+  {
+    "issue": "Categorical codes and missing-value conventions are undefined",
+    "evidence": "First row includes `CLAIM3YEARS=N`, `P1_EMP_STATUS=R`, `P1_MAR_STATUS=O`, `P1_SEX=M`, `PAYMENT_METHOD=PureDD`, `POL_STATUS=Lapsed`; many fields contain blanks. Row 82 begins: `11/27/2007, , , , , ... , 82, P000082`",
+    "description": "The meanings of categorical codes such as `R`, `E`, `S`, `H`, `N`, `U`, `A`, `P`, `D`, `O`, `M`, and `PureDD` are not defined. Blank cells also lack a documented convention, so it is unclear whether they mean missing, unknown, not applicable, or omitted."
+  },
+  {
+    "issue": "Identifier/reference fields are not clearly named or documented",
+    "evidence": "Header tail: `..., POL_STATUS, i, Police`; sample row tail: `..., Lapsed, 1, P000001`",
+    "description": "`i` and `Police` are not self-descriptive. It is unclear whether `i` is a row index, source record ID, or business identifier, and whether `Police` is a policy number or another reference. Clear definitions are needed to avoid incorrect joins, filtering, or leakage."
+  },
+  {
+    "issue": "Monetary/insured-sum units and scales are not defined",
+    "evidence": "Examples: `SUM_INSURED_BUILDINGS=1000000`, `SUM_INSURED_CONTENTS=50000`, `SPEC_ITEM_PREM=44.42`, `UNSPEC_HRP_PREM=12.45`, `LAST_ANN_PREM_GROSS=274.81`",
+    "description": "The dataset does not define currency, whether values are annual/monthly, gross/net, or whether amounts are in actual currency units or scaled units. This makes financial variables difficult to interpret or validate."
+  }
+]
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

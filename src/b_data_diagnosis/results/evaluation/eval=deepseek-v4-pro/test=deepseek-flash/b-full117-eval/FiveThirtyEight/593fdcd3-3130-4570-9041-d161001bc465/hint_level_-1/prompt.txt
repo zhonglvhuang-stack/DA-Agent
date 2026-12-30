@@ -1,0 +1,148 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Duplicate in CSV File
+content: The Grand Illusion by Styx, is duplicated in data/classic-rock/classic-rock-song-list.csv
+involved: [
+    {
+        "name": "classic-rock-song-list.csv",
+        "context": "GRAND ILLUSION,Styx,1977,GRAND ILLUSION by Styx,1,1,1,1
+Lady,Styx,1973,Lady by Styx,1,1,19,19
+Light Up,Styx,1975,Light Up by Styx,1,1,3,3
+Lorelei,Styx,1975,Lorelei by Styx,1,1,4,4
+Renegade,Styx,1978,Renegade by Styx,1,1,116,116
+Suite Madame Blue,Styx,1975,Suite Madame Blue by Styx,1,1,2,2
+The Grand Illusion,Styx,1977,The Grand Illusion by Styx,1,1,14,14"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+None
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+# Dataset Review - Issues Found
+
+## Issue 1: Raw data CSV cannot be parsed due to embedded newlines
+
+**issue**: Unparseable CSV file (`classic-rock-raw-data.csv`)
+
+**evidence**: 
+> `Error reading E:\...\classic-rock-raw-data.csv: new-line character seen in unquoted field - do you need to open the file with newline=''?`
+
+**description**: The `classic-rock-raw-data.csv` file cannot be parsed by a standard CSV reader because it contains new-line characters inside unquoted fields. This indicates malformed CSV structure (likely embedded line breaks within text fields such as song titles or artist names) that will break any downstream data-loading pipeline unless the file is opened with `newline=''` and the offending fields are properly quoted. Given the two files represent the same dataset (raw vs. processed), this is a reproducibility/ingestion issue for the raw source file.
+
+---
+
+## Issue 2: Impossible release year value ("1071")
+
+**issue**: Incorrect Release Year value in `classic-rock-song-list.csv`
+
+**evidence**:
+> `Levon, Elton John, 1071, Levon by Elton John, 1, 1, 8, 8`
+
+**description**: The `Release Year` for *Levon* by Elton John is recorded as **1071**, which is impossible — Elton John did not exist in the 11th century. The correct release year is **1971** (a transposition/digit typo). This corrupts any year-based analysis (e.g., decade groupings, "Year?" flags) for this row.
+
+---
+
+## Issue 3: Non-year value in the year column
+
+**issue**: Textual website name placed in the `Release Year` field
+
+**evidence**:
+> `Bullfrog Blues, Rory Gallagher, SONGFACTS.COM, Bullfrog Blues by Rory Gallagher, 1, 1, 1, 1`
+
+**description**: The `Release Year` column for *Bullfrog Blues* by Rory Gallagher contains the string **"SONGFACTS.COM"** (a source/website name) instead of a numeric year. This indicates a data-entry/scraping error where a source attribution was mistakenly captured in the year field. It will break any numeric conversion of the column and is inconsistent with the schema (all other rows use 4-digit years or are blank).
+
+---
+
+## Issue 4: Ambiguous / unclear column names
+
+**issue**: Non-self-explanatory column headers in `classic-rock-song-list.csv`
+
+**evidence**:
+> `Song Clean, ARTIST CLEAN, Release Year, COMBINED, First?, Year?, PlayCount, F*G`
+
+**description**: The column headers **`First?`**, **`Year?`**, and **`F*G`** are ambiguous and undocumented. Without a data dictionary/README explanation, consumers cannot reliably determine their semantics (e.g., `First?`/`Year?` appear to be boolean indicator flags for whether the *first* appearance / *year* attribution is used in the combined string, and `F*G` may be a profanity-obfuscated label). This reduces the dataset's interpretability and should be documented or renamed to meaningful, self-descriptive headers.
+
+---
+
+## Issue 5: Missing release years while `Year?` flag differs from `First?` semantics
+
+**issue**: Inconsistent handling of missing `Release Year`
+
+**evidence**:
+> `Fantasy, Aldo Nova, , Fantasy by Aldo Nova, 1, 0, 4, 0`
+> `Give Me Love, George Harrison, 1973, Give Me Love by George Harrison, 1, 1, 3, 3`
+
+**description**: Many rows have an empty `Release Year` yet `First? = 1`, while the `Year?` and `F*G` flags drop to `0` and `PlayCount` is retained. The flag columns (`First?`, `Year?`, `F*G`) do not have matching values in a way that is intuitively transparent (e.g., a row with `First? = 1` but `Year? = 0` and `F*G = 0`), and there is no documentation explaining how missing years are treated or how these flags are derived. This creates ambiguity in the meaning of the boolean columns, especially when compared against the README (which should define them).
+
+---
+
+### Summary of recommended fixes
+1. Re-generate/repair `classic-rock-raw-data.csv` with proper CSV quoting (or document the required `newline=''` parsing convention).
+2. Correct `1071` → `1971` for *Levon*.
+3. Move the source name out of the year field for *Bullfrog Blues* (or leave the year blank).
+4. Rename/document `First?`, `Year?`, `F*G` headers in the README and add a data dictionary.
+5. Document the missing-year handling and the derivation logic for the boolean flags.
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

@@ -1,0 +1,79 @@
+{
+  "scenario": "Kaggle",
+  "case_id": "38e272da-6c3d-4eda-b3f1-8fd55be28ebe",
+  "hint_level": -1,
+  "decision": "success",
+  "judge_model": "deepseek-v4-pro",
+  "test_model_id": "deepseek-flash",
+  "test_stamp": "b-full117",
+  "stamp": "b-full117-eval",
+  "first_round_voters": 2,
+  "prompt_template": "prompts/evaluate_with_metrics.txt",
+  "completed_at": "2026-12-30T17:43:49+08:00",
+  "elapsed_s": 514.67,
+  "usage": [
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:36:22",
+      "prompt_tokens": 3027,
+      "completion_tokens": 5190,
+      "total_tokens": 8217,
+      "reasoning_tokens": 4837,
+      "cached_tokens": 768
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:38:19",
+      "prompt_tokens": 3027,
+      "completion_tokens": 8442,
+      "total_tokens": 11469,
+      "reasoning_tokens": 8098,
+      "cached_tokens": 2944
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:39:44",
+      "prompt_tokens": 3027,
+      "completion_tokens": 6292,
+      "total_tokens": 9319,
+      "reasoning_tokens": 5959,
+      "cached_tokens": 2944
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:42:11",
+      "prompt_tokens": 3027,
+      "completion_tokens": 10803,
+      "total_tokens": 13830,
+      "reasoning_tokens": 10493,
+      "cached_tokens": 2944
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:43:49",
+      "prompt_tokens": 3027,
+      "completion_tokens": 7493,
+      "total_tokens": 10520,
+      "reasoning_tokens": 7155,
+      "cached_tokens": 2944
+    }
+  ],
+  "cost_estimate": 0.0,
+  "answer_bytes": 5911,
+  "prompt_chars": 11698
+}

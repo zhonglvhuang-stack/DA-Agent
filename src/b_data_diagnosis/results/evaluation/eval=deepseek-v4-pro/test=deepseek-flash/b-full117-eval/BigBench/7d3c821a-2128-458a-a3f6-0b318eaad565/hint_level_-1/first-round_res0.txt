@@ -1,0 +1,19 @@
+The issue in `<issue>` is specifically about fixing indentation in `keywords.md` to use correct Unicode whitespace characters. The affected rows are `toxicity`, `non-English`, and `humor`, which previously used ordinary spaces instead of the special Unicode indentation.
+
+The agent correctly identified this issue, listed the affected rows, cited the relevant evidence, and explained the potential impact on markdown/parsing consistency. It also identified an additional minor formatting issue, but that does not reduce the score for spotting the main issue.
+
+**Metrics:**
+
+- **m1 (Precise Contextual Evidence):** 1.0  
+  The agent accurately identified all key rows involved in the formatting issue and provided specific evidence.
+
+- **m2 (Detailed Issue Analysis):** 1.0  
+  The agent explained why the issue occurred and how it could affect parsing or consistency.
+
+- **m3 (Relevance of Reasoning):** 1.0  
+  The reasoning is directly tied to the formatting/indentation issue in the file.
+
+Weighted score:  
+\(0.8 \times 1.0 + 0.15 \times 1.0 + 0.05 \times 1.0 = 1.0\)
+
+**decision: success**

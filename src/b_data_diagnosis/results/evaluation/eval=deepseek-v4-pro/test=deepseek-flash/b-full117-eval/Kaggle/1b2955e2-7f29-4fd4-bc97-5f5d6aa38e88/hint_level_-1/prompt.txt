@@ -1,0 +1,143 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Description of dataset need amending- England is not synonymous with the UK
+content: So, a quick look at the dataset shows data from England, Wales and Scotland, 3 of the 4 nations that make up the United Kingdom!
+
+In the interests of accuracy - perhaps rename the dataset?
+involved: [
+    {
+        "name": "datacard.md",
+        "context": "Title "Every Pub in England" should be changed to "Every Pub in UK""
+    },
+    {
+        "name": "open_pubs.csv",
+        "context": "All rows that show data from England, Wales and Scotlandshows data from England, Wales and Scotland"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+None
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+## Dataset Review Summary
+
+I reviewed `datacard.md` and `open_pubs.csv` column‑by‑column and row‑by‑row. No `<hint>` was provided, so I performed a general schema / integrity / metadata‑consistency audit. Findings below.
+
+```json
+[
+  {
+    "issue": "Field name mismatch between datacard and CSV header (fsa_id vs fas_id)",
+    "evidence": "datacard.md: \"fsa_id (int): Food Standard Agency's ID for this pub.\"  |  open_pubs.csv header: \"fas_id, name, address, postcode, easting, northing, latitude, longitude, local_authority\"",
+    "description": "The datacard documents the primary key as `fsa_id`, but the CSV header is `fas_id`. Any consumer that builds its schema from the datacard (e.g. a loader keyed on `fsa_id`) will fail or silently drop the ID column. The abbreviation is also inconsistent with the source named in the acknowledgements ('Food Standard Agency'), where the conventional abbreviation is FSA, so one of the two must be corrected to match the other."
+  },
+  {
+    "issue": "Typo / stray character in datacard column definition for 'name'",
+    "evidence": "\"name (string)L Name of the pub\"",
+    "description": "There is an stray capital 'L' between the type annotation and the description: `name (string)L Name of the pub`. This looks like a copy/paste artefact (probably a leftover from `(string): Name of the pub`). It should read `name (string): Name of the pub` for consistency with the other column definitions such as `address (string): Address fields separated by commas.`."
+  },
+  {
+    "issue": "Leading whitespace in CSV header creates column names with spaces",
+    "evidence": "open_pubs.csv header line: \"fas_id, name, address, postcode, easting, northing, latitude, longitude, local_authority\"",
+    "description": "Every column name after `fas_id` is preceded by a space (e.g. `' name'`, `' address'`, `' local_authority'`). Standard CSV parsers do not strip these, so `df['name']` will raise a KeyError while `df[' name']` works. This is inconsistent with the datacard, which lists the columns without leading spaces, and will break downstream code written against the documented schema."
+  },
+  {
+    "issue": "Missing (null) latitude/longitude plus physically impossible easting/northing values",
+    "evidence": "row 5501: \"5501, The Greenstone, Napier Way, Dereham, Norfolk, NR19 1FS, 622675, -5527598, \\N, \\N, Breckland\"  and  row 9360: \"9360, Oyster Bay Sports & Wine Bar, Unit 4, Casino Parade, Eastern Esplanade, Canvey Island, SS8 7FJ, 622675, -5527598, \\N, \\N, Castle Point\"",
+    "description": "Two rows carry a null sentinel (`\\N`) in the documented numeric `latitude`/`longitude` columns, and identical, impossible British National Grid coordinates: northing `-5527598` (valid OSGB northings are roughly 0–1,300,000). Two geographically unrelated pubs (Dereham, Norfolk and Canvey Island, Essex) sharing the exact same bogus pair is clearly a copy/paste or conversion error, not a genuine coincident location. These records will break numeric casting, mapping and any distance/travelling-salesman analysis suggested in the datacard's Inspiration section."
+  },
+  {
+    "issue": "Malformed record with trailing comma and unescaped quotes causing a ragged row",
+    "evidence": "row 7499: \"7499, J D Wetherspoon \\\"The Star\\\",\"105 High Street, Hoddesdon, Hertfordshire, EN11 8TN, 537293, 208856, 51.761556, -0.012036, Broxbourne, \"",
+    "description": "This record has an escaped/printable quote around the name, an opening quote before the address that is never closed, and a trailing comma after `Broxbourne` — it yields 10 fields instead of the 9 declared in the header. Strict parsers will either raise an error or shift `Broxbourne` into a phantom 10th column; the address also absorbs the postcode, easting, northing and lat/long as one huge string. This is a structural data-quality defect in the CSV."
+  },
+  {
+    "issue": "Duplicate records / duplicated coordinates for different pubs at the same postcode",
+    "evidence": "row 30: \"30, Angel Inn, Egremont Street, Glemsford, SUDBURY, Suffolk, CO10 7SA, 582888, 247368, 52.094427, 0.668408, Babergh\"  and  row 725: \"725, The Cock Inn, Egremont Street, Glemsford, SUDBURY, Suffolk, CO10 7BQ...\" -> exact fields: \"725, The Cock Inn, Egremont Street, Glemsford, SUDBURY, Suffolk, CO10 7SA, 582888, 247368, 52.094427, 0.668408, Babergh\"",
+    "description": "Two distinct FSA IDs (`30` Angel Inn and `725` The Cock Inn) share an identical street address string, the identical postcode `CO10 7SA`, and byte-identical coordinates (`582888, 247368, 52.094427, 0.668408`). A whole address block cannot be two different named premises at the same point; either the geocode was duplicated during the FSA/ONS join or one record's address is wrong. This inflates counts and corrupts any spatial aggregation. The same suspicion applies to other coordinate-collision groups (e.g. IDs 294 and 855 at 587393, 241511 in Sudbury), which should be verified."
+  },
+  {
+    "issue": "local_authority value inconsistent with the pub's location",
+    "evidence": "\"3206, The Crown Inn, Crown Inn Public House, Phoenix Park, Wyboston, Bedford, PE19 8EN, 516904, 258028, 52.208094, -0.290575, Huntingdonshire\"",
+    "description": "This record sits amid the Bedford group (post town `Bedford`), yet its `local_authority` is `Huntingdonshire`, a Cambridgeshire district. Wyboston is in the Borough of Bedford. Either the local authority was mis-assigned at the join stage or the address is wrong; every other record in the Bedford batch carries `Bedford`. Grouping by `local_authority` (the natural grouping variable documented in the datacard) will therefore misplace this pub."
+  },
+  {
+    "issue": "Referenced licence document is not included in the upload",
+    "evidence": "datacard.md Acknowledgements: \"The data was derived from the Food Standard Agency's Food Hygiene Ratings and the ONS Postcode Directory. The data is licensed under the Open Government Licence. (See the included .html file.)\"",
+    "description": "The datacard instructs the user to 'See the included .html file' for the Open Government Licence, but only `datacard.md` and `open_pubs.csv` were supplied — no `.html` licence file exists in the upload. Licence attribution requirements (OGL requires linking to the licence text) are therefore unmet, and the documented file inventory in the datacard does not match the delivered files."
+  },
+  {
+    "issue": "Inconsistent null representation / type mismatch against documented schema",
+    "evidence": "datacard.md: \"latitude (decimal)\" / \"longitude (decimal)\" and \"fsa_id (int)\"; CSV rows: \"..., 622675, -5527598, \\N, \\N, Breckland\"",
+    "description": "The datacard declares `latitude`/`longitude` as decimal numeric fields and `fsa_id` as int, but the CSV encodes missing values with the literal two-character token `\\N` (an R/MySQL-style sentinel) rather than an empty field. No missing-value convention is documented in the datacard. A consumer following the datacard's types will hit a cast error on these columns; the datacard should either declare the null token or the CSV should use empty strings."
+  }
+]
+```
+
+### Priority order for the maintainer
+1. **Structural CSV error (row 7499)** and the **bogus `-5527598` northing / `\N` lat‑long rows** — these will crash or corrupt any pipeline.
+2. **`fas_id` vs `fsa_id`** and the **leading whitespace in the header** — break schema-driven loading.
+3. **Duplicate coordinates (IDs 30/725)** and the **Huntingdonshire mislabel (ID 3206)** — silent analytical bias.
+4. **Datacard typo, missing null-value documentation, and the missing `.html` licence file** — metadata/packaging defects.
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

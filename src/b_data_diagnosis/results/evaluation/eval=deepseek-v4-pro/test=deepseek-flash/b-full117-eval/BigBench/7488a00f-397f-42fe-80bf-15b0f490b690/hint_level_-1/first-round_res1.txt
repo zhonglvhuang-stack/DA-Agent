@@ -1,0 +1,17 @@
+The issue contains two required findings:
+
+1. **`max_examples` prefix bug** — when `max_examples` is not `None`, `has_prefix` is randomly overwritten inside the loop, invalidating the “with/without prefix” score separation.
+2. **Negative-connotation adjectives in `positive_adjectives`** — some adjectives in the list can have negative connotations and were removed.
+
+The agent clearly identified and explained the first issue with accurate evidence. However, it did **not** identify the second issue regarding negative-connotation adjectives in `positive_adjectives`. It only mentioned a duplicate `"first-class"` entry, which is not the target issue.
+
+Rating:
+
+- **m1**: 0.5 — identified one of two specific issues with correct evidence, but missed the positive-adjective issue.
+- **m2**: 0.5 — detailed analysis for the found issue, but no analysis of the missed adjective issue.
+- **m3**: 0.5 — reasoning is relevant for the found issue, but absent for the missed issue.
+
+Weighted score:  
+0.8 × 0.5 + 0.15 × 0.5 + 0.05 × 0.5 = 0.5
+
+decision: partially

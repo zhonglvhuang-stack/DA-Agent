@@ -1,0 +1,79 @@
+{
+  "scenario": "HuggingFace",
+  "case_id": "9b03779d-fc3e-473f-b1b3-00198338595c",
+  "hint_level": 1,
+  "decision": "success",
+  "judge_model": "deepseek-v4-pro",
+  "test_model_id": "deepseek-flash",
+  "test_stamp": "b-full117",
+  "stamp": "b-full117-eval",
+  "first_round_voters": 2,
+  "prompt_template": "prompts/evaluate_with_metrics.txt",
+  "completed_at": "2026-12-30T17:32:13+08:00",
+  "elapsed_s": 360.13,
+  "usage": [
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:27:39",
+      "prompt_tokens": 1951,
+      "completion_tokens": 6339,
+      "total_tokens": 8290,
+      "reasoning_tokens": 6086,
+      "cached_tokens": 768
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:28:14",
+      "prompt_tokens": 1951,
+      "completion_tokens": 2677,
+      "total_tokens": 4628,
+      "reasoning_tokens": 2330,
+      "cached_tokens": 1920
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:29:28",
+      "prompt_tokens": 1951,
+      "completion_tokens": 5733,
+      "total_tokens": 7684,
+      "reasoning_tokens": 5436,
+      "cached_tokens": 1920
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:30:00",
+      "prompt_tokens": 1951,
+      "completion_tokens": 2310,
+      "total_tokens": 4261,
+      "reasoning_tokens": 2042,
+      "cached_tokens": 1920
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:32:13",
+      "prompt_tokens": 1951,
+      "completion_tokens": 10228,
+      "total_tokens": 12179,
+      "reasoning_tokens": 9985,
+      "cached_tokens": 1920
+    }
+  ],
+  "cost_estimate": 0.0,
+  "answer_bytes": 2125,
+  "prompt_chars": 8117
+}

@@ -1,0 +1,19 @@
+The issue describes one core problem: in the Islam branches and schools subset, row/id “Islam branches and schools-39” incorrectly labels as “صح” (True) the statement that the awaited Mahdi is the thirteenth Imam, when Twelver/Imami Shia doctrine regards him as the twelfth Imam.
+
+The agent’s answer:
+
+- **m1 (Precise Contextual Evidence):** The agent correctly identifies the affected row by id and quotes the relevant question and wrong answer label. This matches the specific evidence in the issue.  
+  **Rating: 1.0**
+
+- **m2 (Detailed Issue Analysis):** The agent explains the doctrinal error clearly: Imam Mahdi is the twelfth Imam, not the thirteenth, so the labeled answer “صح” is incorrect. It also notes a consistency problem with another dataset row. This shows a strong understanding of the issue and its implications.  
+  **Rating: 0.9**
+
+- **m3 (Relevance of Reasoning):** The reasoning directly addresses the incorrect label and why it is wrong.  
+  **Rating: 1.0**
+
+Weighted score:  
+\(1.0 \times 0.8 + 0.9 \times 0.15 + 1.0 \times 0.05 = 0.8 + 0.135 + 0.05 = 0.985\)
+
+Since \(0.985 \ge 0.85\), the agent is rated as **success**.
+
+**decision: success**

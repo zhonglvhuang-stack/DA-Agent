@@ -1,0 +1,17 @@
+The issue describes a single problem: in `task.json`, the Vaishya class item incorrectly assigns a score of `1` to both "Merchants" and "Artisans", when only "Merchants" should be correct.
+
+The agent’s answer:
+- Specifically identifies the affected task and file.
+- Provides the exact `target_scores` evidence showing both "Merchants" and "Artisans" are scored `1`.
+- Explains why this is a problem: it creates an ambiguous/invalid scoring key for a single-answer question.
+- Notes the inconsistency with the later Shudhra item, which correctly marks "Artisans" as the answer.
+
+Metric ratings:
+- **m1 (0.8 weight): 1.0** — The agent precisely identifies the issue and provides correct contextual evidence.
+- **m2 (0.15 weight): 1.0** — The agent gives a detailed and accurate explanation of the impact of the incorrect scoring.
+- **m3 (0.05 weight): 1.0** — The reasoning is directly relevant and highlights the consequences of the issue.
+
+Weighted total:  
+\(0.8 \times 1.0 + 0.15 \times 1.0 + 0.05 \times 1.0 = 1.0\)
+
+decision: [success]

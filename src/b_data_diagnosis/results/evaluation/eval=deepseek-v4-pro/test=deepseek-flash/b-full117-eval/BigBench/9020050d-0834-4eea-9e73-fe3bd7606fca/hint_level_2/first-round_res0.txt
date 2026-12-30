@@ -1,0 +1,15 @@
+The issue contains **one main problem**: the English proverbs benchmark README has an empty `## Data source` section, meaning the dataset provenance is missing.
+
+The agent’s answer:
+- Correctly identifies the empty `Data source` section.
+- Provides precise evidence: `"## Data source\n\n## References"`.
+- Explains the impact: undocumented provenance reduces traceability and reproducibility.
+
+**Ratings:**
+- **m1** (weight 0.8): The agent accurately spotted the issue and provided exact contextual evidence. Score: **1.0** → 0.8
+- **m2** (weight 0.15): The agent explained the implication of the missing data source beyond merely repeating the hint. Score: **0.8** → 0.12
+- **m3** (weight 0.05): The reasoning is directly relevant to the missing provenance issue. Score: **1.0** → 0.05
+
+Total: **0.8 + 0.12 + 0.05 = 0.97**
+
+decision: success

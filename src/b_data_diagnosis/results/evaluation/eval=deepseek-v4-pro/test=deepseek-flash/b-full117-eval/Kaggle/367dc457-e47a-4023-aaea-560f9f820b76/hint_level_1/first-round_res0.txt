@@ -1,0 +1,12 @@
+The agent identified one of the two core issues in the `<issue>`: negative `TOUCH_TIME` values, with specific row-level evidence and a reasonable explanation. However, it did **not** identify the issue of `TOUCH_TIME` values greater than 24, which is explicitly part of the issue. It also included an unrelated missing `SHOT_CLOCK` issue, but that does not offset the missed `> 24` aspect.
+
+Ratings:
+
+- **m1**: 0.5 — The agent found the negative `TOUCH_TIME` issue with precise evidence, but missed the `TOUCH_TIME > 24` issue.
+- **m2**: 0.5 — The analysis for negative `TOUCH_TIME` is detailed and explains impact, but there is no analysis for the `> 24` issue.
+- **m3**: 0.5 — Reasoning is relevant for the negative-value issue, but only partially addresses the full issue.
+
+Weighted sum:  
+0.5 × 0.8 + 0.5 × 0.15 + 0.5 × 0.05 = 0.4 + 0.075 + 0.025 = **0.5**
+
+**decision: partially**

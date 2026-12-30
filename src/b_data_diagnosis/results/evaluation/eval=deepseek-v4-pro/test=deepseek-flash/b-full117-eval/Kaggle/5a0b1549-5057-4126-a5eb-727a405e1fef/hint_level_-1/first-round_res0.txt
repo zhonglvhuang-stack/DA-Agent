@@ -1,0 +1,20 @@
+The issue in the provided context is:
+
+1. **Sasse in Nebraska is missing from `senate_county_candidate.csv`.**
+
+The agent’s answer reviews the file but does **not** mention Nebraska, Sasse, or the specific missing Senate race from the issue. It instead identifies other dataset integrity issues, such as missing major-party candidates in Georgia/Idaho, “Cook Suburbs” as a non-county value, leading whitespace in candidate names, and Bill Cassidy missing from Louisiana parish blocks.
+
+These are not the specific Sasse/Nebraska issue from the reference, though some are broadly related to missing candidate coverage.
+
+Metric ratings:
+
+- **m1**: 0.2 — The agent did not spot the specific Sasse/Nebraska issue and gave no contextual evidence for it.
+- **m2**: 0.2 — No detailed analysis of the actual missing Sasse issue; the detailed analysis applies to unrelated examples.
+- **m3**: 0.2 — The reasoning is only generically about missing candidates, not directly tied to the specific issue.
+
+Weighted score:  
+0.2 × 0.8 + 0.2 × 0.15 + 0.2 × 0.05 = 0.16 + 0.03 + 0.01 = **0.20**
+
+Since 0.20 is below 0.45, the agent rating is:
+
+**decision: failed**

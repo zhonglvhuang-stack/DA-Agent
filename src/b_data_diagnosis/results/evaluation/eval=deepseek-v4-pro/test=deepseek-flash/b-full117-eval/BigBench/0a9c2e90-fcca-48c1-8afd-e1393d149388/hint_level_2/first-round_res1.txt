@@ -1,0 +1,25 @@
+The issue describes a single core problem: **potential data leakage** because the task uses the publicly released Spider development set, and the README explicitly states this.
+
+The agent’s answer directly identifies this in the first issue:
+
+- It cites the exact relevant README evidence: *“To create this task, we have isolated the development portion of the Spider benchmark...”*
+- It explains why this creates leakage risk: public availability, possible inclusion in training corpora, and the limits of the canary GUID.
+
+Additional points about README leakage-risk wording and results artifacts are related or extra, but they do not detract from correctly identifying the target issue.
+
+Ratings:
+
+- **m1: 1.0** — The agent spotted the main issue and provided precise contextual evidence from README.md.  
+  Weighted: `1.0 × 0.8 = 0.80`
+
+- **m2: 1.0** — The agent gave a detailed explanation of why reuse of a published benchmark could lead to training-data leakage, beyond merely repeating the hint.  
+  Weighted: `1.0 × 0.15 = 0.15`
+
+- **m3: 1.0** — The reasoning directly addresses the leakage concern and its consequences for benchmark validity.  
+  Weighted: `1.0 × 0.05 = 0.05`
+
+Total score: `0.80 + 0.15 + 0.05 = 1.00`
+
+Since the total is at least `0.85`, the rating is:
+
+**decision: success**

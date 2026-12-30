@@ -1,0 +1,16 @@
+The issue in `<issue>` is specifically that **`latest_RAPTOR_by_team.csv` is missing the `team` field**, as also documented in `README.md`.
+
+The agent’s answer:
+- Does **not** mention `latest_RAPTOR_by_team.csv`.
+- Does **not** identify the missing `team` field.
+- Instead reports unrelated issues about outliers, numeric precision, and historical/modern file overlap.
+- The agent even states that team-level files were not included in the visible context, so it did not address the target issue.
+
+Metric ratings:
+- **m1**: 0.0 — The agent failed to identify the issue or provide relevant contextual evidence.
+- **m2**: 0.0 — No analysis of the missing `team` field issue.
+- **m3**: 0.0 — No reasoning related to the actual issue.
+
+Weighted sum: `0.0 * 0.8 + 0.0 * 0.15 + 0.0 * 0.05 = 0.0`
+
+decision: failed

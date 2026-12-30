@@ -1,0 +1,22 @@
+The reference issue contains **one core problem**: the README.md is missing a warning/note about right-to-left rendering issues for the Persian texts in `task.json`.
+
+The agent’s answer directly identifies this issue:
+
+- It states that `README.md` lacks an RTL/bidirectional-text warning for `task.json`.
+- It supports this with contextual evidence from `README.md`, including what the README currently says and what the limitations section contains.
+- It also provides supporting evidence from `task.json`, showing mixed Persian/Latin content that is vulnerable to RTL rendering problems.
+- The agent’s included second issue about `task.json` mixed-direction strings is related to the same underlying RTL rendering concern and does not hurt the evaluation.
+
+Metric scoring:
+
+- **m1: 1.0** — The agent accurately spotted the issue in `<issue>` and provided relevant contextual evidence from both `README.md` and `task.json`.
+- **m2: 0.9** — The agent explained the implications in detail, including visual reordering/misalignment in viewers and possible misinterpretation by consumers.
+- **m3: 1.0** — The reasoning directly relates to the missing warning and its practical consequences.
+
+Weighted score:
+
+0.8 × 1.0 + 0.15 × 0.9 + 0.05 × 1.0 = 0.985
+
+This is ≥ 0.85, so the agent is rated as **success**.
+
+decision: success

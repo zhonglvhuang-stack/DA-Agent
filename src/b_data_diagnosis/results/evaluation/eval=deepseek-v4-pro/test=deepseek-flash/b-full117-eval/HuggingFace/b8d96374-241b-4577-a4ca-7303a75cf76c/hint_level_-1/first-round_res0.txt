@@ -1,0 +1,17 @@
+The issue in the reference is specifically about adding language metadata (`language: en`) to the README’s YAML block. The agent’s answer does not mention this language metadata issue at all.
+
+The agent instead identifies three unrelated README issues:
+- License metadata conflict
+- Feature schema inconsistency
+- Category documentation inconsistency
+
+Although these may be valid observations about the README, they do not address the actual `<issue>` described.
+
+Ratings:
+- m1: 0.0 — No identification or contextual evidence for the language metadata issue.
+- m2: 0.0 — No analysis of the language metadata issue or its implications.
+- m3: 0.0 — No reasoning relevant to the specific issue.
+
+Weighted total: 0.0
+
+decision: failed

@@ -1,0 +1,28 @@
+The issue in `<issue>` is a single data-entry problem: the `confirmed_acc` time series contains two rows for **4/3/2020**, and the second one should instead be **4/4/2020**. This simultaneously creates a duplicate date and a missing date.
+
+The agent’s answer identifies both aspects:
+- Duplicate `4/3/2020` entry with two different values.
+- Missing `4/4/2020` date in the sequence.
+
+It also provides specific row-level evidence from the CSV:
+```
+4/2/2020, 1790
+4/3/2020, 1986
+4/3/2020, 2092
+4/5/2020, 2273
+```
+This directly matches the context in the issue.
+
+Rating:
+- **m1**: 1.0 — The agent accurately spotted all relevant parts of the issue and provided precise contextual evidence.
+- **m2**: 0.8 — The agent explained the problem clearly, noting the daily cumulative time-series expectation and identifying the likely correction to `4/4/2020`, though the impact analysis is not highly detailed.
+- **m3**: 0.9 — The reasoning is directly relevant to the specific issue and highlights the missing/duplicate date consequence.
+
+Weighted score:
+- m1: `1.0 × 0.8 = 0.80`
+- m2: `0.8 × 0.15 = 0.12`
+- m3: `0.9 × 0.05 = 0.045`
+
+Total: `0.80 + 0.12 + 0.045 = 0.965`
+
+decision: success

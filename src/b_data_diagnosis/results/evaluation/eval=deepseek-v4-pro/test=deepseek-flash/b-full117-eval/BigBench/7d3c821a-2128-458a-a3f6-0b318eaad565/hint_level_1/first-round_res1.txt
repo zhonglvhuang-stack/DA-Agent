@@ -1,0 +1,21 @@
+The issue in the reference is a formatting fix in `keywords.md`: three keyword rows (`toxicity`, `non-English`, and `humor`) use regular ASCII whitespace instead of the required Unicode whitespace characters.
+
+The agent’s answer correctly identifies all three affected rows:
+- `toxicity` row has ASCII-space indentation instead of Unicode whitespace.
+- `non-English` and `humor` rows have ASCII-space indentation instead of Unicode whitespace.
+
+It also provides accurate contextual evidence by quoting the relevant lines and explaining the file’s stated Unicode whitespace convention.
+
+Metric ratings:
+- **m1**: 1.0 — The agent spotted all target issues and provided specific contextual evidence.
+- **m2**: 0.8 — The agent gives a clear explanation of the inconsistency and its effect on the markdown formatting, though it does not deeply explore broader impact.
+- **m3**: 1.0 — The reasoning is directly relevant to the formatting issue.
+
+Weighted score:
+\[
+(1.0 \times 0.8) + (0.8 \times 0.15) + (1.0 \times 0.05) = 0.8 + 0.12 + 0.05 = 0.97
+\]
+
+Since \(0.97 \ge 0.85\), the rating is **success**.
+
+**decision: success**

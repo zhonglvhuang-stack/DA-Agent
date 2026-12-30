@@ -1,0 +1,98 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Race (Unknown-White) in Biopics CSV
+content: I noticed that in the CSV of the biopics, every single line in which the race_known column was Unknown had the subject_race column as White; was it that White was the default race, or that you would guess (based on the subject's name and appearance, but without confirmation based on ancestry or self-reporting) that all 197 of the subjects were White? I realize that this wouldn't change the displays, because "Unknown" makes the race column meaningless, but it is a bit curious.
+
+Thanks for pointing this out. Where the race_known column was Unknown, I changed the subject_race column to be blank, instead of White.
+
+Our prevailing thought was this: without any indication otherwise and without confirmation on identification or ancestry, the assumption was that they were white. And because we ultimately decided to remove the unknown subjects from the count statistics, it did not effect the analysis. But to avoid confusion, we'll make it blank.
+
+Thanks again for your feedback!
+involved: [
+    {
+        "name": "biopics.csv",
+        "context": "All rows in which the race_known column was Unknown had the subject_race column as White"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+a correlation issue between two columns 'race_known' & 'subject_race'  in biopics.csv
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+```json
+[
+  {
+    "issue": "Contradictory race_known='Unknown' with subject_race='White'",
+    "evidence": "README: `race_known` | Indicates whether the subject’s race was discernible based on background of self, parent, or grandparent. CSV row: `10 Rillington Place, http://www.imdb.com/title/tt0066730/, UK, 1971, -, Richard Fleischer, 1, John Christie, Criminal, Unknown, White, 0, Male, Richard Attenborough`",
+    "description": "The README defines `race_known` as whether the subject's race is discernible. This row sets `race_known` to `Unknown` but still assigns `subject_race` as `White`. That is an internal inconsistency/correlation issue: if race is unknown, `subject_race` should not be a definite value such as `White`; it should be missing/Unknown or otherwise flagged."
+  },
+  {
+    "issue": "Systematic White default when race_known='Unknown'",
+    "evidence": "CSV rows: `127 Hours, http://www.imdb.com/title/tt1542344/, US/UK, 2010, $18.3M, Danny Boyle, 1, Aron Ralston, Athlete, Unknown, White, 0, Male, James Franco`; `8 Seconds, http://www.imdb.com/title/tt0109021/, US, 1994, $19.6M, John G. Avildsen, 1, Lane Frost, Athlete, Unknown, White, 0, Male, Luke Perry`; `84 Charing Cross Road, http://www.imdb.com/title/tt0090570/, US/UK, 1987, $1.08M, David Hugh Jones, 1, Frank Doel, Author, Unknown, White, 0, Male, Anthony Hopkins`; `84 Charing Cross Road, http://www.imdb.com/title/tt0090570/, US/UK, 1987, $1.08M, David Hugh Jones, 1, Helene Hanff, Author, Unknown, White, 0, Female, Anne Bancroft`",
+    "description": "The `Unknown`/`White` pairing repeats across many unrelated subjects, so `race_known` and `subject_race` are not logically correlated: `race_known=Unknown` does not prevent `subject_race` from being populated as `White`. This suggests `subject_race` was mechanically defaulted to `White` when `race_known` was `Unknown`, creating unsupported race values and weakening the consistency expected between the two columns."
+  }
+]
+```
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

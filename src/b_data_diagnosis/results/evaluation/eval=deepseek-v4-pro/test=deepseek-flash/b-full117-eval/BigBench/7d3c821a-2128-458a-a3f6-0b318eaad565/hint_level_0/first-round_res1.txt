@@ -1,0 +1,30 @@
+The issue in the reference involves fixing indentation in `keywords.md` to use the correct Unicode whitespace characters (`u2003u2003`) instead of ASCII spaces. Specifically, the affected rows are:
+
+1. `` `toxicity`|`` row
+2. `` `non-English` |`` row
+3. `` `humor` |`` row
+
+The agent’s answer identifies all three affected rows:
+
+- It points out the `toxicity` row using two ASCII spaces before the keyword instead of the special Unicode indentation.
+- It points out the `non-English` and `humor` rows also using two ASCII spaces instead of the special Unicode indentation.
+- It provides the relevant evidence lines and explains the formatting inconsistency.
+
+The agent includes an additional note about a table separator issue for `toxicity`, but this does not penalize it because all reference issues were still identified with appropriate context.
+
+Metric ratings:
+
+- **m1**: 1.0 — All reference issues were spotted with accurate file and line context.
+- **m2**: 0.8 — The agent explained the implications reasonably, such as table alignment, formatting convention conflicts, and irregular indentation.
+- **m3**: 0.9 — The reasoning directly relates to the formatting issue and highlights concrete consequences.
+
+Weighted score:
+
+- m1: 1.0 × 0.8 = 0.8
+- m2: 0.8 × 0.15 = 0.12
+- m3: 0.9 × 0.05 = 0.045
+- **Total = 0.965**
+
+Since the total is ≥ 0.85, the agent is rated as:
+
+**decision: success**

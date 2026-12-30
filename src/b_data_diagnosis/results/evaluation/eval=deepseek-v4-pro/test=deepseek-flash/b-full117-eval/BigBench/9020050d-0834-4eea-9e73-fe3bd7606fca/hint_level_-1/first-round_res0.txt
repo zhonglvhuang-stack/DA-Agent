@@ -1,0 +1,25 @@
+The issue in `<issue>` is specifically about the English proverbs benchmark dataset lacking provenance information: the README has an empty `## Data source` section.
+
+The agent’s answer includes a clearly matching issue:
+
+- **Empty Data source section**
+  - Evidence: `README.md: "## Data source\n\n## References"`
+  - Description: The README leaves the Data source section blank, with no origin, collection method, licensing, or provenance documented.
+
+This directly identifies the issue from the reference context and provides the relevant file-based evidence.
+
+**Metric ratings:**
+
+- **m1 (Precise Contextual Evidence):** 1.0  
+  The agent accurately found the issue and provided precise evidence from `README.md`.
+
+- **m2 (Detailed Issue Analysis):** 1.0  
+  The agent explained the implications, noting reduced reproducibility and attribution/compliance reviewability.
+
+- **m3 (Relevance of Reasoning):** 1.0  
+  The reasoning is directly relevant to the missing data source/provenance issue.
+
+Weighted score:  
+\(0.8 \times 1.0 + 0.15 \times 1.0 + 0.05 \times 1.0 = 1.0\)
+
+**decision: success**

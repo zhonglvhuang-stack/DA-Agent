@@ -1,0 +1,22 @@
+The <issue> describes two core problems:
+
+1. **movie_recommendation.json** — a line is incorrectly formatted because the target/answer is not a single letter.
+2. **ruin_names.json** — the same type of formatting problem occurs.
+
+The agent’s answer correctly identifies and provides exact evidence for both:
+
+- It flags the **movie_recommendation** example with `"target": "Monsters, Inc"` and explains that the title was split into multiple options, so the target is not an option letter.
+- It flags the **ruin_names** example with `"target": "dearth, wind, & fire"` and explains that the comma-containing title caused malformed option splitting and a raw target instead of a letter.
+
+The agent also includes additional unrelated examples, but the rules allow full credit for the relevant issue detection when the issue’s listed problems are identified accurately.
+
+Metric evaluation:
+
+- **m1 (Precise Contextual Evidence):** 1.0 — Both referenced issues are identified with accurate and specific evidence.
+- **m2 (Detailed Issue Analysis):** 1.0 — The agent explains how option splitting and non-letter targets break the expected multiple-choice format.
+- **m3 (Relevance of Reasoning):** 1.0 — The reasoning directly addresses the formatting impact described in the issue.
+
+Weighted score:  
+0.8 × 1.0 + 0.15 × 1.0 + 0.05 × 1.0 = 1.0
+
+decision: success

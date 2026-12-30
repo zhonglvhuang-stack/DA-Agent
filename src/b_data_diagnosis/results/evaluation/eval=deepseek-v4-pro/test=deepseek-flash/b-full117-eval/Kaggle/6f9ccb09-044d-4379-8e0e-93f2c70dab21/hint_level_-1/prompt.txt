@@ -1,0 +1,121 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Missing column descriptions for Z columns
+content: I see two columns starting with Z for which there is no column description. Does anyone have an idea about those two columns?
+involved: [
+    {
+        "name": "datacard.md",
+        "context": "The datacard contains the description of column - IDtYear_BirthtEducationtMarital_StatustIncometKidhometTeenhometDt_CustomertRecencytMntWinestMntFruitstMntMeatProductstMntFishProductstMntSweetProductstMntGoldProdstNumDealsPurchasestNumWebPurchasestNumCatalogPurchasestNumStorePurchasestNumWebVisitsMonthtAcceptedCmp3tAcceptedCmp4tAcceptedCmp5tAcceptedCmp1tAcceptedCmp2tComplainomplain. However, there's no column description for Z_Costontact and Z_Revenue."
+    },
+    {
+        "name": "marketing_campaign.csv",
+        "context": "Two columns Z_CostContact and Z_Revenue have no description from datacard.md"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+None
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+# Dataset Review Findings
+
+Based on careful examination of both the datacard (`datacard.md`) and the actual data (`marketing_campaign.csv`), I identified the following issues:
+
+```json
+{
+    "issues": [
+        {
+            "issue": "Undocumented missing values in Income column",
+            "evidence": "datacard.md: 'Income: Customer's yearly household income' (no mention of missing values)\n\nmarketing_campaign.csv rows with EMPTY Income:\n1994\t1983\tGraduation\tMarried\t\t1\t0\t15-11-2013\t11\t5\t5...\n5255\t1986\tGraduation\tSingle\t\t1\t0\t20-02-2013\t19\t5\t1...\n7281\t1959\tPhD\tSingle\t\t0\t0\t05-11-2013\t80\t81\t11...\n7244\t1951\tGraduation\tSingle\t\t2\t1\t01-01-2014\t96\t48\t5...\n8557\t1982\tGraduation\tSingle\t\t1\t0\t17-06-2013\t57\t11\t3...\n10629\t1973\t2n Cycle\tMarried\t\t1\t0\t14-09-2012\t25\t25\t3...\n(and many more)",
+            "description": "The Income column contains numerous empty values (e.g., IDs 1994, 5255, 7281, 7244, 8557, 10629, 8996, 9235, 5798, 8268, 1295, 2437, 2863, etc.), but the datacard provides no indication that Income may be missing, nor any handling guidance. A Data Officer should flag this because analysts relying on the datacard would not expect nulls and may encounter parsing/analysis errors. Missing income is a critical attribute for customer segmentation."
+        },
+        {
+            "issue": "Impossible Year_Birth values",
+            "evidence": "marketing_campaign.csv:\n7829\t1900\t2n Cycle\tDivorced\t36640...\n1150\t1899\tPhD\tTogether\t83532...\n11004\t1893\t2n Cycle\tSingle\t60182...",
+            "description": "The Year_Birth column contains values such as 1900, 1899, and 1893. Given the dataset's enrollment dates are in 2012–2014, customers born in 1893 would be ~120 years old — impossible/implausible. These are clear data-entry errors (likely placeholder/typo values) and should be flagged as anomalous values requiring validation/correction. The datacard provides no range validation for Year_Birth."
+        },
+        {
+            "issue": "Undocumented columns in datacard (Z_CostContact, Z_Revenue)",
+            "evidence": "datacard.md 'Attributes' section lists: ID, Year_Birth, Education, Marital_Status, Income, Kidhome, Teenhome, Dt_Customer, Recency, Complain, MntWines...MntGoldProds, NumDealsPurchases, AcceptedCmp1-5, Response, NumWebPurchases, NumCatalogPurchases, NumStorePurchases, NumWebVisitsMonth.\n\nmarketing_campaign.csv header includes: ...Complain\tZ_CostContact\tZ_Revenue\tResponse\n(All rows show Z_CostContact=3, Z_Revenue=11, constant)",
+            "description": "The CSV contains two columns — Z_CostContact and Z_Revenue — that are entirely absent from the datacard documentation. Additionally, both columns appear to be constant (always 3 and 11 respectively), providing no analytical value. This is an inconsistency between the documented schema and actual data; either the datacard should document them or the columns should be dropped as non-informative."
+        },
+        {
+            "issue": "Duplicate customer records with different IDs",
+            "evidence": "marketing_campaign.csv duplicate pairs (all fields identical except ID):\n3033\t1963\tMaster\tTogether\t38620\t0\t0\t11-05-2013\t56\t112\t17\t44\t34\t22\t89\t1\t2\t5\t3\t3...\n4119\t1963\tMaster\tTogether\t38620\t0\t0\t11-05-2013\t56\t112\t17\t44\t34\t22\t89\t1\t2\t5\t3\t3...\n\n9381\t1978\tGraduation\tMarried\t66373... and 9384\t1978\tGraduation\tMarried\t66373... (identical)\n\n7375\t1976\tGraduation\tTogether\t51369... and 10144\t1976\tGraduation\tTogether\t51369... (identical)",
+            "description": "Multiple pairs of records have identical attribute values across all columns except ID (e.g., 3033/4119, 9381/9384, 7375/10144). Because the datacard defines ID as 'Customer's unique identifier', these duplicated records suggest data integrity problems (either duplicated customers entered under different IDs, or a faulty extraction). This will bias any clustering performed, since the same customer profile appears multiple times. The datacard should warn about or resolve these duplicates."
+        },
+        {
+            "issue": "Inconsistent / undocumented Marital_Status category 'Alone'",
+            "evidence": "marketing_campaign.csv rows with Marital_Status='Alone':\n433\t1958\tMaster\tAlone\t61331...\n7660\t1973\tPhD\tAlone\t35860...\n92\t1988\tGraduation\tAlone\t34176...\n\nContrast with 'Single' also present (e.g., row starting 5524 ... Single).\ndatacard.md: 'Marital_Status: Customer's marital status' (no allowed values listed)",
+            "description": "The Marital_Status column includes the value 'Alone', which semantically overlaps with 'Single' and is not standard marital status wording. The datacard does not enumerate allowed categories, so downstream users would not know to expect this inconsistency or how to normalize 'Alone' vs 'Single'. This should be flagged for standardization or documentation."
+        }
+    ]
+}
+```
+
+## Summary
+
+The most critical issues are the **undocumented missing `Income` values** and the **impossible `Year_Birth` values (1893/1899/1900)**, followed by the schema mismatch (**`Z_CostContact`/`Z_Revenue` not in datacard**), **duplicate records**, and the **inconsistent `Marital_Status` category 'Alone'**. All findings directly reference the datacard and exact CSV rows where the issue appears.
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

@@ -1,0 +1,17 @@
+The issue involves a single problem: `ogbl-collab` is incorrectly marked as `is_heterogeneous: true` in `metadata.json`, when the README indicates it is not a heterogeneous graph.
+
+The agent’s answer:
+- Correctly identifies the relevant property in `metadata.json`.
+- Provides precise evidence from both `metadata.json` and `README.md`.
+- Explains why the dataset should not be heterogeneous, focusing on single node type and single edge type.
+- Does not merely repeat the hint but gives concrete contextual support.
+
+Metric ratings:
+- m1: 1.0 — Precise contextual evidence, correctly identifies the issue and supporting files.
+- m2: 1.0 — Detailed analysis explaining why the metadata value is wrong.
+- m3: 1.0 — Reasoning directly relates to the issue and its implication.
+
+Weighted total:  
+0.8 × 1.0 + 0.15 × 1.0 + 0.05 × 1.0 = 1.0
+
+decision: success

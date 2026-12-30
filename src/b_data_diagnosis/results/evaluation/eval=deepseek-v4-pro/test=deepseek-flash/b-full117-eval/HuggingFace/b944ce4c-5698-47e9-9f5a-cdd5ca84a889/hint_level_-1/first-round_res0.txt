@@ -1,0 +1,19 @@
+The issue in the reference is a validation split mislabel in the Islam branches and schools subset: the row “Islam branches and schools-39” incorrectly labels the statement about the 13th Imam as “صح” (true), when Imam al-Mahdi is considered the 12th Imam by Twelver/Imami Shiites.
+
+The agent’s answer directly identifies this issue, provides the exact row ID, the relevant question and answer text, and explains the theological error. It also notes the correct label should be “خطأ” and connects the issue to related rows in the same file.
+
+Metrics:
+
+- **m1 (Precise Contextual Evidence): 1.0**  
+  The agent accurately identified the specific issue and provided exact contextual evidence, including the row ID and the incorrect label.
+
+- **m2 (Detailed Issue Analysis): 1.0**  
+  The agent explained why the label is wrong, referencing Twelver Shia belief and related contradictory rows.
+
+- **m3 (Relevance of Reasoning): 1.0**  
+  The reasoning is directly relevant to the issue and its implications for the dataset.
+
+Weighted sum:  
+0.8 × 1.0 + 0.15 × 1.0 + 0.05 × 1.0 = **1.0**
+
+**decision: success**

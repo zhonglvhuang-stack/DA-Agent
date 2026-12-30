@@ -1,0 +1,22 @@
+The reference issue contains two specific inconsistent-data cases:
+
+1. **P.S. 253** appears twice with different statistics/location codes/addresses.
+2. **P.S. 212** appears twice with different statistics/location codes/addresses.
+
+The agent’s answer does not mention **P.S. 253** or **P.S. 212** at all. Instead, it identifies different rows in the same file involving different schools sharing the same address. While this is superficially related to “duplicate/inconsistent data,” it does not provide precise contextual evidence for the actual issue described in `<issue>`.
+
+Rating:
+
+- **m1**: 0.1  
+  The agent gave a general duplicate/inconsistency description but failed to identify the specific schools and rows from the issue.
+- **m2**: 0.4  
+  The agent discussed implications of duplicate-like rows, but for a different kind of case and not the specific P.S.253/P.S.212 issue.
+- **m3**: 0.5  
+  The reasoning is somewhat relevant to inconsistency/duplication generally, but not directly targeted at the issue described.
+
+Weighted total:  
+\(0.8 \times 0.1 + 0.15 \times 0.4 + 0.05 \times 0.5 = 0.08 + 0.06 + 0.025 = 0.165\)
+
+Since \(0.165 < 0.45\), the agent is rated as:
+
+decision: failed

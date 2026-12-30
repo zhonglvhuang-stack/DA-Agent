@@ -1,0 +1,67 @@
+{
+  "scenario": "Kaggle",
+  "case_id": "013d5a28-7636-48b1-9c01-d6e38ab5279c",
+  "hint_level": 1,
+  "decision": "partially",
+  "judge_model": "deepseek-v4-pro",
+  "test_model_id": "deepseek-flash",
+  "test_stamp": "b-full117",
+  "stamp": "b-full117-eval",
+  "first_round_voters": 2,
+  "prompt_template": "prompts/evaluate_with_metrics.txt",
+  "completed_at": "2026-12-30T17:23:57+08:00",
+  "elapsed_s": 257.55,
+  "usage": [
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:21:45",
+      "prompt_tokens": 1874,
+      "completion_tokens": 9603,
+      "total_tokens": 11477,
+      "reasoning_tokens": 9280,
+      "cached_tokens": 768
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:22:34",
+      "prompt_tokens": 1874,
+      "completion_tokens": 3553,
+      "total_tokens": 5427,
+      "reasoning_tokens": 3281,
+      "cached_tokens": 1792
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:23:08",
+      "prompt_tokens": 1874,
+      "completion_tokens": 2448,
+      "total_tokens": 4322,
+      "reasoning_tokens": 2150,
+      "cached_tokens": 1792
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:23:57",
+      "prompt_tokens": 1874,
+      "completion_tokens": 3664,
+      "total_tokens": 5538,
+      "reasoning_tokens": 3267,
+      "cached_tokens": 1792
+    }
+  ],
+  "cost_estimate": 0.0,
+  "answer_bytes": 2681,
+  "prompt_chars": 8237
+}

@@ -1,0 +1,24 @@
+The issue in `<issue>` is a single problem: **the sale unit is not clarified in `datacard.md`**, causing confusion about how to interpret sales figures.
+
+The agent’s first reported issue directly identifies this problem:
+
+- It points specifically to `datacard.md`.
+- It quotes the exact relevant context line listing sales fields such as `NA_Sales`, `EU_Sales`, `JP_Sales`, `Other_Sales`, and `Global_Sales`.
+- It explains that no unit of measurement is documented, such as millions of units/copies or currency.
+- It describes the practical impact: users cannot correctly interpret or compare sales figures.
+
+The second reported issue about CSV columns is not required by the original issue, but the rules state that unrelated issues should not reduce the score if the actual issue has been correctly identified.
+
+**Metric ratings:**
+
+- **m1: 1.0** — The agent correctly identified the issue and provided precise contextual evidence from `datacard.md`.
+- **m2: 1.0** — The agent did more than merely state the issue; it explained the likely unit ambiguity and the confusion this creates for users.
+- **m3: 1.0** — The reasoning is directly relevant to the issue of unclear sale units.
+
+**Weighted score:**
+
+\[
+(1.0 \times 0.8) + (1.0 \times 0.15) + (1.0 \times 0.05) = 1.0
+\]
+
+**decision: success**

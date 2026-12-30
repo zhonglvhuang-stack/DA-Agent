@@ -1,0 +1,19 @@
+The issue contains one core problem: the README for the Persian idiom multiple-choice task lacks a note/warning about right-to-left text rendering issues for Persian texts, especially that `task.json` may appear malformed depending on the viewer.
+
+The agent’s answer identifies this missing RTL/bidi rendering warning, both in the README and in relation to the Persian content in `task.json`. It provides relevant Persian examples and explains that mixed LTR/RTL text can appear reordered or ambiguous, which directly matches the hint and the underlying issue.
+
+Metric ratings:
+
+- **m1 (0.8 weight): 1.0**  
+  The agent correctly identified the missing RTL/bidi warning issue and supported it with relevant contextual evidence. Since this is an “added note / missing content” issue, exact location detail is not strictly required.
+
+- **m2 (0.15 weight): 0.85**  
+  The agent provided a reasonable analysis of the impact, explaining that readers and dataset consumers may misread or misjudge Persian text and choices due to bidirectional rendering.
+
+- **m3 (0.05 weight): 1.0**  
+  The reasoning is directly relevant to the stated issue and hint, not generic.
+
+Weighted score:  
+0.8 × 1.0 + 0.15 × 0.85 + 0.05 × 1.0 = 0.9775
+
+decision: success

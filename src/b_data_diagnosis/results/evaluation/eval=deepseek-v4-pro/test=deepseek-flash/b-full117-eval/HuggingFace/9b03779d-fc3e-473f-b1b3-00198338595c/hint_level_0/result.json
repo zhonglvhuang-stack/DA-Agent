@@ -1,0 +1,91 @@
+{
+  "scenario": "HuggingFace",
+  "case_id": "9b03779d-fc3e-473f-b1b3-00198338595c",
+  "hint_level": 0,
+  "decision": "failed",
+  "judge_model": "deepseek-v4-pro",
+  "test_model_id": "deepseek-flash",
+  "test_stamp": "b-full117",
+  "stamp": "b-full117-eval",
+  "first_round_voters": 2,
+  "prompt_template": "prompts/evaluate_with_metrics.txt",
+  "completed_at": "2026-12-30T17:34:04+08:00",
+  "elapsed_s": 450.78,
+  "usage": [
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:29:24",
+      "prompt_tokens": 1826,
+      "completion_tokens": 13211,
+      "total_tokens": 15037,
+      "reasoning_tokens": 12978,
+      "cached_tokens": 1152
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:30:06",
+      "prompt_tokens": 1826,
+      "completion_tokens": 3142,
+      "total_tokens": 4968,
+      "reasoning_tokens": 2908,
+      "cached_tokens": 1792
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:31:33",
+      "prompt_tokens": 1826,
+      "completion_tokens": 6680,
+      "total_tokens": 8506,
+      "reasoning_tokens": 6346,
+      "cached_tokens": 1792
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:31:55",
+      "prompt_tokens": 1826,
+      "completion_tokens": 1709,
+      "total_tokens": 3535,
+      "reasoning_tokens": 1474,
+      "cached_tokens": 1792
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:33:09",
+      "prompt_tokens": 1826,
+      "completion_tokens": 5552,
+      "total_tokens": 7378,
+      "reasoning_tokens": 5230,
+      "cached_tokens": 1792
+    },
+    {
+      "attempt": 1,
+      "model": "deepseek-v4-pro",
+      "finish_reason": "stop",
+      "max_tokens": 16384,
+      "timestamp": "2026-12-30 17:34:04",
+      "prompt_tokens": 1826,
+      "completion_tokens": 4236,
+      "total_tokens": 6062,
+      "reasoning_tokens": 3968,
+      "cached_tokens": 1792
+    }
+  ],
+  "cost_estimate": 0.0,
+  "answer_bytes": 1762,
+  "prompt_chars": 7738
+}

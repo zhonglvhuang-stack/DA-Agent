@@ -1,0 +1,23 @@
+The issue describes a single label bug: in the `validation-00000-of-00001-3.parquet` file, row `Islam branches and schools-39` incorrectly marks the statement about Imam al-Mahdi being the 13th Imam as `صح` (true). The correct label should be `خطأ` (false), since Imami Shiites regard Imam al-Mahdi as the 12th Imam, not the 13th.
+
+The agent’s answer:
+- Correctly identifies the affected file and subset.
+- Specifically cites row `Islam branches and schools-39` with the exact Arabic statement and incorrect label.
+- Explains that the Mahdi is the 12th Imam, not the 13th, and concludes the row should be labeled `خطأ`.
+- Adds related evidence from row `Islam branches and schools-76`, but this does not detract from the evaluation because the correct issue was still identified.
+
+Ratings:
+
+- **m1** (Precise Contextual Evidence): 1.0  
+  The agent accurately identified the issue and provided specific contextual evidence from the correct file and row.
+
+- **m2** (Detailed Issue Analysis): 0.9  
+  The agent explained the inconsistency clearly and correctly identified the factual error and required label correction.
+
+- **m3** (Relevance of Reasoning): 0.9  
+  The reasoning directly relates to the label bug and its factual basis.
+
+Weighted score:  
+\(1.0 \times 0.8 + 0.9 \times 0.15 + 0.9 \times 0.05 = 0.8 + 0.135 + 0.045 = 0.98\)
+
+**decision: success**

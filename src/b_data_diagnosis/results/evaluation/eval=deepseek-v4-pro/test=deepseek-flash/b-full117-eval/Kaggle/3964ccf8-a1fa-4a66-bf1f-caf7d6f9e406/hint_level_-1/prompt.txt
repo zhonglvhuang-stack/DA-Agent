@@ -1,0 +1,148 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Please tag the dataset with "USA" instead of "India"
+content: The dataset is based on data from Pima Indians in the USA, not from patients in India.
+Please correct the keywords assigned to the dataset appropriately.
+
+pima-indians-diabetes-database-metadata.json
+"keywords": [
+….
+"geography and places u003E asia u003E india",
+….
+involved: [
+    {
+        "name": "datacard.md",
+        "context": "" all patients here are females at least 21 years old of Pima Indian heritage.""
+    },
+    {
+        "name": "metadata.json",
+        "context": "Here use 'india' in the keywords:
+----
+    "keywords": [
+        "subject u003E health and fitness u003E health u003E healthcare",
+        "geography and places u003E asia u003E india",
+        "subject u003E earth and nature",
+        "subject u003E health and fitness u003E health",
+        "subject u003E health and fitness u003E health u003E health conditions u003E diabetes"
+    ],"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+None
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+# Dataset Review Report
+
+Based on my review of `datacard.md`, `diabetes.csv`, and `metadata.json`, I have identified the following issues:
+
+---
+
+**Issue 1: Missing values encoded as "0" are undocumented**
+
+```json
+{
+    "issue": "Undocumented missing value encoding (0) in clinical predictor columns",
+    "evidence": "From diabetes.csv: '1, 0, 48, 20, 0, 24.7, 0.14, 22, 0' (row 77 — Glucose=0, Insulin=0) and '0, 94, 0, 0, 0, 0, 0.256, 25, 0' (row 495 — BloodPressure=0, SkinThickness=0, Insulin=0, BMI=0). Also '8, 125, 96, 0, 0, 0, 0.232, 54, 1' (BMI=0). From metadata.json field descriptions: Glucose is described only as 'Plasma glucose concentration a 2 hours in an oral glucose tolerance test' and BMI as 'Body mass index (weight in kg/(height in m)^2)'. From datacard.md: 'Predictor variables includes the number of pregnancies the patient has had, their BMI, insulin level, age, and so on.' — no mention of missing-value handling anywhere.",
+    "description": "Multiple clinical columns (Glucose, BloodPressure, SkinThickness, Insulin, BMI) contain the value 0, which is physiologically impossible for a living patient (e.g., BMI=0, Glucose=0, BloodPressure=0). In this dataset, 0 is a well-known placeholder for missing measurements. However, neither the datacard nor the Croissant metadata documents this encoding, nor gives any guidance on how users should treat these values. Downstream users may naively use these zeros as real measurements, leading to severe modeling bias."
+}
+```
+
+---
+
+**Issue 2: Croissant metadata defines bias / sensitive-info / collection fields but never populates them**
+
+```json
+{
+    "issue": "Incomplete Croissant metadata — schema fields defined in @context but not used",
+    "evidence": "From metadata.json @context: '\"dataBiases\": \"cr:dataBiases\"', '\"dataCollection\": \"cr:dataCollection\"', '\"personalSensitiveInformation\": \"cr:personalSensitiveInformation\"'. These terms are declared but never referenced in the recordSet or dataset-level metadata. Only 'license', 'distribution', 'recordSet', 'creator', 'publisher', 'description' etc. are actually populated.",
+    "description": "The dataset involves sensitive medical and demographic data (per datacard.md: 'all patients here are females at least 21 years old of Pima Indian heritage'). The Croissant schema explicitly supports documenting data biases, data collection methodology, and personal sensitive information, and the @context declares these fields — but they are left empty in the actual metadata. This means users have no structured documentation of known sampling biases (e.g., all-female, Pima-only cohort), collection process (selection constraints mentioned in the datacard are not reflected in the metadata), or handling of personal/sensitive health data."
+}
+```
+
+---
+
+**Issue 3: Extreme physiologically implausible outliers present and undocumented**
+
+```json
+{
+    "issue": "Undocumented extreme outliers / physiologically abnormal values",
+    "evidence": "From diabetes.csv: '2, 197, 70, 99, 0, 34.7, 0.575, 62, 1' (SkinThickness=99 — normal triceps skinfold is far below this); '0, 129, 110, 46, 130, 67.1, 0.319, 26, 1' (BMI=67.1); '1, 88, 30, 42, 99, 55, 0.496, 26, 1' (BloodPressure=30 mmHg); '1, 189, 60, 23, 846, 30.1, 0.398, 59, 1' (Insulin=846 mu U/ml). From metadata.json the corresponding field descriptions contain no note about outliers or validation ranges: e.g., SkinThickness = 'Triceps skin fold thickness (mm)'.",
+    "description": "The CSV contains several values that are far outside typical clinical ranges (SkinThickness=99 mm, BMI=67.1, diastolic BP=30 mmHg, serum insulin=846 µU/ml). Neither the datacard nor the metadata flags these as potential outliers, measurement errors, or values requiring cleaning. Because the datacard states the dataset is used for diagnostic prediction, undocumented outliers can significantly skew models and analyses."
+}
+```
+
+---
+
+**Issue 4: Class imbalance described only in a field description, not in the datacard or at dataset level**
+
+```json
+{
+    "issue": "Class imbalance and target distribution not documented at dataset level",
+    "evidence": "From metadata.json Outcome field description: 'Class variable (0 or 1) 268 of 768 are 1, the others are 0'. The datacard.md description only states: 'one target variable, `Outcome`' — with no mention of the 268/500 class split.",
+    "description": "The target variable is imbalanced (~35% positive vs ~65% negative), but this is only noted buried inside an individual field's description in metadata.json. The datacard.md (the primary human-readable documentation) does not mention the imbalance at all, which is important context for anyone training predictive models on this dataset."
+}
+```
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

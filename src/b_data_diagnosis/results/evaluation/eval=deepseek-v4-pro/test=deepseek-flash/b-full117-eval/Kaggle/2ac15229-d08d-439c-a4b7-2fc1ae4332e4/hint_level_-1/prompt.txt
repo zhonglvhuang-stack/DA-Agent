@@ -1,0 +1,114 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Broken link to label descriptions
+content: Hey, I was checking out the dataset and I noticed that the link to the label description is now broken.
+involved: [
+    {
+        "name": "datacard.md",
+        "context": "## Descriptions
+
+[Link to label descriptions](https://github.com/selfagency/bs-detector/blob/master/chrome/data/data.json)"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+None
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+## Dataset Review Findings
+
+Based on the provided datacard and the CSV read error, here are the potential issues identified:
+
+```json
+[
+    {
+        "issue": "CSV file cannot be parsed with default settings due to oversized fields",
+        "evidence": "Error reading E:\\deepseek-harness\\data-governance-agent\\dca-bench\\benchmark\\platforms\\Kaggle\\files\\2ac15229-d08d-439c-a4b7-2fc1ae4332e4\\fake.csv: field larger than field limit (131072)",
+        "description": "The file 'fake.csv' contains at least one field exceeding Python's default csv field size limit of 131,072 characters. This means standard CSV parsers (e.g., pandas.read_csv, csv.reader with default settings) will fail to load the dataset unless the parser's field_size_limit is manually increased. This is a data usability/reproducibility issue: the dataset as distributed cannot be consumed out-of-the-box, and it prevents verification of the claimed record count (12,999 posts) and column structure described in the datacard."
+    },
+    {
+        "issue": "Dataset contains no genuine/trustworthy news sources (no negative class)",
+        "evidence": "There are (ostensibly) no genuine, reliable, or trustworthy news sources represented in this dataset (so far), so don't trust anything you read.",
+        "description": "The dataset is composed exclusively of sources labeled as fake/biased from the BS Detector blacklist, with no reliable/trustworthy counterparts. For a fake-news detection task, a single-class corpus (~244 'bs'-type sites) lacks a baseline/control group, making it unsuitable for supervised classification (no negative examples) and prone to severe label bias. The datacard itself acknowledges this limitation ('The most obvious extensions are to include data from \"real\" news sites and to address the bias in the current list')."
+    },
+    {
+        "issue": "Missing labels overwritten with 'bs' default, introducing label noise",
+        "evidence": "Data sources that were missing a label were simply assigned a label of \"bs\".",
+        "description": "Sources lacking an explicit BS Detector label were silently assigned the label 'bs'. This default-labeling approach fabricates labels for unlabeled data, which can distort class distribution and inject systematic label noise. The datacard's own warning admits these labels 'do not constitute capital \"t\" Truth'. This is a data-representation defect—unlabeled records should be marked as unknown/missing rather than coerced into an existing class."
+    },
+    {
+        "issue": "Claimed record count (12,999 posts) cannot be verified",
+        "evidence": "The dataset contains text and metadata from 244 websites and represents 12,999 posts in total from the past 30 days.",
+        "description": "The datacard asserts 244 websites and 12,999 posts, but because fake.csv fails to load (field limit error), these stated dimensions cannot be confirmed. The mismatch between documented metadata and actual parseable data is a documentation-integrity risk; the claimed counts should be validated and, where necessary, a schema/field-length note added to the datacard."
+    }
+]
+```
+
+### Summary of key concerns
+1. **Parsing failure** – `fake.csv` exceeds the default CSV field limit (131,072 chars), blocking standard loaders.
+2. **Single-class / biased corpus** – no reliable-news control class, limiting use for fake-news classification.
+3. **Default-label coercion** – missing labels silently set to `"bs"`, adding label noise.
+4. **Unverifiable datacard claims** – 12,999 posts / 244 sites cannot be confirmed while the CSV is unreadable.
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.

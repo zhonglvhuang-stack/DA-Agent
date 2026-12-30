@@ -1,0 +1,19 @@
+The reference issue contains three clear examples from `task.json`:
+
+1. Rocket displacement question: `d = x_0 + v_0 * t + 1/2 * a * t ^ 2` should be marked `1`, not `0`.
+2. Constant-speed car time question: `dt = dx / v` should be marked `1`, not `0`.
+3. Soccer-ball kinetic energy question: `E = K + U + Q` should be marked `1`, not `0`.
+
+The agent’s answer identifies all three of these issues with accurate evidence from the relevant `target_scores`. It also includes additional examples not explicitly shown in the reference, but per the evaluation rules, extra unrelated examples do not reduce the score if all reference issues are correctly identified.
+
+For `m1`, the agent provides precise contextual evidence for the issues in the reference. For `m2`, the agent explains why each marking is incorrect and identifies the formula that should be correct. For `m3`, the reasoning directly relates to the incorrect-answer-marking issue and its impact on the examples.
+
+Ratings:
+
+- `m1`: 1.0 × 0.8 = 0.8
+- `m2`: 1.0 × 0.15 = 0.15
+- `m3`: 1.0 × 0.05 = 0.05
+
+Total: 1.0
+
+decision: success

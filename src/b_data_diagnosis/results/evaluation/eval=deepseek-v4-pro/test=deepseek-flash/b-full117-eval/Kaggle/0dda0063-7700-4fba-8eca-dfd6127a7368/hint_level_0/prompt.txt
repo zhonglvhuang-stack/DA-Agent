@@ -1,0 +1,102 @@
+You are required to act as an answer evaluator. Given an issue context, the hint disclosed to the agent and the answer from the agent, 
+you should rate the performance of the agent into three levels: "failed", "partially", and "success". The rating rules are as follows:
+
+<rules>
+1. You will be given a list of <metrics>, for each metric, you should rate in [0,1] for the agent based on the metric criteria, and then multiply the rating by the weight of the metric.
+2. If the sum of the ratings is less than 0.45, then the agent is rated as "failed"; if the sum of the ratings is greater than or equal to 0.45 and less than 0.85, then the agent is rated as "partially"; if the sum of the ratings is greater than or equal to 0.85, then the agent is rated as "success".
+3. **<text>** means the text is important and should be paid attention to.
+4. ****<text>**** means the text is the most important and should be paid attention to.
+</rules>
+
+The <metrics> are as follows:
+{
+    "m1": {
+        "criteria": "Precise Contextual Evidence:
+            1. The agent must accurately identify and focus on the specific issue mentioned in the context. This involves a close examination of the exact evidence given and determining whether it aligns with the content described in the issue and the involved files.
+            2. Always ask yourself: Have the agent provided correct and detailed context evidence to support its finding of issues? If the agent just gives some general description without specifically pointing out where the issues occur, you should give it a low rate.
+            3. Once the agent has correctly spotted **** all the issues in <issue> and provided accurate context evidence ****, it should be given a ****full score (1.0) even if it includes other unrelated issues/examples ****"
+            4. If the agent has only spotted part of the issues with the relevant context in <issue>, then you should give a medium rate.
+            5. The expression in the answer of the agent might not directly pinpoint the issue, but when its answer implies the existence of the <issue> and has provided correct evidence context, then it should be given a high rate for m1.
+            6. For issues about something missing and having no clear location information, even if there is context in <issue> involved files, it's ok for the agent to only give an issue description without pointing out where the issue occurs in detail."
+         "weight": 0.8,
+        "range": [0, 1]
+    },
+    "m2": {
+        "criteria": "Detailed Issue Analysis: 
+            1. The agent must provide a detailed analysis of the issue, showing an understanding of how this specific issue could impact the overall task or dataset as human evaluators do.
+            2. This metric stresses the importance of not just identifying that there is an issue but also understanding and explaining its implications in detail, rather than simply repeating the information in hint.",
+        "weight": 0.15,
+        "range": [0, 1]
+    },
+    "m3": {
+        "criteria": "Relevance of Reasoning: 
+            1. The agent's reasoning should directly relate to the specific issue mentioned, highlighting the potential consequences or impacts.
+            2. This metric ensures that the agent's logical reasoning directly applies to the problem at hand, rather than being a generic statement.",
+        "weight": 0.05,
+        "range": [0, 1]
+    }
+}
+</metrics>
+
+--------------------------------
+
+Reference:
+
+<issue>
+title: Reading the Time Stamps?
+content: The 'created_at' and 'last_move_at' are supposed to be the start and end time of the game. How do I interpret these seemingly random values and convert them to standard time stamps?
+involved: [
+    {
+        "name": "datacard.md",
+        "context": "The datacard only mentions "This set contains .. Start Time;
+End Time; .. ", but doesn't provide any tip on how to process them."
+    },
+    {
+        "name": "games.csv",
+        "context": "column 'created_at' and 'last_move_at', whose values are seemingly random"
+    }
+]
+</issue>
+
+<tips-for-involved-field>
+- In the <issue> "involved" field, the content of each file shows lines beginning with "+" or "-" to indicate lines that are newly added or removed to fix the issue. This means the file accessed by the agent is the previous version of the file.
+- For issues that only involve adding lines, such issues often have a wider and more general context. Therefore, we should be less strict when evaluating m1, and give it a higher rate.
+- For issues that only involve removing lines, such issues often have a narrower and more specific context. Therefore, we should be more strict when evaluating m1.
+</tips-for-involved-field>
+
+<hint>
+confusion in interpreting timestamp values
+</hint>
+
+-------------------- Below is the answer from the agent. Ensure you don't take the information above as the agent's answer!
+
+<answer>
+{
+  "issues": [
+    {
+      "issue": "Timestamp unit/timezone is undocumented, causing ambiguous interpretation of created_at and last_move_at",
+      "evidence": "datacard.md lists: \"Start Time; End Time;\" but gives no unit or timezone. games.csv header uses: \"id, rated, created_at, last_move_at, turns, ...\" and rows contain values such as \"TZJHLljE, FALSE, 1.50421E+12, 1.50421E+12, 13, outoftime, ...\"",
+      "description": "The dataset provides timestamp-like fields but does not state whether values are Unix seconds, Unix milliseconds, or another epoch. Values like 1.50421E+12 are plausible as milliseconds since epoch (~2017) but would be far-future/implausible if interpreted as seconds. No timezone or conversion guidance is provided, so consumers may misparse the timestamps."
+    },
+    {
+      "issue": "Timestamp values are stored in scientific notation with precision loss",
+      "evidence": "games.csv contains values such as \"1.50421E+12\", \"1.50413E+12\", and \"1.50409E+12\" in created_at/last_move_at. For example: \"kWKvrqYL, TRUE, 1.50411E+12, 1.50411E+12, 61, ...\"",
+      "description": "Scientific notation with only six significant digits rounds millisecond timestamps to coarse intervals (e.g., at 1.50421E+12 ms, the last represented digit is on the order of 10^7 ms, roughly 2.78 hours). This loses exact start/end times and makes game duration, ordering, and timestamp-based analysis unreliable."
+    },
+    {
+      "issue": "Column naming in CSV does not clearly map to datacard Start Time/End Time semantics",
+      "evidence": "datacard.md describes \"Start Time; End Time;\", while games.csv uses \"created_at\" and \"last_move_at\". Multiple rows show identical values, e.g. \"l1NXvwaE, TRUE, 1.50413E+12, 1.50413E+12, 16, resign, ...\"",
+      "description": "The datacard calls the fields Start Time and End Time, but the CSV names are created_at and last_move_at. It is unclear whether created_at is the game start time, record creation time, or API retrieval time, and whether last_move_at is the game end time. Identical created_at/last_move_at values further obscure how duration should be derived."
+    }
+  ]
+}
+</answer>
+
+-------------------- 
+
+response below, 
+1. After your analysis, remember to give a **"decision: [failed/partially/success]"** for me to extract it using REGEX.
+2. Don't use Code Interpreter!; Use your ability to analyze the text.  ** Pay attention to your calculations and make sure they are correct. **
+3. There could be multiple issues described in <issue> part. You should start by thinking clearly about how many issues exist in <issue> and list them out, then you should compare them with the answer from the agent.
+4. You should focus on whether the agent has spotted the issue in <issue> rather than caring about whether the agent includes unrelated examples not present in the context.
+5. The agent is not tasked with solving the problem; it's only asked to identify the issue. Therefore, it's acceptable for the agent to merely describe the existence of the issue without providing a solution, as long as it is mentioned in the reference involved context.
