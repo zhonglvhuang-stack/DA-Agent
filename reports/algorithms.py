@@ -71,9 +71,29 @@ def _completion(data, metrics):
         result["metrics"] = values
     else:
         result["metrics"] = None
-    # A's original protocol exposes only the prediction, not the held-out truth.
+    # A's integrated C output maps the predicted matrix back to source cells.
+    # The imputation mask can include original gaps as well as held-out values.
     if "prediction" in data:
         result["prediction"] = data["prediction"]
+        if data.get("source") == "C" and "imputed_mask" in data:
+            ids, fields = data.get("row_ids"), data.get("feature_names")
+            matrix, mask = data["prediction"], data["imputed_mask"]
+            require(all(isinstance(v, list) and v for v in (ids, fields, matrix, mask))
+                    and len(ids) == len(matrix) == len(mask)
+                    and all(_identifier(v) for v in ids + fields)
+                    and len(set(map(str, ids))) == len(ids)
+                    and len(set(map(str, fields))) == len(fields), "补全矩阵行列标识无效")
+            n = 0
+            for values, flags in zip(matrix, mask):
+                require(isinstance(values, list) and isinstance(flags, list)
+                        and len(values) == len(flags) == len(fields)
+                        and all(map(finite, values)) and all(type(flag) is bool for flag in flags),
+                        "补全矩阵与掩码不一致")
+                n += sum(flags)
+            require(data.get("imputed_cell_count") == n
+                    and (result["metrics"] or {}).get("n_evaluated", 0) <= n,
+                    "预测位置或评测数量不一致")
+            result.update(row_ids=ids, imputed_mask=mask)
     return result
 
 
@@ -125,6 +145,9 @@ def _anomaly(data, metrics, truth):
         result["issues"].append(issue)
     if isinstance(data.get("relationships"), dict):
         result["relationships"] = select(data["relationships"], "proposed accepted fallback")
+        result["relationships"]["checks"] = [
+            select(item, "id accepted type target features eligible flagged reason")
+            for item in data["relationships"].get("checks", []) if isinstance(item, dict)]
     # Only explicit truth may release detection performance. Predicted labels are not truth.
     result["metrics"] = None
     if truth and metrics:
@@ -139,6 +162,22 @@ def _anomaly(data, metrics, truth):
             require(sum(confusion) == len(rows), "真值样本量与检测结果不一致")
         result["metrics"] = values or None
     return result
+
+
+def _verified_label(record, data):
+    """A's integrated uploads confirm evaluation scope in the final D check."""
+    request = record["request"]
+    label = (request.get("params") or {}).get("label_column")
+    executions = record.get("executions") or []
+    last = executions[-1] if executions else {}
+    verdict = last.get("verification")
+    return (record.get("source") == "upload" and bool(request.get("dataset_id"))
+            and isinstance(label, str) and bool(label.strip()) and label != "row_id"
+            and data.get("source") == "D" and data.get("verified") is True
+            and data.get("status") == "succeeded" and isinstance(data.get("metrics"), dict)
+            and last.get("tool") == "run_anomaly" and last.get("status") == "verified"
+            and (last.get("params") or {}).get("label_column") == label
+            and confirmed(verdict) and verdict["checks"].get("metric_scope") is True)
 
 
 def algorithm_result(mode, raw, record):
@@ -156,5 +195,5 @@ def algorithm_result(mode, raw, record):
         return _completion(data, metrics)
     flags = [layer[k] for layer in (record, raw, data, metrics or {})
              for k in ("has_ground_truth", "ground_truth_available", "has_true_labels") if k in layer]
-    truth = bool(flags) and all(v is True for v in flags)
+    truth = all(v is True for v in flags) if flags else _verified_label(record, data)
     return {**_anomaly(data, metrics, truth), "has_ground_truth": truth}

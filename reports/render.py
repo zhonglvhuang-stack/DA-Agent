@@ -16,7 +16,7 @@ _CREDENTIAL = re.compile(r"sk-[\w-]{8,}|bearer\s+\S+|(?:api.?key|password|token|
                          r"""reference.?answer|prompt|参考答案|原始提示词)\s*['"]?\s*[:=：]""", re.I)
 _DETECTION = re.compile(r"\b(?:precision|recall|f1(?:[-_ ]?score)?|accuracy|auc)\b|精确率|查准率|召回率|查全率|准确率", re.I)
 _MODE = {"diagnose": "质量诊断", "completion": "缺失补全", "anomaly": "异常检测"}
-_PARAMS = "seed missing_rate rank random_state n_iter_max method contamination threshold"
+_PARAMS = "seed missing_rate rank random_state n_iter_max method contamination threshold numeric_columns label_column"
 _ISSUE = ("issue_id issue_type issue type file field column severity description count confidence "
           "recommended_action recommendation suggestion reason evidence row_id row_ids source_lines "
           "missing_count missing_rate duplicate_groups stats basis")
@@ -217,8 +217,18 @@ def _details(data):
     result = data.get("result", {})
     metrics = result.get("metrics") or {}
     if data["request"]["mode"] == "completion":
-        sections += ["## 缺失补全", f"方法 {_text(result.get('method'))}　参数 {_text(result.get('parameters'))}",
-                     f"原缺失单元格 {_text(result.get('missing_cell_count'))}　补全单元格 {_text(result.get('imputed_cell_count'))}"]
+        controlled = result.get("mode") == "controlled_completion"
+        sections += ["## 补全遮蔽评测" if controlled else "## 缺失补全",
+                     f"方法 {_text(result.get('method'))}　参数 {_text(result.get('parameters'))}"]
+        if result.get("feature_names"):
+            sections.append("参与字段　" + _text(result["feature_names"]))
+        if controlled:
+            rate = data["request"]["params"].get("missing_rate")
+            if rate in (0.1, 0.2, 0.3):
+                sections.append(f"设定遮蔽率 {rate:.0%}")
+            sections.append(f"预测位置 {_text(result.get('imputed_cell_count'))} 处。仅有对照真值的遮蔽位置参与评测。")
+        else:
+            sections.append(f"原缺失单元格 {_text(result.get('missing_cell_count'))}　补全单元格 {_text(result.get('imputed_cell_count'))}")
         if result.get("imputed_cells"):
             sections.append("### 缺失位置与预测值（前 20 处）")
             for cell in result["imputed_cells"][:20]:
@@ -238,7 +248,16 @@ def _details(data):
             sections.append(f"- row_id {_text(item['row_id'])}　{_text(item.get('column'))}　"
                             f"{_text(item.get('anomaly_type'))}　分数 {_text(item.get('score'))}　"
                             f"实际值 {_text(item.get('actual_value'))}　预期值 {_text(item.get('expected_value'))}")
-        sections.append("效果指标 " + _text(metrics) if metrics else "未提供可核实的真值指标。")
+        relation = result.get("relationships")
+        if relation:
+            sections.append(f"候选关系 {_text(relation.get('proposed'))} 项，采纳 {_text(relation.get('accepted'))} 项。")
+            if relation.get("fallback"):
+                sections.append("回退说明　" + _text(relation["fallback"]))
+        if metrics:
+            sections.append("效果指标　" + "　".join(
+                f"{key} {_text(value) if value is not None else '不可用'}" for key, value in metrics.items()))
+        else:
+            sections.append("未提供可核实的真值指标。")
     verdict = data.get("verification")
     sections += ["## 统一验证", "通过 · " + _text(verdict.get("reason")) if verdict else "未提供独立验证明细。"]
     if verdict:

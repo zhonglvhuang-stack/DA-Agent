@@ -111,6 +111,41 @@ class ReportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 render_report(snapshot("completion", value))
 
+    def test_a_integrated_completion_keeps_source_coordinates_and_denominator(self):
+        result = dict(mode="controlled_completion", source="C", status="succeeded",
+                      feature_names=["x", "y"], row_ids=[0, "b"], imputed_cell_count=2,
+                      prediction=[[3, 9], [4, 2]], imputed_mask=[[False, True], [True, False]],
+                      metrics={"n_evaluated": 1, "mae": 0, "rmse": 0})
+        record = snapshot("completion", result)
+        record["request"]["params"] = {"numeric_columns": ["x", "y"], "missing_rate": 0.2, "seed": 0}
+        public, md = self.read(record)
+        self.assertEqual(public["result"]["row_ids"], [0, "b"])
+        self.assertEqual(public["result"]["imputed_mask"], result["imputed_mask"])
+        self.assertIn("设定遮蔽率 20%", md)
+        self.assertIn("人工遮蔽评测 1 个位置", md)
+        result["imputed_mask"][0][0] = True
+        with self.assertRaisesRegex(ValueError, "预测位置"):
+            self.read(record)
+
+    def test_a_integrated_label_requires_matching_verified_scope(self):
+        record = snapshot("anomaly", dict(detector(), source="D"))
+        record["source"] = "upload"
+        record["request"] = {"dataset_id": "sample", "mode": "anomaly",
+                             "params": {"label_column": "flag", "numeric_columns": ["x"]}}
+        step = record["executions"][0]
+        step["params"] = {"label_column": "flag"}
+        self.assertIsNone(self.read(record)[0]["metrics"])
+        step["verification"]["checks"]["metric_scope"] = True
+        public, md = self.read(record)
+        self.assertEqual(public["metrics"]["f1"], 1)
+        self.assertEqual(public["request"]["params"]["label_column"], "flag")
+        self.assertIn("效果指标", md)
+        step["params"]["label_column"] = "other"
+        self.assertIsNone(self.read(record)[0]["metrics"])
+        step["params"]["label_column"] = "flag"
+        record["result"]["has_ground_truth"] = False
+        self.assertIsNone(self.read(record)[0]["metrics"])
+
     def test_d_metrics_require_explicit_truth(self):
         record = snapshot("anomaly", detector())
         public, md = self.read(record)
