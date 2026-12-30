@@ -25,6 +25,12 @@ from reports.render import render_report
 | 统一验证 | 算法结果必须有 `verification` 或最后一步 `executions[].verification`，要求 `passed=true` 且 `checks` 非空并逐项为真，最后一轮不能要求继续。规划记录和实际调用分开。Evaluator 结果不决定运行状态 |
 | 内容安全 | 仅交接已获授权的公开任务快照。不要向报告传递原始提示、管理员实录、凭据或评测参考答案。文本过滤无法替代上游对业务内容的脱敏 |
 
+## 上传诊断与核查统计
+
+- 上传来源限定为 `source=upload`。匹配文件中的 `missing`、`duplicate`、`type_or_format_error` 和 `iqr_outlier` 保留原始 `evidence`。若证据全部是有效物理行号且无其他位置标识，公开快照增加按原顺序去重的 `source_lines`。格式检查同时保留 `rule`。Markdown 正文和内嵌 JSON 使用同一快照。业务 `row_id` 单独保留。
+- D 提供 `review_count` 时，正式报告验证待核查证据唯一，优先核查与正标签逐行一致，并输出 `ordinary_count = review_count - alert_count`。Markdown 同步展示全表、待核查、优先和普通行数，逐行标明级别。缺少分级数据时仅保留可验证的旧版标记统计。
+- 本地用 A 的 `db07718` 订单样例响应核对了七组定位，以及三份已保存的异常检测响应。上线仍需由 A 切换报告入口并实测下载，已入库的历史报告未改写。
+
 ## 对接 C 和 D
 
 - C 分支 `08b8692`。支持 `result` 为 `CompletionResult`、其 `.report` 字典或 `{"report": ...}`。只从报告读取 `imputed_cells[].row_id/column_name/predicted_value`。调用 C 的补全工具时需要显式传原始行标识和列名，C 的位置索引不能作为稳定标识。原生缺失不计算 MAE、RMSE。受控遮蔽时将 `calculate_metrics` 返回的 `n_evaluated/mae/rmse` 合并到 `result.metrics`，没有正分母就不展示误差。不要传入隐藏真值矩阵。
