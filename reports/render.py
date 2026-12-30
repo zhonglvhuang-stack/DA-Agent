@@ -17,10 +17,10 @@ _CREDENTIAL = re.compile(r"sk-[\w-]{8,}|bearer\s+\S+|(?:api.?key|password|token|
 _DETECTION = re.compile(r"\b(?:precision|recall|f1(?:[-_ ]?score)?|accuracy|auc)\b|精确率|查准率|召回率|查全率|准确率", re.I)
 _MODE = {"diagnose": "质量诊断", "completion": "缺失补全", "anomaly": "异常检测"}
 _PARAMS = "seed missing_rate rank random_state n_iter_max method contamination threshold numeric_columns label_column"
-_ISSUE = ("issue_id issue_type issue type file field column severity description count confidence "
+_ISSUE = ("issue_id issue_type issue type rule file field column severity description count confidence "
           "recommended_action recommendation suggestion reason evidence row_id row_ids source_lines "
           "missing_count missing_rate duplicate_groups stats basis")
-_EVIDENCE = ("file field column row_id row_ids source_lines description basis count issue "
+_EVIDENCE = ("file field column row_id row_ids source_lines description basis count issue rule "
              "lower upper q1 q3 iqr outlier_count duplicate_groups")
 
 
@@ -47,12 +47,20 @@ def _evidence(value):
     return value
 
 
-def _issues(items):
+def _issues(items, source, filename=None):
     require(isinstance(items, list), "问题清单格式无效")
     result = []
     for raw in items:
         require(isinstance(raw, dict), "问题条目格式无效")
         item = select(raw, _ISSUE)
+        lines = raw.get("evidence")
+        if (source == "upload" and raw.get("file") and (not filename or raw["file"] == filename)
+                and raw.get("issue", raw.get("issue_type")) in ("missing", "duplicate", "iqr_outlier", "type_or_format_error")
+                and not any(raw.get(k) is not None for k in ("row_id", "row_ids", "source_row_id", "source_row_ids",
+                                                           "location", "locations", "source_lines", "line", "line_number",
+                                                           "row", "row_number", "row_index"))
+                and isinstance(lines, list) and lines and all(type(n) is int and 0 < n < 2**53 for n in lines)):
+            item["source_lines"] = list(dict.fromkeys(lines))
         for field, value in item.items():
             if isinstance(value, (list, dict)):
                 item[field] = _evidence(value)
@@ -75,7 +83,8 @@ def _snapshot(record):
             require(record[field] == request.get(field), "报告来源不一致")
     out = select(record, "task_id source planner_source status message")
     out["request"] = select(request, "case_id dataset_id sheet_index mode goal")
-    out["issues"] = _issues(record.get("issues", []))
+    filename = (record.get("profile") or {}).get("file")
+    out["issues"] = _issues(record.get("issues", []), record.get("source"), filename)
     if status == "needs_review":
         # A removes unverified outputs first. Enforce the same limit for direct callers.
         return _clean(out, False)
@@ -142,7 +151,7 @@ def _snapshot(record):
                     and ("verification" not in raw or confirmed(raw["verification"])),
                     "诊断结果不可发布")
             if "issues" in raw:
-                out["issues"] = _issues(raw["issues"])
+                out["issues"] = _issues(raw["issues"], record.get("source"), filename)
                 out["result"] = {"issues": out["issues"]}
     else:
         require(verdict is not None, "算法结果缺少统一验证结论")
@@ -164,12 +173,12 @@ def _text(value: Any) -> str:
     return re.sub(r"([\\\[\]*_\x60~|])", r"\\\1", plain)
 
 
-def _issue_line(item, upload):
+def _issue_line(item):
     evidence = item.get("evidence")
     loc = evidence if isinstance(evidence, dict) else {}
     segments = [item.get("issue_id"), item.get("issue_type") or item.get("issue") or item.get("type"),
                 loc.get("file", item.get("file")), loc.get("column") or item.get("field"),
-                item.get("description")]
+                loc.get("rule", item.get("rule")), item.get("description")]
     if item.get("count") is not None:
         segments.append(f"计数 {item['count']}")
     ids = loc.get("row_ids", item.get("row_ids", loc.get("row_id", item.get("row_id"))))
@@ -178,10 +187,8 @@ def _issue_line(item, upload):
         segments.append("row_id " + str(ids))
     if lines is not None:
         segments.append("源行号 " + str(lines))
-    if evidence is not None and not isinstance(evidence, dict):
-        source_lines = (upload and item.get("issue") in ("missing", "duplicate", "iqr_outlier")
-                        and isinstance(evidence, list) and all(type(n) is int and n > 0 for n in evidence))
-        segments.append(("示例源行号 " if source_lines else "证据 ") + str(evidence))
+    if evidence is not None and not isinstance(evidence, dict) and evidence != lines:
+        segments.append("证据 " + str(evidence))
     segments.append(item.get("recommended_action") or item.get("suggestion"))
     return "- " + " · ".join(_text(v) for v in segments if v is not None)
 
@@ -197,7 +204,7 @@ def _details(data):
         ) if value is not None)])
     sections += ["## 数据质量诊断", f"问题清单共 {len(data['issues'])} 项。示例行标识仅用于回查。"
                  if data["issues"] else "未提供问题明细，不能据此断定没有问题。"]
-    sections.extend(_issue_line(item, data.get("source") == "upload") for item in data["issues"])
+    sections.extend(_issue_line(item) for item in data["issues"])
     if data["status"] == "needs_review":
         return sections + ["## 复核提示", "仅供诊断和人工复核，未发布处理结果或效果指标。"]
     if data["candidate_issues"]:
@@ -241,11 +248,15 @@ def _details(data):
         sections += [_text(w) for w in result.get("warnings", [])]
     if data["request"]["mode"] == "anomaly":
         s = result["summary"]
-        sections += ["## 异常检测", f"检测 {s['total_rows']} 行　优先核查 {s['alert_count']} 行　全部待复核 "
-                     f"{_text(s.get('review_count'))} 行（包含优先核查行）",
-                     "异常分数用于排序，实际错误仍需核实。"]
+        if "review_count" in s:
+            summary = (f"共 {s['total_rows']} 行，待核查 {s['review_count']} 行"
+                       f"（优先核查 {s['alert_count']} 行，普通核查 {s['ordinary_count']} 行）")
+        else:
+            summary = f"共 {s['total_rows']} 行，标记 {s['alert_count']} 行。未提供核查分级。"
+        sections += ["## 异常检测", summary, "异常分数用于排序，实际错误仍需核实。"]
         for item in result["issues"]:
-            sections.append(f"- row_id {_text(item['row_id'])}　{_text(item.get('column'))}　"
+            priority = {"high": "优先核查", "review": "普通核查"}.get(item.get("priority"), "未分级")
+            sections.append(f"- row_id {_text(item['row_id'])}　{priority}　{_text(item.get('column'))}　"
                             f"{_text(item.get('anomaly_type'))}　分数 {_text(item.get('score'))}　"
                             f"实际值 {_text(item.get('actual_value'))}　预期值 {_text(item.get('expected_value'))}")
         relation = result.get("relationships")

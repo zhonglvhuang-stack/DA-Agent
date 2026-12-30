@@ -65,6 +65,32 @@ class ReportTests(unittest.TestCase):
         self.assertIn("源行号", md)
         self.assertNotIn("PRIVATE", md)
 
+    def test_uploaded_rules_have_physical_lines_without_changing_identifiers(self):
+        groups = [("missing", None, 4), ("duplicate", None, 6),
+                  ("type_or_format_error", "whitespace", 7), ("type_or_format_error", "mixed_numeric", 8),
+                  ("type_or_format_error", "invalid_date", 9), ("iqr_outlier", None, 10), ("iqr_outlier", None, 11)]
+        items = [dict(issue=kind, file="orders.csv", field="city", evidence=[line],
+                      **({"rule": rule} if rule else {})) for kind, rule, line in groups]
+        record = snapshot(result={"issues": items})
+        record.update(source="upload", request={"dataset_id": "orders", "mode": "diagnose"},
+                      profile={"file": "orders.csv"}, candidate_issues=[{"evidence": items[2]}])
+        public, md = self.read(record)
+        self.assertEqual(public["issues"], public["result"]["issues"])
+        self.assertEqual(public["candidate_issues"][0]["evidence"]["rule"], "whitespace")
+        for item, (_, rule, line) in zip(public["issues"], groups):
+            self.assertEqual(item["source_lines"], [line])
+            self.assertEqual(item["evidence"], [line])
+            self.assertNotIn("row_id", item)
+            self.assertEqual(item.get("rule"), rule)
+            self.assertIn(f"源行号 \\[{line}\\]", md)
+            if rule:
+                self.assertIn(rule.replace("_", r"\_"), md.split("~~~json")[0])
+        record["result"]["issues"] = [
+            {**items[2], **extra} for extra in ({"row_id": "007"}, {"file": "other.csv"},
+                {"issue": "unknown"}, {"evidence": [True]}, {"evidence": [4, 0]})]
+        public, _ = self.read(record)
+        self.assertTrue(all("source_lines" not in entry for entry in public["issues"]))
+
     def test_review_only_and_sheet_zero(self):
         record = snapshot("completion", {"prediction": ["PRIVATE"]})
         record.update(status="needs_review", profile={"original_rows": ["PRIVATE"]},
@@ -79,6 +105,32 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(public["request"]["sheet_index"], 0)
         self.assertEqual(public["issues"][0]["evidence"], [4])
         self.assertIn("人工复核", md)
+
+    def test_review_breakdown_is_a_partition_by_row_id(self):
+        result = detector()
+        result["issues"].append({"row_id": 0, "priority": "review", "anomaly_type": "missing"})
+        result["summary"]["review_count"] = 2
+        public, md = self.read(snapshot("anomaly", result))
+        self.assertEqual(public["result"]["summary"]["ordinary_count"], 1)
+        self.assertIn("共 2 行，待核查 2 行（优先核查 1 行，普通核查 1 行）", md)
+        result["summary"]["ordinary_count"] = 2
+        with self.assertRaises(ValueError):
+            self.read(snapshot("anomaly", result))
+        result["summary"]["ordinary_count"] = 1
+        result["issues"][1]["priority"] = "high"
+        with self.assertRaises(ValueError):
+            self.read(snapshot("anomaly", result))
+
+    def test_review_rejects_wrong_file_or_profile_count(self):
+        result = detector()
+        result["issues"][0]["file"] = "other.csv"
+        record = snapshot("anomaly", result)
+        record["profile"] = {"file": "scores.csv", "rows": 2}
+        with self.assertRaisesRegex(ValueError, "文件不一致"):
+            self.read(record)
+        record["profile"] = {"file": "other.csv", "rows": 3}
+        with self.assertRaisesRegex(ValueError, "行数不一致"):
+            self.read(record)
 
     def test_c_real_completion(self):
         report = {"status": "succeeded", "mode": "real_completion", "method": "TensorLy CP-ALS",

@@ -97,7 +97,7 @@ def _completion(data, metrics):
     return result
 
 
-def _anomaly(data, metrics, truth):
+def _anomaly(data, metrics, truth, profile):
     result = select(data, "source status verified method threshold checks higher_is_more_anomalous")
     summary = data.get("summary") or {}
     require(isinstance(summary, dict), "异常检测摘要无效")
@@ -124,14 +124,21 @@ def _anomaly(data, metrics, truth):
     if "row_ids" not in result:
         result["predictions"] = predictions
     alerts = sum(r["predicted_label"] for r in predictions)
-    require(summary.get("alert_count", alerts) == alerts, "告警计数不一致")
+    require(count(summary.get("alert_count", alerts)) and summary.get("alert_count", alerts) == alerts, "告警计数不一致")
     result["summary"] = {"total_rows": len(rows), "alert_count": alerts}
     issues = data.get("issues", [])
     if "review_count" in summary:
         n = summary["review_count"]
         require(count(n) and alerts <= n <= len(rows) and isinstance(issues, list)
                 and n == len(issues), "待复核计数不一致")
+        for key in ("row_count", "total_rows", "n_rows", "rows"):
+            if isinstance(profile.get(key), (int, float)):
+                require(count(profile[key]) and profile[key] == len(rows), "画像与检测行数不一致")
+        require(count(summary.get("ordinary_count", n - alerts))
+                and summary.get("ordinary_count", n - alerts) == n - alerts, "普通核查计数不一致")
         result["summary"]["review_count"] = n
+        result["summary"]["ordinary_count"] = n - alerts
+    priority_ids = {str(row["row_id"]) for row in predictions if row["predicted_label"] == 1}
     evidence_keys = "source method anomaly_type column actual_value expected_value difference formula"
     issue_ids = set()
     result["issues"] = []
@@ -140,9 +147,18 @@ def _anomaly(data, metrics, truth):
         key = str(item["row_id"])
         require(key in seen and key not in issue_ids, "检测证据行标识不一致")
         issue_ids.add(key)
+        if "review_count" in summary:
+            expected = "high" if key in priority_ids else "review"
+            require(item.get("priority") == expected, "核查级别与预测标签不一致")
         issue = select(item, "row_id priority score " + evidence_keys)
         issue["additional_evidence"] = [select(x, evidence_keys) for x in item.get("additional_evidence", [])]
         result["issues"].append(issue)
+    if "review_count" in summary:
+        require(priority_ids <= issue_ids, "缺少优先核查证据")
+        filenames = {entry[key].strip() for entry in (profile, data, *rows, *issues)
+                     for key in ("file", "source_file", "filename", "file_name")
+                     if isinstance(entry.get(key), str) and entry[key].strip()}
+        require(len(filenames) <= 1, "核查证据与检测文件不一致")
     if isinstance(data.get("relationships"), dict):
         result["relationships"] = select(data["relationships"], "proposed accepted fallback")
         result["relationships"]["checks"] = [
@@ -196,4 +212,4 @@ def algorithm_result(mode, raw, record):
     flags = [layer[k] for layer in (record, raw, data, metrics or {})
              for k in ("has_ground_truth", "ground_truth_available", "has_true_labels") if k in layer]
     truth = all(v is True for v in flags) if flags else _verified_label(record, data)
-    return {**_anomaly(data, metrics, truth), "has_ground_truth": truth}
+    return {**_anomaly(data, metrics, truth, record.get("profile") or {}), "has_ground_truth": truth}
