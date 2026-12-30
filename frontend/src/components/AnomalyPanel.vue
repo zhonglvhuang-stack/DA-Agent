@@ -1,0 +1,200 @@
+<script setup lang="ts">
+import { computed, nextTick, ref, shallowRef, watch } from 'vue'
+import { X } from '@lucide/vue'
+import type { DetectorRun } from '../types/charts'
+import type { Diagnosis } from '../types/diagnosis'
+import { anomalyData, explanation, type AlertRow } from '../utils/anomalies'
+import { unique } from '../utils/diagnosis'
+import { percent } from '../utils/numbers'
+import AnomalyCharts from './AnomalyCharts.vue'
+import EvidenceDetail from './EvidenceDetail.vue'
+
+const props = defineProps<{
+  data: Diagnosis, runs: DetectorRun[], total?: number, range?: string
+  statistical?: boolean, separate?: boolean, source?: string
+}>()
+const method = ref(0)
+const run = computed(() => props.runs[method.value])
+const model = computed(() => anomalyData(props.data, run.value))
+const records = computed(() => model.value.rows)
+const alerts = computed(() => records.value.filter(row => row.types.length))
+const title = computed(() => props.statistical ? 'IQR 记录定位'
+  : props.data.sample ? '异常记录分析'
+  : run.value ? '算法检测结果'
+  : records.value.length || model.value.groups.length ? '诊断证据'
+  : props.separate ? '算法检测结果' : '异常记录分析')
+const fields = computed(() => unique(alerts.value.flatMap(row => row.fields)))
+const kinds = computed(() => unique(alerts.value.flatMap(row => row.types)))
+const complete = computed(() => props.total && records.value.length === props.total && !model.value.conflicts &&
+  !model.value.groups.length && unique(records.value.map(r => r.file)).length <= 1 &&
+  records.value.every(r => !r.line && (props.data.sample || r.flagged != null)))
+const q = ref(''), kind = ref(''), field = ref(''), sort = ref('desc')
+const scope = ref('alerts')
+const selected = shallowRef<AlertRow>()
+const dialog = ref<HTMLDialogElement>()
+const page = ref(1), size = 10
+const filtered = computed(() => {
+  const term = q.value.trim().toLowerCase()
+  const rows = (scope.value === 'all' ? records.value : alerts.value).filter(r =>
+    (!term || r.id.toLowerCase().includes(term) || r.file.toLowerCase().includes(term)) &&
+    (!kind.value || r.types.includes(kind.value)) && (!field.value || r.fields.includes(field.value)) &&
+    (scope.value !== 'review' || r.review))
+  if (sort.value !== 'original') rows.sort((a,b) => {
+    if (a.score == null || b.score == null) return Number(a.score == null)-Number(b.score == null)
+    return (a.score-b.score) * (sort.value === 'desc' ? -1 : 1)
+  })
+  return rows
+})
+const pages = computed(() => Math.max(1,Math.ceil(filtered.value.length/size)))
+const visible = computed(() => filtered.value.slice((page.value-1)*size,page.value*size))
+const label = (r: AlertRow) => r.review ? '待核查' : r.types.length ? '疑似异常' : r.flagged === false ? '未标记' : '未提供判定'
+const rowName = (r: AlertRow) => (r.line ? '源文件行 ' : props.data.sample ? '样例行 ' : 'row_id ') + r.id
+function reset() {
+  q.value = field.value = kind.value = ''
+  sort.value = 'desc'
+  scope.value = alerts.value.length ? 'alerts' : 'all'
+  page.value = 1
+}
+watch(() => props.data, () => { method.value = 0 })
+watch(model, () => { dialog.value?.close(); selected.value = undefined; reset() }, { immediate:true })
+watch([scope,kind,field,q,sort], () => { page.value = 1 }, { flush:'sync' })
+async function open(row: AlertRow, fromChart = false) {
+  if (fromChart) {
+    reset()
+    if (!row.types.length) scope.value = 'all'
+    page.value = 1 + Math.floor(filtered.value.indexOf(row)/size)
+  }
+  selected.value = row
+  await nextTick()
+  if (selected.value !== row) return
+  if (fromChart) dialog.value?.parentElement?.querySelector('tr.active')?.scrollIntoView({ block:'nearest' })
+  dialog.value?.showModal()
+}
+</script>
+
+<template>
+  <section class="anomaly" v-if="!data.review" :aria-label="title" :class="{ separate }">
+    <div class="head">
+      <h3>{{ title }}</h3>
+      <select v-if="runs.length > 1" aria-label="检测结果" v-model="method">
+        <option v-for="(r,i) in runs" :key="i" :value="i">{{ [r.method, r.field, r.points[0]?.file].filter(Boolean).join(' · ') || '检测结果 ' + (i+1) }}</option>
+      </select>
+      <span v-else-if="run?.method" class="note">{{ run.method }}</span>
+    </div>
+    <p v-if="run && !data.sample" class="note">
+      <strong v-if="source === 'mock' || run.source === 'mock'">模拟结果 · </strong>
+      <strong v-else-if="source === 'replay' || run.source === 'replay'">缓存回放 · </strong>
+      <strong v-else-if="run.source === 'D'">D 的检测结果 · </strong>
+      {{ separate ? 'IQR 统计线索单独展示，不计入本栏。' : '按后端返回的检测结果展示。' }}
+    </p>
+    <p class="note" v-if="range">参考范围 {{ range }}，超出范围仅作标记，原值保留。</p>
+    <p v-else-if="run?.threshold != null" class="note">分数参考阈值 {{ run.threshold }}，仅按明确返回的标记或规则证据识别异常。</p>
+    <div v-if="records.length" class="metrics" aria-label="异常数据概览">
+      <div><span>数据总行数</span><b>{{ total ?? '—' }}</b></div>
+      <div><span>疑似异常行</span><b>{{ alerts.length }}</b></div>
+      <div><span>异常占比</span><b>{{ complete && total ? percent(alerts.length / total) : '—' }}</b></div>
+      <div><span>涉及字段</span><b>{{ fields.length || '—' }}</b></div>
+      <div><span>待核查行</span><b>{{ alerts.filter(r => r.review).length }}</b></div>
+    </div>
+    <p v-if="model.conflicts" class="notice">{{ model.conflicts }} 条记录的检测值存在冲突，已隐藏冲突分数和标记。</p>
+    <p v-if="records.length && !alerts.length && !complete" class="notice">没有可确认的异常标记。缺少判定时只展示原有分数和观测值。</p>
+    <p v-if="records.length" class="note">按来源和行标识去重，源文件行号单独定位。{{ complete ? '同一行可涉及多种类型和字段。' : '仅统计返回的证据，缺少全量判定时不计算占比。' }}</p>
+    <p v-else class="notice">{{ model.groups.length ? '缺少可定位的行标识，请查看统计依据。'
+      : separate ? '本次任务未返回独立算法的逐行检测结果。' : '暂无可展示的异常记录或逐行检测结果。' }}</p>
+    <details v-for="(issue,i) in model.groups" :key="i">
+      <summary>{{ issue.kind }} · {{ issue.locations[0].fields.join('、') }} · 查看统计依据</summary>
+      <EvidenceDetail :issue="issue" :index="model.records" />
+    </details>
+    <template v-if="records.length">
+      <AnomalyCharts :rows="records" :run="run" @select="open($event,true)"
+        @kind="reset(); kind = $event" @field="reset(); field = $event" />
+      <h3>记录明细</h3>
+      <div class="filters">
+        <input type="search" v-model="q" placeholder="搜索行标识或文件名" aria-label="搜索异常记录">
+        <select v-model="scope" aria-label="记录范围">
+          <option value="alerts">疑似异常</option><option value="review">待核查</option><option value="all">全部记录</option>
+        </select>
+        <select v-model="kind" aria-label="异常类型">
+          <option value="">全部类型</option><option v-for="t in kinds" :key="t">{{ t }}</option>
+        </select>
+        <select v-model="field" aria-label="异常字段">
+          <option value="">全部字段</option><option v-for="f in fields" :key="f">{{ f }}</option>
+        </select>
+        <select v-if="!statistical" v-model="sort" aria-label="异常分数排序">
+          <option value="desc">分数从高到低</option><option value="asc">分数从低到高</option><option value="original">原始顺序</option>
+        </select>
+        <button class="inline-link" @click="reset">重置筛选</button>
+      </div>
+      <p v-if="!visible.length" class="notice">没有符合条件的记录。</p>
+      <div v-else class="table-wrap">
+        <table aria-label="异常数据明细" class="stack-table">
+          <thead><tr><th>记录定位</th><th>字段</th><th>原始值</th><th v-if="!statistical">异常分数</th><th>类型</th><th>状态</th><th>证据</th></tr></thead>
+          <tbody>
+            <tr v-for="r in visible" :key="r.key" :class="{ active: selected?.key === r.key }">
+              <td data-label="记录定位">{{ rowName(r) }}<small>{{ r.file }}</small></td>
+              <td data-label="字段">{{ r.fields.join('、') || '整行 / 未指定' }}</td>
+              <td data-label="原始值"><span :class="{ alert: r.types.length && r.value != null }">{{ r.value ?? '—' }}</span></td>
+              <td v-if="!statistical" data-label="异常分数">{{ r.score ?? '—' }}</td>
+              <td data-label="类型">{{ r.types.join('、') || '—' }}</td>
+              <td data-label="状态"><span :class="r.review ? 'review' : r.types.length ? 'alert' : ''">{{ label(r) }}</span></td>
+              <td data-label="证据"><button class="inline-link" @click="open(r)">查看详情</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span>共 {{ filtered.length }} 条</span>
+        <button :disabled="page <= 1" @click="page--">上一页</button>{{ page }} / {{ pages }}
+        <button :disabled="page >= pages" @click="page++">下一页</button>
+      </div>
+      <dialog ref="dialog" :aria-label="title + '详情'" @click.self="dialog?.close()">
+        <section v-if="selected">
+          <div class="head">
+            <h3>记录详情 · {{ rowName(selected) }}</h3>
+            <button aria-label="关闭记录详情" @click="dialog?.close()"><X :size="20" /></button>
+          </div>
+          <p class="notice">{{ label(selected) }} · 原始值 {{ selected.value ?? '未提供' }}<template v-if="!statistical"> · 异常分数 {{ selected.score ?? '未提供' }}</template></p>
+          <p v-if="range" class="note">参考范围 {{ range }}</p>
+          <p v-if="run && (run.method || run.threshold != null)" class="note">{{ run.method }} {{ run.threshold == null ? '' : ' · 分数参考阈值 ' + run.threshold }}</p>
+          <EvidenceDetail v-for="(issue,i) in (selected.issues.length ? selected.issues : [explanation(selected,run)])"
+            :key="i" :issue="issue" :sample="data.sample" :index="model.records" :task-recommendation="data.taskRecommendation" />
+        </section>
+      </dialog>
+    </template>
+  </section>
+</template>
+
+<style scoped>
+.anomaly {min-width:0;overflow-wrap:anywhere}
+.separate {margin-top:22px;border-top:1px solid #e3eaf5}
+.head,.filters,.pager {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.head {justify-content:space-between;margin:18px 0 10px}
+.head h3 {font-size:16px;margin:0}
+.metrics {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
+.metrics div {padding:14px;border-radius:10px;background:#f4f7fc;color:#637695;font-size:13px}
+.metrics b {display:block;margin-top:6px;font-size:22px;color:#183355;font-variant-numeric:tabular-nums}
+.metrics div:nth-child(2) b,.alert {color:#c32c47}
+.metrics div:last-child b,.review {color:#a15c0b}
+.alert,.review {background:#fff0f2;border-radius:5px;padding:3px 6px}
+.review {background:#fff4de}
+.filters {margin:15px 0}
+input,select {border:1px solid #d5e0f0;background:#fff;border-radius:8px;max-width:100%;min-width:0;padding:9px;color:#31476a;font:inherit}
+.filters input {flex:1 1 155px}
+.filters select {max-width:180px}
+small {display:block;color:#72839e;margin-top:4px}
+.active {background:#eef5ff}
+.pager {justify-content:flex-end; margin-top:16px;color:#516581;font-size:13px}
+.pager button {color:var(--blue)}
+.pager button:disabled {color:#8797af}
+.notice {background:#f1f6ff;border-radius:10px;padding:14px;margin:12px 0;color:#325493;line-height:1.65}
+dialog {margin:0 0 0 auto;border:0;padding:0;max-width:100%;width:590px;height:100dvh;max-height:100dvh;color:inherit}
+dialog section {padding:10px 22px 28px}
+dialog::backdrop {background:#15274960}
+@media(max-width:750px) {
+  .metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metrics div:first-child {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+  .metrics b {font-size:19px}
+  .filters select {flex:1 1 42%;max-width:100%}
+  dialog section {padding-inline:14px}
+}
+</style>

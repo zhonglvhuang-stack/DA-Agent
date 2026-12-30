@@ -43,6 +43,8 @@ const asPercent = (value: number | undefined) => value == null ? null : Number((
           { name: '精确率', data: detectors.map(item => asPercent(item.precision)) },
           { name: '召回率', data: detectors.map(item => asPercent(item.recall)) },
           { name: 'F1', data: detectors.map(item => asPercent(item.f1)) },
+          ...(detectors.some(item => item.accuracy != null)
+            ? [{ name: '准确率', data: detectors.map(item => asPercent(item.accuracy)) }] : []),
         ]" />
       </section>
     </div>

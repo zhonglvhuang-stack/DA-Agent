@@ -6,6 +6,7 @@ export const missingRates = [0.1, 0.2, 0.3] as const
 export const rateHint = '缺失比例请选择 10%、20% 或 30%。'
 
 export interface RemoteCase {
+  unified: boolean
   goal: string
   id: string
   name: string
@@ -58,9 +59,9 @@ export async function getCases(signal: AbortSignal): Promise<RemoteCase[]> {
     seen.add(item.case_id)
     const available = item.modes
     return {
-      id: item.case_id, name: item.name, source: string(item.source) ? item.source : '未知',
+      unified: available.includes('governance'), id: item.case_id, name: item.name, source: string(item.source) ? item.source : '未知',
       goal: string(item.goal) ? item.goal.trim().slice(0, 500) : '',
-      modes: (Object.keys(wireMode) as Mode[]).filter(key => available.includes(wireMode[key])),
+      modes: (Object.keys(wireMode) as Mode[]).filter(key => available.includes(wireMode[key]) || (key === 'diagnose' && available.includes('governance'))),
       reason: string(item.reason) ? item.reason : '',
     }
   })

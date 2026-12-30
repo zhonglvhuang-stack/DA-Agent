@@ -5,6 +5,7 @@ import { ArrowLeft, ClipboardList, RefreshCw } from '@lucide/vue'
 import { states } from '../api/tasks'
 import { useTasks } from '../stores/tasks'
 import { taskSections } from '../utils/taskSections'
+import { taskLayers } from '../utils/taskResults'
 import { backendProfile, backendExperiments, backendScores } from '../utils/backendCharts'
 import { backendDiagnosis } from '../utils/backendDiagnosis'
 import PageHeading from '../components/PageHeading.vue'
@@ -12,10 +13,16 @@ import TaskReport from '../components/TaskReport.vue'
 import StreamFeed from '../components/StreamFeed.vue'
 import TaskResultBlock from '../components/TaskResultBlock.vue'
 import BackendDiagnosis from './BackendDiagnosis.vue'
+import SingleExperiment from '../components/SingleExperiment.vue'
+import GovernanceSummary from '../components/GovernanceSummary.vue'
+import { useTaskFlow } from '../utils/taskFlow'
+import { useCatalog } from '../stores/catalog'
 import type { sections } from '../router'
 
 const props = defineProps<{ section: typeof sections[number] }>()
 const tasks = useTasks()
+const stages = useTaskFlow()
+const catalog = useCatalog()
 const BenchmarkView = defineAsyncComponent(() => import('./BenchmarkView.vue'))
 const benchmark = ref(useRoute().query.tab === 'benchmark' && props.section.path === '/evaluation')
 const BackendCharts = defineAsyncComponent(() => import('./BackendCharts.vue'))
@@ -36,6 +43,15 @@ const charts = computed(() => {
   }
 })
 const blocks = computed(() => taskSections(tasks.result, props.section.path, tasks.state))
+const evaluationNote = computed(() => {
+  if (props.section.path !== '/evaluation' || tasks.state !== 'complete' || !tasks.result) return ''
+  const layers = taskLayers(tasks.result)
+  if (layers.some(v => v.mode === 'real_completion')) return '真实缺失位置没有对照真值，无法计算补全误差。可在上传工作台另选遮蔽评测。'
+  if (!tasks.progress?.truth && !tasks.hiddenMetrics && layers.some(v => v.source === 'D' && v.verified === true)) {
+    return '本次检测没有可核实的真实标签。可在算法实验查看异常分数和标记。'
+  }
+  return ''
+})
 const hasAnomalies = computed(() => taskSections(tasks.result, '/experiments', tasks.state)
   .some(block => block.key === 'anomaly' || block.key === 'anomalies'))
 </script>
@@ -43,6 +59,7 @@ const hasAnomalies = computed(() => taskSections(tasks.result, '/experiments', t
 <template>
   <PageHeading :title="section.title" :description="section.path === '/evaluation'
     ? '查看当前任务的算法指标，或独立对比智能体评测批次。' : '仅展示当前后端任务返回的内容。'" />
+  <SingleExperiment v-if="section.path === '/experiments'" :key="catalog.caseId" />
   <section class="card">
     <div v-if="section.path === '/evaluation'" class="evaluation-tabs" role="group" aria-label="实验评测">
       <button :aria-pressed="!benchmark" @click="benchmark = false">当前任务评测</button>
@@ -83,6 +100,8 @@ const hasAnomalies = computed(() => taskSections(tasks.result, '/experiments', t
           未确认异常检测所需的真值标签，已隐藏依赖标签的效果指标。请根据异常分数和原始记录复核。
           <RouterLink v-if="hasAnomalies" class="link" to="/experiments">查看异常记录</RouterLink>
         </p>
+        <p v-if="evaluationNote" class="message">{{ evaluationNote }}</p>
+        <GovernanceSummary v-if="section.path === '/reports' && tasks.state === 'complete' && tasks.result" :steps="stages" />
         <StreamFeed v-if="section.path === '/reports' && tasks.reportCard && tasks.canReport"
           :key="tasks.current.id" only-report />
         <TaskReport v-else-if="section.path === '/reports' && tasks.canReport"
@@ -96,7 +115,7 @@ const hasAnomalies = computed(() => taskSections(tasks.result, '/experiments', t
         </p>
         <TaskResultBlock v-for="block in blocks" :key="tasks.current.id + block.key" :value="block.value"
           :title="block.title" :profile="block.key === 'profile' || block.key === 'data_profile'" :diagnostic="false" />
-        <p v-if="tasks.result && !charts && !blocks.length && tasks.state === 'complete' && section.path !== '/reports'
+        <p v-if="tasks.result && !charts && !blocks.length && !evaluationNote && tasks.state === 'complete' && section.path !== '/reports'
           && !(tasks.hiddenMetrics && section.path === '/evaluation')" class="message">
           本次结果中没有可识别的「{{ section.title }}」数据。
           <RouterLink to="/reports">查看后端报告</RouterLink>

@@ -124,7 +124,7 @@ function detectorGroups(input: unknown) {
       const flag = item.is_anomaly ?? item.is_outlier ?? item.flagged
       const flagged = typeof flag === 'boolean' ? flag : flag === 1 ? true : flag === 0 ? false : undefined
       const key = JSON.stringify([info, file, axis, threshold])
-      const group: DetectorRun = runs.get(key) ?? { ...info, axis, threshold, points: [] as ScatterPoint[] }
+      const group: DetectorRun = runs.get(key) ?? { ...info, axis, threshold, source: publicText(parent.source), points: [] as ScatterPoint[] }
       group.points.push({ id, file, value, flagged, observed: score == null ? undefined : observed })
       runs.set(key, group)
     }
@@ -161,16 +161,17 @@ export function backendExperiments(body: JsonObject) {
         (row.predicted_label !== 0 && row.predicted_label !== 1)) return
       ids.add(idOf(row))
       alerts += row.predicted_label
-      points.push({ row_id: idOf(row), score: row.score, is_anomaly: row.predicted_label })
+      points.push({ row_id: idOf(row), score: row.score, is_anomaly: row.predicted_label, value: row.value ?? row.observed, file: fileOf(row) })
     }
     if (item.summary.alert_count != null && item.summary.alert_count !== alerts) return
-    return { method: methodName(item), file: fileOf(item) || (profile && fileOf(profile)), points }
+    return { source: item.source, method: methodName(item), field: columnName(item), threshold: item.threshold, file: fileOf(item) || (profile && fileOf(profile)), points }
   }
   function aligned(item: JsonObject) {
+    if (item.source === 'D' && Array.isArray(item.predictions)) return
     const { row_ids, scores, labels } = item
     if (!Array.isArray(row_ids) || !Array.isArray(scores) || row_ids.length !== scores.length ||
       (labels != null && (!Array.isArray(labels) || labels.length !== scores.length))) return
-    return { file: fileOf(item) || (profile && fileOf(profile)), threshold: item.threshold, method: methodName(item),
+    return { source: item.source, file: fileOf(item) || (profile && fileOf(profile)), threshold: item.threshold, method: methodName(item),
       points: row_ids.map((row_id, i) => ({ row_id, score: scores[i], is_anomaly: Array.isArray(labels) ? labels[i] : undefined })) }
   }
   const fills = sources.flatMap(item => [completion(item), item.completion, item.imputation, item.changes])
@@ -187,6 +188,7 @@ function score(item: JsonObject, allowDetection: boolean): MethodScore {
     method: methodName(item) || publicText(item.name) || '当前方法',
     mae: error(data.mae ?? data.MAE), rmse: error(data.rmse ?? data.RMSE),
     precision: allowDetection ? fraction(data.precision ?? data.Precision) : undefined,
+    accuracy: allowDetection ? fraction(data.accuracy ?? data.Accuracy) : undefined,
     recall: allowDetection ? fraction(data.recall ?? data.Recall) : undefined,
     f1: allowDetection ? fraction(data.f1 ?? data.F1 ?? data.F1_score ?? data.f1_score) : undefined,
   }

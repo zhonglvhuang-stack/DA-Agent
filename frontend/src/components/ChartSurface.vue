@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { init, use, type ECharts, type EChartsCoreOption } from 'echarts/core'
-import { BarChart, PieChart, ScatterChart, HeatmapChart } from 'echarts/charts'
+import { BarChart, PieChart, ScatterChart, BoxplotChart, HeatmapChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent, LegendComponent, VisualMapContinuousComponent, MarkLineComponent } from 'echarts/components'
 import { SVGRenderer } from 'echarts/renderers'
 
-use([BarChart, PieChart, ScatterChart, HeatmapChart, GridComponent, TooltipComponent, LegendComponent,
+use([BarChart, PieChart, ScatterChart, BoxplotChart, HeatmapChart, GridComponent, TooltipComponent, LegendComponent,
   VisualMapContinuousComponent, MarkLineComponent, SVGRenderer])
 const props = defineProps<{ option: EChartsCoreOption & { tooltip?: object }, label: string }>()
 const emit = defineEmits<{ select: [index: number], resize: [width: number] }>()

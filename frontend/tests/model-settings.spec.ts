@@ -86,11 +86,11 @@ test('添加 API 和测试各自触发，保存后刷新运行模型，普通任
   await page.locator('#online-model').selectOption('team-new')
   await button(page, '填入示例').click()
   const goal = await page.locator('#online-goal').inputValue()
-  await button(page, '提交任务').click()
+  await button(page, '开始数据治理').click()
   await button(page, '确认提交').click()
   await expect(page.getByText('任务完成', { exact: true })).toBeVisible()
   const body = { base_url: config.base_url, model: 'team/new', name: 'team-new', enabled: true, timeout: 20, api_key: key }
-  expect(writes).toEqual([body, body, { case_id: 'demo_01', mode: 'diagnose', goal, model_id: 'team-new' }])
+  expect(writes).toEqual([body, body, { case_id: 'demo_01', mode: 'anomaly', goal, model_id: 'team-new' }])
   expect(api.calls.filter(item => item.includes(root))).toEqual(['POST ' + root + '/test', 'POST ' + root, 'GET ' + root])
   await button(page, '模型配置').click()
   await expect(page.locator('#admin-token')).toHaveValue('')
@@ -169,7 +169,7 @@ test('读取、编辑、保留／替换／清除密钥、启停和删除均使�
   await expect(page.getByText(/暂无模型配置/)).toBeVisible()
   await button(page, '关闭模型配置').click()
   await expect(page.getByText(/原模型已不可用/)).toBeVisible()
-  await expect(button(page, '提交任务')).toBeDisabled()
+  await expect(button(page, '开始数据治理')).toBeDisabled()
   expect(writes).toEqual([
     { model: 'team/v2' }, { base_url: 'https://new.example/v1', api_key: key },
     { api_key: null }, { enabled: false }, { enabled: true },

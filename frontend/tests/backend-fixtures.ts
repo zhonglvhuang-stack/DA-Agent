@@ -14,7 +14,7 @@ export const models = {
 }
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 export const link = (page: Page, name: string) => page.getByRole('navigation').getByRole('link', { name, exact: true })
-export async function backend(page: Page, handle?: (route: Route, path: string, verb: string) => Promise<void>, stream = false) {
+export async function backend(page: Page, handle?: (route: Route, path: string, verb: string) => Promise<void>, stream = false, catalog = cases) {
   const calls: string[] = []
   const secrets: string[] = []
   const errors: string[] = []
@@ -33,7 +33,7 @@ export async function backend(page: Page, handle?: (route: Route, path: string, 
     calls.push(verb + ' ' + path + url.search)
     if (!path.startsWith('/api/model-configs') && request.headers()['x-admin-token']) secrets.push(path)
     if (path === '/health') return route.fulfill({ json: { status: 'ok', source: 'mock', planner_source: 'live' } })
-    if (path === '/api/cases') return route.fulfill({ json: cases })
+    if (path === '/api/cases') return route.fulfill({ json: catalog })
     if (path === '/api/models') return route.fulfill({ json: models })
     if (!stream && path.endsWith('/stream')) return route.fulfill({ status: 404 })
     if (handle) return handle(route, path, verb)
@@ -53,7 +53,7 @@ export async function backend(page: Page, handle?: (route: Route, path: string, 
 }
 
 export async function submit(page: Page) {
-  await button(page, '提交任务').click()
+  await button(page, '开始数据治理').click()
   await button(page, '确认提交').click()
 }
 

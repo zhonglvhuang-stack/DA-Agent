@@ -5,7 +5,7 @@ import {
   CircleHelp, History, Menu, PanelLeftClose, PanelLeftOpen, Settings2, X,
 } from '@lucide/vue'
 import { navigation } from '../router'
-import { useWorkbench, modes, type PreviewRecord } from '../stores/workbench'
+import { useWorkbench, type PreviewRecord } from '../stores/workbench'
 import { standalone, useConnection } from '../stores/connection'
 
 const router = useRouter()
@@ -97,7 +97,7 @@ function restore(record: PreviewRecord) {
         </div>
         <template v-if="panel === 'guide' && connection.online">
           <ol class="guide-list">
-            <li>在工作台选择后端案例、可用模式和模型。跟随默认时由后端决定运行模型。</li>
+            <li>在工作台选择数据和模型，核对当前服务支持的治理范围。跟随默认时由后端决定运行模型。</li>
             <li>填写治理目标并核对任务。确认提交可能调用模型并产生用量。</li>
             <li>保留返回的任务编号。暂停查询或切换至离线演示不会取消后端任务。刷新后可按编号继续查询。</li>
             <li>从侧栏查看后端返回的数据和报告。请留意待复核状态以及数据和规划来源。</li>
@@ -106,9 +106,9 @@ function restore(record: PreviewRecord) {
         </template>
         <template v-else-if="panel === 'guide'">
           <ol class="guide-list">
-            <li>在工作台选择示例数据集和运行模式。</li>
+            <li>在工作台选择示例数据集。</li>
             <li>填写治理目标或点击「填入示例」。自动预演会在报告中记录目标，示例计算始终使用固定规则。</li>
-            <li>点击「开始治理」，按「下一步」查看四个阶段。选择「自动预演」可连续演示进度并生成示例结果。</li>
+            <li>点击「开始数据治理」依次预演诊断、异常检测、按需补全、验证和报告生成。需要逐步讲解时可选「分步预演」。在「智能诊断 → 异常数据」中查看异常分布和原行证据。</li>
             <li>从侧栏查看数据、诊断证据、实验和评测结果。治理报告页可下载本地文本报告。</li>
             <li>从侧栏的「预演记录」可再次使用最近 10 次配置。刷新页面会清空记录。</li>
           </ol>
@@ -117,7 +117,7 @@ function restore(record: PreviewRecord) {
         <template v-else>
           <p class="hint">{{ workbench.history.length ? '选择一条记录恢复配置。刷新页面后记录会清空。' : '暂无预演记录。在工作台开始治理后，配置将暂存在这里。' }}</p>
           <button v-for="entry in workbench.history" :key="entry.time" class="record" @click="restore(entry)">
-            <b>{{ entry.dataset }} · {{ modes.find(item => item.id === entry.mode)?.name }}</b>
+            <b>{{ entry.dataset }} · 智能治理</b>
             <time>{{ new Date(entry.time).toLocaleTimeString('zh-CN') }}</time>
             <span>{{ entry.goal || '未填写目标' }}</span>
           </button>

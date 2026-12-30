@@ -213,7 +213,6 @@ export const useTasks = defineStore('remote-tasks', () => {
       if (validId(job.datasetId)) {
         if (job.sheetIndex != null && (typeof job.sheetIndex !== 'number' || !Number.isSafeInteger(job.sheetIndex) || job.sheetIndex < 0)) return
         dataset.active = true
-        catalog.mode = 'diagnose'
         await dataset.load(job.datasetId, typeof job.sheetIndex === 'number' ? job.sheetIndex : undefined)
         if (dataset.active && dataset.data?.id === job.datasetId && dataset.data.sheet === job.sheetIndex) {
           void track({ id: job.id, title: '恢复文件诊断', ...target.value }, true)

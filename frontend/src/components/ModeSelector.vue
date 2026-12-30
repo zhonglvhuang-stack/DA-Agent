@@ -3,21 +3,21 @@ import { ChartSpline, Puzzle, ScanSearch } from '@lucide/vue'
 import { modes } from '../stores/workbench'
 import type { Mode } from '../types/governance'
 
-defineProps<{ available?: Mode[], disabled: boolean, backend?: boolean }>()
+defineProps<{ available?: Mode[], disabled: boolean, backend?: boolean, unified?: boolean }>()
 const mode = defineModel<Mode>({ required: true })
 const icons = { diagnose: ScanSearch, impute: Puzzle, outlier: ChartSpline }
 </script>
 
 <template>
   <fieldset class="field" :disabled="disabled">
-    <legend>运行模式</legend>
+    <legend>单项调试</legend>
     <div class="modes">
       <label v-for="option in modes" :key="option.id" class="option" :class="option.id">
-        <input v-model="mode" type="radio" name="mode" :value="option.id" :aria-label="backend && option.id === 'diagnose' ? '数据诊断' : option.name"
+        <input v-model="mode" type="radio" name="mode" :value="option.id" :aria-label="backend && option.id === 'diagnose' ? (unified ? '统一智能治理' : '数据诊断') : option.name"
           :disabled="!available?.includes(option.id)">
         <span class="symbol"><component :is="icons[option.id]" :size="23" /></span>
         <span class="mode-copy">
-          <strong>{{ backend && option.id === 'diagnose' ? '数据诊断' : option.name }}</strong>
+          <strong>{{ backend && option.id === 'diagnose' ? (unified ? '统一智能治理' : '数据诊断') : option.name }}</strong>
           <span>{{ !available || available.includes(option.id) ? option.description : '此案例暂不支持' }}</span>
         </span>
       </label>

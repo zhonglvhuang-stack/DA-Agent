@@ -111,12 +111,15 @@ export function executionOf(layers: JsonObject[], state: TaskState): Execution {
     const count = item.count ?? item.call_count
     return tool && typeof count === 'number' && Number.isSafeInteger(count) && count >= 0 ? [{ tool, count }] : []
   })
-  return { statistics, plan: adapt(plan, 'plan'), calls: adapt(calls, 'calls'),
+  // Flattening only the available checks loses which retry they belong to.
+  const missingFinalVerification = actual.some(call => object(call.verification)) && !object(actual.at(-1)?.verification)
+  return { statistics, missingFinalVerification, plan: adapt(plan, 'plan'), calls: adapt(calls, 'calls'),
     verification: adapt(checks, 'verification').filter(step => !limited || step.status !== 'passed') }
 }
 
 export function resultExecution(layers: JsonObject[], state: TaskState, prior: Execution): Execution {
   const current = executionOf(layers, state)
+  if (!current.calls.length && !current.verification.length) current.missingFinalVerification = prior.missingFinalVerification
   if (!current.statistics?.length) current.statistics = prior.statistics
   for (const key of ['plan', 'calls', 'verification'] as const) {
     if (current[key].length === 0) current[key] = prior[key]

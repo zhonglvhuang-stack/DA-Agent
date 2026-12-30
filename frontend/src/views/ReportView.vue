@@ -5,6 +5,8 @@ import { client } from '../api/client'
 import { messageOf } from '../api/governance'
 import type { Result } from '../types/governance'
 import { reportText } from '../utils/report'
+import { sampleSteps } from '../utils/flow'
+import GovernanceSummary from '../components/GovernanceSummary.vue'
 
 const props = defineProps<{ result: Result, tab: number, resultId: string }>()
 const preview = computed(() => reportText(props.result))
@@ -40,7 +42,10 @@ async function download() {
 </script>
 
 <template>
-  <pre v-if="tab === 0">{{ preview }}</pre>
+  <template v-if="tab === 0">
+    <GovernanceSummary v-if="result.input" :steps="sampleSteps(4, 'completed', result)" :goal="result.input.goal" sample />
+    <pre>{{ preview }}</pre>
+  </template>
   <template v-else>
     <div class="download">
       <FileText :size="30" />

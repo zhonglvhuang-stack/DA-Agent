@@ -85,7 +85,7 @@ function changeSheet(event: Event) {
           </tr></tbody>
         </table>
       </div>
-      <p v-if="!dataset.ready" class="message warn">此文件暂未开放诊断，请检查文件或更换工作表。</p>
+      <p v-if="!dataset.ready" class="message warn">此文件暂未开放治理，请检查文件或更换工作表。</p>
     </template>
   </section>
 </template>

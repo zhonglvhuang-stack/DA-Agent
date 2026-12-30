@@ -22,6 +22,7 @@ const BenchmarkView = defineAsyncComponent(() => import('./BenchmarkView.vue'))
 const benchmark = computed(() => props.section.path === '/evaluation' && tab.value === 2)
 if (props.section.path === '/evaluation' && route.query.tab === 'benchmark') tab.value = 2
 const result = computed(() => store.result)
+if (props.section.path === '/diagnosis' && route.query.tab === 'anomalies') tab.value = 3
 const issuesRequested = route.query.row && route.query.sample === store.caseId
 if (props.section.path === '/diagnosis' && issuesRequested) tab.value = 1
 if (props.section.path === '/experiments' && route.query.tab === '1') tab.value = 1

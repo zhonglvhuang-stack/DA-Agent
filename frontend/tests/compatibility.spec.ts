@@ -107,7 +107,7 @@ test('目录外的历史案例需要显式切换并重新校验，只读查看�
   await button(page, '切换到原案例并重新查询').click()
   await expect(page.locator('#online-case')).toHaveValue('archive')
   await expect(page.getByText(/仅可查询历史任务/)).toBeVisible()
-  await expect(button(page, '提交任务')).toBeDisabled()
+  await expect(button(page, '开始数据治理')).toBeDisabled()
   await page.getByRole('link', { name: '查看任务结果' }).click()
   await expect(page.getByRole('table', { name: '问题清单' })).toContainText('示例列')
   expect(api.calls.filter(c => c.endsWith('/past-job/result'))).toHaveLength(2)

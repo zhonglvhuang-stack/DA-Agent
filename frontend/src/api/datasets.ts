@@ -21,6 +21,7 @@ function metadata(value: unknown) {
   if (value.rows > 50000 || value.columns > 200 || value.rows * value.columns > 500000) {
     throw new ApiError('数据超限，请控制在 5 万行、200 列、50 万个单元格以内。')
   }
+  const fields = value.fields
   const types = value.types
   const typeLabels = value.fields.map((name, i) => {
     const label = Array.isArray(types) ? types[i] : object(types) ? types[name] : undefined
@@ -28,6 +29,7 @@ function metadata(value: unknown) {
   })
   return { id: value.dataset_id, filename: value.filename, size: value.size_bytes, rows: value.rows, columns: value.columns,
     fields: value.fields, types: typeLabels, sheets, sheet, encoding: string(value.encoding) ? value.encoding : '',
+    numeric: strings(value.numeric_columns) ? value.numeric_columns.filter(name => fields.includes(name)) : [],
     modes: strings(value.modes) ? value.modes : [] }
 }
 export type Dataset = ReturnType<typeof metadata>

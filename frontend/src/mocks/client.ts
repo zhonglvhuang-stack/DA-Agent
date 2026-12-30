@@ -1,4 +1,5 @@
 import type { GovernanceClient } from '../api/governance'
+import { stageNames } from '../types/governance'
 import type { CaseSummary, Result, Stage, TaskInput } from '../types/governance'
 import { reportText } from '../utils/report'
 import { analyze } from './analyze'
@@ -33,7 +34,7 @@ export const localClient: GovernanceClient = {
 
   async createTask(input, signal) {
     signal.throwIfAborted()
-    if (!findCase(input.caseId).modes.includes(input.mode)) throw new Error('当前案例不支持此模式。')
+    findCase(input.caseId)
     const id = 'local-' + (++sequence)
     current = { id, input: { ...input }, start: Date.now() }
     return { id }
@@ -42,9 +43,9 @@ export const localClient: GovernanceClient = {
   async getProgress(id, signal) {
     signal.throwIfAborted()
     const elapsed = Math.max(0, Date.now() - task(id).start)
-    const stage = Math.min(3, Math.floor(elapsed / stepDuration)) as Stage
+    const stage = Math.min(stageNames.length - 1, Math.floor(elapsed / stepDuration)) as Stage
     if (elapsed < 200) return { status: 'queued', stage }
-    return { status: elapsed < 4 * stepDuration ? 'running' : 'completed', stage }
+    return { status: elapsed < stageNames.length * stepDuration ? 'running' : 'completed', stage }
   },
 
   async getResult(id, signal) {

@@ -3,7 +3,7 @@ import { defineStore } from 'pinia'
 import { client } from '../api/client'
 import { messageOf } from '../api/governance'
 import { pollTask } from '../api/pollTask'
-import type { CaseSummary, Mode, Result } from '../types/governance'
+import type { CaseSummary, Result } from '../types/governance'
 
 export const modes = [
   { id: 'diagnose', name: '真实诊断', description: '识别数据质量问题',
@@ -17,7 +17,6 @@ export const modes = [
 export interface PreviewRecord {
   caseId: string
   dataset: string
-  mode: Mode
   goal: string
   time: number
 }
@@ -28,9 +27,8 @@ export const useWorkbench = defineStore('workbench', () => {
   const caseId = ref('')
   const currentCase = computed(() => cases.value.find(item => item.id === caseId.value))
   const dataset = computed(() => currentCase.value?.name ?? '')
-  const mode = ref<Mode>('diagnose')
   const goal = ref('')
-  const selection = computed(() => modes.find(item => item.id === mode.value)!)
+  const example = '检查缺失和重复记录，定位偏离正常范围的数值，仅补全缺失位置，验证结果并生成报告。'
   const history = ref<PreviewRecord[]>([])
   const stage = ref<number | null>(null)
 
@@ -60,18 +58,15 @@ export const useWorkbench = defineStore('workbench', () => {
     error.value = ''
   }
 
-  watch([caseId, mode, goal], resetResult, { flush: 'sync' })
+  watch([caseId, goal], resetResult, { flush: 'sync' })
 
   function selectCase(id: string) {
     caseId.value = id
-    const available = currentCase.value?.modes
-    if (available && !available.includes(mode.value)) mode.value = available[0]
   }
 
   function setDraft(record?: PreviewRecord) {
     resetResult()
     stage.value = null
-    mode.value = record?.mode ?? 'diagnose'
     selectCase(record?.caseId ?? cases.value[0].id)
     goal.value = record?.goal ?? ''
   }
@@ -80,8 +75,8 @@ export const useWorkbench = defineStore('workbench', () => {
     if (!currentCase.value || stage.value !== null) return
     resetResult()
     history.value.unshift({
-      caseId: caseId.value, dataset: dataset.value, mode: mode.value,
-      goal: goal.value.trim(), time: Date.now(),
+      caseId: caseId.value, dataset: dataset.value,
+      goal: goal.value.trim() || example, time: Date.now(),
     })
     history.value = history.value.slice(0, 10)
     stage.value = 0
@@ -105,7 +100,7 @@ export const useWorkbench = defineStore('workbench', () => {
       if (automatic) {
         stage.value = 0
         progress.value = 'queued'
-        const input = { caseId: selected.id, mode: mode.value, goal: goal.value.trim() }
+        const input = { caseId: selected.id, goal: goal.value.trim() || example }
         id = (await client.createTask(input, signal)).id
         await pollTask(client, id, signal, step => {
           stage.value = step.stage
@@ -128,7 +123,7 @@ export const useWorkbench = defineStore('workbench', () => {
   }
 
   return {
-    cases, catalogError, caseId, currentCase, dataset, mode, goal, selection, history, stage,
+    cases, catalogError, caseId, currentCase, dataset, goal, example, history, stage,
     progress, busy, result, resultId, error, loadCases, selectCase, setDraft, start, end, loadResult,
   }
 })

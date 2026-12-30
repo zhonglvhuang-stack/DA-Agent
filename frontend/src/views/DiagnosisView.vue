@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { useRoute } from 'vue-router'
 import type { Result } from '../types/governance'
 import type { Diagnosis, Execution } from '../types/diagnosis'
 import { display } from '../utils/numbers'
 import DiagnosticIssues from '../components/DiagnosticIssues.vue'
 import ExecutionTimeline from '../components/ExecutionTimeline.vue'
-
+import { sampleDetectors } from '../utils/chartData'
+const AnomalyPanel = defineAsyncComponent(() => import('../components/AnomalyPanel.vue'))
 const props = defineProps<{ result: Result, tab: number }>()
+const runs = computed(() => [sampleDetectors(props.result)[1]])
 const route = useRoute()
 const initialRow = computed(() => route.query.sample === props.result.table.id ? String(route.query.row) : '')
 const levels = { 缺失值: '低', 重复标识: '中', 疑似异常: '高' }
@@ -29,7 +31,7 @@ const data = computed<Diagnosis>(() => {
         const first = table.rows.find(item => item.key === row?.key)
         if (first && first.index !== issue.row) ids.push(String(first.index))
       }
-      return { id: '', title: '', kind: issue.kind, severity: levels[issue.kind],
+      return { id: '', title: issue.kind === '疑似异常' ? '数值离群' : '', kind: issue.kind, severity: levels[issue.kind],
         locations: [{ file, fields: [issue.field], ids, lines: [], basis: [issue.evidence], suggestions: [issue.suggestion] }] }
     }),
   }
@@ -46,6 +48,8 @@ const execution = computed<Execution>(() => {
         detail: '识别 ' + duplicates + ' 个重复标识和 ' + missing.length + ' 个缺失值。重复标识仅标记首次之后的记录。' },
       { title: '标记异常', status: 'done', tool: detectors[1].method, inputs: '非空观测值 · 1.5 倍四分位距',
         detail: '标记 ' + detectors[1].indices.length + ' 行疑似异常。范围为 ' + display(lower) + ' 至 ' + display(upper) + ' ' + table.unit + '。' },
+      { title: '缺失补全', status: missing.length ? 'done' : 'skipped', tool: '均值与中位数补全',
+        detail: missing.length ? '仅补全 ' + missing.length + ' 个空值位置，保留原始异常值。' : '没有缺失值。' },
     ],
     verification: [{ title: '核对证据行号', status: issues.every(issue => table.rows.some(row => row.index === issue.row)) ? 'passed' : 'failed',
       conclusion: '共 ' + issues.length + ' 项问题，涉及 ' + affected + ' 行。仅核对样例中的来源行，未覆盖原始记录。' }],
@@ -54,6 +58,8 @@ const execution = computed<Execution>(() => {
 </script>
 
 <template>
-  <DiagnosticIssues v-if="tab !== 2" :data="data" :tab="tab" :initial-row="initialRow" />
+  <AnomalyPanel v-if="tab === 3" :data="data" :runs="runs" :total="result.table.rows.length"
+    :range="display(result.lower) + ' ～ ' + display(result.upper) + ' ' + result.table.unit" />
+  <DiagnosticIssues v-else-if="tab !== 2" :data="data" :tab="tab" :initial-row="initialRow" />
   <ExecutionTimeline v-else :execution="execution" sample />
 </template>

@@ -7,7 +7,7 @@ import JointDistribution from './JointDistribution.vue'
 import { issueKind } from '../utils/backendDiagnosis'
 
 const SampleChart = defineAsyncComponent(() => import('./SampleChart.vue'))
-const props = defineProps<{ card: Message, restricted: boolean, truth: boolean }>()
+const props = defineProps<{ card: Message, restricted: boolean, truth: boolean, verified?: boolean }>()
 const d = computed(() => props.card.data)
 function show(value: unknown): string {
   if (typeof value === 'boolean') return value ? '是' : '否'
@@ -39,10 +39,27 @@ const attributes = computed(() => {
   if (!props.restricted) {
     if (object(a.params)) fields.push(['调用参数', a.params])
     if (a.context) fields.push(['检查范围', a.context])
+    if (a.completion_mode === 'real_completion' || a.completion_mode === 'controlled_completion') {
+      fields.push(['补全方式', a.completion_mode === 'real_completion' ? '真实缺失补全' : '遮蔽评测'], ['参与字段', a.feature_names])
+    }
+    if (a.tool === 'run_anomaly' && object(a.summary)) {
+      const { total_rows: total, alert_count: high, review_count: review } = a.summary
+      if (typeof total === 'number' && typeof high === 'number' && typeof review === 'number'
+        && [total, high, review].every(Number.isSafeInteger) && 0 <= high && high <= review && review <= total) {
+        fields.push(['核查范围', total + ' 行中有 ' + review + ' 行待复核，含 ' + high + ' 行优先核查'])
+      }
+    }
+    if (props.verified && object(a.relationships)) {
+      const relation = a.relationships
+      fields.push(['候选关系', relation.proposed], ['已采纳关系', relation.accepted], ['回退说明', relation.fallback])
+    }
   }
   return fields.filter(([,v]) => v != null && show(v) !== '—')
 })
-const metrics = computed(() => props.restricted ? [] : [...pairs(d.value.metrics), ...pairs(d.value.parameters)])
+const metrics = computed(() => props.restricted || (props.card.stage === 'verification' && !props.verified)
+  ? [] : [...pairs(d.value.metrics), ...pairs(d.value.parameters)])
+const cells = computed(() => props.verified ? items(d.value.imputed_cells).slice(0, 10) : [])
+const reviews = computed(() => props.verified ? items(d.value.review_rows).slice(0, 10) : [])
 const issues = computed(() => items(d.value.issues))
 const groups = computed(() => items(d.value.groups))
 const distribution = computed(() => props.restricted ? [] : distributionRows(d.value.distribution))
@@ -61,6 +78,25 @@ const checks = computed(() => items(d.value.checks))
     <dl v-if="attributes.length">
       <template v-for="[name,v] in attributes" :key="name"><dt>{{ name }}</dt><dd>{{ show(v) }}</dd></template>
     </dl>
+    <div v-if="cells.length" class="table-wrap">
+      <table aria-label="补全位置示例">
+        <caption>已验证的补全位置 · 最多展示 10 处</caption>
+        <thead><tr><th>行标识</th><th>字段</th><th>预测值</th></tr></thead>
+        <tbody><tr v-for="(row,i) in cells" :key="i">
+          <td>{{ show(row.row_id) }}</td><td>{{ show(row.column_name) }}</td><td>{{ show(row.predicted_value) }}</td>
+        </tr></tbody>
+      </table>
+    </div>
+    <div v-if="reviews.length" class="table-wrap">
+      <table aria-label="待复核记录示例">
+        <caption>已验证的复核记录 · 最多展示 10 行，分数仅用于排序</caption>
+        <thead><tr><th>行标识</th><th>核查级别</th><th>字段</th><th>类型</th><th>分数</th></tr></thead>
+        <tbody><tr v-for="(row,i) in reviews" :key="i">
+          <td>{{ show(row.row_id) }}</td><td>{{ row.priority === 'high' ? '优先核查' : '待复核' }}</td>
+          <td>{{ show(row.column) }}</td><td>{{ show(row.anomaly_type) }}</td><td>{{ show(row.score) }}</td>
+        </tr></tbody>
+      </table>
+    </div>
     <details v-if="issues.length">
       <summary>待核查问题 · {{ issues.length }} 项</summary>
       <div v-for="(item,i) in issues" :key="i" class="entry">
@@ -97,6 +133,7 @@ const checks = computed(() => items(d.value.checks))
 dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 6px 10px; margin: 13px 0 0; }
 dt, .numbers span, small { color: #607492; }
 dd { margin: 0; white-space: pre-wrap; }
+caption { text-align: left; color: #526788; padding-bottom: 6px; }
 .numbers { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,150px),1fr)); gap: 10px; margin-top: 13px; }
 .numbers div { padding: 10px 14px; background: #f2f7ff; display: grid; border-radius: 8px; }
 strong { font-size: 18px; color: #224d97; }

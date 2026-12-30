@@ -40,5 +40,5 @@ export function hasErrors(score: MethodScore) {
   return score.mae !== undefined || score.rmse !== undefined
 }
 export function hasDetection(score: MethodScore) {
-  return score.precision !== undefined || score.recall !== undefined || score.f1 !== undefined
+  return score.accuracy !== undefined || score.precision !== undefined || score.recall !== undefined || score.f1 !== undefined
 }

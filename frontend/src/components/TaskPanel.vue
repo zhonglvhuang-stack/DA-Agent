@@ -4,9 +4,12 @@ import { Activity, ArrowRight, CirclePause, Copy, RefreshCw, Search } from '@luc
 import { states } from '../api/tasks'
 import { useTasks } from '../stores/tasks'
 import { useConnection } from '../stores/connection'
+import GovernanceFlow from './GovernanceFlow.vue'
+import { useTaskFlow } from '../utils/taskFlow'
 import StreamFeed from './StreamFeed.vue'
 
 const tasks = useTasks()
+const steps = useTaskFlow()
 const connection = useConnection()
 const entry = ref('')
 const panel = ref<HTMLElement>()
@@ -34,6 +37,7 @@ defineExpose({ focus: () => panel.value?.focus() })
         <RefreshCw :size="15" />{{ tasks.paused ? '继续查询' : '重新查询' }}
       </button>
     </div>
+    <GovernanceFlow :key="tasks.current?.id" :steps="steps" />
     <div aria-live="polite">
       <p v-if="connection.sending" class="message">正在提交，请等待后端返回任务编号…</p>
       <p v-else-if="!tasks.current && !tasks.error" class="muted status-line">提交后将自动查询进度。已有任务可直接按编号查询。</p>

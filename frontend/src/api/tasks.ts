@@ -16,9 +16,10 @@ export class CaseMismatch extends ApiError {
 export type TaskRequest = {
   goal: string
   model_id?: string
-  params?: { missing_rate?: typeof missingRates[number], seed?: number }
-} & ({ case_id: string, mode: typeof wireMode[keyof typeof wireMode] } |
-    { dataset_id: string, sheet_index?: number, mode: 'diagnose' })
+  params?: { missing_rate?: typeof missingRates[number], seed?: number, rank?: number, n_iter_max?: number,
+    numeric_columns?: string[], label_column?: string }
+} & ({ case_id: string, mode: 'governance' | typeof wireMode[keyof typeof wireMode] } |
+    { dataset_id: string, sheet_index?: number, mode: 'diagnose' | 'anomaly' | 'completion' | 'governance' })
 
 export const states = {
   queued: '等待调度', running: '正在运行', complete: '任务完成',
@@ -125,6 +126,11 @@ export async function submit(input: TaskRequest, signal: AbortSignal) {
 export async function progress(id: string, signal: AbortSignal, target: Target) {
   return progressOf(await request('/api/tasks/' + pathId(id), { signal }), id, target)
 }
+// Keep only the explicit task target. Never use the current form or a nested algorithm's mode.
+function taskMode(layers: JsonObject[]) {
+  const mode = layers.map(layer => layer.request).find(object)?.mode ?? layers[0]?.mode
+  if (mode === 'diagnose' || mode === 'anomaly' || mode === 'completion' || mode === 'governance') return mode
+}
 export function progressOf(response: unknown, id: string, target: Target) {
   const check = inspect(response, id, target)
   const data = envelope(check.data)
@@ -133,7 +139,7 @@ export function progressOf(response: unknown, id: string, target: Target) {
   return {
     state: check.state, status: label(data.status ?? data.state), stage: label(data.stage ?? data.phase),
     source: label(data.source), truth, failure: check.failure, message: safeMessage(message, check.state, truth),
-    execution: executionOf(check.layers, check.state),
+    mode: taskMode(check.layers), execution: executionOf(check.layers, check.state),
   }
 }
 
@@ -177,7 +183,8 @@ export async function result(id: string, signal: AbortSignal, target: Target, up
   const safe = state === 'complete' ? publicResult(check.data, truth)
     : { body: diagnosticResult(check.layers, state === 'review'), hiddenMetrics: false }
   const execution = resultExecution(check.layers, state, update.execution)
-  return { ...safe, progress: { ...update, state, failure, truth, message, execution } }
+  const mode = taskMode(check.layers) ?? update.mode
+  return { ...safe, progress: { ...update, state, failure, truth, message, execution, mode } }
 }
 
 interface ReportContext extends Target {

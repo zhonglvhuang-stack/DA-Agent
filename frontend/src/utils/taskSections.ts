@@ -15,7 +15,7 @@ const groups: Record<string, Record<string, string>> = {
   '/experiments': {
     experiments: '实验结果', experiment: '实验结果', algorithms: '算法', completion: '缺失补全',
     anomaly: '异常检测', anomalies: '异常记录', imputation: '补全结果', changes: '治理变化',
-    prediction: '补全预测矩阵', threshold: '检测阈值',
+    predictionRows: '预测位置（含原始缺失和人工遮蔽）', prediction: '补全预测矩阵', threshold: '检测阈值',
   },
   '/evaluation': {
     evaluation: '实验评测', metrics: '评测指标', baseline: '基线', comparison: '对比结果', scores: '评分',
@@ -37,6 +37,8 @@ export function taskSections(body: JsonObject | undefined, path: string, state: 
     const source = data.find(item => Object.hasOwn(item, key) && item[key] != null)
     if (!source) continue
     const value = source[key]
+    if (key === 'prediction' && source.predictionRows) continue
+    if (key === 'scores' && source.source === 'D' && Array.isArray(source.predictions)) continue
     if (key === 'report' && object(value) && (value.mode === 'real_completion' ||
       value.mode === 'controlled_completion' || Array.isArray(value.predictions))) continue
     if (path === '/evaluation' && object(value) && !Object.keys(value).length) continue

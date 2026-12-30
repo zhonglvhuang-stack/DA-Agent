@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { timeline } from '../api/tasks'
 import { explain, object } from '../api/http'
 import type { Execution } from '../types/diagnosis'
@@ -11,13 +11,24 @@ import { overview } from '../utils/diagnosis'
 import { taskSections } from '../utils/taskSections'
 import { publicText, taskLayers } from '../utils/taskResults'
 import DiagnosticIssues from '../components/DiagnosticIssues.vue'
+import IqrSummary from '../components/IqrSummary.vue'
 import ExecutionTimeline from '../components/ExecutionTimeline.vue'
 import TaskResultBlock from '../components/TaskResultBlock.vue'
 
+import { backendExperiments, backendProfile } from '../utils/backendCharts'
+const AnomalyPanel = defineAsyncComponent(() => import('../components/AnomalyPanel.vue'))
 const tasks = useTasks()
+const runs = computed(() => tasks.state === 'complete' && tasks.result ? backendExperiments(tasks.result).detectors : [])
+const total = computed(() => {
+  if (!tasks.result || tasks.state !== 'complete') return
+  const profile = backendProfile(tasks.result)
+  if (profile.total != null) return profile.total
+  const report = taskLayers(tasks.result).find(v => v.verified === true && Array.isArray(v.predictions))
+  if (report && runs.value.length && Array.isArray(report.predictions)) return report.predictions.length
+})
 const dataset = useDataset()
 const route = useRoute()
-const tab = ref(route.query.tab === 'execution' || tasks.polling ? 2 : 0)
+const tab = ref(route.query.tab === 'anomalies' ? 3 : route.query.tab === 'execution' || tasks.polling ? 2 : 0)
 const history = shallowRef<Execution>()
 const busy = ref(false)
 const warning = ref('')
@@ -54,6 +65,7 @@ const model = computed(() => {
   return backendDiagnosis(tasks.result, tasks.state === 'review', preview)
 })
 const metrics = computed(() => overview(model.value.data))
+const iqrRows = computed(() => ({ ...model.value.data, issues: model.value.iqr.located }))
 const fields = computed(() => {
   const layers = tasks.result ? taskLayers(tasks.result) : []
   const names = [...new Set(layers.flatMap(layer => Object.keys(layer)))]
@@ -75,7 +87,7 @@ const extra = computed(() => taskSections(tasks.result, '/diagnosis', tasks.stat
       </div>
     </dl>
     <div class="tabs" role="group" aria-label="智能诊断">
-      <button v-for="(name, i) in ['问题清单', '证据定位', '执行过程']" :key="name" :aria-pressed="tab === i"
+      <button v-for="(name, i) in ['问题清单', '证据定位', '执行过程', '异常数据']" :key="name" :aria-pressed="tab === i"
         @click="tab = i">{{ name }}</button>
     </div>
     <template v-if="tab === 2">
@@ -86,6 +98,16 @@ const extra = computed(() => taskSections(tasks.result, '/diagnosis', tasks.stat
       </div>
       <ExecutionTimeline :execution="history ?? tasks.progress?.execution" :stage="tasks.progress?.stage"
         :running="tasks.polling && !tasks.paused" />
+    </template>
+    <template v-else-if="tab === 3">
+      <p v-if="tasks.state === 'review'" class="note">任务待复核。原始记录、异常分数和预测标记已隐藏，请查看问题清单中的公开依据。</p>
+      <template v-else-if="tasks.result && tasks.state === 'complete' && !tasks.busy && !tasks.paused">
+        <IqrSummary v-if="model.iqr.groups.length" :groups="model.iqr.groups" :key="tasks.current?.id" />
+        <AnomalyPanel v-if="iqrRows.issues.length" :data="iqrRows" :runs="[]" :total="total" statistical />
+        <AnomalyPanel :data="model.anomalies" :runs="runs" :total="total"
+          :separate="!!model.iqr.groups.length" :source="tasks.progress?.source" />
+      </template>
+      <p v-else class="note">暂时没有可展示的已完成检测结果。</p>
     </template>
     <template v-else-if="!tasks.busy && !tasks.paused && tasks.result">
       <DiagnosticIssues v-if="tasks.state !== 'failed'" :data="model.data" :tab="tab" />
@@ -112,7 +134,7 @@ const extra = computed(() => taskSections(tasks.result, '/diagnosis', tasks.stat
 .overview div:first-child { padding-left: 0; border-left: 0; }
 dt { color: #60718c; font-size: 13px; }
 dd { font-size: 25px; margin: 5px 0 0; color: #1e3050; font-weight: 650; }
-.tabs { display: flex; gap: clamp(16px, 3vw, 40px); border-bottom: 1px solid var(--line); margin-bottom: 19px; }
+.tabs { display: flex; flex-wrap: wrap; gap: clamp(16px, 3vw, 40px); border-bottom: 1px solid var(--line); margin-bottom: 19px; }
 .tabs button { padding-bottom: 13px; border-bottom: 3px solid transparent; color: #556686; font-size: clamp(13px, 2vw, 15px); }
 .tabs button[aria-pressed=true] { border-color: var(--blue); color: var(--blue); font-weight: 600; }
 pre { font: 13px/1.75 Consolas, monospace; max-height: 480px; white-space: pre-wrap; overflow: auto; padding: 16px; background: #f6f9fe; border-radius: 10px; }

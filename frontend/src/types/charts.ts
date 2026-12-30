@@ -41,6 +41,7 @@ export interface FillRun extends Scope {
 }
 
 export interface DetectorRun extends Scope {
+  source?: string
   axis: '异常分数' | '观测值'
   points: ScatterPoint[]
   threshold?: number
@@ -51,6 +52,7 @@ export interface MethodScore {
   mae?: number
   rmse?: number
   precision?: number
+  accuracy?: number
   recall?: number
   f1?: number
 }

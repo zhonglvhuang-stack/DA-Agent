@@ -7,16 +7,16 @@ import {
 } from '@lucide/vue'
 import PageHeading from '../components/PageHeading.vue'
 import ProgressPanel from '../components/ProgressPanel.vue'
-import ModeSelector from '../components/ModeSelector.vue'
 import { useWorkbench } from '../stores/workbench'
 
 const store = useWorkbench()
 const runButton = ref<HTMLButtonElement>()
 const preview = ref<InstanceType<typeof ProgressPanel>>()
 
-async function start() {
+async function start(automatic: boolean) {
   if (store.stage !== null) return
   store.start()
+  if (automatic) void store.loadResult(true)
   await nextTick()
   preview.value?.focusStep()
 }
@@ -29,8 +29,8 @@ async function end() {
 </script>
 
 <template>
-  <PageHeading title="数据治理工作台" description="选择数据案例与运行模式，启动智能体治理流程。" />
-  <form class="card" aria-labelledby="config-title" @submit.prevent="start">
+  <PageHeading title="数据治理工作台" description="一次启动，依次诊断数据、标记异常、按需补全、验证并生成报告。" />
+  <form class="card" aria-labelledby="config-title" @submit.prevent="start(true)">
     <div class="card-heading">
       <h2 id="config-title"><SlidersHorizontal :size="21" />任务配置</h2>
       <button v-if="store.stage === null" class="text-action" type="button" @click="store.setDraft()">
@@ -47,23 +47,23 @@ async function end() {
         <ElOption v-for="item in store.cases" :key="item.id" :label="item.name" :value="item.id" />
       </ElSelect>
     </div>
-    <ModeSelector v-model="store.mode" :available="store.currentCase?.modes" :disabled="store.stage !== null" />
     <div class="field">
       <div class="card-heading">
         <label for="goal">治理目标<span class="optional">（选填）</span></label>
         <button type="button" class="text-action fill" :disabled="store.stage !== null"
-          @click="store.goal = store.selection.example"><WandSparkles :size="15" />填入示例</button>
+          @click="store.goal = store.example"><WandSparkles :size="15" />填入示例</button>
       </div>
       <div class="textarea">
-        <textarea id="goal" v-model="store.goal" placeholder="描述你希望解决的数据质量问题，或指定需要关注的字段…"
+        <textarea id="goal" v-model="store.goal" placeholder="诊断数据质量，检测并标记异常，仅补全原始缺失值，最后验证结果并生成报告。"
           maxlength="500" rows="2" :readonly="store.stage !== null"></textarea>
         <span class="counter">{{ store.goal.length }} / 500</span>
       </div>
     </div>
     <div class="actions">
       <p><Info :size="15" />本地预演使用合成数据，治理目标仅作记录。</p>
+      <button v-if="store.stage === null" type="button" class="secondary" @click="start(false)">分步预演</button>
       <button v-if="store.stage === null" ref="runButton" type="submit" class="primary">
-        <Play :size="16" fill="currentColor" />开始治理
+        <Play :size="16" fill="currentColor" />开始数据治理
       </button>
       <button v-else type="button" class="secondary" @click="preview?.focusStep()">查看进度</button>
     </div>
@@ -89,7 +89,7 @@ textarea { display: block; width: 100%; resize: none; outline: 0; padding: 0; bo
 textarea::placeholder { color: #8996ad; }
 .counter { color: #8794aa; font-size: 12px; display: block; text-align: right; line-height: 18px; font-variant-numeric: tabular-nums; }
 .actions { display: flex; justify-content: space-between; margin-top: 20px; align-items: center; gap: 10px; }
-.actions p { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.actions p { margin-right: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); line-height: 1.6; }
 .actions button { min-width: 138px; }
 @media (min-width: 881px) and (max-height: 870px) {
   .field { margin-top: 15px; }
@@ -100,7 +100,7 @@ textarea::placeholder { color: #8996ad; }
 @media (max-width: 760px) {
   .field { margin-top: 16px; }
   .actions { flex-direction: column; gap: 13px; }
-  .actions p { font-size: 12px; align-self: flex-start; }
+  .actions p { font-size: 12px; align-self: flex-start; margin-right: 0; }
   .actions button { width: 100%; }
   .el-select, .textarea { margin-top: 7px; }
 }

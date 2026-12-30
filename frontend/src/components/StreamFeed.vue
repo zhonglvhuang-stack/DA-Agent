@@ -17,6 +17,13 @@ const icons = { analysis: Activity, plan: ListChecks, execution: PlayCircle, ver
 const statuses = { running: '进行中', completed: '已完成', rejected: '未通过', failed: '失败', needs_review: '待复核' }
 const channelText = { connecting: '连接任务流…', live: '实时接收中', retry: '正在重连', fallback: '已切换到进度查询', ended: '接收结束' }
 const restricted = computed(() => tasks.state === 'review' || tasks.state === 'failed')
+const verifiedCard = computed(() => {
+  if (tasks.state !== 'complete' || !tasks.result) return
+  const card = tasks.cards.filter(c => c.stage === 'verification').at(-1)
+  const call = tasks.cards.filter(c => c.stage === 'execution').at(-1)
+  if (card?.status === 'completed' && card.data.passed === true &&
+    call && call.index < card.index && call.round === card.round) return card.id
+})
 function hidden(card: Message) {
   return restricted.value && (card.stage === 'execution' || card.stage === 'plan' || card.stage === 'conclusion')
 }
@@ -69,7 +76,8 @@ watch(() => [tasks.cards, tasks.canReport, tasks.state], async () => {
         </div>
         <div class="content">
           <template v-if="!hidden(card)">
-            <MessageData :card="card" :restricted="restricted" :truth="tasks.progress?.truth === true" />
+            <MessageData :card="card" :restricted="restricted" :truth="tasks.progress?.truth === true"
+              :verified="card.id === verifiedCard" />
             <div v-if="plain(card.text)" class="reading"><b>详细解读</b><p>{{ plain(card.text) }}</p></div>
           </template>
           <p v-else class="muted">结果未通过完整验证，已隐藏处理明细。</p>

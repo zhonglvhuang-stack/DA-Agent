@@ -11,12 +11,11 @@ export interface CaseSummary {
 
 export interface TaskInput {
   caseId: string
-  mode: Mode
   goal: string
 }
 
-export const stageNames = ['数据读取', '智能诊断', '算法执行', '结果验证'] as const
-export type Stage = 0 | 1 | 2 | 3
+export const stageNames = ['数据诊断', '异常检测', '缺失补全', '结果验证', '生成报告'] as const
+export type Stage = 0 | 1 | 2 | 3 | 4
 export type TaskProgress =
   | { status: 'queued' | 'running' | 'completed', stage: Stage }
   | { status: 'failed', stage: Stage, message: string }

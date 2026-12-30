@@ -29,10 +29,28 @@ function truthFlag(data: JsonObject): boolean | undefined {
   if (flags.includes(true)) return true
 }
 
+// A e1c8f4b isolates the requested label before profiling. Only the verified
+// D invocation can confirm that the label was actually used for evaluation.
+function verifiedLabel(layer: JsonObject) {
+  const { request, result, executions } = layer
+  if (layer.source !== 'upload' || layer.status !== 'succeeded' || !object(request) ||
+    !request.dataset_id || request.mode !== 'anomaly' || !object(request.params) ||
+    !object(result) || result.source !== 'D' || result.status !== 'succeeded' || result.verified !== true ||
+    !object(result.metrics) || !Array.isArray(executions)) return false
+  const label = request.params.label_column
+  const last: unknown = executions.at(-1)
+  if (typeof label !== 'string' || !label.trim() || label === 'row_id' || !object(last) ||
+    last.tool !== 'run_anomaly' || last.status !== 'verified' || !object(last.params) ||
+    last.params.label_column !== label || !object(last.verification)) return false
+  const { passed, checks, continue: more } = last.verification
+  return passed === true && !more && object(checks) && checks.metric_scope === true &&
+    Object.values(checks).every(v => v === true)
+}
+
 export function groundTruth(layers: JsonObject[], previous?: boolean): boolean | undefined {
   const flags = layers.flatMap(layer => [layer, layer.metadata, layer.metrics].filter(object).map(truthFlag))
   if (previous === false || flags.includes(false)) return false
-  if (previous === true || flags.includes(true)) return true
+  if (previous === true || flags.includes(true) || layers.some(verifiedLabel)) return true
 }
 
 // Accept key/value metrics and tabular metrics such as { metric: 'F1', value: 0.9 }.
@@ -73,27 +91,60 @@ export function publicText(value: unknown) {
 // A review attachment is returned verbatim. Check the whole JSON document,
 // including nested evidence, before making that original file available.
 const reviewOutput = new Set(['raw', 'processed_data', 'processed_file', 'completed_data', 'completion',
-  'imputation', 'anomaly', 'anomalies', 'output_ref', 'evaluation', 'metrics', 'scores'])
+  'imputation', 'anomaly', 'anomalies', 'output_ref', 'evaluation', 'metrics', 'scores',
+  'prediction', 'predictions', 'imputed_cells', 'imputed_mask', 'review_rows', 'labels', 'result'])
+function reviewParams(mode: unknown, params: JsonObject) {
+  if (mode === 'diagnose') return !Object.keys(params).length
+  if (mode !== 'completion' && mode !== 'anomaly') return false
+  const field = (v: unknown) => typeof v === 'string' && !!publicText(v)
+  return Object.entries(params).every(([key, v]) => {
+    if (key === 'numeric_columns') return Array.isArray(v) && v.every(field)
+    if (mode === 'anomaly') return key === 'label_column' && field(v)
+    return ['rank', 'n_iter_max', 'seed', 'missing_rate'].includes(key) && typeof v === 'number' && Number.isFinite(v)
+  })
+}
 export function containsReviewOutput(report: JsonObject): boolean {
   function inspect(value: unknown): boolean {
     if (Array.isArray(value)) return value.some(inspect)
     return object(value) && Object.entries(value).some(([key, child]) => {
       if (child == null) return false
-      // The public report echoes request.params even for a parameterless
-      // diagnosis. Only this exact, empty object is safe to pass through.
-      if (value === report.request && value.mode === 'diagnose' && key === 'params'
-        && object(child) && !Object.keys(child).length) return false
+      // A echoes the submitted input options even when the tool output is withheld.
+      if (value === report.request && key === 'params' && object(child)) return !reviewParams(value.mode, child)
       return privateField.test(key) || reviewOutput.has(key) || inspect(child)
     })
   }
   return inspect(report)
 }
 
+// A's mask includes both native gaps and artificially hidden cells. Never use
+// its size as the denominator for MAE/RMSE, or publish the raw mask as evidence.
+function mappedPredictions(data: JsonObject) {
+  const { row_ids: ids, feature_names: names, prediction, imputed_mask: mask } = data
+  if (!Array.isArray(ids) || !Array.isArray(names) || !Array.isArray(prediction) || !Array.isArray(mask)
+    || !names.length || !ids.length || ids.length !== prediction.length || ids.length !== mask.length
+    || !names.every(publicText) || !ids.every(publicText) || new Set(names.map(publicText)).size !== names.length
+    || new Set(ids.map(publicText)).size !== ids.length) return
+  const rows = []
+  for (let i = 0; i < ids.length; i++) {
+    const values = prediction[i], flags = mask[i]
+    if (!Array.isArray(values) || !Array.isArray(flags) || values.length !== names.length || flags.length !== names.length) return
+    for (let j = 0; j < names.length; j++) {
+      if (typeof flags[j] !== 'boolean' || !Number.isFinite(values[j])) return
+      if (flags[j]) rows.push({ 行标识: ids[i], 字段: names[j], 预测值: values[j] })
+    }
+  }
+  if (rows.length === data.imputed_cell_count && rows.length) return rows
+}
+
 // Filter the stored copy as well as the tables so the expandable field view
 // cannot expose a value that has been withheld from evaluation.
 export function publicResult(data: JsonObject, truth: boolean | undefined) {
   let hiddenMetrics = false
-  const nativeMissing = taskLayers(data).some(layer => layer.mode === 'real_completion')
+  const layers = taskLayers(data)
+  const hideErrors = layers.some(layer => layer.mode === 'real_completion' ||
+    (layer.mode === 'controlled_completion' && layer.source === 'C' &&
+      (!object(layer.metrics) || typeof layer.metrics.n_evaluated !== 'number'
+        || !Number.isSafeInteger(layer.metrics.n_evaluated) || layer.metrics.n_evaluated <= 0)))
   function filter(value: unknown, inherited: boolean | undefined): unknown {
     if (Array.isArray(value)) return value.map(item => filter(item, inherited)).filter(item => item !== undefined)
     if (typeof value === 'string' && credentialValue.test(value)) return undefined
@@ -109,14 +160,19 @@ export function publicResult(data: JsonObject, truth: boolean | undefined) {
       return undefined
     }
     const entries: [string, unknown][] = []
+    if (value.source === 'C' && value.status === 'succeeded' && value.mode === 'controlled_completion') {
+      const rows = mappedPredictions(value)
+      if (rows) entries.push(['predictionRows', rows])
+    }
     for (const [key, item] of Object.entries(value)) {
+      if (key === 'predictionRows') continue
       // Legacy algorithm metric arrays remain available. Agent batches are read separately.
       if (key === 'benchmark_summary' && object(item) && ('cases' in item || 'batches' in item)) continue
-      if (nativeMissing && /^(?:mae|rmse)$/i.test(key)) continue
+      if (hideErrors && /^(?:mae|rmse)$/i.test(key)) continue
       if (['completed_values', 'imputed_mask', 'evaluation_mask', 'ground_truth', 'true_labels', 'y_true'].includes(key)) continue
       if (privateField.test(key) || /^(?:reference[_-]?(?:answer|solution|output)|gold[_-]?answer|evaluator)$/i.test(key)
         || ['request', 'rounds', 'executions', 'planner_source', 'model_id'].includes(key)) continue
-      if (!supported && isMetric(key)) {
+      if (!supported && (isMetric(key) || /^(tp|fp|tn|fn|confusion_matrix)$/i.test(key))) {
         hiddenMetrics = true
         continue
       }
@@ -185,16 +241,41 @@ export function distributionRows(value: unknown): DistributionRow[] {
   })
 }
 
+const detectionMethods = new Map([
+  ['iqr', 'IQR（四分位距）'],
+  ['mad', 'MAD（中位数绝对偏差）'],
+])
+
+// D can attach several methods to a single alert. Keep corroborating methods
+// on that alert, without exposing raw payloads or counting extra predictions.
+function methodEvidence(item: JsonObject) {
+  const primary = detectionMethods.get(publicText(item.method ?? item.anomaly_type).toLowerCase())
+  const basis = primary ? ['主要依据 · ' + primary] : []
+  if (!Array.isArray(item.additional_evidence)) return basis
+  const extra = new Set<string>()
+  for (const part of item.additional_evidence.filter(object)) {
+    if (part.row_id != null && publicText(part.row_id) !== publicText(item.row_id)) continue
+    if (part.column != null && publicText(part.column) !== publicText(item.column)) continue
+    const method = detectionMethods.get(publicText(part.method ?? part.anomaly_type).toLowerCase())
+    if (method && method !== primary) extra.add('补充依据 · ' + method)
+  }
+  return [...basis, ...extra]
+}
+
 function diagnosticEntry(item: unknown, includeCells: boolean) {
   const entry = diagnosticValue(item)
   if (object(item) && object(entry) && item.row_id != null && publicText(item.anomaly_type)) {
     entry.issue_type = 'numeric_outlier'
-    entry.title = publicText(item.anomaly_type)
+    const type = publicText(item.anomaly_type)
+    entry.title = detectionMethods.has(type.toLowerCase()) ? type.toUpperCase() : type
     entry.severity = item.priority === 'high' ? 'high' : '待核查'
     if (includeCells) {
-      entry.basis = [['异常分数', item.score], ['实际值', item.actual_value], ['预期值', item.expected_value],
+      entry.requires_human_review = true
+      entry.actual_value = publicText(item.actual_value)
+      const values = [['异常分数', item.score], ['实际值', item.actual_value], ['预期值', item.expected_value],
         ['差值', item.difference], ['公式', item.formula]].flatMap(([name, v]) =>
         publicText(v) && !hasDetectionScore(publicText(v)) ? [name + ' ' + publicText(v)] : [])
+      entry.basis = [...methodEvidence(item), ...values]
     }
   }
   if (!object(item) || !object(entry) || !Array.isArray(item.cells)) return entry

@@ -11,7 +11,7 @@ export const useDataset = defineStore('dataset', () => {
   const index = ref<number>()
   const busy = ref<'upload' | 'preview'>()
   const error = ref('')
-  const ready = computed(() => !!data.value?.modes.includes('diagnose') && !busy.value)
+  const ready = computed(() => !!data.value?.modes.some(m => ['diagnose', 'anomaly', 'completion', 'governance'].includes(m)) && !busy.value)
   let pending: AbortController | undefined
 
   function reset() {

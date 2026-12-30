@@ -1,7 +1,7 @@
 import { object, type JsonObject } from '../api/http'
 import type { Preview } from '../api/datasets'
 import type { Diagnosis, Evidence, Finding, SourceRecord } from '../types/diagnosis'
-import { diagnosticLabel, diagnosticEntries, publicText, taskLayers } from './taskResults'
+import { diagnosticLabel, diagnosticEntries, diagnosticValue, publicText, taskLayers } from './taskResults'
 import { unique } from './diagnosis'
 
 function list(value: unknown): unknown[] {
@@ -39,7 +39,7 @@ function rowIds(data: JsonObject) {
 
 const statKeys = ['count', 'total', 'row_count', 'ratio', 'missing_count', 'missing_rate', 'duplicate_count',
   'duplicate_rate', 'affected_count', 'invalid_count', 'expected_type', 'actual_type', 'confidence',
-  'threshold', 'lower_bound', 'upper_bound', 'statistic', 'valid_count', 'mean', 'median', 'min', 'max', 'std']
+  'threshold', 'q1', 'q3', 'iqr', 'lower_bound', 'upper_bound', 'lower', 'upper', 'statistic', 'valid_count', 'mean', 'median', 'min', 'max', 'std']
 function statistics(data: JsonObject) {
   const summary: string[] = []
   for (const key of statKeys) {
@@ -86,6 +86,7 @@ function finding(raw: unknown, links: JsonObject[], file: string): Finding {
   const locations = (parts.length ? parts : [{}]).map(item => location(data, item, file))
   return {
     id: publicText(data.issue_id ?? data.id),
+    review: data.requires_human_review === true, actual: publicText(data.actual_value) || undefined,
     kind: issueKind(data.issue_type ?? data.type ?? data.kind ?? data.category ?? data.issue),
     title: publicText(data.title),
     severity: normalized(data.severity ?? data.level, levels),
@@ -133,13 +134,96 @@ function uploadFinding(item: unknown, links: JsonObject[], file: string, preview
   const issue = finding({ ...item, evidence: undefined }, links, file)
   const part = issue.locations[0]
   part.lines = unique(item.evidence.slice(0, 10).map(String))
-  part.preview = part.lines.flatMap(line => {
+  part.preview = previewRows(preview, part.lines)
+  return issue
+}
+
+function previewRows(preview: Preview, lines: string[]) {
+  return lines.flatMap(line => {
     const i = preview.lines.indexOf(Number(line))
     if (i < 0 || preview.lines.lastIndexOf(Number(line)) !== i) return []
     const row = preview.rowsPreview[i]
     return [{ line, values: Object.fromEntries(preview.fields.map((field, j) => [field, row[j] === '' ? '空值' : row[j]])) }]
   })
-  return issue
+}
+
+function isIqr(item: unknown) {
+  return object(item) && publicText(item.issue ?? item.issue_type ?? item.type ?? item.kind).toLowerCase() === 'iqr_outlier'
+}
+
+export interface IqrGroup {
+  file: string
+  fields: string[]
+  counts: number[]
+  sources: string[]
+  basis: string[]
+  suggestions: string[]
+  hasLocation: boolean
+}
+
+// A profile and a candidate often describe the same column. Counts describe
+// the field, never a row ID or an additional set of algorithm predictions.
+interface IqrRule { item: JsonObject, issue: Finding, candidate?: boolean }
+
+function iqrEvidence(sources: JsonObject[], rules: IqrRule[], preview?: Preview) {
+  const profiles = sources.map(s => s.profile ?? s.data_profile).filter(object)
+  const files = unique(profiles.map(fileOf))
+  const fallback = files.length === 1 ? files[0] : ''
+  const groups = new Map<string, IqrGroup>()
+  const located: Finding[] = []
+  function group(file: string, fields: string[], source: string) {
+    const key = JSON.stringify([file, fields])
+    const value: IqrGroup = groups.get(key) ?? { file, fields, counts: [], sources: [], basis: [], suggestions: [], hasLocation: false }
+    if (!value.sources.includes(source)) value.sources.push(source)
+    groups.set(key, value)
+    return value
+  }
+  function addCount(entry: IqrGroup, n: unknown) {
+    if (typeof n === 'number' && Number.isSafeInteger(n) && n >= 0 && !entry.counts.includes(n)) entry.counts.push(n)
+  }
+  for (const profile of profiles) {
+    if (!object(profile.iqr_outliers)) continue
+    for (const [field, n] of Object.entries(profile.iqr_outliers)) {
+      if (!publicText(field) || typeof n !== 'number' || !Number.isSafeInteger(n) || n < 0) continue
+      addCount(group(fileOf(profile), [field], '数据画像'), n)
+    }
+  }
+  for (const source of sources) {
+    for (const candidate of list(source.candidate_issues).filter(object)) {
+      if (['rejected', 'dismissed', 'false_positive'].includes(publicText(candidate.status))) continue
+      for (const raw of list(candidate.evidence)) {
+        const item = diagnosticValue(raw)
+        if (!object(item) || !isIqr(item)) continue
+        const issue = finding({ ...item, suggestion: diagnosticValue(candidate.suggestion) ?? item.suggestion }, [], fallback)
+        if (object(raw) && typeof raw.actual_value === 'number' && Number.isFinite(raw.actual_value)) {
+          issue.actual = String(raw.actual_value)
+        }
+        rules.push({ item, issue, candidate: true })
+      }
+    }
+  }
+  const seen = new Set<string>()
+  for (const { item, issue, candidate } of rules) {
+    for (const location of issue.locations) {
+      const file = location.file || fallback
+      const part = { ...location, file, lines: location.lines.filter(n => /^[1-9]\d*$/.test(n) && Number.isSafeInteger(Number(n))) }
+      const entry = group(file, part.fields, candidate ? '候选问题' : '规则诊断')
+      addCount(entry, item.count ?? item.outlier_count)
+      entry.basis = unique([...entry.basis, ...part.basis.filter(text => !/^数量 \d+$/.test(text))])
+      entry.suggestions = unique([...entry.suggestions, ...part.suggestions])
+      if (!part.ids.length && !part.lines.length) continue
+      entry.hasLocation = true
+      if (!part.ids.length && !part.preview && preview && file === preview.filename) {
+        part.preview = previewRows(preview, part.lines)
+      }
+      const key = JSON.stringify(part)
+      if (seen.has(key)) continue
+      seen.add(key)
+      const single = issue.locations.length === 1 && (part.ids.length || part.lines.length) === 1
+      located.push({ ...issue, actual: single ? issue.actual : undefined, title: 'IQR 疑似离群', review: true, locations: [part] })
+    }
+  }
+  return { groups: [...groups.values()].filter(g => g.hasLocation || g.counts.length !== 1 || g.counts[0] > 0), located }
 }
 
 export function backendDiagnosis(body: JsonObject | undefined, review: boolean, preview?: Preview) {
@@ -170,5 +254,13 @@ export function backendDiagnosis(body: JsonObject | undefined, review: boolean, 
   if (upload && object(body?.explanation)) {
     data.taskRecommendation = publicText(body.explanation.recommendation)
   }
-  return { data, unmatched }
+  const rules: IqrRule[] = []
+  const other = issues.filter((issue, i) => {
+    const item = items[i]
+    if (review || !object(item) || !isIqr(item)) return true
+    rules.push({ item, issue })
+    return false
+  })
+  const iqr = iqrEvidence(review ? [] : sources, rules, upload)
+  return { data, unmatched, iqr, anomalies: { ...data, issues: other } }
 }

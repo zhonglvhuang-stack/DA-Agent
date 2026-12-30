@@ -9,6 +9,8 @@ export interface Evidence {
 }
 
 export interface Finding {
+  review?: boolean
+  actual?: string
   id: string
   kind: string
   severity: string
@@ -50,6 +52,7 @@ export interface ExecutionEvent {
 }
 
 export interface Execution {
+  missingFinalVerification?: boolean
   statistics?: { tool: string, count: number }[]
   plan: ExecutionEvent[]
   calls: ExecutionEvent[]

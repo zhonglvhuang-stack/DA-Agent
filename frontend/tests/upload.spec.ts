@@ -12,6 +12,189 @@ const fixture = (id: string, sheet?: number) => ({
 const select = async (page: Page, name = '中文.csv', buffer = Buffer.from('编号,金额\n0001,0')) =>
   page.locator('input[type=file]').setInputFiles({ name, mimeType: 'application/octet-stream', buffer })
 
+test('换工作表会清除示例与列参数，检测标签不参与特征，真实治理不自动遮蔽数据', async ({ page }) => {
+  const requests: unknown[] = []
+  const api = await backend(page, async (route, path) => {
+    if (path === upload || path.endsWith('/preview')) {
+      const sheet = Number(new URL(route.request().url()).searchParams.get('sheet_index'))
+      return route.fulfill({ json: {
+        ...fixture('numeric', sheet), numeric_columns: ['金额'], modes: sheet === 1 ? ['diagnose'] : ['diagnose', 'anomaly', 'completion'],
+      } })
+    }
+    if (path === '/api/tasks') {
+      requests.push(route.request().postDataJSON())
+      return route.fulfill({ status: 202, json: { task_id: 'sheet-two' } })
+    }
+    return route.fulfill({ json: { status: 'succeeded', source: 'upload', request: { dataset_id: 'numeric', sheet_index: 2 } } })
+  })
+  await button(page, '上传文件').click()
+  await select(page, '季度.xlsx')
+  const advanced = page.getByText('高级参数设置', { exact: true })
+  await advanced.click()
+  const columns = page.getByRole('listbox', { name: /数值列/ })
+  const label = page.getByRole('combobox', { name: /真实标签列/ })
+  await columns.selectOption('金额')
+  await label.selectOption('金额')
+  await button(page, '填入示例').click()
+  await button(page, '开始数据治理').click()
+  await expect(page.getByRole('alert')).toContainText('标签列不能同时作为检测特征')
+  const sheet = page.getByLabel('工作表', { exact: true })
+  await sheet.selectOption('1')
+  await expect(page.getByLabel('本次治理范围')).toContainText('仅支持规则诊断')
+  await expect(page.locator('#online-goal')).toHaveValue('')
+  await sheet.selectOption('2')
+  await advanced.click()
+  await expect(columns).toHaveValues([])
+  await expect(label).toHaveValue('')
+  await columns.selectOption('金额')
+  await label.selectOption('编号')
+  await submit(page)
+  await page.getByRole('link', { name: '查看任务结果' }).waitFor()
+  expect(requests).toEqual([{ dataset_id: 'numeric', sheet_index: 2, mode: 'anomaly', goal: expect.stringContaining('先执行规则诊断'),
+    params: { numeric_columns: ['金额'], label_column: '编号' } }])
+  api.verify()
+})
+
+test('同一上传表可选择真实补全或遮蔽评测，参数隔离且每次只提交一项', async ({ page }) => {
+  const requests: unknown[] = []
+  const api = await backend(page, async (route, path) => {
+    if (path === upload || path.endsWith('/preview')) {
+      return route.fulfill({ json: { ...fixture('matrix'), numeric_columns: ['编号', '金额'],
+        modes: ['diagnose', 'completion', 'anomaly'] } })
+    }
+    if (path === '/api/tasks') {
+      requests.push(route.request().postDataJSON())
+      return route.fulfill({ status: 202, json: { task_id: 'matrix-' + requests.length } })
+    }
+    return route.fulfill({ json: { status: 'succeeded', request: { dataset_id: 'matrix', mode: 'completion' },
+      result: { source: 'C', mode: 'controlled_completion', status: 'succeeded', row_ids: [0, 'r2'],
+        feature_names: ['编号', '金额'], imputed_mask: [[false, true], [false, false]], imputed_cell_count: 1,
+        prediction: [[1, 0], [2, 30]], n_evaluated: 1, metrics: { n_evaluated: 1, mae: 0, rmse: 0 } } } })
+  })
+  await button(page, '上传文件').click()
+  await select(page)
+  await page.getByText('高级参数设置', { exact: true }).click()
+  await page.getByLabel('真实标签列').selectOption('编号')
+  await button(page, '真实缺失补全').click()
+  await page.getByLabel('补全秩').fill('3')
+  await button(page, '开始数据治理').click()
+  await expect(page.getByRole('alert')).toContainText('补全秩应为 1 至 2')
+  await page.getByLabel('补全秩').fill('1')
+  await page.getByLabel('最大迭代次数').fill('120')
+  await submit(page)
+  await button(page, '遮蔽评测').click()
+  await page.getByLabel('遮蔽比例').selectOption('0.3')
+  await page.getByLabel('随机种子').fill('0')
+  await submit(page)
+  await page.getByRole('link', { name: '查看任务结果' }).waitFor()
+  expect(requests).toEqual([
+    { mode: 'completion', dataset_id: 'matrix', params: { rank: 1, n_iter_max: 120 }, goal: expect.stringContaining('原始缺失') },
+    { mode: 'completion', dataset_id: 'matrix', params: { missing_rate: 0.3, seed: 0 }, goal: expect.stringContaining('遮蔽') },
+  ])
+  await page.getByRole('navigation').getByRole('link', { name: '算法实验' }).click()
+  const table = page.getByRole('table', { name: /预测位置/ })
+  await expect(table.locator('tbody td')).toHaveText(['0', '金额', '0'])
+  api.verify()
+})
+
+test('分阶段验证后显示 D 复核记录，仅在标签列及验证范围一致时展示评分和报告', async ({ page }) => {
+  const task_id = 'verified-d'
+  const params = { label_column: '编号' }
+  const result = {
+    task_id, status: 'succeeded', source: 'upload',
+    request: { dataset_id: 'scores', mode: 'anomaly', params },
+    executions: [{ tool: 'run_anomaly', status: 'verified', params: { ...params },
+      verification: { passed: true, checks: { metric_scope: true } } }],
+    result: { source: 'D', status: 'succeeded', verified: true, metrics: { accuracy: 0.75 } },
+  }
+  const frames = [
+    { event: 'message.start', stage: 'execution', message_id: 'e' },
+    { event: 'message.data', stage: 'execution', message_id: 'e', data: { tool: 'run_anomaly' } },
+    { event: 'message.data', stage: 'execution', message_id: 'e',
+      data: { summary: { total_rows: 40, review_count: 4, alert_count: 1 } } },
+    { event: 'message.end', stage: 'execution', message_id: 'e', status: 'completed' },
+    { event: 'message.start', stage: 'verification', message_id: 'v' },
+    { event: 'message.data', stage: 'verification', message_id: 'v', data: {
+      passed: true, metrics: [{ name: 'accuracy', label: '准确率', value: 0.75 }],
+      relationships: { proposed: 2, accepted: 1 },
+      review_rows: [{ row_id: 0, priority: 'high', column: '金额', anomaly_type: 'iqr', score: 1.3 }],
+    } },
+    { event: 'message.end', stage: 'verification', message_id: 'v', status: 'completed' },
+    { event: 'message.start', stage: 'report', message_id: 'r' },
+    { event: 'message.data', stage: 'report', message_id: 'r',
+      data: { kind: 'report', downloads: { json: '/api/tasks/verified-d/report?format=json' } } },
+    { event: 'message.end', stage: 'report', message_id: 'r', status: 'completed' },
+    { event: 'task.end', status: 'succeeded' },
+  ].map((e,i) => 'id: ' + (i+1) + '\nevent: ' + e.event + '\ndata: ' +
+    JSON.stringify({ ...e, event_id: i+1, task_id, round: 1 }) + '\n\n').join('')
+  const api = await backend(page, async (route, path) => {
+    if (path === upload || path.endsWith('/preview')) {
+      return route.fulfill({ json: { ...fixture('scores'), numeric_columns: ['金额'], modes: ['diagnose','anomaly'] } })
+    }
+    if (path === '/api/tasks') return route.fulfill({ json: { task_id }, status: 202 })
+    if (path.endsWith('/stream')) return route.fulfill({ contentType: 'text/event-stream', body: frames })
+    return route.fulfill({ json: result })
+  }, true)
+  await button(page, '上传文件').click()
+  await select(page)
+  await page.getByText('高级参数设置', { exact: true }).click()
+  await page.getByLabel('真实标签列').selectOption('编号')
+  await submit(page)
+  await expect(page.locator('[data-stage=execution]')).toContainText('4 行待复核，含 1 行优先核查')
+  const check = page.locator('[data-stage=verification]')
+  await expect(check).toContainText('准确率')
+  await expect(check.getByRole('table').locator('tbody td')).toHaveText(['0','优先核查','金额','iqr','1.3'])
+  const download = page.waitForEvent('download')
+  await button(page, '下载 JSON').click()
+  await download
+  result.executions[0]!.params.label_column = '其他'
+  await button(page, '重新查询').click()
+  await expect(button(page, '下载 JSON')).toBeVisible()
+  await expect(check).not.toContainText('准确率')
+  await button(page, '下载 JSON').click()
+  await expect(page.getByRole('alert')).toContainText('无法核实真值')
+  api.verify()
+})
+
+test('统一能力按工作表重新确认，异常明细按源行查看且不推算全表异常占比', async ({ page }) => {
+  const payloads: unknown[] = []
+  const api = await backend(page, async (route, path) => {
+    if (path === upload || path.endsWith('/preview')) {
+      const sheet = Number(new URL(route.request().url()).searchParams.get('sheet_index'))
+      return route.fulfill({ json: { ...fixture('unified-sheet',sheet), modes: sheet ? ['diagnose'] : ['governance'] } })
+    }
+    if (path === '/api/tasks') {
+      payloads.push(route.request().postDataJSON())
+      return route.fulfill({ json: { task_id: 'flow-sheet' } })
+    }
+    return route.fulfill({ json: { status: 'succeeded', source:'upload', request:{dataset_id:'unified-sheet',sheet_index:0},
+      ...(path.endsWith('/result') ? { profile:{row_count:40,sheet_index:0},
+        issues:[{issue:'iqr_outlier',file:'季度.xlsx',field:'金额',evidence:[2,24]}],completion:{status:'skipped'} } : {}) } })
+  })
+  await button(page,'上传文件').click()
+  await select(page,'季度.xlsx')
+  await button(page,'开始数据治理').click()
+  await button(page,'确认提交').click()
+  await page.getByRole('link',{name:'查看任务结果'}).waitFor()
+  expect(payloads).toHaveLength(1)
+  expect(payloads[0]).toMatchObject({mode:'governance',dataset_id:'unified-sheet',sheet_index:0})
+  await expect(page.getByRole('list',{name:'智能治理流程'})).toContainText('已跳过')
+  await page.getByRole('link',{name:'查看任务结果'}).click()
+  await button(page,'异常数据').click()
+  await expect(page.getByLabel('异常数据概览')).not.toContainText('%')
+  const rows = page.getByRole('table',{name:'异常数据明细'}).locator('tbody tr')
+  await expect(rows).toHaveCount(2)
+  await expect(rows.first()).toContainText('源文件行 2')
+  await rows.first().getByRole('button').click()
+  await expect(page.getByRole('dialog')).toContainText('0000')
+  await page.keyboard.press('Escape')
+  await page.getByRole('navigation').getByRole('link',{name:'工作台',exact:true}).click()
+  await page.getByLabel('工作表',{exact:true}).selectOption('1')
+  await expect(button(page,'开始数据治理')).toBeEnabled()
+  await expect(page.getByRole('link',{name:'查看任务结果'})).toHaveCount(0)
+  api.verify()
+})
+
 test('上传诊断按源行号匹配预览，空行、范围外行号及其他文件不会串行', async ({ page }) => {
   const api = await backend(page, async (route, path) => {
     if (path === upload || path.endsWith('/preview')) return route.fulfill({ json: fixture('line-demo') })
@@ -109,7 +292,7 @@ test('中文 CSV 走浏览器 multipart，保留前导零和源行号，同名�
   await expect(table.locator('b')).toHaveCount(0)
   await select(page)
   await expect.poll(() => n).toBe(2)
-  await expect(button(page, '提交任务')).toBeEnabled()
+  await expect(button(page, '开始数据治理')).toBeEnabled()
   expect(forms[0]).toMatch(/^multipart\/form-data; boundary=\S+/)
   expect(forms[0]).toContain('name="file"; filename="中文.csv"')
   expect(forms[0]).toContain('编号,金额')
@@ -159,7 +342,7 @@ test('Excel 首表为空时可指定第二张表，快速切表中断旧预览�
   await expect(table).toContainText('0001')
   await sheets.selectOption('0')
   await expect.poll(() => api.calls.some(p => p.includes('sheet_index=0'))).toBe(true)
-  await expect(button(page, '提交任务')).toBeDisabled()
+  await expect(button(page, '开始数据治理')).toBeDisabled()
   await expect(table).toHaveCount(0)
   await sheets.selectOption('2')
   await expect(table).toContainText('0002')
@@ -190,7 +373,7 @@ test('拒绝重复源行号和缺字段的预览，不将表格顺序当作记�
   for (const name of ['重复.csv', '缺列.csv']) {
     await select(page, name)
     await expect(page.getByRole('alert')).toContainText('源行号无法对应')
-    await expect(button(page, '提交任务')).toBeDisabled()
+    await expect(button(page, '开始数据治理')).toBeDisabled()
     await expect(page.getByRole('table', { name: '上传数据预览' })).toHaveCount(0)
   }
   expect(attempt).toBe(2)
@@ -257,14 +440,14 @@ test('超限与过期文件预览均禁止提交，切回案例后忽略迟到�
   expect(n).toBe(0)
   await select(page, '中文.tsv')
   await expect(page.getByRole('alert')).toContainText('已过期')
-  await expect(button(page, '提交任务')).toBeDisabled()
+  await expect(button(page, '开始数据治理')).toBeDisabled()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
   await select(page)
   await expect.poll(() => n).toBe(2)
   await button(page, '预置案例').click()
   release()
   await button(page, '上传文件').click()
-  await expect(button(page, '提交任务')).toBeDisabled()
+  await expect(button(page, '开始数据治理')).toBeDisabled()
   await expect(page.getByRole('table')).toHaveCount(0)
   expect(api.calls.filter(path => path.endsWith('preview?limit=20'))).toHaveLength(1)
   api.verify()
