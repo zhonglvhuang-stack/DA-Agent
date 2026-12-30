@@ -9,9 +9,9 @@ from dotenv import load_dotenv
 
 from agent.mysql_store import MySQLStore
 from agent.ports import Modules
+from agent.report import render_report
 from api.routes import create_app
 from experiments.movie import movie_cases
-from mocks.team import render_report
 from tools.anomaly.report import detect_for_a, prepare_anomaly
 from tools.completion import prepare_completion, run_completion
 from tools.loader import list_cases, load_dataset

@@ -14,12 +14,15 @@ import xlrd
 from defusedxml import ElementTree
 from fastapi import HTTPException
 
+from agent.json_table import read_json
+
 MAX_BYTES = 10 * 1024 * 1024
 MAX_ROWS = 50000
 MAX_COLS = 200
 MAX_CELLS = 500000
 MISSING_MARKERS = frozenset({"?", "na", "n/a", "nan", "null"})
-FORMATS = {"csv", "tsv", "xlsx", "xls"}
+JSON_FORMATS = {"json", "jsonl", "ndjson"}
+FORMATS = {"csv", "tsv", "xlsx", "xls"} | JSON_FORMATS
 
 
 @dataclass
@@ -90,7 +93,7 @@ def clean(value):
     return text
 
 
-def collect(lines, sheets=None, index=None, encoding=None):
+def collect(lines, sheets=None, index=None, encoding=None, *, keep_empty=False):
     """输入带源行号的数据流，输出表头和带源行号的有效记录。"""
     fields, records, originals = [], [], []
     padding = {}
@@ -108,7 +111,7 @@ def collect(lines, sheets=None, index=None, encoding=None):
             # 格式化空白尾列不算数据列，稀疏行稍后补齐到表头宽度。
             while values and not values[-1]:
                 values.pop()
-        if not any(values):
+        if not any(values) and not (fields and keep_empty):
             continue
         if not fields:
             if any(
@@ -275,6 +278,13 @@ def parse_table(raw, fmt, index=None):
             return legacy_excel(raw, index)
         if index is not None:
             raise HTTPException(422, "仅 Excel 文件可指定工作表")
+        if fmt in JSON_FORMATS:
+            lines = read_json(raw, fmt != "json", MAX_ROWS, MAX_COLS, MAX_CELLS)
+            return collect(
+                lines,
+                encoding="utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "utf-8",
+                keep_empty=True,
+            )
         return delimited(raw, fmt)
     except HTTPException:
         raise

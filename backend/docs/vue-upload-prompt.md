@@ -4,8 +4,8 @@
 
 ## 上传与预览
 
-1. 上传区支持拖放或单选一个 .csv、.tsv、.xlsx、.xls，文件上限 10 MiB。使用 multipart/form-data 调用 `POST /api/datasets/upload`。FormData 中的文件键名为 `file`，让浏览器生成 Content-Type 和 boundary。切换来源或重新选文件时清空上一个 dataset_id 和预览，禁止过期响应覆盖新选择。上传和预览都不会创建治理任务。
-2. 成功返回 HTTP 201。显示 filename、size_bytes、rows、columns、fields、types 和编码 encoding。保存 dataset_id、sheets、sheet_index 和 modes。Excel 的 sheets 是工作表名称数组，sheet_index 从 0 开始，默认 0，也可上传时在表单指定 sheet_index。若首张表是空白或说明页，可指定其他工作表序号重试。CSV 和 TSV 省略此参数。
+1. 上传区支持拖放或单选一个 .csv、.tsv、.xlsx、.xls、.json、.jsonl、.ndjson，文件上限 10 MiB。使用 multipart/form-data 调用 `POST /api/datasets/upload`。FormData 中的文件键名为 `file`，让浏览器生成 Content-Type 和 boundary。切换来源或重新选文件时清空上一个 dataset_id 和预览，禁止过期响应覆盖新选择。上传和预览都不会创建治理任务。
+2. 成功返回 HTTP 201。显示 filename、size_bytes、rows、columns、fields、types 和编码 encoding。保存 dataset_id、sheets、sheet_index 和 modes。Excel 的 sheets 是工作表名称数组，sheet_index 从 0 开始，默认 0，也可上传时在表单指定 sheet_index。若首张表是空白或说明页，可指定其他工作表序号重试。CSV、TSV 和 JSON 系列都省略此参数。
 3. 上传成功后调用 `GET /api/datasets/{dataset_id}/preview?limit=20`。Excel 切换工作表时用 `?sheet_index=1&limit=20` 预览第 2 张表，无须重新上传。以本次预览响应更新表结构、行列数和选中工作表。切表时禁用提交，预览失败时保留错误提示。limit 默认 20，范围 1 至 100。
 4. 预览在上传响应字段的基础上增加 preview 对象数组和 source_lines 源行号数组。按 fields 顺序渲染列，用 source_lines[i] 显示对应源行号。types 的取值为 integer、number、datetime、text、empty。预览值都是文本，保留前导零，空串显示为空值。只按纯文本显示文件名、列名和内容，不使用 v-html。不要主动提交第三方分析，也不要把数据原文写入浏览器持久化存储。
 
@@ -44,6 +44,15 @@ const { data: task } = await api.post('/api/tasks', {
 
 ## 文件约定与验收
 
-首个非空行为表头，列名非空且唯一。最多 5 万数据行、200 列、50 万个数据单元格。文本支持 UTF-8、UTF-8 BOM、GBK 与 GB18030。CSV 用逗号，TSV 用制表符。跳过整行空白，去除单元格两端空白，空串计缺失。XLSX 解压后上限 50 MiB，需先把所选工作表公式粘贴为值。XLS 只读取已保存的值。Excel 数字格式和显示样式不参与解析，需保留前导零的编号建议存成文本。
+JSON 支持 UTF-8 或 UTF-8 BOM。以下几种文件内容都可以上传，保留现有 multipart/form-data 请求，文件键名为 `file`，前端无需自行转换。
 
-请验证中文 CSV、Excel 第 2 张表、同名文件重新上传、快速切表、空表和超限错误、预置案例切换、六条消息与最终下载。
+- 对象数组 `[{"id":"001","amount":10},{"id":"002","amount":null}]`，也可只传一个记录对象。
+- 包装对象 `{"records":[{"id":"001","amount":10}]}`，包装字段名不限，必须能确定唯一的记录数组。
+- 等长列数组 `{"id":["001","002"],"amount":[10,null]}`。
+- 每行一个对象的 `.jsonl`、`.ndjson`，也兼容使用 `.json` 扩展名的多行记录。
+
+嵌套对象按点号展开，例如 `订单.金额`。记录内数组保留为 JSON 文本。缺少字段与 `null` 均计缺失，编号有前导零时使用字符串。重复键、展平后冲突的字段名和歧义数据返回 422。`source_lines` 使用导出表的逻辑行号，第一条记录为第 2 行，与 JSON 文件排版无关。明确存在的全空值记录也保留。
+
+CSV、TSV 和 Excel 的首个非空行为表头，列名非空且唯一。最多 5 万数据行、200 列、50 万个数据单元格。文本支持 UTF-8、UTF-8 BOM、GBK 与 GB18030。CSV 用逗号，TSV 用制表符。跳过整行空白，去除单元格两端空白，空串计缺失。XLSX 解压后上限 50 MiB，需先把所选工作表公式粘贴为值。XLS 只读取已保存的值。Excel 数字格式和显示样式不参与解析，需保留前导零的编号建议存成文本。
+
+请验证嵌套 JSON、JSONL、中文 CSV、Excel 第 2 张表、同名文件重新上传、快速切表、空表和超限错误、预置案例切换、六条消息与最终下载。

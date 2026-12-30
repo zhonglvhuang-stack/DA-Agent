@@ -29,7 +29,7 @@ main.py 将 C、D 工具函数直接登记在 Modules 中。工具函数按下�
 | D | prepare_anomaly(rows, profile, params) | 带稳定行号的 DataFrame 和候选关系 |
 | D | run_anomaly(frame, analysis, params) 直接调用 detect_for_a | predictions、issues、summary、relationships、metrics，兼容 scores、labels、row_ids |
 | D | verify_result(context, result, checks) | D 按工具核对执行前原表和结果，返回 passed、checks 和 reason |
-| E | render_report(record) | 从同一份任务数据生成 json 和 md |
+| A | agent.report.render_report(record) | 从同一份任务数据生成 json 和 md |
 
 ## C、D 联调
 
@@ -41,7 +41,7 @@ main.py 将 C、D 工具函数直接登记在 Modules 中。工具函数按下�
 
 ## 持久化和报告
 
-后端使用 MySQL，E 仍通过 HTTP 获取状态、结果和报告。健康检查新增 storage 字段，正常为 mysql。后端运行期间存储不可用会返回 HTTP 503 和 STORAGE_UNAVAILABLE。获取报告的接口、文件名和格式保持不变。E 的 render_report 只需返回两种文本，由 A 和最终任务状态一起入库。离线演示数据不会自动导入。
+后端使用 MySQL，E 仍通过 HTTP 获取状态、结果和报告。健康检查新增 storage 字段，正常为 mysql。后端运行期间存储不可用会返回 HTTP 503 和 STORAGE_UNAVAILABLE。获取报告的接口、文件名和格式保持不变。正式入口与模拟团队共用 agent/report.py 生成 JSON 和 Markdown，前端通过报告接口下载。离线演示数据不会自动导入。
 
 ## Vue 如何选择模型
 

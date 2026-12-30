@@ -20,7 +20,7 @@
 
 ## 上传与诊断
 
-先 POST /api/datasets/upload，再 GET /api/datasets/{dataset_id}/preview。用 dataset_id 替代 case_id，按预览返回的 modes 提交 diagnose、completion 或 anomaly 任务，可按 sheet_index 选表。上传文件支持 CSV、TSV、XLSX 和 XLS，检查真实缺失、业务字段重复、类型或格式异常及数值离群，不改写原表。详见 [Vue 上传适配提示词](docs/vue-upload-prompt.md)。启动时会自动创建 governance_datasets 表。原件位于 STORAGE_ROOT/uploads/文件类型/，使用随机编号命名。预览接口沿用局域网访问限制，持有数据集编号的获准设备可以读取预览，当前没有按用户隔离。模型会接收任务目标、文件名、列名、统计摘要和聚合证据。
+先 POST /api/datasets/upload，再 GET /api/datasets/{dataset_id}/preview。用 dataset_id 替代 case_id，按预览返回的 modes 提交 diagnose、completion 或 anomaly 任务，可按 sheet_index 选表。上传文件支持 CSV、TSV、XLSX、XLS、JSON、JSONL 和 NDJSON，检查真实缺失、业务字段重复、类型或格式异常及数值离群，不改写原表。详见 [Vue 上传适配提示词](docs/vue-upload-prompt.md)。启动时会自动创建 governance_datasets 表。原件位于 STORAGE_ROOT/uploads/文件类型/，使用随机编号命名。JSON 原件另存于 uploads/json/raw/，与离线元数据索引分开。预览接口沿用局域网访问限制，持有数据集编号的获准设备可以读取预览，当前没有按用户隔离。模型会接收任务目标、文件名、列名、统计摘要和聚合证据。
 
 ## 任务消息流
 
@@ -110,7 +110,7 @@ python -m pytest -q
 
 三种模式验证成功后，最后一条报告消息的 `data.downloads.xlsx` 和任务状态的 `excel_url` 指向同一个文件。文件保存在服务器，沿用 governance_files 元数据及完整性校验。历史任务无链接时不显示 Excel 按钮。[前端适配提示词](docs/vue-excel-prompt.md)
 
-原始数据页仅标记命中格，不新增列，不套用附表样式。诊断标黄并附「问题明细」。真实补全只在所选列的缺失格写入预测值并标绿，附「补全明细」。模拟遮蔽保留原值，附「遮蔽实验对照」。异常检测按优先级标红或标黄，附「异常标记」和「复核清单」。仅附表使用蓝色表头、隔行底色、筛选和冻结首行。XLSX 在副本上保留原有样式和其他工作表，附表同名时加序号。CSV、TSV 和旧版 XLS 以默认网格导出所选表，旧版 XLS 不保留其他页或格式。上传文件始终不覆盖。
+原始数据页仅标记命中格，不新增列，不套用附表样式。诊断标黄并附「问题明细」。真实补全只在所选列的缺失格写入预测值并标绿，附「补全明细」。模拟遮蔽保留原值，附「遮蔽实验对照」。异常检测按优先级标红或标黄，附「异常标记」和「复核清单」。仅附表使用蓝色表头、隔行底色、筛选和冻结首行。XLSX 在副本上保留原有样式和其他工作表，附表同名时加序号。CSV、TSV、JSON 系列和旧版 XLS 以默认网格导出所选表，旧版 XLS 不保留其他页或格式。上传文件始终不覆盖。
 
 仅 demo.py 生成独立的 outputs/<task_id>/ 目录。events.jsonl 记录阶段和时间，task.json 记录完整决策，report.json 和 report.md 来自同一快照。可将 [接口定义](docs/openapi.json) 和 [模块交接说明](docs/handoff.md) 发给队友。
 

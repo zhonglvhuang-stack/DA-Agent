@@ -37,11 +37,24 @@ class Datasets:
         """输入服务端编号和格式，输出由白名单生成的路径。"""
         if not re.fullmatch(r"ds_[a-f0-9]{32}", uid):
             raise HTTPException(404, "数据集不存在")
-        if fmt not in FORMATS | {"json"}:
+        if fmt not in FORMATS:
             raise StorageError("未知文件类型")
-        path = self.root / "uploads" / fmt / f"{uid}.{fmt}"
+        directory = self.root / "uploads" / fmt
+        # uploads/json/ds_*.json 已用于离线索引，原始 JSON 单独放置，兼容旧索引。
+        if fmt == "json":
+            directory = directory / "raw"
+        path = directory / f"{uid}.{fmt}"
         if path.resolve() != path:
             raise StorageError("数据集路径异常")
+        return path
+
+    def metadata_path(self, uid):
+        """输入数据集编号，输出离线索引路径，始终与上传的原件分离。"""
+        if not re.fullmatch(r"ds_[a-f0-9]{32}", uid):
+            raise HTTPException(404, "数据集不存在")
+        path = self.root / "uploads" / "json" / f"{uid}.json"
+        if path.resolve() != path:
+            raise StorageError("数据集索引路径异常")
         return path
 
     def upload(self, name, raw, index):
@@ -50,7 +63,9 @@ class Datasets:
             raise HTTPException(422, "文件名无效，请仅提供文件名")
         fmt = Path(name).suffix[1:].lower()
         if fmt not in FORMATS:
-            raise HTTPException(415, "仅支持 CSV、TSV、XLSX 或 XLS")
+            raise HTTPException(
+                415, "仅支持 CSV、TSV、XLSX、XLS、JSON、JSONL 或 NDJSON"
+            )
         if not raw:
             raise HTTPException(422, "上传文件为空")
         if len(raw) > MAX_BYTES:
@@ -94,7 +109,7 @@ class Datasets:
                     )
             else:
                 # 独立测试或离线模式用小型元数据文件替代数据库。
-                meta = self.path(uid, "json")
+                meta = self.metadata_path(uid)
                 meta.parent.mkdir(parents=True, exist_ok=True)
                 meta.write_text(
                     json.dumps([info, relative, digest], ensure_ascii=False), "utf8"
@@ -149,7 +164,7 @@ class Datasets:
 
     def read(self, uid, index=None):
         """输入数据集编号和可选工作表，输出校验后的原始表和当前工作表描述。"""
-        meta = self.path(uid, "json")
+        meta = self.metadata_path(uid)
         if self.db:
             with self.db.transaction() as cur:
                 cur.execute(

@@ -164,6 +164,32 @@ def test_dataset_index(database, monkeypatch):
         assert item["latest_task"]["status"] == "succeeded"
 
 
+def test_json_dataset_mysql(database):
+    """输入 JSON 原件及重启后的数据库连接，输出预览和原件路径校验。"""
+    from main import TEAM as team
+
+    raw = b'[{"code":"001","amount":20},{"code":"002","amount":null}]'
+    with TestClient(create_app(database, team)) as c:
+        res = c.post(
+            "/api/datasets/upload",
+            files={"file": ("data.json", raw, "application/json")},
+        )
+        assert res.status_code == 201, res.text
+        uid = res.json()["dataset_id"]
+    with database.transaction() as cur:
+        cur.execute(
+            "SELECT file_type,file_path FROM governance_datasets WHERE dataset_id=%s",
+            (uid,),
+        )
+        kind, location = cur.fetchone()
+        assert kind == "json" and (database.files.root / location).read_bytes() == raw
+    with TestClient(create_app(MySQLStore(), team)) as c:
+        assert c.get(f"/api/datasets/{uid}/preview").json()["preview"][1] == {
+            "code": "002",
+            "amount": "",
+        }
+
+
 def test_integrated_tools_mysql(database):
     """输入真实 C、D 和隔离数据库，输出可重读的补全与逐行异常结果。"""
     from main import TEAM as team

@@ -66,7 +66,8 @@ def dataset_router(datasets):
     @router.post(
         "/upload",
         status_code=201,
-        summary="上传 CSV、TSV、XLSX 或 XLS，工作表从 0 开始",
+        summary="上传 CSV、TSV、XLSX、XLS、JSON、JSONL 或 NDJSON，Excel 工作表从 0 开始",
+        description="JSON 使用 UTF-8，支持记录数组、单个记录对象、包装对象、等长列数组或每行一个对象。JSON 不传 sheet_index，逻辑行号与导出表一致，首条记录为第 2 行。",
     )
     def upload(
         file: UploadFile, sheet_index: int | None = Form(None, ge=0)
