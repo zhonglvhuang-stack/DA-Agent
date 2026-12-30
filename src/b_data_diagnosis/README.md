@@ -112,6 +112,11 @@ DCA-Bench 仓库为 Apache-2.0；各案例数据来自不同平台（Kaggle / Hu
 - 官方结果目录：`results/evaluation/eval=deepseek-v4-pro/test=deepseek-flash/b-full117-eval/`
   - `res.json`（官方 `{scenario:{case_id:{hint:decision}}}`）、`summary.json`、`summary.md`
   - 每条的 `prompt.txt`、`first-round_res*.txt`、必要的 `second-round_res*.txt` / `additional-*_res*.txt`、`result.json` 均归档
+- 具体分数表（同一目录下）：
+  - `scores_by_case_hint.csv`：468 行，逐 case/hint 最终 decision、各轮投票、耗时、token、原始路径
+  - `scores_by_case_wide.csv`：117 行，每 case 四档 hint 结果并排
+  - `raw_vote_scores.csv`：996 次 judge 投票明细（辅助解析 m1/m2/m3/weighted_score；解析不出留空，原始 txt 为准）
+  - `raw_scores.json`、`scores_README.md`
 - 评分脚本：`scripts/run_official_evaluation.py`（10 分片并发/断点续跑/合并统计；不改评分语义）
 - 本地兼容补丁（供复现，见 `patches/`）：Evaluator 改 UTF-8 读写、DeepSeek OpenAI-compatible 接入、请求超时与 max_tokens/重试、usage 记录、`decision_extract` 日志截断；不修改 prompt/metrics/投票规则
 - 口径提醒：LLM-as-judge 自动评分，不是人工复核真值；judge 非 GPT-4，绝对分数不能与论文 GPT-4 Evaluator 分数严格横比
