@@ -4,7 +4,7 @@
 
 入口为 [reports/render.py](../reports/render.py) 中的 `render_report(record)`，仅使用 Python 标准库。它返回 `{"json": str, "md": str}`，已在 A 分支 `e1c8f4b` 的本地副本中通过 `agent.ports.Modules` 验证。JSON 和 Markdown 的明细使用同一份公开快照，渲染器不修改原始任务、写数据库或访问模型。现有 A 服务的配置未更改。
 
-在集成分支合入根目录的 `reports/` 包，确保仓库根目录在 Python 搜索路径中。例如启动目录是 `backend/` 时，可以在启动进程的环境中将仓库根目录加入 `PYTHONPATH`。A 的 `backend/main.py` 当前从 `mocks.team` 导入报告函数。正式接入时从该导入列表移除 `render_report`，改用下面的导入。保留 `TEAM = Modules(..., render_report=render_report, ...)` 的现有绑定。这样不会改动模拟模块自身的函数。
+在集成分支合入根目录的 `reports/` 包，确保仓库根目录在 Python 搜索路径中。例如启动目录是 `backend/` 时，可以在启动进程的环境中将仓库根目录加入 `PYTHONPATH`。A 的 `fdbf94a` 在 `backend/main.py` 从 `agent.report` 导入报告函数，内置检测器仍输出旧版 `issues`。若采用 E 的渲染器，请替换相应导入，保留 `TEAM = Modules(..., render_report=render_report, ...)` 的现有绑定。若沿用 A 渲染器，请确保同样保留下述三份清单及分组计数。
 
 ```python
 from reports.render import render_report
@@ -27,14 +27,15 @@ from reports.render import render_report
 
 ## 上传诊断与核查统计
 
-- 上传来源限定为 `source=upload`。匹配文件中的 `missing`、`duplicate`、`type_or_format_error` 和 `iqr_outlier` 保留原始 `evidence`。若证据全部是有效物理行号且无其他位置标识，公开快照增加按原顺序去重的 `source_lines`。格式检查同时保留 `rule`。Markdown 正文和内嵌 JSON 使用同一快照。业务 `row_id` 单独保留。
+- 上传来源限定为 `source=upload`。匹配文件中的 `missing`、`duplicate`、`type_or_format_error` 和 `iqr_outlier` 保留原始 `evidence`。若证据全部是有效行号且无其他位置标识，公开快照增加按原顺序去重的 `source_lines`。JSON、JSONL、NDJSON 使用导出表的逻辑行号，从 2 开始。格式检查同时保留 `rule`。Markdown 正文和内嵌 JSON 使用同一快照。业务 `row_id` 单独保留。
+- 新版 D 的成功结果需要 `status=succeeded`、`verified=true`、全量 `predictions`、`anomalies`、`review_candidates` 和 `missing_values`。允许没有 `source` 标记。摘要应包含 `total_rows`、`anomaly_count` 和 `statistical_review_count`。缺失和未标记小计可从完整清单复算，已给出的小计必须与明细一致。缺失按 `(row_id, column)` 唯一定位，可以与异常、复核交叠。异常与复核主证据、补充证据均按行归属。前端拒绝把不完整的新版清单降级为旧版结果。
 - D 提供 `review_count` 时，正式报告验证待核查证据唯一，优先核查与正标签逐行一致，并输出 `ordinary_count = review_count - alert_count`。Markdown 同步展示全表、待核查、优先和普通行数，逐行标明级别。缺少分级数据时仅保留可验证的旧版标记统计。
-- 本地用 A 的 `db07718` 订单样例响应核对了七组定位，以及三份已保存的异常检测响应。上线仍需由 A 切换报告入口并实测下载，已入库的历史报告未改写。
+- 本地用 A 的 `db07718` 订单样例响应核对了七组定位，以及三份已保存的异常检测响应。上线仍需由 A 确认报告入口、检测结果结构并实测下载，已入库的历史报告未改写。
 
 ## 对接 C 和 D
 
 - C 分支 `08b8692`。支持 `result` 为 `CompletionResult`、其 `.report` 字典或 `{"report": ...}`。只从报告读取 `imputed_cells[].row_id/column_name/predicted_value`。调用 C 的补全工具时需要显式传原始行标识和列名，C 的位置索引不能作为稳定标识。原生缺失不计算 MAE、RMSE。受控遮蔽时将 `calculate_metrics` 返回的 `n_evaluated/mae/rmse` 合并到 `result.metrics`，没有正分母就不展示误差。不要传入隐藏真值矩阵。
-- D 分支 `ced947d`。接收 `detect_for_a(..., as_json=False)` 的字典，要求 `status=succeeded`、`verified=true`。全表 `predictions` 包含 `row_id/predicted_label/score`，`issues` 仅含复核行，`additional_evidence` 保留为同一行的补充依据。优先核查属于待复核的子集。兼容 A 旧版 `row_ids/scores/labels` 和 D 的 `rows[].label`。
+- D 分支 `67e9be4`。接收 `detect_for_a(..., as_json=False)` 的字典，按上面的三份清单核对全表 `predictions` 中的 `row_id/predicted_label/score`。`additional_evidence` 保留为同一行的补充依据。兼容 D 旧版 `issues`、`rows[].label` 和 A 旧版 `row_ids/scores/labels`。
 - A 的集成版 C 结果带有 `row_ids`、`feature_names`、`prediction` 和 `imputed_mask`。报告核对矩阵形状与预测位置总数。遮蔽评测以 `metrics.n_evaluated` 为分母，原始缺失位置不参评。
 - D 的独立结果须声明真值。`e1c8f4b` 的上传任务也可通过末次调用确认。要求 `request.params.label_column` 与最后一个已验证的 `run_anomaly` 参数一致，`verification.checks.metric_scope` 和其余检查通过，D 返回已验证的成功结果和指标。显式无真值或声明冲突时隐藏效果指标。
 
