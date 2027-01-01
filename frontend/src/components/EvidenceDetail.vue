@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { FileText, ListChecks, ScanLine, Lightbulb } from '@lucide/vue'
 import type { Finding } from '../types/diagnosis'
 import { locate, type indexRecords } from '../utils/diagnosis'
+import { jsonDataset, lineLabel } from '../utils/datasetFormat'
 import JointDistribution from './JointDistribution.vue'
 
 const props = defineProps<{
@@ -18,7 +19,7 @@ const sections = computed(() => props.issue.locations.map(item => {
   const byLine = !item.ids.length && item.lines.length > 0
   const rows = preview ? preview.map(row => ({ key: row.line, values: row.values }))
     : matches.flatMap(match => match.row ? [{ key: match.id, values: match.row.values }] : [])
-  const rowLabel = byLine ? '来源行号' : props.sample ? '行号' : 'row_id'
+  const rowLabel = byLine ? lineLabel(item.file) : props.sample ? '行号' : 'row_id'
   const total = byLine ? item.lines.length : item.ids.length
   const columns = [...new Set(rows.flatMap(row => Object.keys(row.values)))]
   if (!byLine && !props.sample) columns.sort((a, b) => Number(item.fields.includes(b)) - Number(item.fields.includes(a)))
@@ -39,8 +40,9 @@ const sections = computed(() => props.issue.locations.map(item => {
         <dt>来源文件</dt><dd>{{ part.file || '未提供' }}</dd>
         <dt>问题字段</dt><dd>{{ part.fields.join('、') || '未提供' }}</dd>
         <template v-if="!part.byLine"><dt>{{ sample ? '样例行号' : '原行标识' }}</dt><dd>{{ part.ids.join('、') || '未提供' }}</dd></template>
-        <template v-if="part.lines.length"><dt>来源行号</dt><dd>{{ part.lines.join('、') }}</dd></template>
+        <template v-if="part.lines.length"><dt>{{ lineLabel(part.file) }}</dt><dd>{{ part.lines.join('、') }}</dd></template>
       </dl>
+      <p v-if="part.lines.length && jsonDataset(part.file)" class="note">逻辑行号对应导出表，首条记录为第 2 行。</p>
       <h3><ListChecks :size="17" />判定依据</h3>
       <div v-if="part.basis.length" class="basis"><p v-for="text in part.basis" :key="text">{{ text }}</p></div>
       <p v-else class="note">后端未提供判定规则或统计依据。</p>
@@ -59,8 +61,9 @@ const sections = computed(() => props.issue.locations.map(item => {
           </table>
         </div>
         <p v-for="entry in part.unresolved" :key="entry.id" class="note">{{ entry.id }} · {{ entry.reason }}</p>
-        <p v-if="part.byLine && !part.preview" class="note">未附带原始预览，请按来源行号核对原文件。</p>
-        <p v-else-if="part.byLine && part.rows.length < part.total" class="note">预览未能匹配全部源行，请按来源行号核对原文件。</p>
+        <p v-if="part.byLine && part.rows.length < part.total" class="note">
+          {{ part.preview ? '预览未能匹配全部源行' : '未附带原始预览' }}，{{ jsonDataset(part.file) ? '请按逻辑行号核对导出表。' : '请按来源行号核对原文件。' }}
+        </p>
         <p v-else-if="!part.byLine && !part.ids.length" class="note">未提供原行标识，无法定位记录。请根据上方依据复核。</p>
       </template>
       <template v-if="part.suggestions.length || !taskRecommendation">

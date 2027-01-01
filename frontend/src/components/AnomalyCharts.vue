@@ -8,7 +8,8 @@ import ChartSurface from './ChartSurface.vue'
 
 const props = defineProps<{ rows: AlertRow[], run?: DetectorRun, selectedField: string, fieldOrder?: string[] }>()
 const emit = defineEmits<{ select: [row: AlertRow], field: [field: string], kind: [kind: string] }>()
-const alerts = computed(() => props.rows.filter(r => r.types.length))
+const split = computed(() => props.run?.checks?.split)
+const alerts = computed(() => props.rows.filter(r => split.value ? r.priority : r.types.length))
 const types = computed(() => countIssues(alerts.value.flatMap(r => r.types)))
 const fields = computed(() => countIssues(alerts.value.flatMap(r => r.fields))
   .sort((a,b) => b.count - a.count).slice(0, 6))
@@ -19,11 +20,18 @@ const dots = computed(() => {
   const rows = candidates.value
   if (rows.length <= 1200) return rows
   const priority = rows.filter(r => r.priority === 'high')
-  const flagged = rows.filter(r => r.types.length && r.priority !== 'high')
+  const flagged = rows.filter(r => r.types.length && r.priority !== 'high' && (r.priority || !r.missingFields))
+  const missing = rows.filter(r => !r.priority && r.missingFields)
   const others = rows.filter(r => !r.types.length)
   const selected = new Set<AlertRow>()
-  for (const group of [priority, flagged, others]) {
-    const n = Math.min(group.length, 1200-selected.size)
+  const groups = [priority, flagged, missing, others].filter(group => group.length)
+  for (const [index, group] of groups.entries()) {
+    // Keep the prediction and review groups first. In split reports reserve
+    // space for each group, then sample the two remaining groups proportionally.
+    const left = 1200 - selected.size
+    const reserve = split.value ? groups.length - index - 1 : 0
+    const quota = group === missing ? Math.max(1, Math.round(left * missing.length / (missing.length + others.length))) : left
+    const n = Math.min(group.length, left - reserve, quota)
     for (let i = 0; i < n; i++) selected.add(group[Math.floor(i*group.length/n)])
   }
   return rows.filter(r => selected.has(r))
@@ -39,7 +47,8 @@ const scatter = computed(() => ({
     },
     data: dots.value.map((r,i) => ({
       name: r.id, value: [i, r.coordinate], itemStyle: {
-        color: r.priority === 'high' ? pointColors.flagged : r.review ? pointColors.review : r.types.length ? pointColors.flagged
+        color: r.priority === 'high' ? pointColors.flagged : r.review ? pointColors.review
+          : r.missingFields ? pointColors.missing : r.types.length ? pointColors.flagged
           : r.flagged === false ? pointColors.normal : pointColors.unknown,
       },
     })),
@@ -101,7 +110,8 @@ const box = computed(() => {
     <div v-if="dots.length" class="plot wide">
       <h3>{{ run?.axis }}分布 <small>点击标记查看对应记录</small></h3>
       <p class="note" v-if="candidates.length > dots.length">共 {{ candidates.length }} 个点，图中优先抽取异常点并展示 {{ dots.length }} 个点，明细保留全部记录。</p>
-      <div class="key"><span>未标记</span><span>{{ run?.checks ? '优先核查' : '疑似异常' }}</span>
+      <div v-if="split" class="key"><span>未标记</span><span>预测异常</span><span>普通复核</span><span class="missing">仅缺失</span></div>
+      <div v-else class="key"><span>未标记</span><span>{{ run?.checks ? '优先核查' : '疑似异常' }}</span>
         <span>{{ run?.checks ? '普通核查' : '待核查' }}</span><span v-if="!run?.checks">未提供判定</span></div>
       <ChartSurface :option="scatter" :label="'异常记录散点图 · ' + run?.axis + ' · ' + dots.length + ' 个点'"
         @select="i => emit('select', dots[i])" />
@@ -112,15 +122,15 @@ const box = computed(() => {
       </details>
     </div>
     <div v-if="types.length" class="plot">
-      <h3>异常类型分布 <small>{{ run?.checks ? '按主要核查原因统计行数' : '按类型统计行数' }}</small></h3>
+      <h3>异常类型分布 <small>{{ split ? '按预测异常和普通复核的主要原因统计' : run?.checks ? '按主要核查原因统计行数' : '按类型统计行数' }}</small></h3>
       <div class="ring">
         <ChartSurface :option="pie" :label="'异常类型分布 · ' + describe(types)" @select="i => emit('kind', types[i].name)" />
-        <span><b>{{ alerts.length }}</b>{{ run?.checks ? '待核查行' : '异常行' }}</span>
+        <span><b>{{ alerts.length }}</b>{{ split ? '异常与复核行' : run?.checks ? '待核查行' : '异常行' }}</span>
       </div>
     </div>
     <div v-if="fields.length" class="plot">
-      <h3>字段异常行数 <small>最多六项 · 点击柱条筛选</small></h3>
-      <ChartSurface :option="bar" :label="'字段异常行数 · ' + describe(fields)" @resize="barWidth = $event"
+      <h3>{{ split ? '异常与复核涉及字段' : '字段异常行数' }} <small>最多六项 · 点击柱条筛选</small></h3>
+      <ChartSurface :option="bar" :label="(split ? '异常与复核涉及字段 · ' : '字段异常行数 · ') + describe(fields)" @resize="barWidth = $event"
         @select="i => emit('field', fields[i].name)" />
     </div>
   </div>
@@ -141,6 +151,7 @@ small {font-weight:400;color:#657895}
 .key span:nth-child(2)::before {background:v-bind('pointColors.flagged')}
 .key span:nth-child(3)::before {background:v-bind('pointColors.review')}
 .key span:nth-child(4)::before {background:v-bind('pointColors.unknown')}
+.key span.missing::before {background:v-bind('pointColors.missing')}
 summary {cursor:pointer;color:var(--blue);font-size:13px}
 details .visual {height:120px}
 @media(max-width:740px){.plots {grid-template-columns:minmax(0,1fr)} .plot{padding:12px}}

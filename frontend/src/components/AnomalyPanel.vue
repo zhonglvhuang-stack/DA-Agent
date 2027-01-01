@@ -6,6 +6,7 @@ import type { Diagnosis } from '../types/diagnosis'
 import { anomalyData, explanation, type AlertRow } from '../utils/anomalies'
 import { unique } from '../utils/diagnosis'
 import { percent } from '../utils/numbers'
+import { jsonDataset } from '../utils/datasetFormat'
 import AnomalyCharts from './AnomalyCharts.vue'
 import EvidenceDetail from './EvidenceDetail.vue'
 
@@ -16,6 +17,7 @@ const props = defineProps<{
 const method = ref(0)
 const run = computed(() => props.runs[method.value])
 const checks = computed(() => run.value?.checks)
+const split = computed(() => checks.value?.split)
 const model = computed(() => anomalyData(props.data, run.value))
 const records = computed(() => model.value.rows)
 const alerts = computed(() => records.value.filter(row => row.types.length))
@@ -24,7 +26,7 @@ const title = computed(() => props.statistical ? 'IQR 记录定位'
   : run.value ? '算法检测结果'
   : records.value.length || model.value.groups.length ? '诊断证据'
   : props.separate ? '算法检测结果' : '异常记录分析')
-const fields = computed(() => unique(alerts.value.flatMap(row => row.fields)))
+const fields = computed(() => unique(alerts.value.flatMap(row => row.fields.concat(row.missingFields ?? []))))
 const kinds = computed(() => unique(alerts.value.flatMap(row => row.types)))
 const complete = computed(() => props.total && records.value.length === props.total && !model.value.conflicts &&
   !model.value.groups.length && unique(records.value.map(r => r.file)).length <= 1 &&
@@ -36,10 +38,15 @@ const dialog = ref<HTMLDialogElement>()
 const page = ref(1), size = 10
 const filtered = computed(() => {
   const term = q.value.trim().toLowerCase()
-  const rows = (scope.value === 'all' ? records.value : alerts.value).filter(r =>
+  const rows = (['all','unflagged'].includes(scope.value) ? records.value : alerts.value).filter(r =>
     (!term || r.id.toLowerCase().includes(term) || r.file.toLowerCase().includes(term)) &&
-    (!kind.value || r.types.includes(kind.value)) && (!field.value || r.fields.includes(field.value)) &&
+    (!kind.value || r.types.includes(kind.value)) && (!field.value || r.fields.includes(field.value) ||
+      (scope.value !== 'detected' && r.missingFields?.includes(field.value))) &&
+    (scope.value !== 'detected' || r.priority) &&
     (scope.value !== 'review' || r.review) && (scope.value !== 'high' || r.priority === 'high') &&
+    (scope.value !== 'missing' || !!r.missingFields?.length) &&
+    (scope.value !== 'onlyMissing' || (!r.priority && !!r.missingFields?.length)) &&
+    (scope.value !== 'unflagged' || !r.types.length) &&
     (scope.value !== 'ordinary' || r.priority === 'review'))
   if (sort.value !== 'original') rows.sort((a,b) => {
     if (a.score == null || b.score == null) return Number(a.score == null)-Number(b.score == null)
@@ -49,13 +56,14 @@ const filtered = computed(() => {
 })
 const pages = computed(() => Math.max(1,Math.ceil(filtered.value.length/size)))
 const visible = computed(() => filtered.value.slice((page.value-1)*size,page.value*size))
-const label = (r: AlertRow) => r.priority === 'high' ? '优先核查' : r.priority === 'review' ? '普通核查'
+const label = (r: AlertRow) => r.priority === 'high' ? (split.value ? '预测异常' : '优先核查')
+  : r.priority === 'review' ? (split.value ? '普通复核' : '普通核查') : r.missingFields?.length ? '仅缺失'
   : r.review ? '待核查' : r.types.length ? '疑似异常' : r.flagged === false ? '未标记' : '未提供判定'
-const rowName = (r: AlertRow) => (r.line ? '源文件行 ' : props.data.sample ? '样例行 ' : 'row_id ') + r.id
+const rowName = (r: AlertRow) => (r.line ? (jsonDataset(r.file) ? '逻辑行号 ' : '源文件行 ') : props.data.sample ? '样例行 ' : 'row_id ') + r.id
 function reset() {
   q.value = field.value = kind.value = ''
   sort.value = 'desc'
-  scope.value = alerts.value.length ? 'alerts' : 'all'
+  scope.value = split.value && checks.value?.high ? 'high' : alerts.value.length ? 'alerts' : 'all'
   page.value = 1
 }
 watch(() => props.data, () => { method.value = 0 })
@@ -64,7 +72,7 @@ watch([scope,kind,field,q,sort], () => { page.value = 1 }, { flush:'sync' })
 async function open(row: AlertRow, fromChart = false) {
   if (fromChart) {
     reset()
-    if (!row.types.length) scope.value = 'all'
+    scope.value = row.types.length ? 'alerts' : 'all'
     page.value = 1 + Math.floor(filtered.value.indexOf(row)/size)
   }
   selected.value = row
@@ -92,7 +100,20 @@ async function open(row: AlertRow, fromChart = false) {
     </p>
     <p class="note" v-if="range">参考范围 {{ range }}，超出范围仅作标记，原值保留。</p>
     <p v-else-if="run?.threshold != null" class="note">分数参考阈值 {{ run.threshold }}，仅按明确返回的标记或规则证据识别异常。</p>
-    <template v-if="checks">
+    <template v-if="checks && split">
+      <div class="metrics split" aria-label="异常数据概览">
+        <div><span>数据总行数</span><b>{{ checks.total }}</b></div>
+        <div><span>预测异常</span><b>{{ checks.high }}</b></div>
+        <div><span>普通复核</span><b>{{ checks.ordinary }}</b></div>
+        <div><span>仅缺失</span><b>{{ split.missingOnly }}</b></div>
+        <div><span>未标记</span><b>{{ split.unflagged }}</b></div>
+      </div>
+      <p class="note">每行只归入一类。<template v-if="checks.total">预测异常占 {{ percent(checks.high / checks.total) }}。</template>
+        <template v-if="split.missingRows">共 {{ split.missingCells }} 个缺失单元格，涉及 {{ split.missingRows }} 行，其中 {{ split.missingHigh }} 行同时预测异常，{{ split.missingOrdinary }} 行同时需要普通复核。</template>
+        <template v-else>没有缺失单元格。</template>
+      </p>
+    </template>
+    <template v-else-if="checks">
       <div class="metrics checks" aria-label="异常数据概览">
         <div><span>数据总行数</span><b>{{ checks.total }}</b></div>
         <div><span>待核查总数</span><b>{{ checks.review }}</b></div>
@@ -112,7 +133,7 @@ async function open(row: AlertRow, fromChart = false) {
     <p v-if="model.conflicts" class="notice">{{ model.conflicts }} 条记录的检测值存在冲突，已隐藏冲突分数和标记。</p>
     <p v-if="records.length && !alerts.length && !complete" class="notice">没有可确认的异常标记。缺少判定时只展示原有分数和观测值。</p>
     <p v-if="records.length && checks === undefined" class="note">按来源和行标识去重，源文件行号单独定位。{{ complete ? '同一行可涉及多种类型和字段。' : '仅统计返回的证据，缺少全量判定时不计算占比。' }}</p>
-    <p v-else-if="!records.length" class="notice">{{ model.groups.length ? '缺少可定位的行标识，请查看统计依据。'
+    <p v-else-if="!records.length && checks === undefined" class="notice">{{ model.groups.length ? '缺少可定位的行标识，请查看统计依据。'
       : separate ? '本次任务未返回独立算法的逐行检测结果。' : '暂无可展示的异常记录或逐行检测结果。' }}</p>
     <details v-for="(issue,i) in model.groups" :key="i">
       <summary>{{ issue.kind }} · {{ issue.locations[0].fields.join('、') }} · 查看统计依据</summary>
@@ -120,12 +141,21 @@ async function open(row: AlertRow, fromChart = false) {
     </details>
     <template v-if="records.length">
       <AnomalyCharts :rows="records" :run="run" :selected-field="field" :field-order="fieldOrder" @select="open($event,true)"
-        @kind="reset(); kind = $event" @field="reset(); field = $event" />
+        @kind="reset(); scope = 'alerts'; kind = $event" @field="reset(); scope = split ? 'detected' : 'alerts'; field = $event" />
       <h3>记录明细</h3>
       <div class="filters">
         <input type="search" v-model="q" placeholder="搜索行标识或文件名" aria-label="搜索异常记录">
         <select v-model="scope" aria-label="记录范围">
-          <template v-if="checks">
+          <template v-if="checks && split">
+            <option value="high">预测异常（{{ checks.high }}）</option>
+            <option value="ordinary">普通复核（{{ checks.ordinary }}）</option>
+            <option value="onlyMissing">仅缺失（{{ split.missingOnly }}）</option>
+            <option value="unflagged">未标记（{{ split.unflagged }}）</option>
+            <option value="missing">含缺失的所有行（{{ split.missingRows }}）</option>
+            <option value="detected">异常与复核主字段（{{ checks.high + checks.ordinary }}）</option>
+            <option value="alerts">全部问题行（{{ checks.review }}）</option>
+          </template>
+          <template v-else-if="checks">
             <option value="alerts">全部待核查（{{ checks.review }}）</option>
             <option value="high">优先核查（{{ checks.high }}）</option>
             <option value="ordinary">普通核查（{{ checks.ordinary }}）</option>
@@ -151,11 +181,14 @@ async function open(row: AlertRow, fromChart = false) {
           <tbody>
             <tr v-for="r in visible" :key="r.key" :class="{ active: selected?.key === r.key }">
               <td data-label="记录定位">{{ rowName(r) }}<small>{{ r.file }}</small></td>
-              <td data-label="字段">{{ r.fields.join('、') || '整行 / 未指定' }}</td>
+              <td data-label="字段">
+                <template v-if="r.fields.length || !r.missingFields || r.priority">{{ r.fields.join('、') || '整行 / 未指定' }}</template>
+                <small v-if="r.missingFields" class="missing">缺失 {{ r.missingFields.join('、') }}</small>
+              </td>
               <td data-label="原始值"><span :class="{ alert: r.types.length && r.value != null }">{{ r.value ?? '—' }}</span></td>
               <td v-if="!statistical" data-label="异常分数">{{ r.score ?? '—' }}</td>
               <td data-label="类型">{{ r.types.join('、') || '—' }}</td>
-              <td data-label="状态"><span :class="r.priority === 'high' ? 'alert' : r.review ? 'review' : r.types.length ? 'alert' : ''">{{ label(r) }}</span></td>
+              <td data-label="状态"><span :class="r.priority === 'high' ? 'alert' : r.review ? 'review' : r.missingFields ? 'missing' : r.types.length ? 'alert' : ''">{{ label(r) }}</span></td>
               <td data-label="证据"><button class="inline-link" @click="open(r)">查看详情</button></td>
             </tr>
           </tbody>
@@ -173,9 +206,10 @@ async function open(row: AlertRow, fromChart = false) {
             <button aria-label="关闭记录详情" @click="dialog?.close()"><X :size="20" /></button>
           </div>
           <p class="notice">{{ label(selected) }} · 原始值 {{ selected.value ?? '未提供' }}<template v-if="!statistical"> · 异常分数 {{ selected.score ?? '未提供' }}</template></p>
+          <p v-if="selected.missingFields" class="notice missing">缺失字段（{{ selected.missingFields.length }} 处）　{{ selected.missingFields.join('、') }}</p>
           <p v-if="range" class="note">参考范围 {{ range }}</p>
           <p v-if="run && (run.method || run.threshold != null)" class="note">{{ run.method }} {{ run.threshold == null ? '' : ' · 分数参考阈值 ' + run.threshold }}</p>
-          <EvidenceDetail v-for="(issue,i) in (selected.issues.length ? selected.issues : [explanation(selected,run)])"
+          <EvidenceDetail v-for="(issue,i) in (selected.issues.length || selected.missingFields ? selected.issues : [explanation(selected,run)])"
             :key="i" :issue="issue" :sample="data.sample" :index="model.records" :task-recommendation="data.taskRecommendation" />
         </section>
       </dialog>
@@ -194,6 +228,12 @@ async function open(row: AlertRow, fromChart = false) {
 .metrics b {display:block;margin-top:6px;font-size:22px;color:#183355;font-variant-numeric:tabular-nums}
 .metrics div:nth-child(2) b,.alert {color:#c32c47}
 .metrics div:last-child b,.review {color:#a15c0b}
+.split div:nth-child(2) {background:#fff1f2}
+.split div:nth-child(3) {background:#fff7e9}
+.split div:nth-child(3) b {color:#99560c}
+.split div:nth-child(4) {background:#f4f0fd}
+.split div:nth-child(4) b,.missing {color:#7043a6}
+.split div:last-child b {color:#245bc5}
 .metrics.checks {grid-template-columns:repeat(4,minmax(0,1fr))}
 .checks div:nth-child(2) b {color:#245bc5}
 .checks div:nth-child(3) {background:#fff1f2}

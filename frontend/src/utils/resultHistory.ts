@@ -2,6 +2,8 @@ import { shallowReactive } from 'vue'
 import type { JsonObject } from '../api/http'
 import type { Target } from '../api/tasks'
 import type { Result } from '../types/governance'
+import { taskLayers } from './taskResults'
+import { matchesTaskDetails } from './detailSource'
 
 export const resultLabels = {
   anomaly: '异常检测', completion: '缺失补全', controlled: '遮蔽评测',
@@ -19,6 +21,16 @@ export type SavedResult = ResultInfo & (
   { kind: 'remote', body: JsonObject, truth?: boolean } |
   { kind: 'sample', body: Result }
 )
+
+// Archived public results may omit request. The list and the stored body
+// must still refer to the same job before viewing or exporting the record.
+export function matchesHistorySource(record: SavedResult, item: ResultInfo = record) {
+  if (record.kind === 'sample') return true
+  const { id, target } = item
+  return record.id === id && record.target.caseId === target.caseId &&
+    record.target.datasetId === target.datasetId && record.target.sheetIndex === target.sheetIndex &&
+    matchesTaskDetails(taskLayers(record.body), { ...target, id })
+}
 
 // Keep large prediction matrices out of the list query. The two writes
 // commit together, keyed by the backend and immutable task identity.

@@ -1,11 +1,11 @@
 import type { JsonObject } from '../api/http'
 import { object } from '../api/http'
 import type { progressOf, Target } from '../api/tasks'
-import type { HistoryBatch, SavedResult } from './resultHistory'
+import { matchesHistorySource, type HistoryBatch, type SavedResult } from './resultHistory'
 import { publicText, taskLayers } from './taskResults'
 import { realCompletion } from './completion'
 import { dcaSamples, sampleWarnings } from './dcaSamples'
-import { reviewPlan, reviewText } from './reviewCounts'
+import { reviewPlan, reviewText, splitDetection } from './reviewCounts'
 
 function detectionSummary(detection: JsonObject, profile?: JsonObject) {
   const plan = reviewPlan(detection, profile)
@@ -22,10 +22,12 @@ function detectionSummary(detection: JsonObject, profile?: JsonObject) {
 // Update the displayed summary only, preserving the original download.
 export function legacySummary(record: SavedResult) {
   if (record.kind !== 'remote') return record.summary
+  if (!matchesHistorySource(record)) return '历史明细来源不一致'
   const layers = taskLayers(record.body)
-  const detection = layers.find(item => Array.isArray(item.predictions))
+  const detection = layers.find(splitDetection) ?? layers.find(item => Array.isArray(item.predictions))
   if (!detection) return record.summary
   const text = detectionSummary(detection, layers.map(layer => layer.profile ?? layer.data_profile).find(object))
+  if (splitDetection(detection) && text) return [text, ...record.summary.split(' · ').slice(1)].join(' · ')
   return text ? record.summary.replace(/^标记 \d+ \/ \d+ 行/, text) : record.summary
 }
 
@@ -52,8 +54,10 @@ export function presetHistory(backend: string): HistoryBatch | undefined {
           !Number.isSafeInteger(entry.savedAt) || entry.savedAt <= 0 || entry.savedAt > 8640000000000000 ||
           typeof entry.name !== 'string' || typeof entry.summary !== 'string' || body?.task_id !== entry.id ||
           body.source !== 'upload' || body.status !== 'succeeded' || body.profile?.file !== sample.filename ||
-          body.profile.rows !== sample.rows || result?.status !== 'succeeded') throw Error('历史结果与预置案例不符')
-        const verified = entry.mode === 'anomaly' && result.source === 'D' && result.verified === true &&
+          body.profile.rows !== sample.rows || result?.status !== 'succeeded' ||
+          !matchesHistorySource(entry)) throw Error('历史结果与预置案例不符')
+        const verified = entry.mode === 'anomaly' && (result.source === 'D' || (result.source == null && splitDetection(result))) &&
+          reviewPlan(result, body.profile) !== null && result.verified === true &&
           Array.isArray(result.predictions) && result.predictions.length === sample.rows
         const filled = entry.mode === 'completion' && result.source === 'C' && result.mode === 'real_completion' &&
           result.validation?.shape_preserved === true && result.validation.observed_values_preserved === true &&
@@ -83,7 +87,7 @@ export function savedTask(job: Target & { id: string }, name: string, body: Json
   const layers = taskLayers(body)
   const completed = layers.flatMap(layer => [layer, layer.completion, layer.imputation]).filter(object)
     .find(item => item.mode === 'real_completion' || item.imputed_cell_count != null || Array.isArray(item.imputed_cells))
-  const detection = layers.find(item => Array.isArray(item.predictions) || item.anomaly || item.anomalies)
+  const detection = layers.find(splitDetection) ?? layers.find(item => Array.isArray(item.predictions) || item.anomaly || item.anomalies)
   const mode = progress.controlled ? 'controlled' : progress.mode ??
     (completed && detection ? 'governance' : completed ? 'completion' : detection ? 'anomaly' : 'other')
   const summary: string[] = []

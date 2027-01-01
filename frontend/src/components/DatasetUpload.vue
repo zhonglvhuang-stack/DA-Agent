@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { CloudUpload, FileSpreadsheet, X } from '@lucide/vue'
 import { useDataset } from '../stores/dataset'
-import { workbook } from '../api/datasets'
+import { datasetExtensions, workbook } from '../api/datasets'
 import DatasetPreview from './DatasetPreview.vue'
 
 const props = defineProps<{ locked: boolean }>()
@@ -29,20 +29,23 @@ function changeSheet(event: Event) {
 
 <template>
   <section class="result-body spaced" aria-label="文件上传与预览">
-    <input ref="input" type="file" hidden accept=".csv,.tsv,.xlsx,.xls" :disabled="locked" @change="choose">
+    <input ref="input" type="file" hidden :accept="datasetExtensions.join(',')" :disabled="locked" @change="choose">
     <button type="button" :disabled="locked" class="drop" :class="{ drag }" @click="input?.click()"
       @dragover.prevent="drag = true" @dragleave="drag = false" @drop.prevent="pick($event.dataTransfer?.files)">
       <CloudUpload :size="29" />
       <span><strong>选择文件</strong> 或拖放到这里</span>
-      <small>CSV、TSV、XLSX 或 XLS · 单个文件不超过 10 MiB</small>
+      <small>CSV、TSV、XLSX、XLS、JSON、JSONL 或 NDJSON · 单个文件不超过 10 MiB</small>
     </button>
     <p class="muted">选择后会上传到当前后端并预览前 20 行。确认提交后才开始诊断，请仅上传获准使用的数据。</p>
     <details>
       <summary>查看文件要求</summary>
-      <p>首个非空行作为表头，列名不能为空或重复。最多 5 万行、200 列和 50 万个数据单元格。
-        文本支持 UTF-8、UTF-8 BOM、GBK 和 GB18030。CSV 使用逗号分隔，TSV 使用制表符。
-        跳过整行空白，去除首尾空白，空串计为缺失。XLSX 解压后不超过 50 MiB，公式请先粘贴为值。
-        XLS 读取已保存的值，带前导零的编号请保存为文本。</p>
+      <p>最多 5 万行、200 列和 50 万个数据单元格。带前导零的编号请保存为文本。</p>
+      <p>JSON 系列使用 UTF-8，可带 BOM。支持单条记录、对象数组、含一个记录数组的包装对象及等长列数组。
+        JSONL 和 NDJSON 每行写一个对象。嵌套字段按点号展开，如“订单.金额”，记录中的数组保留为 JSON 文本。
+        缺少字段和 null 均计为缺失，全空记录保留。</p>
+      <p>CSV、TSV 和 Excel 以首个非空行为表头，列名不能为空或重复。跳过整行空白，去除首尾空白，空串计为缺失。
+        CSV 用逗号分隔，TSV 用制表符，支持 UTF-8、UTF-8 BOM、GBK 和 GB18030。
+        XLSX 解压后不超过 50 MiB，公式请先粘贴为值。XLS 读取已保存的值。</p>
     </details>
     <div v-if="dataset.file || dataset.meta" class="line between info">
       <span class="line"><FileSpreadsheet :size="18" />{{ dataset.meta?.filename || dataset.file?.name }}</span>
@@ -55,7 +58,7 @@ function changeSheet(event: Event) {
         <option v-for="(name,i) in dataset.meta.sheets" :key="i" :value="i">{{ name }}</option>
       </select>
     </label>
-    <p v-if="dataset.busy" role="status" class="message">{{ dataset.busy === 'upload' ? '正在上传文件…' : '正在预览工作表…' }}</p>
+    <p v-if="dataset.busy" role="status" class="message">{{ dataset.busy === 'upload' ? '正在上传文件…' : '正在预览数据…' }}</p>
     <div v-if="dataset.error" role="alert" class="message bad">
       {{ dataset.error }}
       <button v-if="dataset.meta" type="button" :disabled="locked" @click="dataset.load(dataset.meta.id, dataset.index)">重新预览</button>

@@ -19,9 +19,10 @@ const selected = ref<number>()
           <span><strong>{{ stageNames[i] }}</strong><small>{{ step.label }}</small>
             <span v-if="step.checks" class="summary breakdown" :title="step.summary">
               <span>总行数</span><b>{{ step.checks.total }}</b>
-              <span>待核查</span><b>{{ step.checks.review }}</b>
-              <span>优先核查</span><b>{{ step.checks.high }}</b>
-              <span>普通核查</span><b>{{ step.checks.ordinary }}</b>
+              <span>{{ step.checks.split ? '仅缺失' : '待核查' }}</span><b>{{ step.checks.split?.missingOnly ?? step.checks.review }}</b>
+              <span>{{ step.checks.split ? '预测异常' : '优先核查' }}</span><b>{{ step.checks.high }}</b>
+              <span>{{ step.checks.split ? '普通复核' : '普通核查' }}</span><b>{{ step.checks.ordinary }}</b>
+              <template v-if="step.checks.split"><span>未标记</span><b>{{ step.checks.split.unflagged }}</b></template>
             </span>
             <span v-else-if="step.summary" class="summary">{{ step.summary }}</span>
           </span>

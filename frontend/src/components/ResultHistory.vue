@@ -3,7 +3,7 @@ import { computed, defineAsyncComponent, nextTick, onMounted, ref, shallowRef, w
 import { useRouter } from 'vue-router'
 import { ArrowLeft, ChevronRight, Download, History, Search, Trash2, X } from '@lucide/vue'
 import { isHistoryLink } from '../stores/connection'
-import { exportResult, resultLabels, type ResultHistory, type ResultInfo, type SavedResult } from '../utils/resultHistory'
+import { exportResult, matchesHistorySource, resultLabels, type ResultHistory, type ResultInfo, type SavedResult } from '../utils/resultHistory'
 
 const props = defineProps<{ archive: ResultHistory, sample?: boolean }>()
 const router = useRouter()
@@ -73,6 +73,10 @@ async function view(item: ResultInfo) {
     if (ticket !== revision) return
     if (!result || result.id !== item.id || (result.kind === 'sample') !== !!props.sample) {
       error.value = '该结果不可用，请刷新列表。'
+      return
+    }
+    if (!matchesHistorySource(result, item)) {
+      error.value = '历史明细与所选任务来源不一致，已停止展示和导出。'
       return
     }
     selected.value = result

@@ -1,5 +1,6 @@
 import { object, type JsonObject } from '../api/http'
 import { taskLayers } from './taskResults'
+import { splitDetection } from './reviewCounts'
 import type { TaskState } from '../api/tasks'
 
 const groups: Record<string, Record<string, string>> = {
@@ -37,6 +38,8 @@ export function taskSections(body: JsonObject | undefined, path: string, state: 
     const source = data.find(item => Object.hasOwn(item, key) && item[key] != null)
     if (!source) continue
     const value = source[key]
+    if (layers.some(splitDetection) && (key === 'anomalies' || key === 'scores' ||
+        (key === 'summary' && object(value) && 'anomaly_count' in value))) continue
     if (key === 'prediction' && source.predictionRows) continue
     if (key === 'scores' && source.source === 'D' && Array.isArray(source.predictions)) continue
     if (key === 'report' && object(value) && (value.mode === 'real_completion' ||

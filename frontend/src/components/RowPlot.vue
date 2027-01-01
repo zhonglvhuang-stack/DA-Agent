@@ -29,7 +29,7 @@ const rows = computed(() => {
   return 'cells' in data ? data.cells : data.points
 })
 function special(item: FillCell | ScatterPoint) {
-  return 'before' in item ? item.before === null || item.masked : !!item.priority || item.flagged === true
+  return 'before' in item ? item.before === null || item.masked : !!item.priority || !!item.missingFields || item.flagged === true
 }
 const marked = computed(() => rows.value.filter(special))
 const shown = computed(() => filtered.value ? marked.value : rows.value)
@@ -64,10 +64,12 @@ function cellText(value: number | null, masked = false) {
 }
 function detail(item: FillCell | ScatterPoint) {
   if ('before' in item) return '补全前 ' + cellText(item.before, item.masked) + ' → 补全后 ' + cellText(item.after)
-  const flag = item.priority === 'high' ? '优先核查' : item.priority === 'review' ? '普通核查'
+  const flag = item.priority === 'high' ? (checks.value?.split ? '预测异常' : '优先核查')
+    : item.priority === 'review' ? (checks.value?.split ? '普通复核' : '普通核查') : item.missingFields ? '仅缺失'
     : item.flagged === true ? '疑似异常' : item.flagged === false ? '未标记异常' : '未提供标记'
   const observed = item.observed == null ? '' : ' · 观测值 ' + display(item.observed) + ' ' + run.value.unit
   return measure.value + ' ' + cellText(item.value) + observed + (item.value == null ? '' : ' · ' + flag)
+    + (item.missingFields ? ' · 缺失字段 ' + item.missingFields.join('、') : '')
 }
 const description = computed(() => [heading.value, selector(run.value, runIndex.value),
   ...visible.value.map(item => label(item) + ' ' + detail(item))].join('，'))
@@ -127,7 +129,8 @@ const scatterOption = computed(() => {
         value: [i, item.value], symbol: item.flagged ? 'diamond' : 'circle',
         symbolSize: item.flagged ? 16 : 11, itemStyle: {
           color: item.priority === 'review' ? pointColors.review
-            : item.flagged ? pointColors.flagged : item.flagged === false ? pointColors.normal : pointColors.unknown,
+            : item.flagged ? pointColors.flagged : item.missingFields ? pointColors.missing
+              : item.flagged === false ? pointColors.normal : pointColors.unknown,
           opacity: 1, borderWidth: i === current.value ? 2 : 0, borderColor: '#17345f' },
       })),
     }],
@@ -149,6 +152,13 @@ const scatterOption = computed(() => {
         <span><i class="empty"></i>缺失 / 遮蔽</span>
         <span v-if="Number.isFinite(extent.min)">{{ display(extent.min) }} <i class="gradient"></i> {{ display(extent.max) }} {{ unit }}</span>
       </template>
+      <template v-else-if="checks?.split">
+        <span>共 {{ checks.total }} 行</span>
+        <span><i class="diamond"></i>预测异常 {{ checks.high }} 行</span>
+        <span><i class="dot ordinary"></i>普通复核 {{ checks.ordinary }} 行</span>
+        <span><i class="dot missing"></i>仅缺失 {{ checks.split.missingOnly }} 行</span>
+        <span><i class="dot"></i>未标记 {{ checks.split.unflagged }} 行</span>
+      </template>
       <template v-else-if="checks">
         <span>共 {{ checks.total }} 行，待核查 {{ checks.review }} 行</span>
         <span><i class="diamond"></i>优先核查 {{ checks.high }} 行</span>
@@ -162,7 +172,7 @@ const scatterOption = computed(() => {
         <span v-if="hasUnknown"><i class="dot unknown"></i>未提供标记</span>
         <span v-if="threshold != null"><i class="threshold"></i>阈值 {{ display(threshold) }}</span>
       </template>
-      <label v-if="marked.length && checks !== null"><input v-model="filtered" type="checkbox">{{ heat ? '只看缺失或遮蔽' : checks ? '只看待核查' : '只看疑似异常' }}</label>
+      <label v-if="marked.length && checks !== null"><input v-model="filtered" type="checkbox">{{ heat ? '只看缺失或遮蔽' : checks?.split ? '只看问题行' : checks ? '只看待核查' : '只看疑似异常' }}</label>
     </div>
     <ChartSurface v-if="shown.length" :option="heat ? heatOption : scatterOption" :label="description"
       :class="heat ? 'matrix' : 'chart scatter'" @select="pick" />
@@ -204,6 +214,7 @@ i { width: 10px; height: 10px; flex: none; }
 .dot { background: v-bind('pointColors.normal'); border-radius: 50%; }
 .unknown { background: v-bind('pointColors.unknown'); }
 .ordinary { background: v-bind('pointColors.review'); }
+.missing { background: v-bind('pointColors.missing'); }
 .diamond { background: v-bind('pointColors.flagged'); transform: rotate(45deg); }
 .threshold { width: 16px; height: 0; border-top: 2px dashed v-bind('pointColors.review'); }
 .matrix { height: 148px; }

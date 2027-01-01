@@ -6,6 +6,7 @@ import { states } from '../api/tasks'
 import { useTasks } from '../stores/tasks'
 import { taskSections } from '../utils/taskSections'
 import { taskLayers } from '../utils/taskResults'
+import { splitDetection } from '../utils/reviewCounts'
 import { backendProfile, backendExperiments, backendScores } from '../utils/backendCharts'
 import { backendDiagnosis } from '../utils/backendDiagnosis'
 import PageHeading from '../components/PageHeading.vue'
@@ -52,13 +53,14 @@ const evaluationNote = computed(() => {
   if (props.section.path !== '/evaluation' || tasks.state !== 'complete' || !tasks.result) return ''
   const layers = taskLayers(tasks.result)
   if (layers.some(v => v.mode === 'real_completion')) return '真实缺失位置没有对照真值，无法计算补全误差。可在上传工作台另选遮蔽评测。'
-  if (!tasks.progress?.truth && !tasks.hiddenMetrics && layers.some(v => v.source === 'D' && v.verified === true)) {
+  if (!tasks.progress?.truth && !tasks.hiddenMetrics && layers.some(v => (v.source === 'D' || splitDetection(v)) && v.verified === true)) {
     return '本次检测没有可核实的真实标签。可在算法实验查看异常分数和标记。'
   }
   return ''
 })
-const hasAnomalies = computed(() => taskSections(tasks.result, '/experiments', tasks.state)
-  .some(block => block.key === 'anomaly' || block.key === 'anomalies'))
+const hasAnomalies = computed(() => tasks.state === 'complete' && tasks.result &&
+  (taskLayers(tasks.result).some(splitDetection) || taskSections(tasks.result, '/experiments', tasks.state)
+    .some(block => block.key === 'anomaly' || block.key === 'anomalies')))
 </script>
 
 <template>

@@ -1,5 +1,7 @@
-import { object, type JsonObject } from './json'
+import { credentialValue, object, publicText, type JsonObject } from './json'
+import { reviewPlan, splitDetection } from './reviewCounts'
 import type { DistributionRow } from '../types/diagnosis'
+export { publicText }
 
 // Only descend through task envelopes. A row's own id, status or scores do not
 // describe the task, and a verifier inside an envelope cannot be ignored.
@@ -35,8 +37,12 @@ function verifiedLabel(layer: JsonObject) {
   const { request, result, executions } = layer
   if (layer.source !== 'upload' || layer.status !== 'succeeded' || !object(request) ||
     !request.dataset_id || request.mode !== 'anomaly' || !object(request.params) ||
-    !object(result) || result.source !== 'D' || result.status !== 'succeeded' || result.verified !== true ||
+    !object(result) || result.status !== 'succeeded' || result.verified !== true ||
     !object(result.metrics) || !Array.isArray(executions)) return false
+  if (splitDetection(result)) {
+    if ((result.source != null && result.source !== 'D') ||
+      !reviewPlan(result, object(layer.profile) ? layer.profile : undefined)) return false
+  } else if (result.source !== 'D') return false
   const label = request.params.label_column
   const last: unknown = executions.at(-1)
   if (typeof label !== 'string' || !label.trim() || label === 'row_id' || !object(last) ||
@@ -80,19 +86,13 @@ export function hasDetectionScore(text: string) {
 // Only the dedicated execution adapter may read step metadata. Keep raw calls,
 // prompts and arguments out of every generic table and the expandable JSON.
 const privateField = /api[_-]?key|token|password|secret|authorization|trace|raw[_-]?(?:request|response|output)|tool[_-]?(?:call|output)|headers|prompt|^(?:raw|arguments|inputs?|params|parameters|logs?|plan|planning|agent_plan|execution|execution_steps|execution_log|timeline|steps|events)$/i
-const credentialValue = /\b(?:bearer\s+\S+|sk-[\w-]{8,})|(?:api[_-]?key|password|token|secret|authorization)\s*["']?\s*[:=]/i
-
-export function publicText(value: unknown) {
-  if (typeof value === 'number' && Number.isFinite(value)) return String(value)
-  if (typeof value !== 'string' || credentialValue.test(value)) return ''
-  return value.trim()
-}
 
 // A review attachment is returned verbatim. Check the whole JSON document,
 // including nested evidence, before making that original file available.
 const reviewOutput = new Set(['raw', 'processed_data', 'processed_file', 'completed_data', 'completion',
   'imputation', 'anomaly', 'anomalies', 'output_ref', 'evaluation', 'metrics', 'scores',
-  'prediction', 'predictions', 'imputed_cells', 'imputed_mask', 'review_rows', 'labels', 'result'])
+  'prediction', 'predictions', 'imputed_cells', 'imputed_mask', 'review_rows', 'labels', 'result',
+  'review_candidates', 'missing_values'])
 function reviewParams(mode: unknown, params: JsonObject) {
   if (mode === 'diagnose') return !Object.keys(params).length
   if (mode !== 'completion' && mode !== 'anomaly') return false
@@ -249,7 +249,7 @@ const detectionMethods = new Map([
 const reasonLabels = new Map([
   ['missing', '缺失问题'], ['iqr', 'IQR 离群'], ['tail', '尾部分布异常'], ['density', '密度异常'],
   ['lof', 'LOF 局部离群'], ['rolling_mad', '滚动 MAD 离群'], ['cadence', '时间间隔异常'],
-  ['regression_residual', '回归残差异常'],
+  ['regression_residual', '回归残差异常'], ['fusion', '多方法融合'], ['mad', 'MAD 离群'],
 ])
 
 // D can attach several methods to a single alert. Keep corroborating methods
@@ -261,9 +261,19 @@ function methodEvidence(item: JsonObject) {
   const extra = new Set<string>()
   for (const part of item.additional_evidence.filter(object)) {
     if (part.row_id != null && publicText(part.row_id) !== publicText(item.row_id)) continue
-    if (part.column != null && publicText(part.column) !== publicText(item.column)) continue
+    if (part.file != null && publicText(part.file) !== publicText(item.file)) continue
+    const field = publicText(part.column)
+    const reason = reasonLabels.get(publicText(part.anomaly_type).toLowerCase())
+    if (field && field !== publicText(item.column)) {
+      if (reason && !hasDetectionScore(field)) {
+        const value = publicText(part.actual_value)
+        extra.add('补充依据 · ' + field + ' · ' + reason + (value && !hasDetectionScore(value) ? ' · 实际值 ' + value : ''))
+      }
+      continue
+    }
     const method = detectionMethods.get(publicText(part.method ?? part.anomaly_type).toLowerCase())
     if (method && method !== primary) extra.add('补充依据 · ' + method)
+    else if (!method && reason && part.anomaly_type !== item.anomaly_type) extra.add('补充依据 · ' + reason)
   }
   return [...basis, ...extra]
 }

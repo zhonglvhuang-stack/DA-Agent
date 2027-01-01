@@ -5,10 +5,11 @@ import { object, type JsonObject } from '../api/http'
 import { distributionFields, distributionRows, hasDetectionScore, publicText } from '../utils/taskResults'
 import JointDistribution from './JointDistribution.vue'
 import { formatRuleLabel, issueKind } from '../utils/backendDiagnosis'
-import { reviewCounts, reviewText } from '../utils/reviewCounts'
+import { reviewCounts, reviewText, type ReviewPlan } from '../utils/reviewCounts'
+import { jsonDataset } from '../utils/datasetFormat'
 
 const SampleChart = defineAsyncComponent(() => import('./SampleChart.vue'))
-const props = defineProps<{ card: Message, restricted: boolean, truth: boolean, verified?: boolean }>()
+const props = defineProps<{ card: Message, restricted: boolean, truth: boolean, verified?: boolean, splitPlan?: ReviewPlan | null }>()
 const d = computed(() => props.card.data)
 function formatRule(row: JsonObject) {
   return formatRuleLabel(row.rule) ?? show(row.rule)
@@ -63,7 +64,7 @@ const attributes = computed(() => {
     if (a.tool === 'run_anomaly' && object(a.summary)) {
       const counts = reviewCounts(a.summary)
       if (counts) fields.push(['核查范围', reviewText(counts)])
-      else if (Object.hasOwn(a.summary, 'review_count')) fields.push(['核查范围', '核查统计待确认'])
+      else if ('review_count' in a.summary || 'anomaly_count' in a.summary) fields.push(['核查范围', '核查统计待确认'])
     }
     if (props.verified && object(a.relationships)) {
       const relation = a.relationships
@@ -75,9 +76,24 @@ const attributes = computed(() => {
 const metrics = computed(() => props.restricted || (props.card.stage === 'verification' && !props.verified)
   ? [] : [...pairs(d.value.metrics), ...pairs(d.value.parameters)])
 const cells = computed(() => props.verified ? items(d.value.imputed_cells).slice(0, 10) : [])
-const reviews = computed(() => props.verified ? items(d.value.review_rows).slice(0, 10) : [])
+const reviews = computed(() => {
+  if (!props.verified || props.restricted || props.splitPlan === null) return []
+  if (!props.splitPlan) return items(d.value.review_rows).slice(0, 10)
+  const plan = props.splitPlan
+  const rows: JsonObject[] = (plan.findings ?? []).slice(0, 10)
+  for (const [id] of plan.missing ?? []) {
+    if (rows.length === 10) break
+    if (!plan.priorities.has(id)) rows.push({ row_id: id, priority: 'missing' })
+  }
+  return rows
+})
+function reviewLabel(row: JsonObject) {
+  if (props.splitPlan) return row.priority === 'high' ? '预测异常' : row.priority === 'review' ? '普通复核' : '仅缺失'
+  return row.priority === 'high' ? '优先核查' : row.priority === 'review' ? '普通核查' : '待核查'
+}
 const issues = computed(() => items(d.value.issues))
 const groups = computed(() => items(d.value.groups))
+const lineTitle = computed(() => groups.value.some(row => jsonDataset(publicText(row.file ?? d.value.file))) ? '逻辑行号' : '源行号')
 const profile = computed(() => {
   const a = props.card.stage === 'analysis' ? d.value : {}
   return {
@@ -148,10 +164,11 @@ const checks = computed(() => items(d.value.checks))
     <div v-if="reviews.length" class="table-wrap">
       <table aria-label="待核查记录示例">
         <caption>已验证的待核查记录 · 最多展示 10 行，分数仅用于排序</caption>
-        <thead><tr><th>行标识</th><th>核查级别</th><th>字段</th><th>类型</th><th>分数</th></tr></thead>
+        <thead><tr><th>行标识</th><th>核查级别</th><th>字段</th><th>类型</th><th>分数</th><th v-if="splitPlan">缺失字段</th></tr></thead>
         <tbody><tr v-for="(row,i) in reviews" :key="i">
-          <td>{{ show(row.row_id) }}</td><td>{{ row.priority === 'high' ? '优先核查' : row.priority === 'review' ? '普通核查' : '待核查' }}</td>
+          <td>{{ show(row.row_id) }}</td><td>{{ reviewLabel(row) }}</td>
           <td>{{ show(row.column) }}</td><td>{{ show(row.anomaly_type) }}</td><td>{{ show(row.score) }}</td>
+          <td v-if="splitPlan">{{ show(Array.from(splitPlan.missing?.get(publicText(row.row_id)) ?? [])) }}</td>
         </tr></tbody>
       </table>
     </div>
@@ -169,9 +186,9 @@ const checks = computed(() => items(d.value.checks))
       :series="[{ name: '记录数', data: chart.map(row => Number(row.count)) }]" unit="行" />
     <template v-if="groups.length">
       <h5>问题分组</h5>
-      <p class="muted">各组可能重叠，不能相加作为问题行数。每组最多展示 10 个源行号。</p>
+      <p class="muted">各组可能重叠，不能相加作为问题行数。每组最多展示 10 个{{ lineTitle }}。</p>
       <div class="table-wrap">
-        <table aria-label="问题分组"><thead><tr><th>类型</th><th>文件</th><th>涉及字段</th><th>总数量</th><th>源行号示例</th></tr></thead>
+        <table aria-label="问题分组"><thead><tr><th>类型</th><th>文件</th><th>涉及字段</th><th>总数量</th><th>{{ lineTitle }}示例</th></tr></thead>
           <tbody><tr v-for="(row,i) in groups" :key="i"><td>{{ issueKind(row.issue ?? row.issue_type) }}
             <template v-if="(row.issue ?? row.issue_type) === 'type_or_format_error' && row.rule"> · {{ formatRule(row) }}</template>
           </td><td>{{ show(row.file) }}</td><td>{{ show(row.field) }}</td>

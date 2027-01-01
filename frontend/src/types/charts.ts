@@ -27,6 +27,7 @@ export interface FillCell extends RowRef {
 
 export interface ScatterPoint extends RowRef {
   priority?: ReviewPriority
+  missingFields?: string[]
   value: number | null
   flagged?: boolean
   observed?: number

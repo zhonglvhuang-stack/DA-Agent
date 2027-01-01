@@ -256,7 +256,7 @@ async function send() {
         <span>{{ catalog.goal.length }} / 500</span>
       </div>
     </div>
-    <p v-if="attempted && catalog.validation" class="message bad" role="alert">{{ catalog.validation }}</p>
+    <p v-if="attempted && !dataset.error && !dataset.busy && catalog.validation" class="message bad" role="alert">{{ catalog.validation }}</p>
     <div class="line between spaced submit">
       <p class="muted"><Info :size="15" />提交将发送到后端，可能产生模型用量。</p>
       <button type="submit" class="primary" :disabled="locked || !catalog.ready || tasks.uncertain">

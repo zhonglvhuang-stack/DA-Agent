@@ -3,6 +3,7 @@ import type { Preview } from '../api/datasets'
 import type { Diagnosis, Evidence, Finding, SourceRecord } from '../types/diagnosis'
 import { diagnosticLabel, diagnosticEntries, diagnosticValue, publicText, taskLayers } from './taskResults'
 import { unique } from './diagnosis'
+import { reviewPlan, splitDetection } from './reviewCounts'
 
 function list(value: unknown): unknown[] {
   return value == null ? [] : Array.isArray(value) ? value : [value]
@@ -261,8 +262,8 @@ export function backendDiagnosis(body: JsonObject | undefined, review: boolean, 
     } else unmatched.push(entry)
   }
   const profile = layers.map(layer => layer.profile ?? layer.data_profile).find(object)
-  // The upload protocol defines evidence as physical lines even after the
-  // preview is gone. Only a matching live preview may supply cell values.
+  // Keep source positions (logical rows for JSON) after the preview is gone.
+  // Only a matching live preview may supply cell values.
   const uploaded = !review && body?.source === 'upload'
   const sourceFile = (profile && fileOf(profile)) || file
   const upload = uploaded && preview && (!sourceFile || sourceFile === preview.filename) &&
@@ -283,5 +284,14 @@ export function backendDiagnosis(body: JsonObject | undefined, review: boolean, 
     return false
   })
   const iqr = iqrEvidence(review ? [] : sources, rules, upload)
+  // Split D evidence belongs to the algorithm panel only. B's independent
+  // rules and the separate missing-cell list must not become extra alerts.
+  const split = !review && layers.find(splitDetection)
+  if (split) {
+    const plan = reviewPlan(split, profile)
+    const findings = diagnosticEntries([{ issues: plan?.findings ?? [] }], 'issues', true)
+    const detected = findings.map(item => finding(item, [], plan?.file || sourceFile))
+    return { data, unmatched, iqr, anomalies: { ...data, issues: detected } }
+  }
   return { data, unmatched, iqr, anomalies: { ...data, issues: other } }
 }

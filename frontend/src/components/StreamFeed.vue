@@ -3,7 +3,9 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { Activity, ListChecks, PlayCircle, ShieldCheck, FileCheck, Lightbulb, ArrowDown, LoaderCircle } from '@lucide/vue'
 import type { Message } from '../api/stream'
 import { useTasks } from '../stores/tasks'
-import { publicText, hasDetectionScore } from '../utils/taskResults'
+import { publicText, hasDetectionScore, taskLayers } from '../utils/taskResults'
+import { object } from '../utils/json'
+import { reviewPlan, splitDetection } from '../utils/reviewCounts'
 import TaskReport from './TaskReport.vue'
 import MessageData from './MessageData.vue'
 
@@ -23,6 +25,14 @@ const verifiedCard = computed(() => {
   const call = tasks.cards.filter(c => c.stage === 'execution').at(-1)
   if (card?.status === 'completed' && card.data.passed === true &&
     call && call.index < card.index && call.round === card.round) return card.id
+})
+// Only the final verified round may use the full, source-checked result.
+const splitPlan = computed(() => {
+  if (!verifiedCard.value || !tasks.result ||
+    tasks.cards.filter(c => c.stage === 'execution').at(-1)?.data.tool !== 'run_anomaly') return
+  const layers = taskLayers(tasks.result)
+  const result = layers.find(splitDetection)
+  if (result) return reviewPlan(result, layers.map(v => v.profile ?? v.data_profile).find(object))
 })
 function hidden(card: Message) {
   return restricted.value && (card.stage === 'execution' || card.stage === 'plan' || card.stage === 'conclusion')
@@ -77,7 +87,7 @@ watch(() => [tasks.cards, tasks.canReport, tasks.state], async () => {
         <div class="content">
           <template v-if="!hidden(card)">
             <MessageData :card="card" :restricted="restricted" :truth="tasks.progress?.truth === true"
-              :verified="card.id === verifiedCard" />
+              :verified="card.id === verifiedCard" :split-plan="card.id === verifiedCard ? splitPlan : undefined" />
             <div v-if="plain(card.text)" class="reading"><b>详细解读</b><p>{{ plain(card.text) }}</p></div>
           </template>
           <p v-else class="muted">结果未通过完整验证，已隐藏处理明细。</p>

@@ -1,5 +1,6 @@
 import { apiUrl, object, pathId, type JsonObject } from './http'
 import { publicText } from '../utils/taskResults'
+import { matchesTaskDetails, type TaskSource } from '../utils/detailSource'
 
 export const stages = {
   analysis: '数据画像与质量分析', plan: '治理计划', execution: '工具执行结果',
@@ -24,7 +25,8 @@ function validIndex(n: unknown): n is number {
 
 // The buffer belongs to a single subscription. Only the native reconnect
 // reuses a cursor. A fresh subscription always replays the entire history.
-export function subscribe(id: string, signal: AbortSignal, cards: Message[], change: (value: Channel) => void) {
+export function subscribe(task: TaskSource, signal: AbortSignal, cards: Message[], change: (value: Channel) => void) {
+  const { id } = task
   return new Promise<JsonObject | undefined>((resolve, reject) => {
     if (signal.aborted) return reject(signal.reason)
     if (typeof EventSource === 'undefined') return resolve(undefined)
@@ -94,7 +96,7 @@ export function subscribe(id: string, signal: AbortSignal, cards: Message[], cha
       }
       if (!card || card.stage !== stage || card.status !== 'running') return fallback()
       if (name === 'message.data') {
-        if (!object(e.data)) return fallback()
+        if (!object(e.data) || !matchesTaskDetails([e, e.data], task)) return fallback()
         card.data = { ...card.data, ...e.data }
       } else if (name === 'message.delta') {
         if (typeof e.text === 'string') card.text += e.text

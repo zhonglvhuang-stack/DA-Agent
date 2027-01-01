@@ -5,7 +5,7 @@ export const chartColors = [
 ]
 export const categoryColor = (index: number) => chartColors[index % chartColors.length]
 export const pointColors = {
-  normal: chartColors[0], flagged: '#da4059', review: '#dd850d', unknown: '#8999b1',
+  normal: chartColors[0], flagged: '#da4059', review: '#dd850d', missing: '#8356bd', unknown: '#8999b1',
 }
 export const splitLine = { lineStyle: { type: 'dashed', color: '#dfe6f2' } }
 export const valueLabel = { show: true, distance: 7, fontWeight: 600, color: '#273e60' }

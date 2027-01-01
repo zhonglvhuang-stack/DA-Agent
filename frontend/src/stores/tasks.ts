@@ -122,7 +122,7 @@ export const useTasks = defineStore('remote-tasks', () => {
     try {
       // Buffer an unknown task until its result has passed the source checks.
       const messages: Message[] = trusted ? cards.value : []
-      const end = await subscribe(id, signal, messages, value => { channel.value = value })
+      const end = await subscribe(current.value, signal, messages, value => { channel.value = value })
       signal.throwIfAborted()
       channel.value = end ? 'ended' : 'fallback'
       if (!end) cards.value = []

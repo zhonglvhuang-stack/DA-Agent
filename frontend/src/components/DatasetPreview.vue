@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useDataset } from '../stores/dataset'
+import { jsonDataset } from '../utils/datasetFormat'
 
 const dataset = useDataset()
 const types: Record<string, string> = { integer: '整数', number: '数值', text: '文本', empty: '空列', datetime: '日期时间' }
@@ -14,10 +15,11 @@ const types: Record<string, string> = { integer: '整数', number: '数值', tex
         · 预览 {{ dataset.data.rowsPreview.length }} 行
       </span>
     </div>
+    <p v-if="jsonDataset(dataset.data.filename)" class="muted">逻辑行号对应导出表，表头为第 1 行，首条记录为第 2 行。原文件中的换行不影响编号。</p>
     <p class="muted narrow">左右滑动查看更多字段</p>
     <div class="table-wrap">
       <table :aria-label="dataset.preset ? '案例数据预览' : '上传数据预览'" :class="{ sample: !!dataset.preset }">
-        <thead><tr><th>源行号</th>
+        <thead><tr><th>{{ jsonDataset(dataset.data.filename) ? '逻辑行号' : '源行号' }}</th>
           <th v-for="(name,i) in dataset.data.fields" :key="name">{{ name }}<small>{{ types[dataset.data.types[i]] || '未标注' }}</small></th>
         </tr></thead>
         <tbody><tr v-for="(row,i) in dataset.data.rowsPreview" :key="i">
@@ -26,7 +28,7 @@ const types: Record<string, string> = { integer: '整数', number: '数值', tex
         </tr></tbody>
       </table>
     </div>
-    <p v-if="!dataset.ready" class="message warn">此文件暂未开放治理，请检查文件或更换工作表。</p>
+    <p v-if="!dataset.ready" class="message warn">此文件暂未开放治理，请检查文件{{ dataset.data.sheets.length ? '或更换工作表' : '' }}。</p>
   </div>
 </template>
 

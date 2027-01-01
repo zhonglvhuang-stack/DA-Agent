@@ -3,7 +3,7 @@ import { publicText, taskLayers } from './taskResults'
 import { backendDiagnosis, issueKind } from './backendDiagnosis'
 import { countIssues, hasDetection, hasErrors } from './chartData'
 import { realCompletion } from './completion'
-import { reviewPlan } from './reviewCounts'
+import { reviewPlan, splitDetection } from './reviewCounts'
 import type { DetectorRun, FieldRate, FillCell, FillRun, MethodScore, ProfileData, ScatterPoint, ScoreGroup } from '../types/charts'
 
 function finite(value: unknown): number | undefined {
@@ -166,8 +166,15 @@ export function backendExperiments(body: JsonObject) {
     : sources.flatMap(item => [item.completion, item.imputation, item.changes]).map(fillGroups).find(items => items.length)
       ?? fillGroups(completion)
   let detectors: DetectorRun[] = []
-  for (const item of sources) {
+  // A may repeat an older summary or array in the outer task envelope.
+  // A split result is self-contained, never fall back to a partial list as a plot.
+  const split = sources.find(splitDetection)
+  for (const item of split ? [split] : sources) {
     const plan = reviewPlan(item, profile)
+    if (split && !plan) {
+      detectors.push({ ...scope(item, item), checks: null, axis: '异常分数', points: [] })
+      break
+    }
     const predicted = predictions(item)
     if (predicted && plan?.file) predicted.file = plan.file
     detectors = [predicted, item.anomaly, item.anomalies, aligned(item)].map(detectorGroups).find(items => items.length) ?? []
@@ -179,7 +186,11 @@ export function backendExperiments(body: JsonObject) {
     if (plan !== undefined) {
       for (const run of detectors) {
         run.checks = predicted && plan && detectors.length === 1 ? plan.counts : null
-        if (run.checks && plan) for (const point of run.points) point.priority = plan.priorities.get(point.id)
+        if (run.checks && plan) for (const point of run.points) {
+          point.priority = plan.priorities.get(point.id)
+          const fields = plan.missing?.get(point.id)
+          if (fields) point.missingFields = [...fields]
+        }
       }
     }
     break

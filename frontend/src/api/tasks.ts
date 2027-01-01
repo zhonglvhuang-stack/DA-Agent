@@ -2,6 +2,8 @@ import { ApiError, object, pathId, request, validId, type JsonObject, type Repor
 import { missingRates, rateHint, type wireMode } from './catalog'
 import { containsReviewOutput, diagnosticResult, groundTruth, hasDetectionScore, publicResult, publicText, taskLayers } from '../utils/taskResults'
 import { executionOf, resultExecution } from '../utils/execution'
+import { reviewPlan, splitDetection } from '../utils/reviewCounts'
+import { matchesTaskDetails } from '../utils/detailSource'
 
 export interface Target {
   caseId: string
@@ -104,6 +106,9 @@ function inspect(data: unknown, id: string, target: Target, requireFile = false)
   }
   if (requireFile && target.datasetId && (!fileConfirmed || !sheetConfirmed)) {
     throw new ApiError('缺少文件或工作表编号，无法确认结果来源。')
+  }
+  if (!matchesTaskDetails(layers, { ...target, id })) {
+    throw new ApiError('结果明细与当前任务、案例、文件或工作表来源不一致，已停止显示。')
   }
   const failure = layers.map(rejection).find(Boolean)
   const statuses = layers.map(stateOf)
@@ -219,6 +224,10 @@ function checkReport(data: JsonObject, context: ReportContext) {
   }
   if (context.review && containsReviewOutput(data)) {
     throw new ApiError('待复核任务只能获取诊断说明，已拒绝包含处理结果的文件。')
+  }
+  const profile = check.layers.map(v => v.profile ?? v.data_profile).find(object)
+  if (check.layers.some(layer => splitDetection(layer) && !reviewPlan(layer, profile, context))) {
+    throw new ApiError('报告中的异常分组与预测或缺失明细不一致，请核对后端结果。')
   }
   const truth = context.review ? false : groundTruth(check.layers, context.truth)
   if (publicResult(data, truth).hiddenMetrics) throw new ApiError(unsupportedScores)

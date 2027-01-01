@@ -484,6 +484,108 @@ test('中文 CSV 走浏览器 multipart，保留前导零和源行号，同名�
   api.verify()
 })
 
+test('JSON、JSONL 和 NDJSON 原样上传，逻辑行号从 2 开始，预览与诊断按同一行定位', async ({ page }) => {
+  const first = { 编号: '0007', 订单: { 金额: 0 }, 标签: ['<b>原文</b>'] }
+  const last = { 编号: '0008', 订单: { 金额: null } }
+  const lines = [first, {}, last].map(item => JSON.stringify(item)).join('\n\n')
+  const samples = [
+    { name: '订单.JSON', raw: '\uFEFF' + JSON.stringify({ records: [first, {}, last] }, null, 2) },
+    { name: '订单.jsonl', raw: lines },
+    { name: '订单.ndjson', raw: lines + '\n' },
+  ]
+  const forms: string[] = []
+  const payloads: unknown[] = []
+  const api = await backend(page, async (route, path) => {
+    if (path === upload) {
+      forms.push(route.request().headers()['content-type'] + ' ' + route.request().postDataBuffer()?.toString())
+    }
+    const sample = samples[forms.length - 1]
+    const dataset_id = 'json-' + forms.length
+    if (path === upload || path.endsWith('/preview')) {
+      const meta = {
+        dataset_id, filename: sample.name, size_bytes: Buffer.byteLength(sample.raw), rows: 3, columns: 3,
+        fields: ['编号', '订单.金额', '标签'], types: { 编号: 'text', '订单.金额': 'integer', 标签: 'text' },
+        encoding: forms.length === 1 ? 'utf-8-sig' : 'utf-8', numeric_columns: ['订单.金额'],
+        modes: ['diagnose'], sheets: [], sheet_index: null, sheet: null,
+      }
+      if (path === upload) return route.fulfill({ status: 201, json: meta })
+      return route.fulfill({ json: { ...meta, source_lines: [2, 3, 4], preview: [
+        { 标签: JSON.stringify(first.标签), '订单.金额': '0', 编号: first.编号 },
+        { 编号: '', '订单.金额': '', 标签: '' }, { 编号: last.编号, '订单.金额': '', 标签: '' },
+      ] } })
+    }
+    if (path === '/api/tasks') {
+      payloads.push(route.request().postDataJSON())
+      return route.fulfill({ status: 202, json: { task_id: 'json-check' } })
+    }
+    const issues = [{ issue: 'missing', file: sample.name, field: '订单.金额', count: 2, evidence: [3, 4] }]
+    return route.fulfill({ json: { task_id: 'json-check', status: 'succeeded', source: 'upload',
+      request: { dataset_id, mode: 'diagnose' }, profile: { file: sample.name }, issues, result: { issues } } })
+  })
+  await page.setViewportSize({ width: 360, height: 820 })
+  await button(page, '上传文件').click()
+  const table = page.getByRole('table', { name: '上传数据预览' })
+  await expect(page.locator('input[type=file]')).toHaveAttribute('accept', /\.json,\.jsonl,\.ndjson/)
+  for (const [i, sample] of samples.entries()) {
+    if (sample.name.endsWith('.ndjson')) {
+      await page.locator('.drop').evaluate((el, { name, raw }) => {
+        const dataTransfer = new DataTransfer()
+        dataTransfer.items.add(new File([raw], name, { type: 'application/x-ndjson' }))
+        el.dispatchEvent(new DragEvent('drop', { dataTransfer, bubbles: true }))
+      }, sample)
+    } else await select(page, sample.name, Buffer.from(sample.raw))
+    await expect.poll(() => forms.length).toBe(i + 1)
+    await expect(table.locator('th').first()).toHaveText('逻辑行号')
+    await expect(table.locator('tbody tr').nth(0).locator('td')).toHaveText(['2', '0007', '0', '["<b>原文</b>"]'])
+    await expect(table.locator('tbody tr').nth(1).locator('td')).toHaveText(['3', '空值', '空值', '空值'])
+    await expect(table.locator('tbody tr').nth(2).locator('td')).toHaveText(['4', '0008', '空值', '空值'])
+    await expect(table.locator('b')).toHaveCount(0)
+    await expect(page.getByLabel('工作表', { exact: true })).toHaveCount(0)
+    expect(forms[i]).toMatch(/^multipart\/form-data; boundary=\S+/)
+    expect(forms[i]).toContain('name="file"; filename="' + sample.name + '"')
+    expect(forms[i]).toContain(sample.raw)
+    expect(forms[i]).not.toContain('sheet_index')
+    expect(api.calls).toContain('GET /api/datasets/json-' + (i + 1) + '/preview?limit=20')
+  }
+  expect(payloads).toHaveLength(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  await submit(page)
+  await page.getByRole('link', { name: '查看任务结果' }).click()
+  expect(payloads).toEqual([{ dataset_id: 'json-3', mode: 'diagnose', params: {}, goal: expect.any(String) }])
+  await expect(page.getByRole('table', { name: '问题清单' })).toContainText('逻辑行号 3、4')
+  await button(page, '查看证据').click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('逻辑行号对应导出表')
+  await expect(dialog.locator('th').first()).toHaveText('逻辑行号')
+  await expect(dialog.locator('tbody tr').last()).toContainText('0008')
+  api.verify()
+})
+
+test('从 Excel 更换为 JSON 时清除工作表，服务端解析失败或预览行号错位会阻止提交', async ({ page }) => {
+  let count = 0
+  const api = await backend(page, async (route, path) => {
+    if (path === upload) count++
+    if (count === 1) return route.fulfill({ json: fixture('sheet', 0) })
+    if (path === upload && count === 2) {
+      return route.fulfill({ status: 422, json: { detail: 'JSON 对象含重复字段' } })
+    }
+    return route.fulfill({ json: { ...fixture('misaligned'), filename: '错误.json', source_lines: [1, 2] } })
+  })
+  await button(page, '上传文件').click()
+  await select(page, '季度.xlsx')
+  await expect(button(page, '开始数据治理')).toBeEnabled()
+  await select(page, '错误.json', Buffer.from('{"x":1,"x":2}'))
+  await expect(page.getByRole('alert')).toContainText('JSON 对象含重复字段（HTTP 422）')
+  await expect(page.getByLabel('工作表', { exact: true })).toHaveCount(0)
+  await expect(button(page, '开始数据治理')).toBeDisabled()
+  await select(page, '错误.json', Buffer.from('[{"x":1},{"x":2}]'))
+  await expect(page.getByRole('alert')).toContainText('逻辑行号无法对应')
+  await expect(page.getByRole('table', { name: '上传数据预览' })).toHaveCount(0)
+  await expect(button(page, '开始数据治理')).toBeDisabled()
+  expect(api.calls).not.toContain('POST /api/tasks')
+  api.verify()
+})
+
 test('Excel 首表为空时可指定第二张表，快速切表中断旧预览，提交含工作表且没有案例编号', async ({ page }) => {
   const payloads: unknown[] = []
   let uploads = 0

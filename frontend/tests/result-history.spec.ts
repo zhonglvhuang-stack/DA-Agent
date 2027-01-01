@@ -28,7 +28,7 @@ test('预置历史按批导入，拒绝错源及待复核内容，重试时保�
     target: { caseId: '', datasetId: datasets[1] }, summary: '补全 2 处',
     body: {
       task_id: key.repeat(32), status: 'succeeded', source: 'upload', profile: { file: 'A_data.csv', rows: 1258 },
-      result: { ...completion, validation: {
+      result: { ...structuredClone(completion), validation: {
         shape_preserved: true, observed_values_preserved: true, predictions_finite: true,
       } },
     },
@@ -46,6 +46,7 @@ test('预置历史按批导入，拒绝错源及待复核内容，重试时保�
     const records = batch === 'a' ? [record('a'), record('b')] :
       [{ ...record('a'), name: '不同的副本' }, record('c'), record('d')]
     if (downloads === 3) records[2].body.status = 'needs_review'
+    if (downloads === 4) Object.assign(records[2].body.result.imputed_cells[0], { dataset_id: 'foreign' })
     return route.fulfill({ json: { backend: downloads === 2 ? 'other' : baseURL, records } })
   })
   await page.goto('/?history=1')
@@ -56,7 +57,7 @@ test('预置历史按批导入，拒绝错源及待复核内容，重试时保�
   batch = 'b'
   await page.reload()
   await openHistory(page)
-  for (const attempt of [2, 3]) {
+  for (const attempt of [2, 3, 4]) {
     await expect(dialog.getByRole('alert')).toContainText('导入失败')
     await expect(dialog.locator('.row')).toHaveCount(2)
     expect(downloads).toBe(attempt)
@@ -72,8 +73,38 @@ test('预置历史按批导入，拒绝错源及待复核内容，重试时保�
   await page.reload()
   await openHistory(page)
   await expect(dialog.locator('.row')).toHaveCount(3)
-  expect(downloads).toBe(4)
+  expect(downloads).toBe(5)
   expect(api.calls.filter(call => call.includes('/api/tasks'))).toEqual([])
+  api.verify()
+})
+
+test('已在本机保存的旧记录若明细来源冲突，拒绝查看和导出，保留原记录', async ({ page }) => {
+  const api = await backend(page, async route => route.fulfill({ json: details }))
+  await recover(page, 'filled')
+  await waitForSave(page)
+  await page.evaluate(() => new Promise<void>((resolve, reject) => {
+    const open = indexedDB.open('da-agent-results')
+    open.onerror = () => reject(open.error)
+    open.onsuccess = () => {
+      const db = open.result
+      const tx = db.transaction('results', 'readwrite')
+      tx.oncomplete = () => { db.close(); resolve() }
+      tx.onabort = () => { db.close(); reject(tx.error) }
+      const request = tx.objectStore('results').openCursor()
+      request.onsuccess = () => {
+        const cursor = request.result!
+        const record = cursor.value
+        record.body.result.imputed_cells[0].task_id = 'foreign'
+        cursor.update(record)
+      }
+    }
+  }))
+  const dialog = await openHistory(page)
+  await dialog.locator('.open').click()
+  await expect(dialog.getByRole('alert')).toContainText('历史明细与所选任务来源不一致')
+  await expect(button(page, '导出 JSON')).toHaveCount(0)
+  await button(page, '刷新列表').click()
+  await expect(dialog.locator('.row')).toHaveCount(1)
   api.verify()
 })
 

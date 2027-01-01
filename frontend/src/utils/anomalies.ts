@@ -17,6 +17,7 @@ export interface AlertRow {
   flagged?: boolean
   review: boolean
   priority?: ReviewPriority
+  missingFields?: string[]
 }
 
 function scope(file: string, id: string, line: boolean) {
@@ -55,6 +56,7 @@ export function anomalyData(data: Diagnosis, detector?: DetectorRun) {
     seenPoints.add(row.key)
     row.flagged = point.flagged
     row.priority = point.priority
+    row.missingFields = point.missingFields
     row.coordinate = coordinate
     row.score = detector.axis === '异常分数' ? coordinate : undefined
     row.value = value?.toString()
@@ -91,7 +93,8 @@ export function anomalyData(data: Diagnosis, detector?: DetectorRun) {
     if (row.priority) {
       row.review = true
       if (!row.types.length) row.types.push('未提供原因')
-    } else if (row.flagged && !row.types.length) row.types.push('算法标记')
+    } else if (row.missingFields?.length) row.types.push('仅缺失')
+    else if (row.flagged && !row.types.length) row.types.push('算法标记')
   }
   return { rows: [...alerts.values()], groups, records, conflicts: conflicts.size }
 }

@@ -3,6 +3,7 @@ import { computed, ref, shallowRef } from 'vue'
 import { preview, upload, type Dataset, type Preview } from '../api/datasets'
 import { explain } from '../api/http'
 import { dcaSamples } from '../utils/dcaSamples'
+import { jsonDataset } from '../utils/datasetFormat'
 
 export const useDataset = defineStore('dataset', () => {
   const active = ref(false)
@@ -45,6 +46,11 @@ export const useDataset = defineStore('dataset', () => {
     try {
       const result = await preview(id, sheet, controller.signal)
       if (controller.signal.aborted) return
+      if (meta.value?.id === id && meta.value.filename !== result.filename &&
+          (jsonDataset(meta.value.filename) || jsonDataset(result.filename))) {
+        error.value = '预览文件与上传文件不一致，请重新选择文件。'
+        return
+      }
       if (expected && (result.filename !== expected.filename || result.rows !== expected.rows || result.columns !== expected.columns)) {
         error.value = '样例名称或行列数与目录不一致，请核对当前后端的文件编号。'
         return

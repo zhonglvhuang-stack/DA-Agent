@@ -92,6 +92,7 @@ defineExpose({ focus: () => panel.value?.focus() })
         <p v-else-if="tasks.state === 'failed'" class="message bad">后端任务未成功，请核对任务信息和配置后再决定是否重新提交。</p>
         <div v-if="tasks.progress || tasks.polling || tasks.result" class="line spaced">
           <RouterLink v-if="tasks.result" class="link" to="/diagnosis">查看任务结果 <ArrowRight :size="15" /></RouterLink>
+          <RouterLink v-if="steps[1]?.checks?.split" class="link" to="/diagnosis?tab=anomalies">查看异常明细 <ArrowRight :size="15" /></RouterLink>
           <RouterLink class="link" to="/diagnosis?tab=execution">查看执行过程 <Activity :size="15" /></RouterLink>
           <RouterLink v-if="tasks.canReport && !tasks.cards.length" class="link" to="/reports">查看报告 <ArrowRight :size="15" /></RouterLink>
         </div>
