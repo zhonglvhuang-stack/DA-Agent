@@ -30,6 +30,24 @@ def detector():
                         "column": "price", "score": 1.5, "additional_evidence": [{"method": "iqr"}]}]}
 
 
+def split_detector():
+    return {
+        "status": "succeeded", "verified": True,
+        "summary": {"total_rows": 4, "anomaly_count": 1, "statistical_review_count": 1, "anomaly_rate": 0.25,
+                    "missing_cells": 4, "missing_rows": 3, "missing_only_count": 1, "unflagged_count": 1,
+                    "missing_and_anomaly_count": 1, "missing_and_review_count": 1},
+        "predictions": [{"row_id": key, "score": value, "predicted_label": label}
+                        for key, value, label in [(0, 0.1, 0), ("007", 1.5, 1), (10, 0, 0), (22, 0.2, 0)]],
+        "anomalies": [{"row_id": "007", "score": 1.5, "column": "ph", "actual_value": 0, "priority": "high",
+                       "anomaly_type": "iqr", "additional_evidence": [{"method": "lof", "column": None}]}],
+        "review_candidates": [{"row_id": 0, "score": 0.1, "column": "x", "priority": "review",
+                               "anomaly_type": "mad", "actual_value": 30, "additional_evidence": []}],
+        "missing_values": [{"row_id": "007", "column": "Sulfate"}, {"row_id": 10, "column": "x"},
+                           {"row_id": 0, "column": "y"}, {"row_id": 10, "column": "y"}],
+        "metrics": {"precision": 1, "recall": 1, "f1": 1, "tp": 1, "tn": 3, "fp": 0, "fn": 0},
+    }
+
+
 class ReportTests(unittest.TestCase):
     def read(self, record):
         output = render_report(record)
@@ -105,6 +123,18 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(public["request"]["sheet_index"], 0)
         self.assertEqual(public["issues"][0]["evidence"], [4])
         self.assertIn("人工复核", md)
+
+    def test_json_upload_preserves_logical_lines_and_record_ids(self):
+        for suffix in ("json", "JSONL", "ndjson"):
+            filename = "orders." + suffix
+            item = {"issue": "missing", "field": "order.amount", "file": filename, "evidence": [2, 4]}
+            record = snapshot(result={"issues": [item, dict(item, row_id="007")]})
+            record.update(source="upload", request={"dataset_id": "orders", "mode": "diagnose"})
+            public, md = self.read(record)
+            self.assertEqual(public["issues"][0]["source_lines"], [2, 4])
+            self.assertNotIn("source_lines", public["issues"][1])
+            self.assertIn("导出表逻辑行号 \\[2, 4\\]", md)
+            self.assertIn("row\\_id 007", md)
 
     def test_review_breakdown_is_a_partition_by_row_id(self):
         result = detector()
@@ -198,6 +228,18 @@ class ReportTests(unittest.TestCase):
         record["result"]["has_ground_truth"] = False
         self.assertIsNone(self.read(record)[0]["metrics"])
 
+    def test_native_d_without_source_requires_verified_label_and_scope(self):
+        record = snapshot("anomaly", split_detector())
+        record["source"] = "upload"
+        record["request"] = {"dataset_id": "sample", "mode": "anomaly", "params": {"label_column": "flag"}}
+        step = record["executions"][0]
+        step["params"] = {"label_column": "flag"}
+        self.assertIsNone(self.read(record)[0]["metrics"])
+        step["verification"]["checks"]["metric_scope"] = True
+        self.assertEqual(self.read(record)[0]["metrics"]["f1"], 1)
+        step["params"]["label_column"] = "different"
+        self.assertIsNone(self.read(record)[0]["metrics"])
+
     def test_d_metrics_require_explicit_truth(self):
         record = snapshot("anomaly", detector())
         public, md = self.read(record)
@@ -216,6 +258,69 @@ class ReportTests(unittest.TestCase):
                        {"predictions": [{"row_id": 5, "predicted_label": 1, "score": float("nan")}] * 2}):
             with self.assertRaises(ValueError):
                 render_report(snapshot("anomaly", detector() | change))
+
+    def test_split_detection_overlaps_and_native_lists_are_preserved(self):
+        result = split_detector()
+        record = snapshot("anomaly", result)
+        original = copy.deepcopy(record)
+        public, md = self.read(record)
+        self.assertEqual(record, original)
+        for name in ("summary", "predictions", "anomalies", "review_candidates", "missing_values"):
+            self.assertEqual(public["result"][name], result[name])
+        self.assertNotIn("issues", public["result"])
+        self.assertIsNone(public["result"]["metrics"])
+        self.assertNotIn("precision", md)
+        body = md.split("~~~json")[0]
+        for text in ("预测异常 1 行（25.00%）", "普通复核 1 行", "仅缺失 1 行", "未标记 1 行",
+                     "含缺失 3 行，共 4 个缺失单元格", "row_id 007　预测异常", "实际值 0",
+                     "row_id 0　普通复核", "同时缺失 Sulfate", "row_id 007　字段 Sulfate", "row_id 10　字段 y"):
+            self.assertIn(text, body)
+        record["has_ground_truth"] = True
+        self.assertEqual(self.read(record)[0]["metrics"], result["metrics"])
+        record["status"] = "needs_review"
+        public, md = self.read(record)
+        self.assertNotIn("result", public)
+        self.assertNotIn("Sulfate", md)
+        self.assertNotIn("metrics", public)
+
+    def test_split_detection_derives_optional_counts_from_complete_lists(self):
+        result = split_detector()
+        expected = result["summary"]
+        result["summary"] = {"total_rows": 4, "anomaly_count": 1, "statistical_review_count": 1}
+        result["review_candidates"][0].pop("score")
+        result["review_candidates"][0].pop("priority")
+        public, _ = self.read(snapshot("anomaly", result))
+        self.assertEqual(public["result"]["summary"], expected)
+        self.assertEqual(public["result"]["review_candidates"][0]["score"], 0.1)
+        result.update(anomalies=[], review_candidates=[], missing_values=[])
+        result["summary"].update(anomaly_count=0, statistical_review_count=0)
+        result["predictions"][1].update(predicted_label=0, score=0)
+        public, _ = self.read(snapshot("anomaly", result))
+        self.assertEqual(public["result"]["summary"]["unflagged_count"], 4)
+
+    def test_split_detection_rejects_mismatches_without_falling_back_to_legacy(self):
+        for key in split_detector()["summary"]:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                result = split_detector()
+                result["summary"][key] += 1
+                self.read(snapshot("anomaly", result))
+        for change in ({"anomalies": []}, {"review_candidates": None}, {"missing_values": None},
+                       {"predictions": []}, {"verified": False}, {"status": "needs_review"},
+                       {"summary": {"total_rows": 4, "alert_count": 1}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.read(snapshot("anomaly", split_detector() | change))
+        for key, patch in (("anomalies", {"row_id": "7"}), ("anomalies", {"priority": "review"}),
+                           ("anomalies", {"score": 0}), ("anomalies", {"additional_evidence": [{"row_id": 22}]}),
+                           ("review_candidates", {"row_id": "007"}), ("review_candidates", {"anomaly_type": "missing"}),
+                           ("missing_values", {"row_id": 500}), ("missing_values", {"column": " "}),
+                           ("missing_values", {"row_id": 10, "column": "y"}),
+                           ("missing_values", {"file": "other.csv"}), ("missing_values", {"task_id": "foreign"}),
+                           ("review_candidates", {"dataset_id": "other"}),
+                           ("anomalies", {"additional_evidence": [{"file": "other.csv"}]})):
+            with self.subTest(key=key, patch=patch), self.assertRaises(ValueError):
+                result = split_detector()
+                result[key][0].update(patch)
+                self.read(snapshot("anomaly", result) | {"profile": {"file": "orders.csv", "rows": 4}})
 
     def test_a_legacy_arrays_and_replay(self):
         record = snapshot("anomaly", {"scores": [0.1, 1.3], "labels": [0, 1],

@@ -173,11 +173,12 @@ def _text(value: Any) -> str:
     return re.sub(r"([\\\[\]*_\x60~|])", r"\\\1", plain)
 
 
-def _issue_line(item):
+def _issue_line(item, upload):
     evidence = item.get("evidence")
     loc = evidence if isinstance(evidence, dict) else {}
+    filename = loc.get("file", item.get("file"))
     segments = [item.get("issue_id"), item.get("issue_type") or item.get("issue") or item.get("type"),
-                loc.get("file", item.get("file")), loc.get("column") or item.get("field"),
+                filename, loc.get("column") or item.get("field"),
                 loc.get("rule", item.get("rule")), item.get("description")]
     if item.get("count") is not None:
         segments.append(f"计数 {item['count']}")
@@ -186,11 +187,60 @@ def _issue_line(item):
     if ids is not None:
         segments.append("row_id " + str(ids))
     if lines is not None:
-        segments.append("源行号 " + str(lines))
+        logical = upload and isinstance(filename, str) and filename.lower().endswith((".json", ".jsonl", ".ndjson"))
+        segments.append(("导出表逻辑行号 " if logical else "源行号 ") + str(lines))
     if evidence is not None and not isinstance(evidence, dict) and evidence != lines:
         segments.append("证据 " + str(evidence))
     segments.append(item.get("recommended_action") or item.get("suggestion"))
     return "- " + " · ".join(_text(v) for v in segments if v is not None)
+
+
+def _detection_line(item, priority):
+    return (f"- row_id {_text(item['row_id'])}　{priority}　{_text(item.get('column'))}　"
+            f"{_text(item.get('anomaly_type'))}　分数 {_text(item.get('score'))}　"
+            f"实际值 {_text(item.get('actual_value'))}　预期值 {_text(item.get('expected_value'))}")
+
+
+def _anomaly_details(result):
+    s = result["summary"]
+    sections = ["## 异常检测"]
+    if "anomaly_count" in s:
+        sections.extend([
+            f"共 {s['total_rows']} 行，预测异常 {s['anomaly_count']} 行（{s['anomaly_rate']:.2%}），"
+            f"普通复核 {s['statistical_review_count']} 行，仅缺失 {s['missing_only_count']} 行，"
+            f"未标记 {s['unflagged_count']} 行。",
+            f"含缺失 {s['missing_rows']} 行，共 {s['missing_cells']} 个缺失单元格。"
+            f"其中 {s['missing_and_anomaly_count']} 行同时属于预测异常，"
+            f"{s['missing_and_review_count']} 行同时属于普通复核，均已按行去重。",
+            "异常分数用于排序，实际错误仍需核实。",
+        ])
+        missing = {}
+        for cell in result["missing_values"]:
+            missing.setdefault(str(cell["row_id"]), []).append(cell["column"])
+        for key, label in (("anomalies", "预测异常"), ("review_candidates", "普通复核")):
+            if result[key]:
+                sections.append("### " + label)
+                for item in result[key]:
+                    line = _detection_line(item, label)
+                    fields = missing.get(str(item["row_id"]))
+                    if fields:
+                        line += "　同时缺失 " + "、".join(map(_text, fields))
+                    sections.append(line)
+        if result["missing_values"]:
+            sections.append("### 缺失位置（按单元格）")
+            sections.extend(f"- row_id {_text(cell['row_id'])}　字段 {_text(cell['column'])}"
+                            for cell in result["missing_values"])
+        return sections
+    if "review_count" in s:
+        summary = (f"共 {s['total_rows']} 行，待核查 {s['review_count']} 行"
+                   f"（优先核查 {s['alert_count']} 行，普通核查 {s['ordinary_count']} 行）")
+    else:
+        summary = f"共 {s['total_rows']} 行，标记 {s['alert_count']} 行。未提供核查分级。"
+    sections += [summary, "异常分数用于排序，实际错误仍需核实。"]
+    for item in result["issues"]:
+        priority = {"high": "优先核查", "review": "普通核查"}.get(item.get("priority"), "未分级")
+        sections.append(_detection_line(item, priority))
+    return sections
 
 
 def _details(data):
@@ -204,7 +254,7 @@ def _details(data):
         ) if value is not None)])
     sections += ["## 数据质量诊断", f"问题清单共 {len(data['issues'])} 项。示例行标识仅用于回查。"
                  if data["issues"] else "未提供问题明细，不能据此断定没有问题。"]
-    sections.extend(_issue_line(item) for item in data["issues"])
+    sections.extend(_issue_line(item, data.get("source") == "upload") for item in data["issues"])
     if data["status"] == "needs_review":
         return sections + ["## 复核提示", "仅供诊断和人工复核，未发布处理结果或效果指标。"]
     if data["candidate_issues"]:
@@ -247,18 +297,7 @@ def _details(data):
             sections.append(_text(metrics.get("reason") or "没有可核对的遮蔽评测结果。"))
         sections += [_text(w) for w in result.get("warnings", [])]
     if data["request"]["mode"] == "anomaly":
-        s = result["summary"]
-        if "review_count" in s:
-            summary = (f"共 {s['total_rows']} 行，待核查 {s['review_count']} 行"
-                       f"（优先核查 {s['alert_count']} 行，普通核查 {s['ordinary_count']} 行）")
-        else:
-            summary = f"共 {s['total_rows']} 行，标记 {s['alert_count']} 行。未提供核查分级。"
-        sections += ["## 异常检测", summary, "异常分数用于排序，实际错误仍需核实。"]
-        for item in result["issues"]:
-            priority = {"high": "优先核查", "review": "普通核查"}.get(item.get("priority"), "未分级")
-            sections.append(f"- row_id {_text(item['row_id'])}　{priority}　{_text(item.get('column'))}　"
-                            f"{_text(item.get('anomaly_type'))}　分数 {_text(item.get('score'))}　"
-                            f"实际值 {_text(item.get('actual_value'))}　预期值 {_text(item.get('expected_value'))}")
+        sections.extend(_anomaly_details(result))
         relation = result.get("relationships")
         if relation:
             sections.append(f"候选关系 {_text(relation.get('proposed'))} 项，采纳 {_text(relation.get('accepted'))} 项。")
