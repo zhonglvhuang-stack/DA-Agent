@@ -183,6 +183,9 @@ export function backendExperiments(body: JsonObject) {
       detectors.push({ ...scope(item, item), source: publicText(item.source), checks: null, axis: '异常分数', points: [] })
     }
     if (!detectors.length) continue
+    if (predicted && detectors.length === 1 && predicted.points.length === detectors[0].points.length) {
+      detectors[0].predictionOrder = true
+    }
     if (plan !== undefined) {
       for (const run of detectors) {
         run.checks = predicted && plan && detectors.length === 1 ? plan.counts : null

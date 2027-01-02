@@ -45,6 +45,7 @@ export interface FillRun extends Scope {
 }
 
 export interface DetectorRun extends Scope {
+  predictionOrder?: boolean
   checks?: ReviewCounts | null
   source?: string
   axis: '异常分数' | '观测值'

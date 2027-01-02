@@ -28,7 +28,10 @@ export function profileBands(profile: JsonObject, file: string) {
       (median != null && (typeof median !== 'number' || !Number.isFinite(median) || median < q1 || median > q3))) continue
     const pad = 1.5 * (q3 - q1)
     const lower = q1 - pad, upper = q3 + pad
-    if (Number.isFinite(upper - lower)) fields.set(field, { lower, upper, median: median ?? undefined, count, source: 'profile' })
+    const { min, max } = stats
+    const quartiles = typeof min === 'number' && typeof max === 'number' && Number.isFinite(max - min) &&
+      min <= q1 && q3 <= max && median != null ? { min, q1, median, q3, max } : undefined
+    if (Number.isFinite(upper - lower)) fields.set(field, { lower, upper, median: median ?? undefined, count, source: 'profile', quartiles })
   }
   if (fields.size) return { file, fields }
 }

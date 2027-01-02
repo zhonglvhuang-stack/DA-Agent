@@ -110,7 +110,7 @@ function finding(raw: unknown, links: JsonObject[], file: string): Finding {
   }
 }
 
-function records(layers: JsonObject[], defaultFile: string): SourceRecord[] {
+function records(layers: JsonObject[], defaultFile: string): Pick<Diagnosis, 'records' | 'originalOrder'> {
   // Prefer original rows. A preview can be partial or sorted differently.
   const sources = layers.flatMap(layer => [layer, layer.diagnosis, layer.profile, layer.data_profile].filter(object))
   for (const key of ['original_rows', 'source_rows', 'preview', 'rows', 'table']) {
@@ -130,10 +130,13 @@ function records(layers: JsonObject[], defaultFile: string): SourceRecord[] {
         if (values.length) result.push({ id, file, values: Object.fromEntries(values.map(([k, v]) =>
           [k, v == null ? '空值' : v === '' ? '空字符串' : String(v)])) })
       }
-      if (result.length) return result
+      if (result.length) return {
+        records: result,
+        originalOrder: (key === 'original_rows' || key === 'source_rows') && result.length === rows.length,
+      }
     }
   }
-  return []
+  return { records: [] }
 }
 
 // Uploaded rule groups use positive source line numbers, not row IDs or
@@ -281,8 +284,8 @@ export function backendDiagnosis(body: JsonObject | undefined, review: boolean, 
   const issues = items.map((item, i) => uploaded
     ? uploadFinding(item, linked.get(ids[i]) ?? [], sourceFile || preview?.filename || '', upload)
     : finding(item, linked.get(ids[i]) ?? [], file))
-  const rows = review ? [] : records(layers, file)
-  const data: Diagnosis = { issues, review, records: rows }
+  const data: Diagnosis = { issues, review, ...(review ? { records: [] } : records(layers, file)) }
+  if (upload) data.preview = upload
   if (!review && profile) data.references = profileBands(profile, sourceFile)
   if (uploaded && object(body?.explanation)) {
     data.taskRecommendation = publicText(body.explanation.recommendation)

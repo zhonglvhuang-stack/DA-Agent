@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, X } from '@lucide/vue'
 import type { DetectorRun } from '../types/charts'
 import type { Diagnosis } from '../types/diagnosis'
 import { anomalyData, type AlertRow } from '../utils/anomalies'
+import { createContext } from '../utils/anomalyContext'
 import { unique } from '../utils/diagnosis'
 import { percent } from '../utils/numbers'
 import { jsonDataset } from '../utils/datasetFormat'
@@ -21,6 +22,7 @@ const checks = computed(() => run.value?.checks)
 const split = computed(() => checks.value?.split)
 const model = computed(() => anomalyData(props.data, run.value))
 const records = computed(() => model.value.rows)
+const contextFor = computed(() => createContext(props.data, records.value, run.value, props.total))
 const alerts = computed(() => records.value.filter(row => row.types.length))
 const title = computed(() => props.statistical ? 'IQR 记录定位'
   : props.data.sample ? '异常记录分析'
@@ -234,7 +236,7 @@ function onClose() {
           </div>
           <div class="body" ref="content" tabindex="0">
             <AnomalyDetail :key="selected.key" :row="selected" :status="label(selected)" :data="data" :index="model.records"
-              :run="run" :statistical="statistical" />
+              :run="run" :statistical="statistical" :context-for="contextFor" />
           </div>
           <div class="navigation" v-if="position >= 0">
             <button :disabled="position === 0" aria-keyshortcuts="ArrowLeft" @click="step(-1)"><ChevronLeft :size="16" />上一条</button>

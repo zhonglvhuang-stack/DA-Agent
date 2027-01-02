@@ -103,7 +103,7 @@ export function analyzeRow(row: AlertRow, data: Diagnosis) {
     const reference = refs?.file === row.file ? refs.fields.get(name) : undefined
     const comparison = conflict ? '同一记录的证据存在冲突，请核对原始记录。'
       : compare({ ...signal, field: name, actual }, reference)
-    return [{ kind, method, reason, suggestion, additional, field: name, actual, comparison, formula: signal.formula }]
+    return [{ kind, method, reason, suggestion, additional, field: name, actual, comparison, conflict, formula: signal.formula }]
   })
   const fallback = missing.length ? reasons.get('missing')![2] : '保留原值。如有业务疑问，请按行标识核对来源。'
   return { entries, missing, advice, fallback }

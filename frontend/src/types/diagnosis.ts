@@ -13,6 +13,7 @@ export interface ReferenceBand {
   upper: number
   median?: number
   count?: number
+  quartiles?: { min: number, q1: number, median: number, q3: number, max: number }
   source: 'rule' | 'profile' | 'sample'
 }
 
@@ -55,6 +56,9 @@ export interface SourceRecord {
 export interface Diagnosis {
   issues: Finding[]
   records: SourceRecord[]
+  originalOrder?: boolean
+  // Matched live preview only. Never added to the persisted task envelope.
+  preview?: { filename: string, rows: number, fields: string[], lines: number[], rowsPreview: string[][] }
   references?: { file: string, fields: Map<string, ReferenceBand> }
   taskRecommendation?: string
   sample?: boolean

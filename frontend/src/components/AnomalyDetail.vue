@@ -7,11 +7,14 @@ import { explanation, type AlertRow } from '../utils/anomalies'
 import { amount, analyzeRow } from '../utils/anomalyAnalysis'
 import type { indexRecords } from '../utils/diagnosis'
 import AnomalyComparison from './AnomalyComparison.vue'
+import AnomalyContext from './AnomalyContext.vue'
+import type { createContext } from '../utils/anomalyContext'
 import EvidenceDetail from './EvidenceDetail.vue'
 
 const props = defineProps<{
   row: AlertRow, data: Diagnosis, run?: DetectorRun, status: string, statistical?: boolean
   index: ReturnType<typeof indexRecords>
+  contextFor: ReturnType<typeof createContext>
 }>()
 const analysis = computed(() => analyzeRow(props.row, props.data))
 const entries = computed(() => analysis.value.entries)
@@ -20,6 +23,7 @@ const entries = computed(() => analysis.value.entries)
 const firstChart = entries.value.findIndex(item => typeof item.comparison !== 'string')
 const choice = ref(entries.value[0]?.actual == null && firstChart > 0 ? firstChart : 0)
 const active = computed(() => entries.value[choice.value])
+const context = computed(() => active.value && props.contextFor(props.row, active.value))
 const issues = computed(() => props.row.issues.length || props.row.missingFields
   ? props.row.issues : [explanation(props.row, props.run)])
 const role = (extra?: boolean) => extra ? '补充' : '主要'
@@ -60,6 +64,7 @@ const role = (extra?: boolean) => extra ? '补充' : '主要'
       缺失字段（{{ analysis.missing.length }} 处）　{{ analysis.missing.join('、') }}
       <small v-if="row.missingFields && !row.priority">本行仅有缺失记录，未计入预测异常。</small>
     </p>
+    <AnomalyContext v-if="context" :key="choice" :context="context" />
     <aside>
       <h4><Lightbulb :size="17" />处理建议 <small>{{ data.sample ? '样例规则' : analysis.advice.length ? '后端建议' : '前端规则建议' }}</small></h4>
       <template v-if="analysis.advice.length">
