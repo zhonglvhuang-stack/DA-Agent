@@ -4,6 +4,7 @@ import type { Diagnosis, Evidence, Finding, SourceRecord } from '../types/diagno
 import { diagnosticLabel, diagnosticEntries, diagnosticValue, publicText, taskLayers } from './taskResults'
 import { unique } from './diagnosis'
 import { reviewPlan, splitDetection } from './reviewCounts'
+import { profileBands, ruleBand } from './anomalyReference'
 
 function list(value: unknown): unknown[] {
   return value == null ? [] : Array.isArray(value) ? value : [value]
@@ -91,9 +92,16 @@ function finding(raw: unknown, links: JsonObject[], file: string): Finding {
       return nested.length ? nested.map(loc => ({ ...part, ...loc })) : [part]
     })
   const locations = (parts.length ? parts : [{}]).map(item => location(data, item, file))
+  // Only diagnosticEntries can add signals. Do not fan one cell out to
+  // several linked locations, or reuse a cell on a different row.
+  const [part] = locations
+  const signals = Array.isArray(data.signals) && locations.length === 1 && part.ids.length === 1 &&
+    part.ids[0] === publicText(data.row_id) && (!fileOf(data) || part.file === fileOf(data))
+    ? data.signals as Finding['signals'] : undefined
   return {
     id: publicText(data.issue_id ?? data.id),
     review: data.requires_human_review === true, actual: publicText(data.actual_value) || undefined,
+    signals,
     kind: issueKind(data.issue_type ?? data.type ?? data.kind ?? data.category ?? data.issue),
     title: publicText(data.title) || formatRuleLabel(data.rule) || '',
     severity: normalized(data.severity ?? data.level, levels),
@@ -236,7 +244,9 @@ function iqrEvidence(sources: JsonObject[], rules: IqrRule[], preview?: Preview)
       if (seen.has(key)) continue
       seen.add(key)
       const single = issue.locations.length === 1 && (part.ids.length || part.lines.length) === 1
-      located.push({ ...issue, actual: single ? issue.actual : undefined, title: 'IQR 疑似离群', review: true, locations: [part] })
+      const signals = part.fields.length === 1
+        ? [{ kind: 'iqr', field: part.fields[0], band: ruleBand(item) }] : undefined
+      located.push({ ...issue, actual: single ? issue.actual : undefined, signals, title: 'IQR 疑似离群', review: true, locations: [part] })
     }
   }
   return { groups: [...groups.values()].filter(g => g.hasLocation || g.counts.length !== 1 || g.counts[0] > 0), located }
@@ -273,6 +283,7 @@ export function backendDiagnosis(body: JsonObject | undefined, review: boolean, 
     : finding(item, linked.get(ids[i]) ?? [], file))
   const rows = review ? [] : records(layers, file)
   const data: Diagnosis = { issues, review, records: rows }
+  if (!review && profile) data.references = profileBands(profile, sourceFile)
   if (uploaded && object(body?.explanation)) {
     data.taskRecommendation = publicText(body.explanation.recommendation)
   }

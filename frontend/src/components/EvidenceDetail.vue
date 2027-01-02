@@ -12,6 +12,7 @@ const props = defineProps<{
   index: ReturnType<typeof indexRecords>
   review?: boolean
   sample?: boolean
+  hideAdvice?: boolean
 }>()
 const sections = computed(() => props.issue.locations.map(item => {
   const matches = props.review ? [] : item.ids.map(id => ({ id, ...locate(props.index, item.file, id) }))
@@ -66,7 +67,7 @@ const sections = computed(() => props.issue.locations.map(item => {
         </p>
         <p v-else-if="!part.byLine && !part.ids.length" class="note">未提供原行标识，无法定位记录。请根据上方依据复核。</p>
       </template>
-      <template v-if="part.suggestions.length || !taskRecommendation">
+      <template v-if="!hideAdvice && (part.suggestions.length || !taskRecommendation)">
         <h3><Lightbulb :size="17" />治理建议</h3>
         <p v-for="text in part.suggestions" :key="text">{{ text }}</p>
         <p v-if="!part.suggestions.length" class="note">后端未提供治理建议。</p>

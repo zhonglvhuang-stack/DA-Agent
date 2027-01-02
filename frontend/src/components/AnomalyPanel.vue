@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, shallowRef, watch } from 'vue'
-import { X } from '@lucide/vue'
+import { ChevronLeft, ChevronRight, X } from '@lucide/vue'
 import type { DetectorRun } from '../types/charts'
 import type { Diagnosis } from '../types/diagnosis'
-import { anomalyData, explanation, type AlertRow } from '../utils/anomalies'
+import { anomalyData, type AlertRow } from '../utils/anomalies'
 import { unique } from '../utils/diagnosis'
 import { percent } from '../utils/numbers'
 import { jsonDataset } from '../utils/datasetFormat'
 import AnomalyCharts from './AnomalyCharts.vue'
+import AnomalyDetail from './AnomalyDetail.vue'
 import EvidenceDetail from './EvidenceDetail.vue'
 
 const props = defineProps<{
@@ -56,6 +57,8 @@ const filtered = computed(() => {
 })
 const pages = computed(() => Math.max(1,Math.ceil(filtered.value.length/size)))
 const visible = computed(() => filtered.value.slice((page.value-1)*size,page.value*size))
+const position = computed(() => selected.value ? filtered.value.indexOf(selected.value) : -1)
+const content = ref<HTMLElement>()
 const label = (r: AlertRow) => r.priority === 'high' ? (split.value ? '预测异常' : '优先核查')
   : r.priority === 'review' ? (split.value ? '普通复核' : '普通核查') : r.missingFields?.length ? '仅缺失'
   : r.review ? '待核查' : r.types.length ? '疑似异常' : r.flagged === false ? '未标记' : '未提供判定'
@@ -70,16 +73,40 @@ watch(() => props.data, () => { method.value = 0 })
 watch(model, () => { dialog.value?.close(); selected.value = undefined; reset() }, { immediate:true })
 watch([scope,kind,field,q,sort], () => { page.value = 1 }, { flush:'sync' })
 async function open(row: AlertRow, fromChart = false) {
-  if (fromChart) {
-    reset()
-    scope.value = row.types.length ? 'alerts' : 'all'
-    page.value = 1 + Math.floor(filtered.value.indexOf(row)/size)
-  }
   selected.value = row
+  const navigating = dialog.value?.open
+  const focused = document.activeElement
+  // The scatter plot also contains rows outside the filters. Inspect those
+  // in isolation without changing the user's search, scope or ordering.
+  if (position.value >= 0) page.value = 1 + Math.floor(position.value / size)
   await nextTick()
   if (selected.value !== row) return
-  if (fromChart) dialog.value?.parentElement?.querySelector('tr.active')?.scrollIntoView({ block:'nearest' })
-  dialog.value?.showModal()
+  if (content.value) content.value.scrollTop = 0
+  if (fromChart || navigating) dialog.value?.parentElement?.querySelector('tr.active')?.scrollIntoView({ block:'nearest' })
+  if (!navigating) dialog.value?.showModal()
+  // Switching evidence replaces its controls. The navigation button also
+  // becomes disabled at either end. Keep arrow keys inside the open dialog.
+  else if (!focused?.isConnected || focused.matches(':disabled') || !dialog.value?.contains(document.activeElement)) {
+    content.value?.focus({ preventScroll: true })
+  }
+}
+function step(offset: number) {
+  if (position.value < 0) return
+  const row = filtered.value[position.value + offset]
+  if (row) void open(row)
+}
+function onKey(event: KeyboardEvent) {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.isComposing ||
+    (event.target instanceof Element && event.target.closest('input,select,textarea,[contenteditable],.table-wrap'))) return
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault()
+    step(event.key === 'ArrowRight' ? 1 : -1)
+  }
+}
+function onClose() {
+  if (!selected.value || dialog.value?.open) return
+  dialog.value?.parentElement?.querySelector<HTMLButtonElement>('tr.active button')?.focus({ preventScroll: true })
+  selected.value = undefined
 }
 </script>
 
@@ -140,7 +167,7 @@ async function open(row: AlertRow, fromChart = false) {
       <EvidenceDetail :issue="issue" :index="model.records" />
     </details>
     <template v-if="records.length">
-      <AnomalyCharts :rows="records" :run="run" :selected-field="field" :field-order="fieldOrder" @select="open($event,true)"
+      <AnomalyCharts :rows="records" :run="run" :selected-key="selected?.key" :selected-field="field" :field-order="fieldOrder" @select="open($event,true)"
         @kind="reset(); scope = 'alerts'; kind = $event" @field="reset(); scope = split ? 'detected' : 'alerts'; field = $event" />
       <h3>记录明细</h3>
       <div class="filters">
@@ -189,7 +216,7 @@ async function open(row: AlertRow, fromChart = false) {
               <td v-if="!statistical" data-label="异常分数">{{ r.score ?? '—' }}</td>
               <td data-label="类型">{{ r.types.join('、') || '—' }}</td>
               <td data-label="状态"><span :class="r.priority === 'high' ? 'alert' : r.review ? 'review' : r.missingFields ? 'missing' : r.types.length ? 'alert' : ''">{{ label(r) }}</span></td>
-              <td data-label="证据"><button class="inline-link" @click="open(r)">查看详情</button></td>
+              <td data-label="证据"><button class="inline-link" title="单条异常智能分析" @click="open(r)">查看详情</button></td>
             </tr>
           </tbody>
         </table>
@@ -199,18 +226,22 @@ async function open(row: AlertRow, fromChart = false) {
         <button :disabled="page <= 1" @click="page--">上一页</button>{{ page }} / {{ pages }}
         <button :disabled="page >= pages" @click="page++">下一页</button>
       </div>
-      <dialog ref="dialog" :aria-label="title + '详情'" @click.self="dialog?.close()">
-        <section v-if="selected">
-          <div class="head">
-            <h3>记录详情 · {{ rowName(selected) }}</h3>
+      <dialog ref="dialog" :aria-label="title + '详情'" @click.self="dialog?.close()" @close="onClose" @keydown="onKey">
+        <section v-if="selected" class="drawer">
+          <div class="drawer-head">
+            <div><small>单条异常智能分析</small><h3 aria-live="polite">{{ rowName(selected) }}</h3></div>
             <button aria-label="关闭记录详情" @click="dialog?.close()"><X :size="20" /></button>
           </div>
-          <p class="notice">{{ label(selected) }} · 原始值 {{ selected.value ?? '未提供' }}<template v-if="!statistical"> · 异常分数 {{ selected.score ?? '未提供' }}</template></p>
-          <p v-if="selected.missingFields" class="notice missing">缺失字段（{{ selected.missingFields.length }} 处）　{{ selected.missingFields.join('、') }}</p>
-          <p v-if="range" class="note">参考范围 {{ range }}</p>
-          <p v-if="run && (run.method || run.threshold != null)" class="note">{{ run.method }} {{ run.threshold == null ? '' : ' · 分数参考阈值 ' + run.threshold }}</p>
-          <EvidenceDetail v-for="(issue,i) in (selected.issues.length || selected.missingFields ? selected.issues : [explanation(selected,run)])"
-            :key="i" :issue="issue" :sample="data.sample" :index="model.records" :task-recommendation="data.taskRecommendation" />
+          <div class="body" ref="content" tabindex="0">
+            <AnomalyDetail :key="selected.key" :row="selected" :status="label(selected)" :data="data" :index="model.records"
+              :run="run" :statistical="statistical" />
+          </div>
+          <div class="navigation" v-if="position >= 0">
+            <button :disabled="position === 0" aria-keyshortcuts="ArrowLeft" @click="step(-1)"><ChevronLeft :size="16" />上一条</button>
+            <span aria-live="polite">{{ position + 1 }} / {{ filtered.length }}</span>
+            <button :disabled="position + 1 === filtered.length" aria-keyshortcuts="ArrowRight" @click="step(1)">下一条<ChevronRight :size="16" /></button>
+          </div>
+          <div v-else class="navigation">此散点不在当前筛选范围内，关闭后保留列表。</div>
         </section>
       </dialog>
     </template>
@@ -251,14 +282,23 @@ small {display:block;color:#72839e;margin-top:4px}
 .pager button {color:var(--blue)}
 .pager button:disabled {color:#8797af}
 .notice {background:#f1f6ff;border-radius:10px;padding:14px;margin:12px 0;color:#325493;line-height:1.65}
-dialog {margin:0 0 0 auto;border:0;padding:0;max-width:100%;width:590px;height:100dvh;max-height:100dvh;color:inherit}
-dialog section {padding:10px 22px 28px}
+dialog {margin:0 0 0 auto;border:0;padding:0;max-width:100%;width:710px;height:100dvh;max-height:100dvh;color:inherit;overflow:hidden}
+.drawer {height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+.drawer-head,.navigation {display:flex;align-items:center;justify-content:space-between;padding:14px 24px;gap:10px}
+.drawer-head {border-bottom:1px solid var(--line)}
+.drawer-head h3 {font-size:18px;margin:2px 0 0;overflow:auto;max-height:12dvh}
+.drawer-head small {color:var(--blue);font-weight:600}
+.drawer button {display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:9px;min-height:38px;color:var(--blue);background:#eff5ff;padding:7px 12px}
+.drawer button:disabled {color:#7e8fa6;background:#f4f6fa}
+.body {overflow:auto;overscroll-behavior:contain}
+.navigation {border-top:1px solid var(--line);font-size:13px;color:#566c8b;font-variant-numeric:tabular-nums;padding-bottom:max(14px,env(safe-area-inset-bottom))}
 dialog::backdrop {background:#15274960}
 @media(max-width:750px) {
   .metrics,.metrics.checks {grid-template-columns:repeat(2,minmax(0,1fr))}
   .metrics:not(.checks) div:first-child {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
   .metrics b {font-size:19px}
   .filters select {flex:1 1 42%;max-width:100%}
-  dialog section {padding-inline:14px}
+  .drawer-head,.navigation {padding-inline:14px}
+  .drawer button {padding-inline:8px}
 }
 </style>

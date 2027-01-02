@@ -18,6 +18,8 @@ export interface AlertRow {
   review: boolean
   priority?: ReviewPriority
   missingFields?: string[]
+  conflict?: boolean
+  interval?: boolean
 }
 
 function scope(file: string, id: string, line: boolean) {
@@ -78,12 +80,14 @@ export function anomalyData(data: Diagnosis, detector?: DetectorRun) {
         const kind = issue.title || issue.kind
         row.types = unique([...row.types, kind])
         row.review ||= !!issue.review
-        if (row.fields.length === 1) row.value ??= one.preview?.[0]?.values[row.fields[0]] ?? issue.actual
+        if (issue.signals?.[0]?.kind === 'cadence') row.interval = true
+        if (row.fields.length === 1) row.value ??= one.preview?.[0]?.values[row.fields[0]] ?? (row.interval ? undefined : issue.actual)
       }
     }
   }
   for (const row of alerts.values()) {
     if (conflicts.has(row.key)) {
+      row.conflict = true
       row.score = row.coordinate = row.flagged = row.value = undefined
     }
     if (row.fields.length > 1) row.value = undefined

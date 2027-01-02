@@ -1,6 +1,7 @@
 import { credentialValue, object, publicText, type JsonObject } from './json'
 import { reviewPlan, splitDetection } from './reviewCounts'
-import type { DistributionRow } from '../types/diagnosis'
+import type { AnomalySignal, DistributionRow } from '../types/diagnosis'
+import { numeric, ruleBand } from './anomalyReference'
 export { publicText }
 
 // Only descend through task envelopes. A row's own id, status or scores do not
@@ -250,48 +251,71 @@ const reasonLabels = new Map([
   ['missing', '缺失问题'], ['iqr', 'IQR 离群'], ['tail', '尾部分布异常'], ['density', '密度异常'],
   ['lof', 'LOF 局部离群'], ['rolling_mad', '滚动 MAD 离群'], ['cadence', '时间间隔异常'],
   ['regression_residual', '回归残差异常'], ['fusion', '多方法融合'], ['mad', 'MAD 离群'],
+  ['formula_violation', '公式不一致'], ['aggregate_sum', '合计不一致'], ['non_positive', '非正值'],
+  ['group_iqr', '组内 IQR 离群'], ['group_mad', '组内 MAD 离群'], ['isolation', '孤立异常'],
+  ['iforest', '孤立森林'], ['rare', '低频取值'],
 ])
+
+function evidenceText(value: unknown) {
+  const text = publicText(value)
+  return text && !hasDetectionScore(text) ? text : ''
+}
+
+function signal(item: JsonObject, additional = false): AnomalySignal {
+  const kind = evidenceText(item.anomaly_type ?? item.method).toLowerCase()
+  return {
+    kind, field: evidenceText(item.column ?? item.field), additional,
+    actual: numeric(item.actual_value), expected: numeric(item.expected_value),
+    difference: numeric(item.difference), formula: evidenceText(item.formula) || undefined,
+    band: kind === 'iqr' ? ruleBand(item) : undefined,
+  }
+}
 
 // D can attach several methods to a single alert. Keep corroborating methods
 // on that alert, without exposing raw payloads or counting extra predictions.
 function methodEvidence(item: JsonObject) {
   const primary = detectionMethods.get(publicText(item.method ?? item.anomaly_type).toLowerCase())
   const basis = primary ? ['主要依据 · ' + primary] : []
-  if (!Array.isArray(item.additional_evidence)) return basis
+  const signals = [signal(item)]
+  if (!Array.isArray(item.additional_evidence)) return { basis, signals }
+  const file = publicText(item.source_file ?? item.file ?? item.filename ?? item.file_name)
   const extra = new Set<string>()
   for (const part of item.additional_evidence.filter(object)) {
-    if (part.row_id != null && publicText(part.row_id) !== publicText(item.row_id)) continue
-    if (part.file != null && publicText(part.file) !== publicText(item.file)) continue
-    const field = publicText(part.column)
-    const reason = reasonLabels.get(publicText(part.anomaly_type).toLowerCase())
-    if (field && field !== publicText(item.column)) {
-      if (reason && !hasDetectionScore(field)) {
-        const value = publicText(part.actual_value)
-        extra.add('补充依据 · ' + field + ' · ' + reason + (value && !hasDetectionScore(value) ? ' · 实际值 ' + value : ''))
-      }
+    if ([part.row_id, part.source_row_id].some(id => id != null && publicText(id) !== publicText(item.row_id))) continue
+    if ([part.source_file, part.file, part.filename, part.file_name].some(name => name != null && publicText(name) !== file)) continue
+    const detail = signal(part, true)
+    const { field, kind } = detail
+    const reason = reasonLabels.get(kind)
+    if (!reason || (!field && (part.column != null || part.field != null))) continue
+    signals.push(detail)
+    if (field && field !== signals[0].field) {
+      const value = evidenceText(part.actual_value)
+      extra.add('补充依据 · ' + field + ' · ' + reason + (value ? ' · 实际值 ' + value : ''))
       continue
     }
     const method = detectionMethods.get(publicText(part.method ?? part.anomaly_type).toLowerCase())
     if (method && method !== primary) extra.add('补充依据 · ' + method)
     else if (!method && reason && part.anomaly_type !== item.anomaly_type) extra.add('补充依据 · ' + reason)
   }
-  return [...basis, ...extra]
+  return { basis: [...basis, ...extra], signals }
 }
 
 function diagnosticEntry(item: unknown, includeCells: boolean) {
   const entry = diagnosticValue(item)
   if (object(item) && object(entry) && item.row_id != null && publicText(item.anomaly_type)) {
     entry.issue_type = 'numeric_outlier'
-    const type = publicText(item.anomaly_type)
+    const type = evidenceText(item.anomaly_type)
     entry.title = reasonLabels.get(type.toLowerCase()) ?? (detectionMethods.has(type.toLowerCase()) ? type.toUpperCase() : type)
     entry.severity = item.priority === 'high' ? 'high' : '待核查'
     if (includeCells) {
       entry.requires_human_review = true
-      entry.actual_value = publicText(item.actual_value)
+      entry.actual_value = evidenceText(item.actual_value)
+      const evidence = methodEvidence(item)
+      entry.signals = evidence.signals
       const values = [['异常分数', item.score], ['实际值', item.actual_value], ['预期值', item.expected_value],
         ['差值', item.difference], ['公式', item.formula]].flatMap(([name, v]) =>
         publicText(v) && !hasDetectionScore(publicText(v)) ? [name + ' ' + publicText(v)] : [])
-      entry.basis = [...methodEvidence(item), ...values]
+      entry.basis = [...evidence.basis, ...values]
     }
   }
   if (!object(item) || !object(entry) || !Array.isArray(item.cells)) return entry

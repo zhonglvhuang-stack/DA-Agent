@@ -24,6 +24,7 @@ const data = computed<Diagnosis>(() => {
   }))
   return {
     records, sample: true,
+    references: { file, fields: new Map([[table.valueLabel, { lower: props.result.lower, upper: props.result.upper, source: 'sample' }]]) },
     issues: issues.map(issue => {
       const ids = [String(issue.row)]
       if (issue.kind === '重复标识') {

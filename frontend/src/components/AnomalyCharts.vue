@@ -6,7 +6,7 @@ import { countIssues } from '../utils/chartData'
 import { issueColors, pointColors, rankedFieldColors, ringStyle, splitLine, valueLabel } from '../utils/chartStyle'
 import ChartSurface from './ChartSurface.vue'
 
-const props = defineProps<{ rows: AlertRow[], run?: DetectorRun, selectedField: string, fieldOrder?: string[] }>()
+const props = defineProps<{ rows: AlertRow[], run?: DetectorRun, selectedField: string, selectedKey?: string, fieldOrder?: string[] }>()
 const emit = defineEmits<{ select: [row: AlertRow], field: [field: string], kind: [kind: string] }>()
 const split = computed(() => props.run?.checks?.split)
 const alerts = computed(() => props.rows.filter(r => split.value ? r.priority : r.types.length))
@@ -34,6 +34,13 @@ const dots = computed(() => {
     const n = Math.min(group.length, left - reserve, quota)
     for (let i = 0; i < n; i++) selected.add(group[Math.floor(i*group.length/n)])
   }
+  const current = rows.find(r => r.key === props.selectedKey)
+  if (current && !selected.has(current)) {
+    const group = groups.find(group => group.includes(current))
+    const previous = group?.find(r => selected.has(r)) ?? [...selected].pop()
+    if (previous) selected.delete(previous)
+    selected.add(current)
+  }
   return rows.filter(r => selected.has(r))
 })
 const scatter = computed(() => ({
@@ -46,7 +53,9 @@ const scatter = computed(() => ({
       lineStyle: { color: pointColors.review, type: 'dashed' },
     },
     data: dots.value.map((r,i) => ({
-      name: r.id, value: [i, r.coordinate], itemStyle: {
+      name: r.id, value: [i, r.coordinate], symbolSize: r.key === props.selectedKey ? 16 : undefined,
+      itemStyle: {
+        borderColor: '#143d7c', borderWidth: r.key === props.selectedKey ? 3 : 0,
         color: r.priority === 'high' ? pointColors.flagged : r.review ? pointColors.review
           : r.missingFields ? pointColors.missing : r.types.length ? pointColors.flagged
           : r.flagged === false ? pointColors.normal : pointColors.unknown,

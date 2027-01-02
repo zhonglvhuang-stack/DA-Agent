@@ -8,9 +8,30 @@ export interface Evidence {
   suggestions: string[]
 }
 
+export interface ReferenceBand {
+  lower: number
+  upper: number
+  median?: number
+  count?: number
+  source: 'rule' | 'profile' | 'sample'
+}
+
+// One detector decision may contain several observations of the same row.
+export interface AnomalySignal {
+  kind: string
+  field: string
+  additional?: boolean
+  actual?: number
+  expected?: number
+  difference?: number
+  formula?: string
+  band?: ReferenceBand
+}
+
 export interface Finding {
   review?: boolean
   actual?: string
+  signals?: AnomalySignal[]
   id: string
   kind: string
   severity: string
@@ -34,6 +55,7 @@ export interface SourceRecord {
 export interface Diagnosis {
   issues: Finding[]
   records: SourceRecord[]
+  references?: { file: string, fields: Map<string, ReferenceBand> }
   taskRecommendation?: string
   sample?: boolean
   review?: boolean
