@@ -3,12 +3,13 @@ import { computed, defineAsyncComponent } from 'vue'
 import { useRoute } from 'vue-router'
 import type { Result } from '../types/governance'
 import type { Diagnosis, Execution } from '../types/diagnosis'
+import type { ReviewTask } from '../utils/manualReview'
 import { display } from '../utils/numbers'
 import DiagnosticIssues from '../components/DiagnosticIssues.vue'
 import ExecutionTimeline from '../components/ExecutionTimeline.vue'
 import { sampleDetectors } from '../utils/chartData'
 const AnomalyPanel = defineAsyncComponent(() => import('../components/AnomalyPanel.vue'))
-const props = defineProps<{ result: Result, tab: number }>()
+const props = defineProps<{ result: Result, tab: number, reviewTask?: ReviewTask }>()
 const runs = computed(() => [sampleDetectors(props.result)[1]])
 const route = useRoute()
 const initialRow = computed(() => route.query.sample === props.result.table.id ? String(route.query.row) : '')
@@ -59,7 +60,7 @@ const execution = computed<Execution>(() => {
 </script>
 
 <template>
-  <AnomalyPanel v-if="tab === 3" :data="data" :runs="runs" :total="result.table.rows.length"
+  <AnomalyPanel v-if="tab === 3" :data="data" :runs="runs" :total="result.table.rows.length" :review-task="reviewTask"
     :field-order="[result.table.keyLabel, result.table.groupLabel, result.table.valueLabel]"
     :range="display(result.lower) + ' ～ ' + display(result.upper) + ' ' + result.table.unit" />
   <DiagnosticIssues v-else-if="tab !== 2" :data="data" :tab="tab" :initial-row="initialRow" />

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import type { SavedResult } from '../utils/resultHistory'
+import type { ReviewTask } from '../utils/manualReview'
 import { backendDiagnosis } from '../utils/backendDiagnosis'
 import { backendExperiments, backendProfile, backendScores } from '../utils/backendCharts'
 import { completionDetails } from '../utils/savedTask'
@@ -15,7 +16,7 @@ import ScoreCharts from './ScoreCharts.vue'
 
 // Only read the selected record. Never consult the current file preview,
 // run a job, or use the current task's report links for historical data.
-const props = defineProps<{ record: Extract<SavedResult, { kind: 'remote' }> }>()
+const props = defineProps<{ record: Extract<SavedResult, { kind: 'remote' }>, reviewTask?: ReviewTask }>()
 const body = props.record.body
 const profile = computed(() => backendProfile(body))
 const diagnosis = computed(() => backendDiagnosis(body, false))
@@ -58,8 +59,8 @@ const blocks = computed(() => ['/profile', '/experiments', '/evaluation', '/repo
     </template>
     <template v-else-if="tab === '异常检测'">
       <IqrSummary v-if="diagnosis.iqr.groups.length" :groups="diagnosis.iqr.groups" />
-      <AnomalyPanel v-if="iqrRows.issues.length" :data="iqrRows" :runs="[]" :total="profile.total" :field-order="fields" statistical />
-      <AnomalyPanel :data="diagnosis.anomalies" :runs="runs.detectors" :total="profile.total"
+      <AnomalyPanel v-if="iqrRows.issues.length" :data="iqrRows" :runs="[]" :total="profile.total" :field-order="fields" statistical :review-task="reviewTask" />
+      <AnomalyPanel :data="diagnosis.anomalies" :runs="runs.detectors" :total="profile.total" :review-task="reviewTask"
         :field-order="fields" :separate="!!diagnosis.iqr.groups.length" />
     </template>
     <template v-else-if="tab === '诊断结果'">

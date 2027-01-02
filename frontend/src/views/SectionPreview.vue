@@ -23,6 +23,9 @@ const BenchmarkView = defineAsyncComponent(() => import('./BenchmarkView.vue'))
 const benchmark = computed(() => props.section.path === '/evaluation' && tab.value === 2)
 if (props.section.path === '/evaluation' && route.query.tab === 'benchmark') tab.value = 2
 const result = computed(() => store.result)
+const reviewTask = computed(() => store.archiveId ? {
+  id: store.archiveId, target: { caseId: store.caseId }, archive: store.archive,
+} : undefined)
 if (props.section.path === '/diagnosis' && route.query.tab === 'anomalies') tab.value = 3
 const issuesRequested = route.query.row && route.query.sample === store.caseId
 if (props.section.path === '/diagnosis' && issuesRequested) tab.value = 1
@@ -76,7 +79,7 @@ const metrics = computed(() => {
     </div>
     <div v-else-if="result" :key="store.resultId" class="result-body">
       <ProfileView v-if="section.path === '/profile'" :tab="tab" :result="result" />
-      <DiagnosisView v-else-if="section.path === '/diagnosis'" :tab="tab" :result="result" />
+      <DiagnosisView v-else-if="section.path === '/diagnosis'" :tab="tab" :result="result" :review-task="reviewTask" />
       <ExperimentsView v-else-if="section.path === '/experiments'" :tab="tab" :result="result" />
       <EvaluationView v-else-if="section.path === '/evaluation'" :tab="tab" :result="result" />
       <ReportView v-else :tab="tab" :result="result" :result-id="store.resultId" />

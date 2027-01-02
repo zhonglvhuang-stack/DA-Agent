@@ -38,6 +38,7 @@ export const useWorkbench = defineStore('workbench', () => {
   const busy = computed(() => progress.value === 'running' || progress.value === 'queued')
   const result = shallowRef<Result>()
   const resultId = ref('')
+  const archiveId = ref('')
   const error = ref('')
   let pending: AbortController | undefined
 
@@ -56,6 +57,7 @@ export const useWorkbench = defineStore('workbench', () => {
     pending = undefined
     progress.value = 'idle'
     resultId.value = ''
+    archiveId.value = ''
     result.value = undefined
     error.value = ''
   }
@@ -118,8 +120,9 @@ export const useWorkbench = defineStore('workbench', () => {
         progress.value = 'completed'
         // Demo task IDs restart at each page load. Keep separate executions distinct.
         const savedAt = Date.now()
+        archiveId.value = id + '-' + savedAt
         void archive.save({
-          kind: 'sample', id: id + '-' + savedAt, savedAt, mode: 'sample', name: selected.name,
+          kind: 'sample', id: archiveId.value, savedAt, mode: 'sample', name: selected.name,
           target: { caseId: selected.id }, summary: data.table.rows.length + ' 行 · ' + data.issues.length + ' 项问题',
           body: { ...data, input: undefined },
         })
@@ -135,6 +138,6 @@ export const useWorkbench = defineStore('workbench', () => {
 
   return {
     cases, catalogError, caseId, currentCase, dataset, goal, example, history, archive, stage,
-    progress, busy, result, resultId, error, loadCases, selectCase, setDraft, start, end, loadResult,
+    progress, busy, result, resultId, archiveId, error, loadCases, selectCase, setDraft, start, end, loadResult,
   }
 })

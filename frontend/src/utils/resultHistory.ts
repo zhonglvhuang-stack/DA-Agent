@@ -4,6 +4,7 @@ import type { Target } from '../api/tasks'
 import type { Result } from '../types/governance'
 import { taskLayers } from './taskResults'
 import { matchesTaskDetails } from './detailSource'
+import { validReview, type ReviewItem } from './manualReview'
 
 export const resultLabels = {
   anomaly: '异常检测', completion: '缺失补全', controlled: '遮蔽评测',
@@ -90,6 +91,31 @@ export interface HistoryBatch {
   load: () => Promise<SavedResult[]>
 }
 
+// Keep v1 databases readable. Task keys have two parts, import receipts
+// start with "import", and each manual annotation has a separate five-part key.
+function reviewRange(scope: string, id: string, bucket?: string) {
+  const prefix = ['manual-v1', scope, id]
+  if (bucket != null) prefix.push(bucket)
+  return IDBKeyRange.bound(prefix, [...prefix, []])
+}
+
+type Identity = Pick<ResultInfo, 'id' | 'target'>
+function withTask<T>(scope: string, task: Identity, mode: IDBTransactionMode,
+  run: (store: IDBObjectStore, done: (value: T) => void) => void) {
+  return transact<T>(mode, (list, results, done) => {
+    const lookup = list.get([scope, task.id])
+    lookup.onsuccess = () => {
+      const saved = lookup.result?.target
+      const { caseId, datasetId, sheetIndex } = task.target
+      if (!saved || saved.caseId !== caseId || saved.datasetId !== datasetId || saved.sheetIndex !== sheetIndex) {
+        list.transaction.abort()
+        return
+      }
+      run(results, done)
+    }
+  })
+}
+
 async function importBatch(scope: string, batch: HistoryBatch) {
   // A separate key outside the [scope, id] namespace survives a deliberate
   // local deletion. Avoid fetching the large response on subsequent visits.
@@ -116,6 +142,41 @@ export function createHistory(scope: string, onRemoved?: (id: string) => void, b
   let importing: Promise<void> | undefined
   const summaries = new Map<string, string>()
   const state = shallowReactive({
+    reviewRevision: 0,
+    readReviews(task: Identity, bucket: string) {
+      return withTask<ReviewItem[]>(scope, task, 'readonly', (store, done) => {
+        const range = reviewRange(scope, task.id, bucket)
+        const keys = store.getAllKeys(range)
+        const request = store.getAll(range)
+        request.onsuccess = () => {
+          const valid = request.result.every((item, i) => {
+            const key = keys.result[i]
+            return validReview(item) && Array.isArray(key) && key.length === 5 && key[4] === item.key
+          })
+          if (valid) done(request.result)
+          else store.transaction.abort()
+        }
+      })
+    },
+    async writeReview(task: Identity, bucket: string, key: string, previous?: ReviewItem, item?: ReviewItem) {
+      if (item && (!validReview(item) || item.key !== key)) throw Error('复核记录无效')
+      const updated = await withTask<boolean>(scope, task, 'readwrite', (store, done) => {
+        const id = ['manual-v1', scope, task.id, bucket, key]
+        const read = store.get(id)
+        read.onsuccess = () => {
+          // An edit in another tab must not silently overwrite this decision.
+          const current = read.result
+          if ((current != null && (!validReview(current) || current.key !== key)) ||
+            current?.updatedAt !== previous?.updatedAt || current?.decision !== previous?.decision ||
+            current?.note !== previous?.note) return done(false)
+          if (item) store.put(item, id)
+          else store.delete(id)
+          done(true)
+        }
+      })
+      state.reviewRevision++
+      return updated
+    },
     importFailed: false,
     hasBatch: !!batch,
     saving: '', saved: '', unsaved: undefined as SavedResult | undefined,
@@ -172,7 +233,9 @@ export function createHistory(scope: string, onRemoved?: (id: string) => void, b
       await transact<void>('readwrite', (list, results) => {
         list.delete([scope, id])
         results.delete([scope, id])
+        results.delete(reviewRange(scope, id))
       })
+      state.reviewRevision++
       if (state.saved === id) state.saved = ''
       summaries.delete(id)
       onRemoved?.(id)

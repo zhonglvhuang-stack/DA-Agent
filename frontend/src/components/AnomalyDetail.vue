@@ -74,6 +74,7 @@ const role = (extra?: boolean) => extra ? '补充' : '主要'
       <p v-if="analysis.missing.length && active && active.kind !== 'missing'">另请核对缺失列的来源，避免把空值当作 0。</p>
       <small>仅供复核，原始数据保持不变。</small>
     </aside>
+    <slot />
     <details v-if="issues.length" :open="data.sample || statistical || !entries.length">
       <summary><ListChecks :size="17" />原始依据与记录</summary>
       <p v-if="run && (run.method || run.threshold != null)" class="note">{{ run.method }} {{ run.threshold == null ? '' : ' · 分数参考阈值 ' + run.threshold }}</p>

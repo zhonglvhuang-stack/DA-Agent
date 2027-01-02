@@ -13,6 +13,9 @@ const ExperimentsView = defineAsyncComponent(() => import('../views/ExperimentsV
 const dialog = ref<HTMLDialogElement>()
 const list = shallowRef<ResultInfo[]>([])
 const selected = shallowRef<SavedResult>()
+const reviewTask = computed(() => selected.value && {
+  archive: props.archive, id: selected.value.id, target: selected.value.target,
+})
 const mode = ref('')
 const query = ref('')
 const page = ref(1)
@@ -88,7 +91,7 @@ async function view(item: ResultInfo) {
 }
 async function remove(item: ResultInfo) {
   if (!window.confirm('确认删除本浏览器中的「' + item.name + ' · ' + resultLabels[item.mode] + '」？\n任务编号 ' +
-    item.id + '\n只删除此条本地记录，后端任务和源文件保留。')) return
+    item.id + '\n此条本地记录及关联的人工复核将一并删除，后端任务和源文件保留。')) return
   try {
     await props.archive.remove(item.id)
     await refresh()
@@ -117,10 +120,10 @@ async function remove(item: ResultInfo) {
             </p>
             <p>任务编号 {{ selected.id }}</p>
           </div>
-          <SavedTask v-if="selected.kind === 'remote'" :record="selected" />
+          <SavedTask v-if="selected.kind === 'remote'" :record="selected" :review-task="reviewTask" />
           <div v-else class="result-body">
             <ExperimentsView :result="selected.body" :tab="0" saved />
-            <DiagnosisView :result="selected.body" :tab="3" />
+            <DiagnosisView :result="selected.body" :tab="3" :review-task="reviewTask" />
           </div>
         </template>
         <template v-else-if="!error">
